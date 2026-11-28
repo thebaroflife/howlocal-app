@@ -5934,7 +5934,15 @@
         "city": "Claremont",
         "lat": 34.09508,
         "lon": -117.71806,
-        "fact": "A bakery since 1916"
+        "fact": "A bakery since 1916",
+        "brand": {
+          "a": "#9E5F35",
+          "b": "#B07D5B",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.somecrust.com/"
+        }
       },
       {
         "osm": "node/5703390347",
@@ -5945,7 +5953,15 @@
         "city": "Claremont",
         "lat": 34.09652,
         "lon": -117.71775,
-        "fact": "Homemade ice cream"
+        "fact": "Homemade ice cream",
+        "brand": {
+          "a": "#972C2C",
+          "b": "#6F7264",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.bertandrockys.com/"
+        }
       }
     ],
     "say": "Claremont Village. A 1916 bakery, or homemade ice cream?",
@@ -5985,7 +6001,15 @@
         "city": "Los Angeles",
         "lat": 34.08331,
         "lon": -118.3435,
-        "fact": "Comics since 1979"
+        "fact": "Comics since 1979",
+        "brand": {
+          "a": "#F0CC00",
+          "b": "#111111",
+          "ink": "#1A1A1A",
+          "paper": "#FFFFFF",
+          "on": "#1A1A1A",
+          "source": "https://goldenapplecomics.com/ (logo)"
+        }
       },
       {
         "osm": "node/14279636801",
@@ -6041,7 +6065,18 @@
           "On Route 66 since 1937",
           "Known for tacos dorados",
           "Inspired Taco Bell's taco"
-        ]
+        ],
+        "brand": {
+          "a": "#45627E",
+          "b": "#F69829",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "Sign in https://commons.wikimedia.org/wiki/File:Mitla_Cafe_east_exterior.jpg; accent from https://www.mitlacafesb.com/"
+        },
+        "photo": {
+          "name": "mitla-cafe-east"
+        }
       }
     ],
     "say": "San Bernardino, on Route 66 since 1937. Would you try it?",
@@ -6091,7 +6126,18 @@
         "city": "Santa Monica",
         "lat": 34.02595,
         "lon": -118.45756,
-        "fact": "Guitars since 1958"
+        "fact": "Guitars since 1958",
+        "brand": {
+          "a": "#9CC0E4",
+          "b": "#1E1E1E",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#1E1E1E",
+          "source": "https://commons.wikimedia.org/wiki/File:McCabe%27s_Guitar_Shop,_Santa_Monica.JPG (sign)"
+        },
+        "photo": {
+          "name": "mccabes-storefront"
+        }
       }
     ],
     "say": "West L.A. and Santa Monica. Records or guitars?",
@@ -6133,7 +6179,18 @@
         "city": "Venice",
         "lat": 33.98793,
         "lon": -118.47443,
-        "fact": "Bookshelf sandwiches"
+        "fact": "Bookshelf sandwiches",
+        "brand": {
+          "a": "#E41818",
+          "b": "#FFFFFF",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.thesidewalkcafe.com/ (logo and awning stripes)"
+        },
+        "photo": {
+          "name": "sidewalk-cafe-breakfast"
+        }
       },
       {
         "osm": "node/5764090853",
@@ -6144,7 +6201,15 @@
         "city": "Venice",
         "lat": 33.99336,
         "lon": -118.47925,
-        "fact": "Family-owned since 1978"
+        "fact": "Family-owned since 1978",
+        "brand": {
+          "a": "#F0523D",
+          "b": "#272727",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.figtreevenice.com/"
+        }
       }
     ],
     "cta": [
@@ -6163,7 +6228,8 @@
       "https://places.singleplatform.com/the-sidewalk-cafe/menu",
       "https://www.yelp.com/biz/sidewalk-cafe-venice-3",
       "https://www.figtreevenice.com/",
-      "https://www.yelp.com/biz/fig-tree-venice-los-angeles?start=70"
+      "https://www.yelp.com/biz/fig-tree-venice-los-angeles?start=70",
+      "https://commons.wikimedia.org/wiki/File:Breakfast_at_the_Sidewalk_Cafe,_Venice_Beach_(50335163361).jpg"
     ]
   },
   {
