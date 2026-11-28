@@ -1,0 +1,85 @@
+[
+  {
+    "place": "Record Surplus",
+    "file": "record-surplus-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Record Surplus, Pico Boulevard, West Los Angeles, Calif.JPG",
+    "credit": "Cbl62 (talk)",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Record_Surplus,_Pico_Boulevard,_West_Los_Angeles,_Calif.JPG",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Record Surplus",
+    "file": "record-surplus-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Sawtelle, Los Angeles, CA, USA - panoramio (3).jpg",
+    "credit": "Clotee Pridgen Alloc…",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sawtelle,_Los_Angeles,_CA,_USA_-_panoramio_(3).jpg",
+    "meters": 97,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "McCabe's Guitar Shop",
+    "file": "mccabe-s-guitar-shop-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:McCabe's Guitar Shop, Santa Monica.JPG",
+    "credit": "Cbl62 (talk)",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:McCabe%27s_Guitar_Shop,_Santa_Monica.JPG",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "McCabe's Guitar Shop",
+    "file": "mccabe-s-guitar-shop-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Campbell American UK-1 guitar, McCabe's Guitar Shop, Santa Monica.jpg",
+    "credit": "Fred Rockwood",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Campbell_American_UK-1_guitar,_McCabe%27s_Guitar_Shop,_Santa_Monica.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "McCabe's Guitar Shop",
+    "file": "mccabe-s-guitar-shop-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Peter Case at McCabe's, 2008.jpg",
+    "credit": "Fred Rockwood",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Peter_Case_at_McCabe%27s,_2008.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "McCabe's Guitar Shop",
+    "file": "mccabe-s-guitar-shop-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Vienna Teng @ McCabe's Guitar Shop 09 15 2024 (54011327722).jpg",
+    "credit": "Justin Higuchi",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Vienna_Teng_@_McCabe%27s_Guitar_Shop_09_15_2024_(54011327722).jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "McCabe's Guitar Shop",
+    "file": "mccabe-s-guitar-shop-mapillary-5.jpg",
+    "source": "mapillary",
+    "id": "1081941608995110",
+    "credit": "lvl5 on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=1081941608995110",
+    "meters": 16,
+    "year": 2018
+  }
+]

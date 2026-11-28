@@ -1,0 +1,98 @@
+[
+  {
+    "place": "Some Crust Bakery",
+    "file": "some-crust-bakery-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Claremont 08 - panoramio.jpg",
+    "credit": "kl91711",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Claremont_08_-_panoramio.jpg",
+    "meters": 8,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Some Crust Bakery",
+    "file": "some-crust-bakery-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Foothill Transit bus in Claremont in April 2023.jpg",
+    "credit": "Sdkb",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Foothill_Transit_bus_in_Claremont_in_April_2023.jpg",
+    "meters": 26,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Some Crust Bakery",
+    "file": "some-crust-bakery-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Verbal Building and intersection, Claremont, California.jpg",
+    "credit": "Sdkb",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Verbal_Building_and_intersection,_Claremont,_California.jpg",
+    "meters": 54,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Some Crust Bakery",
+    "file": "some-crust-bakery-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Claremont Verbal Building.jpg",
+    "credit": "Sdkb",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Claremont_Verbal_Building.jpg",
+    "meters": 62,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Bert & Rocky's",
+    "file": "bert-rocky-s-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Darnielle1.jpg",
+    "credit": "Christa Connelly",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Darnielle1.jpg",
+    "meters": 31,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Bert & Rocky's",
+    "file": "bert-rocky-s-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Claremont Verbal Building.jpg",
+    "credit": "Sdkb",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Claremont_Verbal_Building.jpg",
+    "meters": null,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Bert & Rocky's",
+    "file": "bert-rocky-s-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Claremont Folk Music Center guitars.jpg",
+    "credit": "Sdkb",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Claremont_Folk_Music_Center_guitars.jpg",
+    "meters": null,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Bert & Rocky's",
+    "file": "bert-rocky-s-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Corner of the Verbal Building, Claremont, California.jpg",
+    "credit": "Sdkb",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Corner_of_the_Verbal_Building,_Claremont,_California.jpg",
+    "meters": null,
+    "nameMatch": false,
+    "ok": true
+  }
+]

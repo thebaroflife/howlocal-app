@@ -1,0 +1,98 @@
+[
+  {
+    "place": "The Sidewalk Cafe",
+    "file": "the-sidewalk-cafe-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Franz Gailliard, The Sidewalk Café, 1884.jpg",
+    "credit": "Franz Gailliard",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Franz_Gailliard,_The_Sidewalk_Caf%C3%A9,_1884.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "The Sidewalk Cafe",
+    "file": "the-sidewalk-cafe-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Breakfast at the Sidewalk Cafe, Venice Beach (50335163361).jpg",
+    "credit": "Mike McBey",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Breakfast_at_the_Sidewalk_Cafe,_Venice_Beach_(50335163361).jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "The Sidewalk Cafe",
+    "file": "the-sidewalk-cafe-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Date at The Sidewalk Cafe (50646916822).jpg",
+    "credit": "Rob Olivera",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Date_at_The_Sidewalk_Cafe_(50646916822).jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "The Sidewalk Cafe",
+    "file": "the-sidewalk-cafe-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:\"The Sidewalk Cafe\" food vendor (52676136618).png",
+    "credit": "Ben Schumin from Montgomery Village, Maryland, USA",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%22The_Sidewalk_Cafe%22_food_vendor_(52676136618).png",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Fig Tree",
+    "file": "fig-tree-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:CurtainFig.jpg",
+    "credit": "Mike Lehmann",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:CurtainFig.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Fig Tree",
+    "file": "fig-tree-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Curtain Fig Tree, Queensland, Australia.JPG",
+    "credit": "No machine-readable author provided. Markdoe assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Curtain_Fig_Tree,_Queensland,_Australia.JPG",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Fig Tree",
+    "file": "fig-tree-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Curtain Fig.jpg",
+    "credit": "Paste",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Curtain_Fig.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Fig Tree",
+    "file": "fig-tree-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Curtain fig tree.jpg",
+    "credit": "Boris Rüping",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Curtain_fig_tree.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  }
+]

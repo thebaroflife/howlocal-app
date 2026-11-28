@@ -1,0 +1,72 @@
+[
+  {
+    "place": "Mitla Cafe",
+    "file": "mitla-cafe-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Mitla Cafe Special Combination Plate.jpg",
+    "credit": "RightCowLeftCoast",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mitla_Cafe_Special_Combination_Plate.jpg",
+    "meters": 17,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Mitla Cafe",
+    "file": "mitla-cafe-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Mitla Cafe menu page 1.jpg",
+    "credit": "RightCowLeftCoast",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mitla_Cafe_menu_page_1.jpg",
+    "meters": 20,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Mitla Cafe",
+    "file": "mitla-cafe-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Mitla Cafe menu page 2.jpg",
+    "credit": "RightCowLeftCoast",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mitla_Cafe_menu_page_2.jpg",
+    "meters": 23,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Mitla Cafe",
+    "file": "mitla-cafe-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Mitla Cafe front door.jpg",
+    "credit": "RightCowLeftCoast",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mitla_Cafe_front_door.jpg",
+    "meters": 25,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Mitla Cafe",
+    "file": "mitla-cafe-mapillary-5.jpg",
+    "source": "mapillary",
+    "id": "1235450591738192",
+    "credit": "inlandurbanist on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=1235450591738192",
+    "meters": 28,
+    "year": 2026
+  },
+  {
+    "place": "Mitla Cafe",
+    "file": "mitla-cafe-mapillary-6.jpg",
+    "source": "mapillary",
+    "id": "2471591796608963",
+    "credit": "inlandurbanist on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=2471591796608963",
+    "meters": 39,
+    "year": 2026
+  }
+]

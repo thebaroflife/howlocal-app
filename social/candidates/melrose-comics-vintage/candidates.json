@@ -1,0 +1,50 @@
+[
+  {
+    "place": "Golden Apple Comics",
+    "file": "golden-apple-comics-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Summer Glau at Golden Apple Comics 2008.jpg",
+    "credit": "watchwithkristin",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Summer_Glau_at_Golden_Apple_Comics_2008.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Golden Apple Comics",
+    "file": "golden-apple-comics-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Summer Glau at Golden Apple Comics, Los Angeles, Calif. - Sat., Sept. 13, 2008.jpg",
+    "credit": "The original uploader was Jengod at English Wikipedia.",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Summer_Glau_at_Golden_Apple_Comics,_Los_Angeles,_Calif._-_Sat.,_Sept._13,_2008.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Golden Apple Comics",
+    "file": "golden-apple-comics-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Food (2949278158).jpg",
+    "credit": "Joits from Southern California, US",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Food_(2949278158).jpg",
+    "meters": 63,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Golden Apple Comics",
+    "file": "golden-apple-comics-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:LA Animation Festival - Iron Giant Q&A with animators (6998591413).jpg",
+    "credit": "The Conmunity - Pop Culture Geek from Los Angeles, CA, USA",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:LA_Animation_Festival_-_Iron_Giant_Q%26A_with_animators_(6998591413).jpg",
+    "meters": 76,
+    "nameMatch": false,
+    "ok": true
+  }
+]
