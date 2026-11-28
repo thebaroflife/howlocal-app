@@ -982,5 +982,71 @@
     "name": "Cool Cat Collective",
     "post": "long-beach-4th-street-shops",
     "date": "2026-11-27"
+  },
+  {
+    "osm": "node/5322500507",
+    "name": "Phoenix Bakery",
+    "post": "series-chinatown-bakeries-phoenix-bakery",
+    "date": "2026-11-28"
+  },
+  {
+    "osm": "way/429313765",
+    "name": "Carney's",
+    "post": "series-hollywood-hot-dogs-carneys",
+    "date": "2026-11-28"
+  },
+  {
+    "osm": "node/2698235556",
+    "name": "Some Crust Bakery",
+    "post": "claremont-village-sweets",
+    "date": "2026-11-28"
+  },
+  {
+    "osm": "node/5703390347",
+    "name": "Bert & Rocky's",
+    "post": "claremont-village-sweets",
+    "date": "2026-11-28"
+  },
+  {
+    "osm": "node/3849945975",
+    "name": "Golden Apple Comics",
+    "post": "melrose-comics-vintage",
+    "date": "2026-11-28"
+  },
+  {
+    "osm": "node/14279636801",
+    "name": "Jet Rag",
+    "post": "melrose-comics-vintage",
+    "date": "2026-11-28"
+  },
+  {
+    "osm": "way/838949272",
+    "name": "Mitla Cafe",
+    "post": "san-bernardino-mitla",
+    "date": "2026-11-28"
+  },
+  {
+    "osm": "node/10276554612",
+    "name": "Record Surplus",
+    "post": "westside-music-shops",
+    "date": "2026-11-28"
+  },
+  {
+    "osm": "node/9046292293",
+    "name": "McCabe's Guitar Shop",
+    "post": "westside-music-shops",
+    "date": "2026-11-28"
+  },
+  {
+    "osm": "node/4718972691",
+    "name": "The Sidewalk Cafe",
+    "post": "venice-boardwalk-cafes",
+    "date": "2026-11-28"
+  },
+  {
+    "osm": "node/5764090853",
+    "name": "Fig Tree",
+    "post": "venice-boardwalk-cafes",
+    "date": "2026-11-28"
   }
 ]

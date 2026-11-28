@@ -5922,7 +5922,7 @@
     "format": "versus",
     "hook": [
       "Claremont's 1916 bakery",
-      "or homemade ice cream?"
+      "or ice cream?"
     ],
     "places": [
       {
@@ -5964,7 +5964,7 @@
         }
       }
     ],
-    "say": "Claremont Village. A 1916 bakery, or homemade ice cream?",
+    "say": "Claremont Village. A nineteen-sixteen bakery, or homemade ice cream?",
     "cta": [
       "Comment A or B",
       "Pastry or ice cream first?"
@@ -6079,7 +6079,7 @@
         }
       }
     ],
-    "say": "San Bernardino, on Route 66 since 1937. Would you try it?",
+    "say": "San Bernardino, on Route 66 since nineteen thirty-seven.",
     "cta": [
       "Would you try it?",
       "Save it in the HowLocal app"
@@ -6228,7 +6228,7 @@
       "https://places.singleplatform.com/the-sidewalk-cafe/menu",
       "https://www.yelp.com/biz/sidewalk-cafe-venice-3",
       "https://www.figtreevenice.com/",
-      "https://www.yelp.com/biz/fig-tree-venice-los-angeles?start=70",
+      "https://m.yelp.com/biz/fig-tree-cafe-venice-2",
       "https://commons.wikimedia.org/wiki/File:Breakfast_at_the_Sidewalk_Cafe,_Venice_Beach_(50335163361).jpg"
     ]
   },
