@@ -5916,5 +5916,360 @@
       "https://kojistevensakai.com/2026/06/11/s3e5-kouraku-and-the-taste-of-home-feeding-a-community/",
       "https://commons.wikimedia.org/wiki/File:Kouraku_Japanese_Ramen_%26_Grill_(Little_Tokyo).jpg"
     ]
+  },
+  {
+    "id": "claremont-village-sweets",
+    "format": "versus",
+    "hook": [
+      "Claremont's 1916 bakery",
+      "or homemade ice cream?"
+    ],
+    "places": [
+      {
+        "osm": "node/2698235556",
+        "name": "Some Crust Bakery",
+        "label": "Bakery",
+        "group": "bakery",
+        "street": "119 Yale Avenue",
+        "city": "Claremont",
+        "lat": 34.09508,
+        "lon": -117.71806,
+        "fact": "A bakery since 1916"
+      },
+      {
+        "osm": "node/5703390347",
+        "name": "Bert & Rocky's",
+        "label": "Ice cream & candy",
+        "group": "sweets",
+        "street": "242 Yale Avenue",
+        "city": "Claremont",
+        "lat": 34.09652,
+        "lon": -117.71775,
+        "fact": "Homemade ice cream"
+      }
+    ],
+    "say": "Claremont Village. A 1916 bakery, or homemade ice cream?",
+    "cta": [
+      "Comment A or B",
+      "Pastry or ice cream first?"
+    ],
+    "caption": "Some Crust Bakery's shop on Yale Avenue in Claremont Village has been a bakery since 1916, and the Feemster family bought it in 1997.\n\nUp the street, Bert & Rocky's Cream Company makes homemade ice cream, plus candy like fudge and caramel apples.\n\nPastry or ice cream: which one first? 👇",
+    "hashtags": [
+      "#claremont",
+      "#bakery",
+      "#icecream",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://claremont-courier.com/?p=37260",
+      "https://claremont-courier.com/?p=33410",
+      "https://www.yelp.com/biz/some-crust-bakery-claremont?start=600",
+      "https://www.bertandrockys.com/",
+      "https://www.yelp.com/biz/bert-and-rockys-cream-company-claremont"
+    ]
+  },
+  {
+    "id": "melrose-comics-vintage",
+    "format": "versus",
+    "hook": [
+      "Melrose & La Brea:",
+      "comics or $1 Sundays?"
+    ],
+    "places": [
+      {
+        "osm": "node/3849945975",
+        "name": "Golden Apple Comics",
+        "label": "Comic book store",
+        "group": "books",
+        "street": "7018 Melrose Avenue",
+        "city": "Los Angeles",
+        "lat": 34.08331,
+        "lon": -118.3435,
+        "fact": "Comics since 1979"
+      },
+      {
+        "osm": "node/14279636801",
+        "name": "Jet Rag",
+        "label": "Vintage clothing",
+        "group": "style",
+        "street": "825 North La Brea Avenue",
+        "city": "Los Angeles",
+        "lat": 34.08595,
+        "lon": -118.34305,
+        "fact": "$1 Sunday sale"
+      }
+    ],
+    "say": "Melrose and La Brea. Comics, or one-dollar Sundays?",
+    "cta": [
+      "Comment A or B",
+      "Comics or vintage first?"
+    ],
+    "caption": "Golden Apple Comics opened on Melrose Avenue in 1979, and the Liebowitz family has run it since co-founder Bill Liebowitz died in 2004. It has hosted guests like Stan Lee and Frank Miller.\n\nAbout 0.2 miles away on La Brea Avenue, Jet Rag is a deep vintage shop known for its $1 Sunday sale in the parking lot.\n\nComics or vintage: which one first? 👇",
+    "hashtags": [
+      "#melroseave",
+      "#comics",
+      "#vintage",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Golden_Apple_Comics",
+      "https://goldenapplecomics.com/",
+      "https://www.yelp.com/biz/golden-apple-comics-los-angeles",
+      "https://www.traveltodayla.com/post/the-20-dollar-closet-best-thrift-stores-in-la",
+      "https://lamag.com/news/the-10-commandments-of-the-jet-rag-sale-the-craziest-clothing-deal-in-l-a/",
+      "https://www.yelp.com/biz/jet-rag-los-angeles"
+    ]
+  },
+  {
+    "id": "san-bernardino-mitla",
+    "format": "spotlight",
+    "hook": [
+      "Route 66, since 1937:",
+      "would you try it?"
+    ],
+    "places": [
+      {
+        "osm": "way/838949272",
+        "name": "Mitla Cafe",
+        "label": "Mexican restaurant",
+        "group": "eat",
+        "street": "602 North Mount Vernon Avenue",
+        "city": "San Bernardino",
+        "lat": 34.11041,
+        "lon": -117.31422,
+        "facts": [
+          "On Route 66 since 1937",
+          "Known for tacos dorados",
+          "Inspired Taco Bell's taco"
+        ]
+      }
+    ],
+    "say": "San Bernardino, on Route 66 since 1937. Would you try it?",
+    "cta": [
+      "Would you try it?",
+      "Save it in the HowLocal app"
+    ],
+    "caption": "Mitla Cafe has served tacos dorados on Mount Vernon Avenue in San Bernardino since 1937, when Route 66 ran right past its door.\n\nTaco Bell's founder got the idea for his hard-shell taco from Mitla's first owner, Lucia Rodriguez.\n\nWould you try it? 👇",
+    "hashtags": [
+      "#sanbernardino",
+      "#route66",
+      "#tacos",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://savingplaces.org/stories/the-mitla-cafe",
+      "https://www.mitlacafesb.com/",
+      "https://www.yelp.com/biz/mitla-cafe-san-bernardino",
+      "https://commons.wikimedia.org/wiki/File:Mitla_Cafe_east_exterior.jpg"
+    ]
+  },
+  {
+    "id": "westside-music-shops",
+    "format": "versus",
+    "hook": [
+      "Westside music shops:",
+      "records or guitars?"
+    ],
+    "places": [
+      {
+        "osm": "node/10276554612",
+        "name": "Record Surplus",
+        "label": "Record store",
+        "group": "music",
+        "street": "12436 Santa Monica Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.0386,
+        "lon": -118.46732,
+        "fact": "Records since 1985"
+      },
+      {
+        "osm": "node/9046292293",
+        "name": "McCabe's Guitar Shop",
+        "label": "Guitar shop",
+        "group": "music",
+        "street": "3101 Pico Boulevard",
+        "city": "Santa Monica",
+        "lat": 34.02595,
+        "lon": -118.45756,
+        "fact": "Guitars since 1958"
+      }
+    ],
+    "say": "West L.A. and Santa Monica. Records or guitars?",
+    "ask": "Record Surplus or McCabe's? Drop your zip.",
+    "cta": [
+      "Comment A or B",
+      "Records or guitars first?"
+    ],
+    "caption": "Record Surplus on Santa Monica Boulevard in West L.A. has bought and sold records since 1985. It's one of the bigger record stores in L.A., stocked with rock, jazz, soul, hip-hop, Latin, reggae and more.\n\nAbout a mile away on Pico Boulevard in Santa Monica, McCabe's Guitar Shop has sold guitars, banjos, mandolins and ukuleles since 1958, with concerts in its back room since 1969.\n\nRecords or guitars: which one first? 👇",
+    "hashtags": [
+      "#westla",
+      "#recordstore",
+      "#guitars",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.timeout.com/los-angeles/shopping/record-surplus",
+      "https://www.yelp.ca/biz/record-surplus-los-angeles-2",
+      "https://en.wikipedia.org/wiki/McCabe%27s_Guitar_Shop",
+      "https://www.mccabes.com/",
+      "https://www.songkick.com/venues/42967-mccabes-guitar-shop",
+      "https://commons.wikimedia.org/wiki/File:McCabe%27s_Guitar_Shop,_Santa_Monica.JPG"
+    ]
+  },
+  {
+    "id": "venice-boardwalk-cafes",
+    "format": "versus",
+    "hook": [
+      "Ocean-view breakfast",
+      "in Venice: pick one"
+    ],
+    "places": [
+      {
+        "osm": "node/4718972691",
+        "name": "The Sidewalk Cafe",
+        "label": "Boardwalk cafe",
+        "group": "eat",
+        "street": "1401 Ocean Front Walk",
+        "city": "Venice",
+        "lat": 33.98793,
+        "lon": -118.47443,
+        "fact": "Bookshelf sandwiches"
+      },
+      {
+        "osm": "node/5764090853",
+        "name": "Fig Tree",
+        "label": "Oceanfront cafe",
+        "group": "eat",
+        "street": "431 Ocean Front Walk",
+        "city": "Venice",
+        "lat": 33.99336,
+        "lon": -118.47925,
+        "fact": "Family-owned since 1978"
+      }
+    ],
+    "cta": [
+      "Comment A or B",
+      "Which patio first?"
+    ],
+    "caption": "The Sidewalk Cafe sits right on the Venice Beach boardwalk, and its Bookshelf Sandwiches, like the Hemingway, are a nod to the building's bookstore past.\n\nAbout half a mile up the boardwalk, Fig Tree has been family-owned and serving Venice since 1978, with breakfast, brunch and dinner on an oceanfront patio.\n\nWhich patio first? 👇",
+    "hashtags": [
+      "#venicebeach",
+      "#brunch",
+      "#oceanview",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.timeout.com/los-angeles/restaurants/sidewalk-cafe",
+      "https://places.singleplatform.com/the-sidewalk-cafe/menu",
+      "https://www.yelp.com/biz/sidewalk-cafe-venice-3",
+      "https://www.figtreevenice.com/",
+      "https://www.yelp.com/biz/fig-tree-venice-los-angeles?start=70"
+    ]
+  },
+  {
+    "id": "series-chinatown-bakeries-phoenix-bakery",
+    "format": "spotlight",
+    "series": "How Local Are You To This?!",
+    "hook": [
+      "How Local Are You",
+      "To This?!"
+    ],
+    "places": [
+      {
+        "osm": "node/5322500507",
+        "name": "Phoenix Bakery",
+        "label": "Bakery",
+        "group": "bakery",
+        "street": "969 North Broadway",
+        "city": "Los Angeles",
+        "lat": 34.065948,
+        "lon": -118.236662,
+        "brand": {
+          "a": "#944A44",
+          "b": "#FFFFFF",
+          "ink": "#1D1D1D",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.phoenixbakeryinc.com/"
+        },
+        "photo": {
+          "name": "phoenix-bakery-sign"
+        },
+        "facts": [
+          "Founded in 1938"
+        ]
+      }
+    ],
+    "cta": [
+      "How local are YOU to this?",
+      "Drop your zip in the comments"
+    ],
+    "say": "Chinatown. How local are you to this?",
+    "caption": "How Local Are You To This?!\n\nPhoenix Bakery was founded in Chinatown in 1938 and moved into its own bakery on North Broadway in 1977.\n\nIt's known for its fresh strawberry whipped cream cake.\n\nHow local are YOU to this? Drop your zip 👇",
+    "hashtags": [
+      "#howlocalareyoutothis",
+      "#phoenixbakery",
+      "#chinatownla",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.phoenixbakeryinc.com/history",
+      "https://www.phoenixbakeryinc.com/",
+      "https://www.yelp.com/biz/phoenix-bakery-los-angeles?start=85",
+      "https://commons.wikimedia.org/wiki/File:Phoenix_Bakery_sign,_Chinatown,_Los_Angeles,_California,_USA.jpg"
+    ]
+  },
+  {
+    "id": "series-hollywood-hot-dogs-carneys",
+    "format": "spotlight",
+    "series": "How Local Are You To This?!",
+    "hook": [
+      "How Local Are You",
+      "To This?!"
+    ],
+    "places": [
+      {
+        "osm": "way/429313765",
+        "name": "Carney's",
+        "label": "Hot dogs & burgers",
+        "group": "eat",
+        "street": "8351 West Sunset Boulevard",
+        "city": "West Hollywood",
+        "lat": 34.095942,
+        "lon": -118.37189,
+        "photo": {
+          "name": "carneys-train-car"
+        },
+        "brand": {
+          "a": "#EBB90F",
+          "b": "#AF4137",
+          "ink": "#1A1A1A",
+          "paper": "#FFFFFF",
+          "on": "#1A1A1A",
+          "source": "https://commons.wikimedia.org/wiki/File:Carney%27s_II_(11456653744).jpg"
+        },
+        "facts": [
+          "In a yellow train car"
+        ]
+      }
+    ],
+    "cta": [
+      "How local are YOU to this?",
+      "Drop your zip in the comments"
+    ],
+    "say": "The Sunset Strip. How local are you to this?",
+    "caption": "How Local Are You To This?!\n\nCarney's serves hot dogs and burgers inside a yellow Union Pacific rail car on the Sunset Strip.\n\nHow local are YOU to this? Drop your zip 👇",
+    "hashtags": [
+      "#howlocalareyoutothis",
+      "#carneys",
+      "#sunsetstrip",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Carney%27s",
+      "https://www.yelp.com/biz/carneys-los-angeles-2",
+      "https://commons.wikimedia.org/wiki/File:Carney%27s!_(2883384911).jpg",
+      "https://commons.wikimedia.org/wiki/File:Carney%27s_II_(11456653744).jpg"
+    ]
   }
 ]
