@@ -1,0 +1,120 @@
+[
+  {
+    "place": "The Cheese Store of Beverly Hills",
+    "file": "the-cheese-store-of-beverly-hills-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:The Cheese Store of Beverly Hills 2015.jpg",
+    "credit": "Toglenn",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Cheese_Store_of_Beverly_Hills_2015.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "The Cheese Store of Beverly Hills",
+    "file": "the-cheese-store-of-beverly-hills-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:The Cheese Store of Beverly Hills Inside 2015.jpg",
+    "credit": "Toglenn",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Cheese_Store_of_Beverly_Hills_Inside_2015.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "The Cheese Store of Beverly Hills",
+    "file": "the-cheese-store-of-beverly-hills-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Church of the Good Shepherd (Beverly Hills, California), August 2024.JPG",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Church_of_the_Good_Shepherd_(Beverly_Hills,_California),_August_2024.JPG",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "The Cheese Store of Beverly Hills",
+    "file": "the-cheese-store-of-beverly-hills-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:An interior view of The Cheese Store of Beverly Hills.JPG",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:An_interior_view_of_The_Cheese_Store_of_Beverly_Hills.JPG",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "The Cheese Store of Beverly Hills",
+    "file": "the-cheese-store-of-beverly-hills-mapillary-5.jpg",
+    "source": "mapillary",
+    "id": "3577945762467928",
+    "credit": "marker_geo on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=3577945762467928",
+    "meters": 14,
+    "year": 2024
+  },
+  {
+    "place": "andSons",
+    "file": "andsons-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Chang,Eng,andSons(c.1865-1870).jpg",
+    "credit": "unknown",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Chang,Eng,andSons(c.1865-1870).jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "andSons",
+    "file": "andsons-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Katja Glieson BeverlyHills RedCarpet.jpg",
+    "credit": "Benjackson77",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Katja_Glieson_BeverlyHills_RedCarpet.jpg",
+    "meters": 88,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "andSons",
+    "file": "andsons-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Daimler 1910 Limousine 7412388488.jpg",
+    "credit": "Marty B",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Daimler_1910_Limousine_7412388488.jpg",
+    "meters": 90,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "andSons",
+    "file": "andsons-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Palms on Rodeo Drive in Hollywood.jpg",
+    "credit": "Ariel E Barry",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Palms_on_Rodeo_Drive_in_Hollywood.jpg",
+    "meters": 109,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "andSons",
+    "file": "andsons-mapillary-5.jpg",
+    "source": "mapillary",
+    "id": "1139775897472613",
+    "credit": "marker_geo on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=1139775897472613",
+    "meters": 35,
+    "year": 2024
+  }
+]

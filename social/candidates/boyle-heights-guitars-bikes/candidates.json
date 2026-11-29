@@ -1,0 +1,37 @@
+[
+  {
+    "place": "Candelas Guitars",
+    "file": "candelas-guitars-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Toyota Corona T100 wagon.jpg",
+    "credit": "Accord14",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Toyota_Corona_T100_wagon.jpg",
+    "meters": 115,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Candelas Guitars",
+    "file": "candelas-guitars-mapillary-2.jpg",
+    "source": "mapillary",
+    "id": "1593592551030996",
+    "credit": "cfwarren3 on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=1593592551030996",
+    "meters": 56,
+    "year": 2020
+  },
+  {
+    "place": "Esquina Bicycle Shop",
+    "file": "esquina-bicycle-shop-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:2228 Whittier Blvd, Los Angeles.jpg",
+    "credit": "Downtowngal",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2228_Whittier_Blvd,_Los_Angeles.jpg",
+    "meters": 27,
+    "nameMatch": false,
+    "ok": true
+  }
+]
