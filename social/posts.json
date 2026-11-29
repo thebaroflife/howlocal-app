@@ -6337,5 +6337,446 @@
       "https://commons.wikimedia.org/wiki/File:Carney%27s!_(2883384911).jpg",
       "https://commons.wikimedia.org/wiki/File:Carney%27s_II_(11456653744).jpg"
     ]
+  },
+  {
+    "id": "burbank-chili-pizza",
+    "format": "versus",
+    "hook": [
+      "Burbank's 1946 chili",
+      "or pizza?"
+    ],
+    "places": [
+      {
+        "osm": "node/1262174257",
+        "name": "Chili John's",
+        "label": "Chili parlor",
+        "group": "eat",
+        "street": "2018 West Burbank Boulevard",
+        "city": "Burbank",
+        "lat": 34.180014,
+        "lon": -118.333646,
+        "fact": "Chili since 1946",
+        "brand": {
+          "a": "#E00000",
+          "b": "#282020",
+          "ink": "#282020",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://chilijohnsofca.com/ (red logo and dark page band)"
+        },
+        "photo": {
+          "name": "chili-johns-corner"
+        }
+      },
+      {
+        "osm": "node/4286847879",
+        "name": "Dino's Pizza",
+        "label": "Pizzeria",
+        "group": "eat",
+        "street": "3520 West Burbank Boulevard",
+        "city": "Burbank",
+        "lat": 34.174737,
+        "lon": -118.348922,
+        "fact": "Pizza at picnic tables",
+        "photo": {
+          "name": "dinos-pizza-eat-tower"
+        }
+      }
+    ],
+    "say": "Burbank. Chili since nineteen forty-six, or pizza?",
+    "ask": "Chili John's or Dino's? Drop your zip.",
+    "cta": [
+      "Comment A or B",
+      "Chili or pizza first?"
+    ],
+    "caption": "Chili John's has served chili on Burbank Boulevard since 1946. The recipe comes from founder John Isaac's Wisconsin restaurant, and his son opened the Burbank spot.\n\nAbout 0.9 miles west on the same boulevard, Dino's Pizza makes specialty pizzas topped with locally made sausage, served at picnic tables.\n\nChili or pizza: which one first? 👇",
+    "hashtags": [
+      "#burbank",
+      "#chili",
+      "#pizza",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.yahoo.com/news/one-l-oldest-restaurants-risk-192734817.html",
+      "https://chilijohnsofca.com/",
+      "https://frankiapp.com/business/chili-john-s-burbank-762915.md",
+      "https://www.yelp.com/biz/chili-johns-burbank-3",
+      "https://visitburbank.com/?p=681",
+      "https://frankiapp.com/business/dino-s-pizza-758136.md",
+      "https://www.yelp.com/biz/dinos-pizza-burbank",
+      "https://commons.wikimedia.org/wiki/File:Chili_johns_burbank.jpg",
+      "https://commons.wikimedia.org/wiki/File:Dino%27s_Pizza_Burbank.jpg"
+    ]
+  },
+  {
+    "id": "westwood-books-boxing",
+    "format": "versus",
+    "hook": [
+      "Westwood Boulevard:",
+      "books or boxing?"
+    ],
+    "places": [
+      {
+        "osm": "node/10147976832",
+        "name": "Ketabsara",
+        "label": "Persian bookstore",
+        "group": "books",
+        "street": "1441 Westwood Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.054521,
+        "lon": -118.441341,
+        "fact": "Books in Persian",
+        "brand": {
+          "a": "#C47C7E",
+          "b": "#6E6E6E",
+          "ink": "#2E2E2E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "Sign in https://commons.wikimedia.org/wiki/File:Persian_bookshop_in_Westwood_Los_Angeles_(Sept._2024).JPG"
+        },
+        "photo": {
+          "name": "ketabsara-storefront"
+        }
+      },
+      {
+        "osm": "node/12158092411",
+        "name": "Fight 2 Finish",
+        "label": "Boxing gear shop",
+        "group": "active",
+        "street": "1351 Westwood Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.056053,
+        "lon": -118.44245,
+        "fact": "Boxing & martial arts",
+        "brand": {
+          "a": "#BF1010",
+          "b": "#1E3764",
+          "ink": "#231F20",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://fight2finish.com/ (theme red and navy, as on its awning)"
+        },
+        "photo": {
+          "name": "fight-2-finish-storefront"
+        }
+      }
+    ],
+    "say": "Westwood Boulevard. Books or boxing?",
+    "ask": "Ketabsara or Fight 2 Finish? Drop your zip.",
+    "cta": [
+      "Comment A or B",
+      "Books or boxing first?"
+    ],
+    "caption": "Ketabsara Persian Bookstore sells books in Persian on Westwood Boulevard, and its sign spells out its name in Persian script.\n\nAbout 0.1 miles north, Fight 2 Finish sells boxing and martial arts equipment, from gloves to boxing boots.\n\nBooks or boxing: which one first? 👇",
+    "hashtags": [
+      "#westwood",
+      "#bookstore",
+      "#boxing",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.yelp.com/biz/ketabsara-persian-bookstore-los-angeles",
+      "https://masudvalipour.com/contact/",
+      "https://www.yelp.com/biz/fight-2-finish-los-angeles",
+      "https://fight2finish.com/",
+      "https://commons.wikimedia.org/wiki/File:Persian_bookshop_in_Westwood_Los_Angeles_(Sept._2024).JPG",
+      "https://commons.wikimedia.org/wiki/File:Fight_2_Finish_shop,_Westwood,_Los_Angeles.JPG"
+    ]
+  },
+  {
+    "id": "pasadena-mijares",
+    "format": "spotlight",
+    "hook": [
+      "Pasadena since 1920:",
+      "would you try it?"
+    ],
+    "places": [
+      {
+        "osm": "node/13481166632",
+        "name": "Mijares",
+        "label": "Mexican restaurant",
+        "group": "eat",
+        "street": "145 Palmetto Drive",
+        "city": "Pasadena",
+        "lat": 34.137519,
+        "lon": -118.153938,
+        "facts": [
+          "Family-run since 1920",
+          "Started selling tortillas",
+          "Patio dining out back"
+        ],
+        "brand": {
+          "a": "#0A4D5B",
+          "b": "#ED1C24",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.mijaresrestaurant.com/ (site teal and red)"
+        },
+        "photo": {
+          "name": "mijares-roadside-sign"
+        }
+      }
+    ],
+    "say": "Pasadena. Family-run since nineteen twenty.",
+    "cta": [
+      "Would you try it?",
+      "Save it in the HowLocal app"
+    ],
+    "caption": "Mijares has been run by the same family since it opened in Pasadena in 1920.\n\nFounder Jesucita Mijares started out selling handmade tortillas from a small tortilla factory, and handmade tortillas are still on the menu.\n\nYou can eat in the dining room or out on the patio.\n\nWould you try it? 👇",
+    "hashtags": [
+      "#pasadena",
+      "#mexicanfood",
+      "#tortillas",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.mijaresrestaurant.com/",
+      "https://theinfatuation.com/los-angeles/reviews/mijares-mexican-restaurant",
+      "https://www.pasadenanow.com/weekendr/mijares-restaurant-at-105-pasadenas-casa-de-comida-casera-still-feeds-the-soul/",
+      "https://www.yelp.com/biz/mijares-mexican-restaurant-pasadena-3",
+      "https://commons.wikimedia.org/wiki/File:Mijares_backlit.png",
+      "https://commons.wikimedia.org/wiki/File:Plaque_mijares.jpg"
+    ]
+  },
+  {
+    "id": "boyle-heights-guitars-bikes",
+    "format": "versus",
+    "hook": [
+      "Boyle Heights:",
+      "guitars or bikes?"
+    ],
+    "places": [
+      {
+        "osm": "way/429207449",
+        "name": "Candelas Guitars",
+        "label": "Guitar maker",
+        "group": "music",
+        "street": "2724 East Cesar E Chavez Avenue",
+        "city": "Los Angeles",
+        "lat": 34.044642,
+        "lon": -118.203411,
+        "fact": "Guitars since 1928",
+        "brand": {
+          "a": "#281808",
+          "b": "#A08838",
+          "ink": "#281808",
+          "paper": "#FFFFFF",
+          "on": "#F0F0E8",
+          "source": "https://www.candelas.com/ (header brown and gold)"
+        }
+      },
+      {
+        "osm": "node/14337797116",
+        "name": "Esquina Bicycle Shop",
+        "label": "Bike shop",
+        "group": "active",
+        "street": "2228 Whittier Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.035184,
+        "lon": -118.217997,
+        "fact": "By the 6th St. Bridge",
+        "brand": {
+          "a": "#C83070",
+          "b": "#789080",
+          "ink": "#303030",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.esquina.la/ (logo and banner)"
+        }
+      }
+    ],
+    "say": "Boyle Heights. Guitars since nineteen twenty-eight, or bikes?",
+    "ask": "Candelas or Esquina? Drop your zip.",
+    "cta": [
+      "Comment A or B",
+      "Guitars or bikes first?"
+    ],
+    "caption": "Candelas Guitars has handcrafted guitars since 1928, and the family brought the business from Mexico to Los Angeles in 1947. Third-generation luthier Tomás Delgado carries on the craft on Cesar Chavez Avenue.\n\nAbout 1.1 miles away on Whittier Boulevard, just east of the 6th Street Bridge, Esquina Bicycle Shop sells new and refurbished bikes and does tune-ups, repairs and custom builds. A local cyclist opened it during the pandemic as a community hub.\n\nGuitars or bikes: which one first? 👇",
+    "hashtags": [
+      "#boyleheights",
+      "#guitars",
+      "#bikeshop",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.candelas.com/",
+      "https://www.laconservancy.org/learn/historic-places/candelas-guitars",
+      "https://www.yelp.com/biz/candelas-guitars-boyle-heights-3",
+      "https://laist.com/news/arts-and-entertainment/11-places-to-shop-for-gifts-in-boyle-heights-and-east-la",
+      "https://www.esquina.la/",
+      "https://www.yelp.com/biz/esquina-los-angeles-2"
+    ]
+  },
+  {
+    "id": "beverly-hills-cheese-chocolate",
+    "format": "versus",
+    "hook": [
+      "Beverly Hills cheese",
+      "or chocolate?"
+    ],
+    "places": [
+      {
+        "osm": "node/12135214800",
+        "name": "The Cheese Store of Beverly Hills",
+        "label": "Cheese shop",
+        "group": "market",
+        "street": "9705 South Santa Monica Boulevard",
+        "city": "Beverly Hills",
+        "lat": 34.068522,
+        "lon": -118.407689,
+        "fact": "Cheese shop since 1967",
+        "brand": {
+          "a": "#1A1A1A",
+          "b": "#D6B160",
+          "ink": "#1A1A1A",
+          "paper": "#FFFFFF",
+          "on": "#D6B160",
+          "source": "https://www.cheesestorebh.com/ (site black and gold, like the storefront sign)"
+        },
+        "photo": {
+          "name": "cheese-store-entrance"
+        }
+      },
+      {
+        "osm": "node/13888252979",
+        "name": "andSons",
+        "label": "Chocolatier",
+        "group": "sweets",
+        "street": "9548 Brighton Way",
+        "city": "Beverly Hills",
+        "lat": 34.068522,
+        "lon": -118.403791,
+        "fact": "Chocolates since 1983",
+        "brand": {
+          "a": "#A82038",
+          "b": "#F0E090",
+          "ink": "#2B1B1B",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://and-sons.com/ (home page red and yellow)"
+        }
+      }
+    ],
+    "say": "Beverly Hills. Cheese since nineteen sixty-seven, or chocolate?",
+    "ask": "The Cheese Store or andSons? Drop your zip.",
+    "cta": [
+      "Comment A or B",
+      "Cheese or chocolate first?"
+    ],
+    "caption": "The Cheese Store of Beverly Hills opened in 1967 and moved to a bigger shop on South Santa Monica Boulevard in 2023. It stocks hundreds of cheeses, plus charcuterie, caviar and sandwiches.\n\nAbout 0.2 miles away, andSons has sold chocolates at Brighton Way and Camden Drive since 1983. The second-generation chocolatier makes bonbons and runs a café a block off Rodeo Drive.\n\nCheese or chocolate: which one first? 👇",
+    "hashtags": [
+      "#beverlyhills",
+      "#cheese",
+      "#chocolate",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Cheese_Store_of_Beverly_Hills",
+      "https://whatnow.com/los-angeles/restaurants/the-cheese-store-of-beverly-hills-expanding-to-upcoming-food-hall",
+      "https://www.yelp.com/biz/the-cheese-store-of-beverly-hills-beverly-hills",
+      "https://www.cheesestorebh.com/",
+      "https://and-sons.com/pages/about",
+      "https://www.yelp.com/biz/andsons-chocolates-beverly-hills",
+      "https://commons.wikimedia.org/wiki/File:Cheese_store_in_Beverly_Hills_in_2024.JPG"
+    ]
+  },
+  {
+    "id": "series-south-pasadena-diners-twoheys",
+    "format": "spotlight",
+    "series": "How Local Are You To This?!",
+    "hook": [
+      "How Local Are You",
+      "To This?!"
+    ],
+    "places": [
+      {
+        "osm": "node/5821909194",
+        "name": "Twohey's",
+        "label": "American restaurant",
+        "group": "eat",
+        "street": "424 Fair Oaks Avenue",
+        "city": "South Pasadena",
+        "lat": 34.120848,
+        "lon": -118.150002,
+        "brand": {
+          "a": "#0D110C",
+          "b": "#E4D8B9",
+          "ink": "#0D110C",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:Twoheys_Restaurant_South_Pasadena,_California.jpg"
+        },
+        "photo": {
+          "name": "twoheys-storefront"
+        },
+        "facts": [
+          "Home of the Stinko burger"
+        ]
+      }
+    ],
+    "cta": [
+      "How local are YOU to this?",
+      "Drop your zip in the comments"
+    ],
+    "say": "South Pasadena. How local are you to this?",
+    "caption": "How Local Are You To This?!\n\nTwohey's has served burgers since 1943 and calls itself the Home of the Stinko Burger.\n\nIt moved to Fair Oaks Avenue in South Pasadena from Alhambra.\n\nHow local are YOU to this? Drop your zip 👇",
+    "hashtags": [
+      "#howlocalareyoutothis",
+      "#twoheys",
+      "#southpasadena",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://southpasadenan.com/twoheys-restaurant-opens-in-south-pasadena-ribbon-cutting-welcomes-long-awaited-new-location/",
+      "https://abc7.com/post/on-the-menu-twoheys-south-pasadena-american-diner/13370196/",
+      "https://www.yelp.com/biz/twohey-s-restaurant-south-pasadena",
+      "https://commons.wikimedia.org/wiki/File:Twoheys_Restaurant_South_Pasadena,_California.jpg"
+    ]
+  },
+  {
+    "id": "series-koreatown-guelaguetza",
+    "format": "spotlight",
+    "series": "How Local Are You To This?!",
+    "hook": [
+      "How Local Are You",
+      "To This?!"
+    ],
+    "places": [
+      {
+        "osm": "node/5038979121",
+        "name": "Guelaguetza",
+        "label": "Oaxacan restaurant",
+        "group": "eat",
+        "street": "3014 West Olympic Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.052424,
+        "lon": -118.300733,
+        "facts": [
+          "Known for its mole"
+        ],
+        "photo": {
+          "name": "guelaguetza-dish"
+        }
+      }
+    ],
+    "cta": [
+      "How local are YOU to this?",
+      "Drop your zip in the comments"
+    ],
+    "say": "Koreatown. How local are you to this?",
+    "caption": "How Local Are You To This?!\n\nGuelaguetza has served Oaxacan food in Koreatown since 1994 and is known for its moles.\n\nIn 2015 it won a James Beard Foundation America's Classics award.\n\nHow local are YOU to this? Drop your zip 👇",
+    "hashtags": [
+      "#howlocalareyoutothis",
+      "#guelaguetza",
+      "#koreatown",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://jamesbeard.org/blog/2015-americas-classics-guelaguetza",
+      "https://www.timeout.com/los-angeles/restaurants/guelaguetza",
+      "https://www.yelp.com/biz/guelaguetza-restaurante-los-angeles",
+      "https://commons.wikimedia.org/wiki/File:Guelaguetza_Restaurante_-_February_2024_-_Sarah_Stierch_03.jpg"
+    ]
   }
 ]
