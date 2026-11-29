@@ -1048,5 +1048,71 @@
     "name": "Fig Tree",
     "post": "venice-boardwalk-cafes",
     "date": "2026-11-28"
+  },
+  {
+    "osm": "node/1262174257",
+    "name": "Chili John's",
+    "post": "burbank-chili-pizza",
+    "date": "2026-11-29"
+  },
+  {
+    "osm": "node/4286847879",
+    "name": "Dino's Pizza",
+    "post": "burbank-chili-pizza",
+    "date": "2026-11-29"
+  },
+  {
+    "osm": "node/10147976832",
+    "name": "Ketabsara",
+    "post": "westwood-books-boxing",
+    "date": "2026-11-29"
+  },
+  {
+    "osm": "node/12158092411",
+    "name": "Fight 2 Finish",
+    "post": "westwood-books-boxing",
+    "date": "2026-11-29"
+  },
+  {
+    "osm": "node/13481166632",
+    "name": "Mijares",
+    "post": "pasadena-mijares",
+    "date": "2026-11-29"
+  },
+  {
+    "osm": "way/429207449",
+    "name": "Candelas Guitars",
+    "post": "boyle-heights-guitars-bikes",
+    "date": "2026-11-29"
+  },
+  {
+    "osm": "node/14337797116",
+    "name": "Esquina Bicycle Shop",
+    "post": "boyle-heights-guitars-bikes",
+    "date": "2026-11-29"
+  },
+  {
+    "osm": "node/12135214800",
+    "name": "The Cheese Store of Beverly Hills",
+    "post": "beverly-hills-cheese-chocolate",
+    "date": "2026-11-29"
+  },
+  {
+    "osm": "node/13888252979",
+    "name": "andSons",
+    "post": "beverly-hills-cheese-chocolate",
+    "date": "2026-11-29"
+  },
+  {
+    "osm": "node/5821909194",
+    "name": "Twohey's",
+    "post": "series-south-pasadena-diners-twoheys",
+    "date": "2026-11-29"
+  },
+  {
+    "osm": "node/5038979121",
+    "name": "Guelaguetza",
+    "post": "series-koreatown-guelaguetza",
+    "date": "2026-11-29"
   }
 ]
