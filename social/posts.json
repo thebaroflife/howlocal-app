@@ -6583,6 +6583,9 @@
           "paper": "#FFFFFF",
           "on": "#FFFFFF",
           "source": "https://www.esquina.la/ (logo and banner)"
+        },
+        "photo": {
+          "name": "esquina-bike-shop-corner"
         }
       }
     ],
@@ -6605,7 +6608,8 @@
       "https://www.yelp.com/biz/candelas-guitars-boyle-heights-3",
       "https://laist.com/news/arts-and-entertainment/11-places-to-shop-for-gifts-in-boyle-heights-and-east-la",
       "https://www.esquina.la/",
-      "https://www.yelp.com/biz/esquina-los-angeles-2"
+      "https://www.yelp.com/biz/esquina-los-angeles-2",
+      "https://commons.wikimedia.org/wiki/File:2228_Whittier_Blvd,_Los_Angeles.jpg"
     ]
   },
   {
