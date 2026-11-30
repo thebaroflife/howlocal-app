@@ -6916,7 +6916,7 @@
     "id": "van-nuys-beeps",
     "format": "spotlight",
     "hook": [
-      "Van Nuys since 1956:",
+      "Van Nuys, est. 1956:",
       "would you try it?"
     ],
     "places": [
@@ -6936,6 +6936,14 @@
         ],
         "photo": {
           "name": "beeps-sherman-way"
+        },
+        "brand": {
+          "a": "#A7668F",
+          "b": "#74AFB6",
+          "ink": "#37434C",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:Beeps_Burgers,_San_Fernando_Valley.JPG (pink awning, turquoise BEEPS letters, dark sign frame)"
         }
       }
     ],
@@ -6981,6 +6989,14 @@
         "fact": "Old Tokyo decor",
         "photo": {
           "name": "jidaiya-storefront"
+        },
+        "brand": {
+          "a": "#2E1519",
+          "b": "#D3E6ED",
+          "ink": "#1E181D",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:20140613-0291_Jidaiya.JPG (dark brown beams, white sign with black lettering)"
         }
       },
       {
