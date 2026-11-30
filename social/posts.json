@@ -6782,5 +6782,425 @@
       "https://www.yelp.com/biz/guelaguetza-restaurante-los-angeles",
       "https://commons.wikimedia.org/wiki/File:Guelaguetza_Restaurante_-_February_2024_-_Sarah_Stierch_03.jpg"
     ]
+  },
+  {
+    "id": "crenshaw-soul-health",
+    "format": "versus",
+    "hook": [
+      "Crenshaw soul food",
+      "or health food?"
+    ],
+    "places": [
+      {
+        "osm": "node/3591058883",
+        "name": "Dulan's on Crenshaw",
+        "label": "Soul food restaurant",
+        "group": "eat",
+        "street": "4859 Crenshaw Boulevard",
+        "city": "Los Angeles",
+        "lat": 33.99853,
+        "lon": -118.331188,
+        "fact": "Soul food, est. 1992",
+        "brand": {
+          "a": "#7EAE30",
+          "b": "#E8E0D0",
+          "ink": "#201008",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://dulansoncrenshaw.squarespace.com/ (green logo, cream header)"
+        }
+      },
+      {
+        "osm": "way/412293745",
+        "name": "Simply Wholesome",
+        "label": "Health food spot",
+        "group": "eat",
+        "street": "4508 West Slauson Avenue",
+        "city": "Los Angeles",
+        "lat": 33.988637,
+        "lon": -118.35453,
+        "fact": "Health food, est. 1984"
+      }
+    ],
+    "say": "Crenshaw. Soul food or health food?",
+    "ask": "Soul food or health food? Drop your zip.",
+    "cta": [
+      "Comment A or B",
+      "Soul or health food first?"
+    ],
+    "caption": "Dulan's on Crenshaw serves soul food like fried chicken, meatloaf, cornbread and mac and cheese. Greg Dulan, whose father Adolf Dulan was known as the king of soul food, first opened it in 1992. He won the Los Angeles Times' 2025 Gold Award.\n\nAbout 1.5 miles away on Slauson Avenue, Simply Wholesome has served health food since 1984. In the 1990s, founder Percell Keeling moved it into the former Wich Stand, a 1957 Googie coffee shop with a 35-foot spire.\n\nSoul food or health food: which one first? 👇",
+    "hashtags": [
+      "#crenshaw",
+      "#soulfood",
+      "#healthyfood",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.aol.com/news/times-2025-gold-award-son-110000509.html",
+      "https://dulansoncrenshaw.squarespace.com/history",
+      "https://dulansoncrenshaw.squarespace.com/",
+      "https://www.yelp.com/biz/dulans-on-crenshaw-los-angeles",
+      "https://pbssocal.org/shows/broken-bread/simply-wholesome-makes-a-case-for-black-health-and-ownership",
+      "https://sah-archipedia.org/node/82931",
+      "https://nhm.org/stories/simply-wholesome",
+      "https://www.yelp.com/biz/simply-wholesome-los-angeles"
+    ]
+  },
+  {
+    "id": "sawtelle-art-toys-cards",
+    "format": "versus",
+    "hook": [
+      "Sawtelle art toys",
+      "or card games?"
+    ],
+    "places": [
+      {
+        "osm": "node/8569870514",
+        "name": "Giant Robot Store",
+        "label": "Art toy shop",
+        "group": "art",
+        "street": "2015 Sawtelle Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.040431,
+        "lon": -118.443401,
+        "fact": "On Sawtelle since 2001",
+        "brand": {
+          "a": "#EA1836",
+          "b": "#1A1A1A",
+          "ink": "#1A1A1A",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.giantrobot.com/pages/giant-robot-store-and-gr2-gallery (red robot logo on white)"
+        }
+      },
+      {
+        "osm": "node/14160188132",
+        "name": "RWT Collective",
+        "label": "Card game shop",
+        "group": "play",
+        "street": "11301 West Olympic Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.038616,
+        "lon": -118.442038,
+        "fact": "Card game tournaments",
+        "brand": {
+          "a": "#101010",
+          "b": "#FFFFFF",
+          "ink": "#101010",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.rwtcollective.com/ (white logo on black)"
+        }
+      }
+    ],
+    "say": "Sawtelle, in West L.A. Art toys or card games?",
+    "ask": "Art toys or card games? Drop your zip.",
+    "cta": [
+      "Comment A or B",
+      "Art toys or cards first?"
+    ],
+    "caption": "Giant Robot started in 1994 as a magazine about Asian and Asian American pop culture, and it opened its first store in 2001. The original store on Sawtelle Boulevard sells art, designer vinyl toys, plush and stationery, and two Giant Robot galleries sit on the same street.\n\nAbout 0.1 miles away on Olympic Boulevard, RWT Collective calls itself a local event and tournament shop. It carries card games like Pokémon, One Piece, Lorcana and Magic: The Gathering, and it's open until 11 p.m. every day.\n\nArt toys or card games: which one first? 👇",
+    "hashtags": [
+      "#sawtelle",
+      "#arttoys",
+      "#tradingcards",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Giant_Robot_(magazine)",
+      "https://www.giantrobot.com/pages/giant-robot-store-and-gr2-gallery",
+      "https://www.rwtcollective.com/"
+    ]
+  },
+  {
+    "id": "van-nuys-beeps",
+    "format": "spotlight",
+    "hook": [
+      "Van Nuys since 1956:",
+      "would you try it?"
+    ],
+    "places": [
+      {
+        "osm": "way/429608575",
+        "name": "Beeps",
+        "label": "Burger stand",
+        "group": "eat",
+        "street": "16063 Sherman Way",
+        "city": "Los Angeles",
+        "lat": 34.201459,
+        "lon": -118.483452,
+        "facts": [
+          "Burgers since 1956",
+          "Named for car horns",
+          "17 shake flavors"
+        ],
+        "photo": {
+          "name": "beeps-sherman-way"
+        }
+      }
+    ],
+    "say": "Van Nuys. Burgers and shakes since nineteen fifty-six.",
+    "cta": [
+      "Would you try it?",
+      "Save it in the HowLocal app"
+    ],
+    "caption": "Beeps has served burgers on Sherman Way in Van Nuys since 1956. Its name comes from drivers who would pull up and beep their horns to order.\n\nIts malts and milkshakes come in 17 flavors, including Rocky Road, banana, Nutella and pistachio.\n\nThe bright pink stand still sits at its original corner, Sherman Way and Woodley Avenue.\n\nWould you try it? 👇",
+    "hashtags": [
+      "#vannuys",
+      "#burgers",
+      "#milkshakes",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://marianainla.com/2026/06/29/the-best-old-fashioned-milkshakes-in-la/",
+      "https://www.retroroadmap.com/?p=5713",
+      "https://signalscv.com/2019/09/historic-restaurants-in-the-san-fernando-valley/",
+      "https://thelosangelesbeat.com/2015/05/offbeat-l-a-the-oldest-surviving-los-angeles-restaurants-a-master-list-of-the-vintage-historic-and-old-school/",
+      "https://www.yelp.com/biz/beeps-van-nuys",
+      "https://m.yelp.com/biz/beeps-fast-food-van-nuys-4?start=80",
+      "https://commons.wikimedia.org/wiki/File:Beeps_Burgers,_San_Fernando_Valley.JPG"
+    ]
+  },
+  {
+    "id": "gardena-ramen-ice-cream",
+    "format": "versus",
+    "hook": [
+      "Gardena ramen",
+      "or ice cream?"
+    ],
+    "places": [
+      {
+        "osm": "node/6249021716",
+        "name": "Jidaiya Ramen Dining",
+        "label": "Ramen shop",
+        "group": "eat",
+        "street": "18537 South Western Avenue",
+        "city": "Gardena",
+        "lat": 33.862467,
+        "lon": -118.309784,
+        "fact": "Old Tokyo decor",
+        "photo": {
+          "name": "jidaiya-storefront"
+        }
+      },
+      {
+        "osm": "node/12773158854",
+        "name": "Kansha Creamery",
+        "label": "Ice cream shop",
+        "group": "sweets",
+        "street": "18515 South Western Avenue",
+        "city": "Gardena",
+        "lat": 33.862772,
+        "lon": -118.309374,
+        "fact": "Kid-designed flavors",
+        "brand": {
+          "a": "#385050",
+          "b": "#F0C0B8",
+          "ink": "#2F4646",
+          "paper": "#FFFFFF",
+          "on": "#F0C0B8",
+          "source": "https://www.kanshacreamery.com/ (pink logo on sage green)"
+        }
+      }
+    ],
+    "say": "Gardena. Ramen or ice cream?",
+    "ask": "Jidaiya or Kansha? Drop your zip.",
+    "cta": [
+      "Comment A or B",
+      "Ramen or ice cream first?"
+    ],
+    "caption": "Jidaiya Ramen Dining opened on Western Avenue in Gardena in 2012, with a dining room styled like old Tokyo. Its menu includes tsukemen: thick noodles served with a bowl of broth for dipping.\n\nSteps away, siblings James Marumoto and Elaine Marumoto-Perez opened Kansha Creamery in 2015. Kansha means gratitude in Japanese, and each year kids 12 and under enter its flavor contest; the winners become real flavors.\n\nRamen or ice cream: which one first? 👇",
+    "hashtags": [
+      "#gardena",
+      "#ramen",
+      "#icecream",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://eattheworldla.substack.com/p/jidaiya-ramen-dining",
+      "https://theinfatuation.com/los-angeles/reviews/jidaiya-ramen",
+      "https://frankiapp.com/business/jidaiya-ramen-dining-38591.md",
+      "https://www.yelp.com/biz/jidaiya-ramen-dining-gardena",
+      "https://laist.com/brief/news/food/south-bay-ice-cream-torrance-gardena-kansha-creamery-kids-flavor-contest",
+      "https://www.kanshacreamery.com/",
+      "https://commons.wikimedia.org/wiki/File:20140613-0291_Jidaiya.JPG"
+    ]
+  },
+  {
+    "id": "san-fernando-boots-horror",
+    "format": "versus",
+    "hook": [
+      "San Fernando Road:",
+      "boots or horror?"
+    ],
+    "places": [
+      {
+        "osm": "way/438411411",
+        "name": "Jim's Western Wear",
+        "label": "Western wear shop",
+        "group": "style",
+        "street": "1123 San Fernando Road",
+        "city": "San Fernando",
+        "lat": 34.283727,
+        "lon": -118.44213,
+        "fact": "Hats shaped in-house",
+        "brand": {
+          "a": "#8A4212",
+          "b": "#D8AE90",
+          "ink": "#2B1A10",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://jimsww.com/ (brown button and tan logo)"
+        }
+      },
+      {
+        "osm": "way/1320220508",
+        "name": "1984 Vintage & Horror",
+        "label": "Vintage shop",
+        "group": "finds",
+        "street": "1001 San Fernando Road",
+        "city": "San Fernando",
+        "lat": 34.282065,
+        "lon": -118.440369,
+        "fact": "Horror movie nights",
+        "brand": {
+          "a": "#0006EA",
+          "b": "#FCF000",
+          "ink": "#1A1A1A",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://1984vintage.com/ (blue, yellow and red 1984 Vintage logo)"
+        }
+      }
+    ],
+    "say": "San Fernando Road. Cowboy boots or horror?",
+    "ask": "Boots or horror? Drop your zip.",
+    "cta": [
+      "Comment A or B",
+      "Boots or horror first?"
+    ],
+    "caption": "Jim's Western Wear on San Fernando Road sells cowboy boots and Stetson and Resistol hats. It does custom boot fittings, and its hat shapers steam-shape felt and straw hats in the store.\n\nAbout 0.2 miles down the road, 1984 Vintage & Horror goes back to the '80s with vintage clothes and '80s-themed merch. It hosts trivia nights, tarot workshops and horror movie nights like Carrie and Halloween H20.\n\nBoots or horror: which one first? 👇",
+    "hashtags": [
+      "#sanfernando",
+      "#westernwear",
+      "#vintage",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://jimsww.com/",
+      "https://jimsww.com/hats/",
+      "https://1984vintage.com/",
+      "https://www.yelp.com/biz/1984-vintage-and-horror-san-fernando",
+      "https://therevible.com/la/store/1984-vintage-1984-horror"
+    ]
+  },
+  {
+    "id": "series-silver-lake-burgers-astro-family-restaurant",
+    "format": "spotlight",
+    "series": "How Local Are You To This?!",
+    "hook": [
+      "How Local Are You",
+      "To This?!"
+    ],
+    "places": [
+      {
+        "osm": "way/401895843",
+        "name": "Astro Family Restaurant",
+        "label": "Diner",
+        "group": "eat",
+        "street": "2300 Fletcher Drive",
+        "city": "Los Angeles",
+        "lat": 34.104467,
+        "lon": -118.258715,
+        "photo": {
+          "name": "astro-family-restaurant-sign"
+        },
+        "brand": {
+          "a": "#9C2F31",
+          "b": "#E3D7B9",
+          "ink": "#9C2F31",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:Los_Angeles,_CA,_View_SE,_Glendale_Blvd_and_Fletcher_Dr,_2010_-_panoramio.jpg"
+        },
+        "facts": [
+          "1959 Googie landmark"
+        ]
+      }
+    ],
+    "cta": [
+      "How local are YOU to this?",
+      "Drop your zip in the comments"
+    ],
+    "say": "Silver Lake. How local are you to this?",
+    "caption": "How Local Are You To This?!\n\nAstro Family Restaurant sits in a 1959 Googie building by Armét & Davis at Fletcher Drive and Glendale Boulevard in Silver Lake.\n\nIt ran as Conrad's until 1974, and LA named it a historic monument in 2024.\n\nHow local are YOU to this? Drop your zip 👇",
+    "hashtags": [
+      "#howlocalareyoutothis",
+      "#silverlake",
+      "#googie",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://travel.yahoo.com/guides/articles/9-old-school-diners-los-121500572.html",
+      "https://www.theeastsiderla.com/neighborhoods/silver_lake/silver-lakes-astro-diner-nominated-as-historic-monument/article_f16d4ff2-02bb-11ef-b697-2f276b11f529.html",
+      "https://www.nbclosangeles.com/news/local/astro-family-restaurant-historic-monument/3531829/",
+      "https://commons.wikimedia.org/wiki/File:Los_Angeles,_CA,_View_SE,_Glendale_Blvd_and_Fletcher_Dr,_2010_-_panoramio.jpg",
+      "https://www.yelp.com/biz/astro-family-restaurant-los-angeles-2?start=60"
+    ]
+  },
+  {
+    "id": "series-alhambra-fosselmans",
+    "format": "spotlight",
+    "series": "How Local Are You To This?!",
+    "hook": [
+      "How Local Are You",
+      "To This?!"
+    ],
+    "places": [
+      {
+        "osm": "node/2990889341",
+        "name": "Fosselman's",
+        "label": "Ice cream shop",
+        "group": "sweets",
+        "street": "1824 West Main Street",
+        "city": "Alhambra",
+        "lat": 34.091306,
+        "lon": -118.143875,
+        "facts": [
+          "Since 1919"
+        ],
+        "brand": {
+          "a": "#572800",
+          "b": "#D4B250",
+          "ink": "#2B190A",
+          "paper": "#F8F7F4",
+          "on": "#F6E7C1",
+          "source": "https://www.fosselmans.com/"
+        },
+        "photo": {
+          "name": "fosselmans-storefront"
+        }
+      }
+    ],
+    "cta": [
+      "How local are YOU to this?",
+      "Drop your zip in the comments"
+    ],
+    "say": "Alhambra. How local are you to this?",
+    "caption": "How Local Are You To This?!\n\nFosselman's Ice Cream Co. on Main Street in Alhambra traces its start to 1919, when the Fosselman family began making ice cream in Iowa.\n\nThe family came to the San Gabriel Valley in 1924, and third-generation owners Chris and John Fosselman run it today.\n\nHow local are YOU to this? Drop your zip 👇",
+    "hashtags": [
+      "#howlocalareyoutothis",
+      "#fosselmans",
+      "#alhambra",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://laist.com/news/food/fosselmans-ice-cream-history-and-menu",
+      "https://timeout.com/los-angeles/restaurants/fosselmans-ice-cream",
+      "https://en.wikipedia.org/wiki/Fosselman%27s_Ice_Cream_Company",
+      "https://www.fosselmans.com/",
+      "https://commons.wikimedia.org/wiki/File:San_Gabriel_Valley_CA_20260212_(8).jpg",
+      "https://www.yelp.com/biz/fosselmans-ice-cream-alhambra"
+    ]
   }
 ]
