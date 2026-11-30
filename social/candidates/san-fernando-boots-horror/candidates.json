@@ -1,0 +1,50 @@
+[
+  {
+    "place": "Jim's Western Wear",
+    "file": "jim-s-western-wear-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:2013 - View N, West Side San Fernando Mall, San Fernando Road and South Maclay Avenue - panoramio.jpg",
+    "credit": "Chris English",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2013_-_View_N,_West_Side_San_Fernando_Mall,_San_Fernando_Road_and_South_Maclay_Avenue_-_panoramio.jpg",
+    "meters": 56,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Jim's Western Wear",
+    "file": "jim-s-western-wear-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:2013 - View S, East Side San Fernando Mall, San Fernando Road - panoramio.jpg",
+    "credit": "Chris English",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2013_-_View_S,_East_Side_San_Fernando_Mall,_San_Fernando_Road_-_panoramio.jpg",
+    "meters": 72,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Jim's Western Wear",
+    "file": "jim-s-western-wear-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:2013 - View SW, East Side San Fernando Mall, San Fernando Road - panoramio.jpg",
+    "credit": "Chris English",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2013_-_View_SW,_East_Side_San_Fernando_Mall,_San_Fernando_Road_-_panoramio.jpg",
+    "meters": 78,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Jim's Western Wear",
+    "file": "jim-s-western-wear-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:2013 - View S, West Side San Fernando Mall, San Fernando Road - panoramio.jpg",
+    "credit": "Chris English",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2013_-_View_S,_West_Side_San_Fernando_Mall,_San_Fernando_Road_-_panoramio.jpg",
+    "meters": 84,
+    "nameMatch": false,
+    "ok": true
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "place": "Giant Robot Store",
+    "file": "giant-robot-store-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:HabibElghanian.jpg",
+    "credit": "Reubenzadeh",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:HabibElghanian.jpg",
+    "meters": 13,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Giant Robot Store",
+    "file": "giant-robot-store-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Halo halo (28587400861).jpg",
+    "credit": "T.Tseng",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Halo_halo_(28587400861).jpg",
+    "meters": 42,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Giant Robot Store",
+    "file": "giant-robot-store-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Halo halo (28049395903).jpg",
+    "credit": "T.Tseng",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Halo_halo_(28049395903).jpg",
+    "meters": 42,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Giant Robot Store",
+    "file": "giant-robot-store-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Baby bok choy, pea tendrils (25737249433).jpg",
+    "credit": "T.Tseng",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Baby_bok_choy,_pea_tendrils_(25737249433).jpg",
+    "meters": 101,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "RWT Collective",
+    "file": "rwt-collective-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Kimukatsu Signature Set (28633227296).jpg",
+    "credit": "T.Tseng",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kimukatsu_Signature_Set_(28633227296).jpg",
+    "meters": 55,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "RWT Collective",
+    "file": "rwt-collective-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Kimukatsu Signature Set (28559017812).jpg",
+    "credit": "T.Tseng",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kimukatsu_Signature_Set_(28559017812).jpg",
+    "meters": 55,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "RWT Collective",
+    "file": "rwt-collective-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Matcha soft serve - Mango Yakult boba.jpg",
+    "credit": "T.Tseng",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Matcha_soft_serve_-_Mango_Yakult_boba.jpg",
+    "meters": 80,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "RWT Collective",
+    "file": "rwt-collective-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Starbucks Olympic Blvd, LosAngeles, CA.jpg",
+    "credit": "Littletung",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Starbucks_Olympic_Blvd,_LosAngeles,_CA.jpg",
+    "meters": 122,
+    "nameMatch": false,
+    "ok": true
+  }
+]

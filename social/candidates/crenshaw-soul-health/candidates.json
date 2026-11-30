@@ -1,0 +1,61 @@
+[
+  {
+    "place": "Simply Wholesome",
+    "file": "simply-wholesome-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Slauson and Overhill.jpg",
+    "credit": "Downtowngal",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Slauson_and_Overhill.jpg",
+    "meters": 51,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Simply Wholesome",
+    "file": "simply-wholesome-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Po boy.jpg",
+    "credit": "Misaochan",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Po_boy.jpg",
+    "meters": 85,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Simply Wholesome",
+    "file": "simply-wholesome-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Gumbo 2.jpg",
+    "credit": "Misaochan",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gumbo_2.jpg",
+    "meters": 85,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Simply Wholesome",
+    "file": "simply-wholesome-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:4427 Slauson building.jpg",
+    "credit": "Downtowngal",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:4427_Slauson_building.jpg",
+    "meters": 89,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Simply Wholesome",
+    "file": "simply-wholesome-mapillary-5.jpg",
+    "source": "mapillary",
+    "id": "4073393322704366",
+    "credit": "cfwarren3 on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=4073393322704366",
+    "meters": 39,
+    "year": 2019
+  }
+]
