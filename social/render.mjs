@@ -71,7 +71,10 @@ for (const p of todo) {
     if (pl.logo && pl.logo.kind !== "business") problems.push(`logo for ${pl.name}: logos only come from the business`);
     pl.logo = resolvePicture(pl.logo, "logo", problems);
   }
-  if (!["versus", "spotlight", "list"].includes(p.format)) problems.push(`unknown format ${p.format}`);
+  if (!["versus", "spotlight", "list", "guess"].includes(p.format)) problems.push(`unknown format ${p.format}`);
+  // Guess the spot only works with a real photo of the place: a map would give the answer away.
+  if (p.format === "guess" && (p.places?.length !== 1 || !p.places[0].photo || p.places[0].photo.kind === "map")) problems.push("a guess post needs exactly one place with a real photo");
+  if (p.format === "guess" && p.hook.join(" ").toLowerCase().includes(p.places[0].name.toLowerCase())) problems.push("a guess post's hook gives the name away");
   if (!p.places?.length || p.places.some((pl) => !pl.name || !pl.street || !pl.city)) problems.push("a place is missing its name or address");
   if (!p.sources?.length) problems.push("no sources: every fact must be checked on the web first");
   if (p.hook.some((line) => line.length > 24)) problems.push("a hook line is longer than 24 characters");
@@ -104,6 +107,7 @@ function sayLine(post) {
 function askLine(post) {
   if (post.ask) return post.ask.trim();
   if (post.format === "spotlight") return NEXT;
+  if (post.format === "guess") return `It's ${post.places[0].name}! Did you get it? Drop your zip.`;
   const names = post.places.map((pl) => pl.name);
   return `${names.length > 2 ? `${names.slice(0, -1).join(", ")} or ${names.at(-1)}` : names.join(" or ")}? Drop your zip.`;
 }

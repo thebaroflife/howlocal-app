@@ -8,8 +8,9 @@ on any computer with Chrome, ffmpeg and Python (for the voice). No paid tools, n
 | Format | What it shows | Ask in the caption |
 |---|---|---|
 | `versus` | Two shops or restaurants of the same kind in the same area | "Comment A or B" |
-| `list` | Two or three spots in one area | "Which one first?" |
+| `list` | Top Picks: two or three spots in one area | "Which one first?" |
 | `spotlight` | One must-try place with three checked facts | "Would you try it?" |
+| `guess` | Guess the spot: one place's real photo, blurred, then revealed | "Did you guess it? Drop your zip" |
 
 The winner of a matchup (most votes in the comments) can get its own `spotlight` later.
 
@@ -70,6 +71,37 @@ Jeremy's word: keep the videos coming, make them better, keep them 100% free. Fr
    video in the day's Drive folder, same name plus `-fb` (`S1 - <id>-fb.mp4`); Muse's nightly mirror
    posts the `-fb` file to Facebook. TikTok keeps the plain file and its trending sound. New
    batches only: the 17 silent backlog Reels already on Facebook stay as they are.
+
+## More reach, still free (Jeremy, Dec 1)
+
+Jeremy's word: new videos, still $0, real photos of the businesses, keep the 1 vs 1 (A/B), Top
+Picks and How Local Are You To This?! posts, and add a few trendy formats that get likes and follows.
+From the Dec 2 batch on:
+
+1. **The daily mix.** The 5 regular posts are: two or three 1 vs 1 (`versus`), one Top Picks
+   (`list`, three spots in one area, numbered 1-2-3), and one **Guess the spot** (`guess`, below),
+   with a `spotlight` only when a place is too good to share a card. The 2 series posts stay on top.
+2. **Guess the spot** (new format). One place, its real photo shown close up and blurred under a
+   yellow "Where in LA is this?" plate and a 3-2-1 countdown; at 5.6 s the photo clears, the name
+   and its checked facts show, and the voice says "It's <name>! Did you get it? Drop your zip."
+   Guessing games get comments and rewatches. Rules: exactly one place with a **real photo** (never a
+   map, which gives it away; `render.mjs` stops otherwise); the hook and `say` must not name it (give
+   the area and a clue: "Guess this spot:" / "desert BBQ, 1946"); set `"mask"` when the place isn't
+   in LA ("Where in the IE is this?"); `cta`: ["Did you guess it?", "Drop your zip in the comments"].
+   The app line swaps to "Follow for a new LA spot daily". Caption: open with the clue and "Guess
+   before the reveal 👀", then the facts, then "Did you guess it? Drop your zip 👇".
+3. **Real photos first, harder.** Before any card falls back to a map, try in order: the listing's
+   own Commons photo, a Commons search by name and by address, Mapillary, then Jeremy's own phone
+   photos in the Drive folder "HowLocal photos from the road" (ID 1g4tIyPvnT0LGwa4CZ6Sq-naSVpNzuml0, inside "HowLocal TikTok posts"; `kind: "own"`, copied into
+   `social/private/`, no credit line). Prefer places that have a real photo when choosing the day's
+   posts: aim for every post to show at least one. Still never copy Google, Yelp, Instagram or a
+   business's own website photos.
+4. **Ask for the follow.** Every caption's last line, on its own paragraph above the hashtags:
+   "Follow @howlocal.la for a new LA spot every day." (series included; a one-line caption gets it
+   as a second line).
+5. **Comment bait stays honest.** Every post ends on a choice or a guess plus "Drop your zip"; never
+   a fake "part 2" or a made-up ranking. Top Picks numbers are the viewing order, not a ranking: the
+   hook says "Top picks in <area>" or "3 spots in <area>", never "best".
 
 ## The voice (Jeremy, Nov 23)
 

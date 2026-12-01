@@ -182,6 +182,10 @@ html, body {
 
 /* How far apart the two places are. */
 .apart { position: absolute; z-index: 5; padding: 12px 24px; border-radius: 999px; background: var(--white); color: var(--ink); font: 700 32px/1 "Poppins"; box-shadow: 0 10px 24px rgba(4, 8, 18, 0.45); white-space: nowrap; }
+/* Guess the spot (Jeremy, Dec 1): the photo starts close and blurred, the name hides under a
+   "?" plate, and both clear at REVEAL_AT. */
+.guess-mask { position: absolute; z-index: 4; left: 0; right: 0; display: grid; place-items: center; background: var(--yellow); color: var(--ink); font: 800 64px/1.05 "Poppins"; letter-spacing: -0.02em; text-align: center; border-radius: 0 0 26px 26px; }
+.guess-timer { position: absolute; z-index: 5; top: 120px; right: 40px; width: 120px; height: 120px; display: grid; place-items: center; border-radius: 50%; background: var(--navy-deep); color: var(--yellow); font: 800 64px/1 "Poppins"; box-shadow: 0 0 0 8px var(--yellow); }
 </style>
 </head>
 <body>
@@ -196,6 +200,8 @@ let stage = frame; // the cards, badges and ask go in here, under the header (ma
 // The loop (Muse, Nov 27): at the end everything under the header clears away, so the last frames
 // show the opening line exactly as the first frame does and TikTok's replay starts without a jump.
 const OUTRO_AT = 11.2;
+// Guess the spot: the photo clears and the name shows here (right before the spoken ask at 6 s).
+const REVEAL_AT = 5.6;
 
 function el(tag, cls, html) {
   const node = document.createElement(tag);
@@ -338,7 +344,7 @@ function header(post) {
 }
 
 function cta(post, top, start) {
-  const box = el("div", "cta", `<p class="cta__big">${text(post.cta[0])}</p><p class="cta__small"><span class="one">${text(post.cta[1] || "")}</span><span class="two">${post.format === "spotlight" ? "Save it in the HowLocal app" : "Save your pick in the HowLocal app"}</span></p>`);
+  const box = el("div", "cta", `<p class="cta__big">${text(post.cta[0])}</p><p class="cta__small"><span class="one">${text(post.cta[1] || "")}</span><span class="two">${post.format === "guess" ? "Follow for a new LA spot daily" : post.format === "spotlight" ? "Save it in the HowLocal app" : "Save your pick in the HowLocal app"}</span></p>`);
   box.style.top = `${top}px`;
   rise(box, start);
   const one = box.querySelector(".one");
@@ -459,13 +465,49 @@ const FORMATS = {
       return c.offsetTop + c.offsetHeight + 60;
     };
   },
+  // Guess the spot (Jeremy, Dec 1): a real photo, close up and blurred; viewers guess in their
+  // heads during a 3-2-1, then the photo clears and the name shows. Real photos only.
+  guess(post) {
+    const place = post.places[0];
+    const c = card(place, { top: 500, facts: place.facts || [] });
+    rise(c, 0.6, 0.6, 140);
+    stage.append(c);
+    const img = c.querySelector("img.shot");
+    tracks.push([img, (t) => {
+      const k = outCubic(at(t, REVEAL_AT - 0.2, 0.7));
+      return { filter: `blur(${(1 - k) * 18}px)`, transform: `scale(${1.55 - 0.47 * k + 0.04 * (t / 10)})` };
+    }]);
+    const chip = c.querySelector(".card__kind");
+    if (chip) tracks.push([chip, (t) => ({ opacity: at(t, REVEAL_AT, 0.3) })]);
+    const credit = c.querySelector(".card__credit");
+    if (credit) tracks.push([credit, (t) => ({ opacity: at(t, REVEAL_AT, 0.3) })]);
+    const body = c.querySelector(".card__body");
+    const mask = el("div", "guess-mask", text(post.mask || "Where in LA is this?"));
+    c.append(mask);
+    tracks.push([mask, (t) => ({ opacity: 1 - at(t, REVEAL_AT, 0.25), transform: `translateY(${-outCubic(at(t, REVEAL_AT, 0.4)) * 30}px)` })]);
+    c.querySelectorAll(".fact").forEach((f, i) => rise(f, REVEAL_AT + 0.4 + i * 0.6, 0.45, 30));
+    const timer = el("div", "guess-timer", "3");
+    c.append(timer);
+    tracks.push([timer, (t) => {
+      const left = Math.ceil(REVEAL_AT - t);
+      timer.textContent = String(Math.min(3, Math.max(1, left)));
+      return { opacity: t < REVEAL_AT - 3 ? 0 : 1 - at(t, REVEAL_AT, 0.2), transform: `scale(${1 + 0.12 * Math.max(0, 1 - ((REVEAL_AT - t) % 1) * 4)})` };
+    }]);
+    return () => {
+      const hook = frame.querySelector(".hook");
+      c.style.top = `${hook.offsetTop + hook.offsetHeight + 60}px`;
+      mask.style.top = `${body.offsetTop}px`;
+      mask.style.height = `${body.offsetHeight}px`;
+      return c.offsetTop + c.offsetHeight + 60;
+    };
+  },
 };
 FORMATS.list = (post) => FORMATS.versus({ ...post, tags: post.places.map((_, i) => String(i + 1)), vs: false });
 
 /* ---- what render.mjs calls ---- */
 window.build = async (post) => {
   frame.replaceChildren();
-  frame.style.setProperty("--photo-h", post.format === "spotlight" ? "540px" : "270px");
+  frame.style.setProperty("--photo-h", ["spotlight", "guess"].includes(post.format) ? "540px" : "270px");
   frame.style.removeProperty("--fit");
   frame.classList.remove("side");
   tracks.length = 0;
