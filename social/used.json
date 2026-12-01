@@ -1180,5 +1180,71 @@
     "name": "1984 Vintage & Horror",
     "post": "san-fernando-boots-horror",
     "date": "2026-11-30"
+  },
+  {
+    "osm": "node/13248343743",
+    "name": "{pages} a bookstore",
+    "post": "manhattan-beach-books-surf",
+    "date": "2026-12-01"
+  },
+  {
+    "osm": "node/9773757139",
+    "name": "Spyder Surf",
+    "post": "manhattan-beach-books-surf",
+    "date": "2026-12-01"
+  },
+  {
+    "osm": "node/1291295750",
+    "name": "K-Pop Republic",
+    "post": "san-gabriel-kpop-japan",
+    "date": "2026-12-01"
+  },
+  {
+    "osm": "node/12829458500",
+    "name": "Paper Cola",
+    "post": "san-gabriel-kpop-japan",
+    "date": "2026-12-01"
+  },
+  {
+    "osm": "node/12214995025",
+    "name": "Mi Tierra",
+    "post": "panorama-city-pupusas-goto",
+    "date": "2026-12-01"
+  },
+  {
+    "osm": "node/13747525856",
+    "name": "Goto King n' Toppings",
+    "post": "panorama-city-pupusas-goto",
+    "date": "2026-12-01"
+  },
+  {
+    "osm": "way/564756126",
+    "name": "Pappy & Harriet's",
+    "post": "pioneertown-pappy-harriets",
+    "date": "2026-12-01"
+  },
+  {
+    "osm": "node/10746685278",
+    "name": "China Cafe",
+    "post": "series-grand-central-market-eats-china-cafe",
+    "date": "2026-12-01"
+  },
+  {
+    "osm": "node/6417017422",
+    "name": "Cindy's",
+    "post": "series-eagle-rock-classics-cindys",
+    "date": "2026-12-01"
+  },
+  {
+    "osm": "node/470881995",
+    "name": "Bottega Louie",
+    "post": "dtla-italian-taiwanese",
+    "date": "2026-12-01"
+  },
+  {
+    "osm": "node/9877073527",
+    "name": "Pine & Crane",
+    "post": "dtla-italian-taiwanese",
+    "date": "2026-12-01"
   }
 ]
