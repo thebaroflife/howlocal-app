@@ -7218,5 +7218,412 @@
       "https://commons.wikimedia.org/wiki/File:San_Gabriel_Valley_CA_20260212_(8).jpg",
       "https://www.yelp.com/biz/fosselmans-ice-cream-alhambra"
     ]
+  },
+  {
+    "id": "manhattan-beach-books-surf",
+    "format": "versus",
+    "hook": [
+      "Manhattan Beach:",
+      "books or surf?"
+    ],
+    "places": [
+      {
+        "osm": "node/13248343743",
+        "name": "{pages} a bookstore",
+        "label": "Bookstore",
+        "group": "books",
+        "street": "904 Manhattan Avenue",
+        "city": "Manhattan Beach",
+        "lat": 33.883069,
+        "lon": -118.409637,
+        "fact": "Started by three moms"
+      },
+      {
+        "osm": "node/9773757139",
+        "name": "Spyder Surf",
+        "label": "Surf shop",
+        "group": "active",
+        "street": "1116 Manhattan Avenue",
+        "city": "Manhattan Beach",
+        "lat": 33.884587,
+        "lon": -118.410436,
+        "fact": "Surfboards since 1978",
+        "brand": {
+          "a": "#0D1116",
+          "b": "#FFFFFF",
+          "ink": "#0D1116",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://spydersurf.com/ (black spider logo on white)"
+        }
+      }
+    ],
+    "ask": "Books or surf? Drop your zip.",
+    "cta": [
+      "Comment A or B",
+      "Books or surf first?"
+    ],
+    "caption": "{pages} a bookstore on Manhattan Avenue was founded in 2010 by three moms, Margot Farris, Linda McLoughlin Figel and Patty Gibson, as an alternative to childhoods centered on screens. Its shelves include books on surf culture, oceanography and coastal photography.\n\nAbout 0.1 miles up Manhattan Avenue, Spyder Surf sells boards from Spyder, the surfboard brand that Hermosa Beach pro surfer Dennis Jarvis started in 1978. The Manhattan Beach shop opened in 2017, and Easy Reader named Spyder its Best of the Beach surf shop for 2026.\n\nBooks or surf: which one first? 👇",
+    "hashtags": [
+      "#manhattanbeach",
+      "#bookstore",
+      "#surfshop",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://ericbrightwell.com/2026/07/20/the-car-free-guide-to-the-2026-los-angeles-indie-bookstore-crawl/",
+      "https://www.yelp.com/biz/pages-a-bookstore-manhattan-beach-2",
+      "https://spydersurf.com/pages/about-us",
+      "https://easyreadernews.com/best-of-the-beach-2026-surf-shop-spyder-surf",
+      "https://www.yelp.com/biz/spyder-surf-manhattan-beach"
+    ]
+  },
+  {
+    "id": "san-gabriel-kpop-japan",
+    "format": "versus",
+    "hook": [
+      "San Gabriel K-pop",
+      "or Japan goodies?"
+    ],
+    "places": [
+      {
+        "osm": "node/1291295750",
+        "name": "K-Pop Republic",
+        "label": "K-pop store",
+        "group": "music",
+        "street": "708 West Las Tunas Drive",
+        "city": "San Gabriel",
+        "lat": 34.101711,
+        "lon": -118.109713,
+        "fact": "K-pop albums & merch"
+      },
+      {
+        "osm": "node/12829458500",
+        "name": "Paper Cola",
+        "label": "Japanese gift shop",
+        "group": "finds",
+        "street": "100 South Mission Drive",
+        "city": "San Gabriel",
+        "lat": 34.102267,
+        "lon": -118.110761,
+        "fact": "Goodies from Japan",
+        "brand": {
+          "a": "#F7BE20",
+          "b": "#FFC261",
+          "ink": "#1A1A1A",
+          "paper": "#FFFFFF",
+          "on": "#1A1A1A",
+          "source": "https://papercola.com/ (yellow logo, orange top bar)"
+        }
+      }
+    ],
+    "say": "San Gabriel. K-pop or goodies from Japan?",
+    "cta": [
+      "Comment A or B",
+      "K-pop or Japan finds first?"
+    ],
+    "caption": "K-Pop Republic on Las Tunas Drive in San Gabriel sells K-pop albums and merchandise.\n\nAbout 0.1 miles away on Mission Drive, Paper Cola calls itself a little store full of goodies from Japan, with mini figures, keychains, stationery and blind boxes.\n\nK-pop or Japan goodies: which one first? 👇",
+    "hashtags": [
+      "#sangabriel",
+      "#kpop",
+      "#stationery",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.yelp.com/biz/kpop-republic-san-gabriel",
+      "https://www.atly.com/location/KPOPREPUBLIC",
+      "https://papercola.com/",
+      "https://www.yelp.com/biz/paper-cola-san-gabriel-2"
+    ]
+  },
+  {
+    "id": "dtla-italian-taiwanese",
+    "format": "versus",
+    "hook": [
+      "DTLA Italian",
+      "or Taiwanese?"
+    ],
+    "places": [
+      {
+        "osm": "node/470881995",
+        "name": "Bottega Louie",
+        "label": "Italian restaurant",
+        "group": "eat",
+        "street": "700 South Grand Avenue",
+        "city": "Los Angeles",
+        "lat": 34.047039,
+        "lon": -118.256567,
+        "fact": "Pasta and pastries",
+        "brand": {
+          "a": "#A50011",
+          "b": "#DA5461",
+          "ink": "#1A1A1A",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://bottegalouie.com/dtla (red logo and headings on white)"
+        }
+      },
+      {
+        "osm": "node/9877073527",
+        "name": "Pine & Crane",
+        "label": "Taiwanese restaurant",
+        "group": "eat",
+        "street": "1120 South Grand Avenue",
+        "city": "Los Angeles",
+        "lat": 34.040858,
+        "lon": -118.262356,
+        "fact": "Dumplings and noodles",
+        "photo": {
+          "name": "pine-crane-dtla"
+        },
+        "brand": {
+          "a": "#212E21",
+          "b": "#FFFFFF",
+          "ink": "#212E21",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.pineandcrane.com/dtla (black crane logo, dark green-black headings on white)"
+        }
+      }
+    ],
+    "say": "Downtown L.A. Italian or Taiwanese?",
+    "cta": [
+      "Comment A or B",
+      "Italian or Taiwanese first?"
+    ],
+    "caption": "Bottega Louie opened on Grand Avenue in downtown L.A. in 2009, on the ground floor of the Brockman Building. It's an Italian restaurant, gourmet market and French patisserie, with pastas, pizza, small plates and a pastry case full of macarons.\n\nAbout half a mile down Grand Avenue in South Park, Pine & Crane serves Taiwanese food: small plates, cold appetizers, dumplings, noodles and rice dishes, plus a long tea menu. It's the follow-up to its original restaurant in Silver Lake.\n\nItalian or Taiwanese: which one first? 👇",
+    "hashtags": [
+      "#dtla",
+      "#italianfood",
+      "#taiwanesefood",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bottega_Louie",
+      "https://frankiapp.com/business/bottega-louie-183.md",
+      "https://bottegalouie.com/dtla",
+      "https://www.yelp.com/biz/bottega-louie-los-angeles",
+      "https://www.pineandcrane.com/dtla",
+      "https://www.yelp.com/biz/pine-and-crane-dtla-los-angeles-3",
+      "https://commons.wikimedia.org/wiki/File:Pine_and_Crane_DTLA,_July_2023.JPG"
+    ]
+  },
+  {
+    "id": "panorama-city-pupusas-goto",
+    "format": "versus",
+    "hook": [
+      "Panorama City:",
+      "pupusas or goto?"
+    ],
+    "places": [
+      {
+        "osm": "node/12214995025",
+        "name": "Mi Tierra",
+        "label": "Salvadoran restaurant",
+        "group": "eat",
+        "street": "13762 Roscoe Boulevard",
+        "city": "Panorama City",
+        "lat": 34.221496,
+        "lon": -118.433322,
+        "fact": "Salvadoran & Mexican",
+        "photo": {
+          "name": "mi-tierra-roscoe"
+        }
+      },
+      {
+        "osm": "node/13747525856",
+        "name": "Goto King n' Toppings",
+        "label": "Filipino restaurant",
+        "group": "eat",
+        "street": "8221 Woodman Avenue",
+        "city": "Panorama City",
+        "lat": 34.21996,
+        "lon": -118.43287,
+        "fact": "Filipino rice porridge"
+      }
+    ],
+    "say": "Panorama City. Pupusas or goto?",
+    "ask": "Mi Tierra or Goto King? Drop your zip.",
+    "cta": [
+      "Comment A or B",
+      "Pupusas or goto first?"
+    ],
+    "caption": "Mi Tierra on Roscoe Boulevard in Panorama City serves Salvadoran and Mexican food, from pupusas and tacos to enchiladas and tamales.\n\nAbout 0.1 miles away on Woodman Avenue, Goto King n' Toppings is a Filipino restaurant named for goto, a Filipino rice porridge with beef tripe, cooked with ginger.\n\nPupusas or goto: which one first? 👇",
+    "hashtags": [
+      "#panoramacity",
+      "#pupusas",
+      "#filipinofood",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.yelp.com/biz/mi-tierra-restaurante-panorama-city",
+      "https://frankiapp.com/business/mi-tierra-restaurante-116021",
+      "https://commons.wikimedia.org/wiki/File:Mi_Tierra_Restaurante_(Salvadoran_style)_by_night,_Roscoe_Bld,_Los_Angeles.jpg",
+      "https://www.yelp.com/biz/goto-king-n-toppings-panorama-city",
+      "https://frankiapp.com/business/goto-king-n-toppings-115783",
+      "https://en.wikipedia.org/wiki/Goto_(food)"
+    ]
+  },
+  {
+    "id": "pioneertown-pappy-harriets",
+    "format": "spotlight",
+    "hook": [
+      "Pioneertown BBQ:",
+      "would you try it?"
+    ],
+    "places": [
+      {
+        "osm": "way/564756126",
+        "name": "Pappy & Harriet's",
+        "label": "BBQ joint",
+        "group": "eat",
+        "street": "53688 Pioneertown Road",
+        "city": "Pioneertown",
+        "lat": 34.156375,
+        "lon": -116.493046,
+        "facts": [
+          "In a 1946 movie town",
+          "Barbecue and live music",
+          "Paul McCartney played here"
+        ],
+        "photo": {
+          "name": "pappy-harriets-sign"
+        },
+        "brand": {
+          "a": "#773C34",
+          "b": "#522A1A",
+          "ink": "#2E1A12",
+          "paper": "#FFFFFF",
+          "on": "#F5E9E6",
+          "source": "https://commons.wikimedia.org/wiki/File:Pioneertown_pappys.jpg (red sign, cream letters) and https://pappyandharriets.com/ (brown button)"
+        }
+      }
+    ],
+    "say": "Pioneertown, near Joshua Tree. Barbecue on an old movie set.",
+    "cta": [
+      "Would you try it?",
+      "Save it in the HowLocal app"
+    ],
+    "caption": "Pappy & Harriet's sits in Pioneertown, near Joshua Tree National Park, on a Western movie set that filmmakers built in the high desert in 1946 for cowboy actors Roy Rogers and Gene Autry. Its cantina showed up in more than 50 films and TV shows, including The Cisco Kid.\n\nIn 1982, Harriet Allen and her husband, Claude \"Pappy\" Allen, bought the cantina and renamed it Pappy & Harriet's Pioneertown Palace.\n\nToday it's a barbecue restaurant and music venue, and its stage has hosted Paul McCartney, Robert Plant and Vampire Weekend.\n\nWould you try it? 👇",
+    "hashtags": [
+      "#pioneertown",
+      "#joshuatree",
+      "#bbq",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pappy_%26_Harriet%27s",
+      "https://pappyandharriets.com/",
+      "https://www.yelp.com/biz/pappy-and-harriet-s-pioneertown",
+      "https://commons.wikimedia.org/wiki/File:Pioneertown_pappys.jpg"
+    ]
+  },
+  {
+    "id": "series-grand-central-market-eats-china-cafe",
+    "format": "spotlight",
+    "series": "How Local Are You To This?!",
+    "hook": [
+      "How Local Are You",
+      "To This?!"
+    ],
+    "places": [
+      {
+        "osm": "node/10746685278",
+        "name": "China Cafe",
+        "label": "Chinese-American",
+        "group": "eat",
+        "street": "317 South Broadway",
+        "city": "Los Angeles",
+        "lat": 34.050977,
+        "lon": -118.249235,
+        "facts": [
+          "Open since 1959"
+        ],
+        "brand": {
+          "a": "#C82221",
+          "b": "#D39D5D",
+          "ink": "#231D1B",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:China_Cafe_-_February_2024_-_Sarah_Stierch.jpg"
+        },
+        "photo": {
+          "name": "china-cafe-sign"
+        }
+      }
+    ],
+    "cta": [
+      "How local are YOU to this?",
+      "Drop your zip in the comments"
+    ],
+    "say": "Downtown L.A. How local are you to this?",
+    "caption": "How Local Are You To This?!\n\nChina Cafe has served Chinese-American food at Grand Central Market in downtown L.A. since 1959.\n\nIts neon signs hang over a 22-seat counter, where the menu runs from chow mein and chop suey to wonton soup.\n\nHow local are YOU to this? Drop your zip 👇",
+    "hashtags": [
+      "#howlocalareyoutothis",
+      "#grandcentralmarket",
+      "#dtla",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://grandcentralmarket.com/vendor/china-cafe/",
+      "https://theinfatuation.com/los-angeles/reviews/china-cafe",
+      "https://www.laweekly.com/5-old-school-vendors-keeping-grand-central-market-classic/",
+      "https://www.yelp.com/biz/china-cafe-los-angeles",
+      "https://commons.wikimedia.org/wiki/File:China_Cafe_-_February_2024_-_Sarah_Stierch.jpg"
+    ]
+  },
+  {
+    "id": "series-eagle-rock-classics-cindys",
+    "format": "spotlight",
+    "series": "How Local Are You To This?!",
+    "hook": [
+      "How Local Are You",
+      "To This?!"
+    ],
+    "places": [
+      {
+        "osm": "node/6417017422",
+        "name": "Cindy's",
+        "label": "Diner",
+        "group": "eat",
+        "street": "1500 Colorado Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.13898,
+        "lon": -118.198477,
+        "facts": [
+          "Diner since 1948"
+        ],
+        "brand": {
+          "a": "#E25302",
+          "b": "#B1D2A1",
+          "ink": "#27040A",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.cindyseaglerock.com/"
+        },
+        "photo": {
+          "name": "cindys-sign"
+        }
+      }
+    ],
+    "cta": [
+      "How local are YOU to this?",
+      "Drop your zip in the comments"
+    ],
+    "say": "Eagle Rock. How local are you to this?",
+    "caption": "How Local Are You To This?!\n\nCindy's has been a diner on Colorado Boulevard in Eagle Rock since 1948, and it's named after the original owner's daughter.\n\nIt has orange booths and a long counter, and Paul Rosenbluh and Monique King bought it in 2014.\n\nHow local are YOU to this? Drop your zip 👇",
+    "hashtags": [
+      "#howlocalareyoutothis",
+      "#cindys",
+      "#eaglerock",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://theinfatuation.com/los-angeles/reviews/cindys-1",
+      "https://theoccidentalnews.com/community/2022/04/06/serving-eagle-rock-for-over-70-years-cindys-remains-a-local-favorite/2905945",
+      "https://www.cindyseaglerock.com/",
+      "https://www.yelp.com/biz/cindys-eagle-rock-restaurant-los-angeles-2",
+      "https://commons.wikimedia.org/wiki/File:Cindy%27s_Coffee_Shop,_Los_Angeles.jpg"
+    ]
   }
 ]
