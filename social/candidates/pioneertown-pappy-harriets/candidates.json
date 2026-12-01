@@ -1,0 +1,72 @@
+[
+  {
+    "place": "Pappy & Harriet's",
+    "file": "pappy-harriet-s-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Pioneertown pappys.jpg",
+    "credit": "PMDrive1061",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pioneertown_pappys.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Pappy & Harriet's",
+    "file": "pappy-harriet-s-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Pappy & Harriet's Pioneertown Palace.png",
+    "credit": "https://www.flickr.com/photos/beckymullane/",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pappy_%26_Harriet%27s_Pioneertown_Palace.png",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Pappy & Harriet's",
+    "file": "pappy-harriet-s-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Pappy and Harriets Exterior.jpg",
+    "credit": "Pappyswiki",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pappy_and_Harriets_Exterior.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Pappy & Harriet's",
+    "file": "pappy-harriet-s-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Paul McCartney At Pappy & Harriet's 2016.jpg",
+    "credit": "Pappyswiki",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Paul_McCartney_At_Pappy_%26_Harriet%27s_2016.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Pappy & Harriet's",
+    "file": "pappy-harriet-s-mapillary-5.jpg",
+    "source": "mapillary",
+    "id": "299953984996372",
+    "credit": "teemsaj on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=299953984996372",
+    "meters": 26,
+    "year": 2019
+  },
+  {
+    "place": "Pappy & Harriet's",
+    "file": "pappy-harriet-s-mapillary-6.jpg",
+    "source": "mapillary",
+    "id": "364968784934891",
+    "credit": "teemsaj on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=364968784934891",
+    "meters": 50,
+    "year": 2019
+  }
+]

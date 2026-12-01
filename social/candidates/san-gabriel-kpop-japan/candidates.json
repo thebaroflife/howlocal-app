@@ -1,0 +1,61 @@
+[
+  {
+    "place": "K-Pop Republic",
+    "file": "k-pop-republic-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Taemin at K-Pop Republic press conference on September 2013 01.jpg",
+    "credit": "위드태민::WithTaemin随行",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Taemin_at_K-Pop_Republic_press_conference_on_September_2013_01.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "K-Pop Republic",
+    "file": "k-pop-republic-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Taemin at K-Pop Republic press conference on September 2013 02.jpg",
+    "credit": "위드태민::WithTaemin随行",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Taemin_at_K-Pop_Republic_press_conference_on_September_2013_02.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "K-Pop Republic",
+    "file": "k-pop-republic-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Taemin at K-Pop Republic press conference on September 2013 03.jpg",
+    "credit": "위드태민::WithTaemin随行",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Taemin_at_K-Pop_Republic_press_conference_on_September_2013_03.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "K-Pop Republic",
+    "file": "k-pop-republic-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Taemin at K-Pop Republic press conference on September 2013 04.jpg",
+    "credit": "위드태민::WithTaemin随行",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Taemin_at_K-Pop_Republic_press_conference_on_September_2013_04.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Paper Cola",
+    "file": "paper-cola-mapillary-1.jpg",
+    "source": "mapillary",
+    "id": "203075928305841",
+    "credit": "ericaschecter on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=203075928305841",
+    "meters": 9,
+    "year": 2020
+  }
+]

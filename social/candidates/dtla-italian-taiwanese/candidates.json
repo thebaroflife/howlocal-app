@@ -1,0 +1,109 @@
+[
+  {
+    "place": "Bottega Louie",
+    "file": "bottega-louie-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Aviation with lavender at bottega louie (3799432465).jpg",
+    "credit": "dana robinson from los angeles, ca, usa",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Aviation_with_lavender_at_bottega_louie_(3799432465).jpg",
+    "meters": 26,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Bottega Louie",
+    "file": "bottega-louie-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Macarons at Bottega Louie, October 2010.jpg",
+    "credit": "jennifer chong",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Macarons_at_Bottega_Louie,_October_2010.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Bottega Louie",
+    "file": "bottega-louie-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:BottegaLouieExterior 2009-04-12.jpg",
+    "credit": "Alonzo from West Compton, Lil Mexico",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BottegaLouieExterior_2009-04-12.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Bottega Louie",
+    "file": "bottega-louie-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Bottega Louie - February 2024 - Sarah Stierch 01.jpg",
+    "credit": "Missvain",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bottega_Louie_-_February_2024_-_Sarah_Stierch_01.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Bottega Louie",
+    "file": "bottega-louie-mapillary-5.jpg",
+    "source": "mapillary",
+    "id": "1026999086209437",
+    "credit": "MicahStokes on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=1026999086209437",
+    "meters": 45,
+    "year": 2025
+  },
+  {
+    "place": "Pine & Crane",
+    "file": "pine-crane-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Pine and Crane DTLA Opened (July 2022).jpg",
+    "credit": "Benoît Prieur",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pine_and_Crane_DTLA_Opened_(July_2022).jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Pine & Crane",
+    "file": "pine-crane-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:A dish Pine and Crane DTLA (July 2022).JPG",
+    "credit": "Benoît Prieur",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:A_dish_Pine_and_Crane_DTLA_(July_2022).JPG",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Pine & Crane",
+    "file": "pine-crane-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Beef rolls Pine and Crane DTLA (July 2022).JPG",
+    "credit": "Benoît Prieur",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Beef_rolls_Pine_and_Crane_DTLA_(July_2022).JPG",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Pine & Crane",
+    "file": "pine-crane-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Pine and Crane DTLA (July 2022).JPG",
+    "credit": "Benoît Prieur",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pine_and_Crane_DTLA_(July_2022).JPG",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  }
+]

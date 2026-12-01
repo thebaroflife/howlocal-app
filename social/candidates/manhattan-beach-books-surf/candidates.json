@@ -1,0 +1,120 @@
+[
+  {
+    "place": "{pages} a bookstore",
+    "file": "pages-a-bookstore-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Manhattan Beach, California (6026565975).jpg",
+    "credit": "Ken Lund from Reno, Nevada, USA",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Manhattan_Beach,_California_(6026565975).jpg",
+    "meters": 17,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "{pages} a bookstore",
+    "file": "pages-a-bookstore-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Manhattan Beach, California 26 2018-05-20.jpg",
+    "credit": "FASTILY",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Manhattan_Beach,_California_26_2018-05-20.jpg",
+    "meters": 101,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "{pages} a bookstore",
+    "file": "pages-a-bookstore-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Manhattan Beach, California 6 2018-05-20.jpg",
+    "credit": "FASTILY",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Manhattan_Beach,_California_6_2018-05-20.jpg",
+    "meters": 115,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "{pages} a bookstore",
+    "file": "pages-a-bookstore-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Manhattan Beach, California 10 2018-05-20.jpg",
+    "credit": "FASTILY",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Manhattan_Beach,_California_10_2018-05-20.jpg",
+    "meters": 115,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "{pages} a bookstore",
+    "file": "pages-a-bookstore-mapillary-5.jpg",
+    "source": "mapillary",
+    "id": "485482072749061",
+    "credit": "turne514 on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=485482072749061",
+    "meters": 14,
+    "year": 2019
+  },
+  {
+    "place": "Spyder Surf",
+    "file": "spyder-surf-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Manhattan Beach, California 31 2018-05-20.jpg",
+    "credit": "FASTILY",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Manhattan_Beach,_California_31_2018-05-20.jpg",
+    "meters": 22,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Spyder Surf",
+    "file": "spyder-surf-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Manhattan Beach, California 38 2018-05-20.jpg",
+    "credit": "FASTILY",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Manhattan_Beach,_California_38_2018-05-20.jpg",
+    "meters": 22,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Spyder Surf",
+    "file": "spyder-surf-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Manhattan Beach woman (Unsplash).jpg",
+    "credit": "Marion Michele marion_michele",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Manhattan_Beach_woman_(Unsplash).jpg",
+    "meters": 47,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Spyder Surf",
+    "file": "spyder-surf-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Manhattan Beach, United States (Unsplash uRvI1Q64vzg).jpg",
+    "credit": "Jacob Repko jacobrepko",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Manhattan_Beach,_United_States_(Unsplash_uRvI1Q64vzg).jpg",
+    "meters": 47,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Spyder Surf",
+    "file": "spyder-surf-mapillary-5.jpg",
+    "source": "mapillary",
+    "id": "321204699621606",
+    "credit": "marker_geo on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=321204699621606",
+    "meters": 56,
+    "year": 2020
+  }
+]

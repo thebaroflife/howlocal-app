@@ -1,0 +1,50 @@
+[
+  {
+    "place": "Mi Tierra",
+    "file": "mi-tierra-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Mi Tierra Restaurante (Salvadoran style) by night, Roscoe Bld, Los Angeles.jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mi_Tierra_Restaurante_(Salvadoran_style)_by_night,_Roscoe_Bld,_Los_Angeles.jpg",
+    "meters": 12,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Mi Tierra",
+    "file": "mi-tierra-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Panorama City, Los Angeles, CA, USA - panoramio (5).jpg",
+    "credit": "Clotee Pridgen Alloc…",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Panorama_City,_Los_Angeles,_CA,_USA_-_panoramio_(5).jpg",
+    "meters": 84,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Mi Tierra",
+    "file": "mi-tierra-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Gloria Estefan- Mi Tierra.png",
+    "credit": "Arbolitobellui",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gloria_Estefan-_Mi_Tierra.png",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Mi Tierra",
+    "file": "mi-tierra-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Mi Tierra - San Antonio 2016.jpg",
+    "credit": "H. Michael Karshis",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mi_Tierra_-_San_Antonio_2016.jpg",
+    "meters": 1953657,
+    "nameMatch": true,
+    "ok": true
+  }
+]
