@@ -7354,6 +7354,9 @@
         "lat": 34.047039,
         "lon": -118.256567,
         "fact": "Pasta and pastries",
+        "photo": {
+          "name": "bottega-louie-desserts"
+        },
         "brand": {
           "a": "#A50011",
           "b": "#DA5461",
@@ -7403,6 +7406,7 @@
       "https://frankiapp.com/business/bottega-louie-183.md",
       "https://bottegalouie.com/dtla",
       "https://www.yelp.com/biz/bottega-louie-los-angeles",
+      "https://commons.wikimedia.org/wiki/File:Bottega_Louie_-_February_2024_-_Sarah_Stierch_06.jpg",
       "https://www.pineandcrane.com/dtla",
       "https://www.yelp.com/biz/pine-and-crane-dtla-los-angeles-3",
       "https://commons.wikimedia.org/wiki/File:Pine_and_Crane_DTLA,_July_2023.JPG"
