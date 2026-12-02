@@ -1,0 +1,72 @@
+[
+  {
+    "place": "Village Runner",
+    "file": "village-runner-mapillary-1.jpg",
+    "source": "mapillary",
+    "id": "1000060944492077",
+    "credit": "marker_geo on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=1000060944492077",
+    "meters": 16,
+    "year": 2023
+  },
+  {
+    "place": "Cherry Co",
+    "file": "cherry-co-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Twin Bridge (Cherry Co, NE) from N bank 1.JPG",
+    "credit": "Ammodramus",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Twin_Bridge_(Cherry_Co,_NE)_from_N_bank_1.JPG",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Cherry Co",
+    "file": "cherry-co-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Twin Bridge (Cherry Co, NE) from S bank 7.JPG",
+    "credit": "Ammodramus",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Twin_Bridge_(Cherry_Co,_NE)_from_S_bank_7.JPG",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Cherry Co",
+    "file": "cherry-co-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:County Line Bridge Cherry Co NE deck.jpg",
+    "credit": "SharonPapierdreams",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:County_Line_Bridge_Cherry_Co_NE_deck.jpg",
+    "meters": 1871165,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Cherry Co",
+    "file": "cherry-co-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:County Line Bridge Cherry Co NE looking west wide view.jpg",
+    "credit": "SharonPapierdreams",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:County_Line_Bridge_Cherry_Co_NE_looking_west_wide_view.jpg",
+    "meters": 1871165,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Cherry Co",
+    "file": "cherry-co-mapillary-5.jpg",
+    "source": "mapillary",
+    "id": "1194987284508145",
+    "credit": "marker_geo on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=1194987284508145",
+    "meters": 9,
+    "year": 2023
+  }
+]

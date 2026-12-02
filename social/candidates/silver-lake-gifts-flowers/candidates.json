@@ -1,0 +1,120 @@
+[
+  {
+    "place": "Yolk",
+    "file": "yolk-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Yolks.jpg",
+    "credit": "Paul Goyette",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yolks.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Yolk",
+    "file": "yolk-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Egg yolk in kitchen bowl with butter.jpg",
+    "credit": "Marc-Lautenbacher",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Egg_yolk_in_kitchen_bowl_with_butter.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Yolk",
+    "file": "yolk-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Feel the Bern sandwich board, Sunset Junction, Silverlake, Los Angeles, California (26950063861).jpg",
+    "credit": "Cory Doctorow from Beautiful Downtown Burbank, USA",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Feel_the_Bern_sandwich_board,_Sunset_Junction,_Silverlake,_Los_Angeles,_California_(26950063861).jpg",
+    "meters": 38,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Yolk",
+    "file": "yolk-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:The Black Cat sign (40217238521).jpg",
+    "credit": "joey zanotti from Rancho Palos Verdes, CA, USA",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Black_Cat_sign_(40217238521).jpg",
+    "meters": 62,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Yolk",
+    "file": "yolk-mapillary-5.jpg",
+    "source": "mapillary",
+    "id": "1292063456272674",
+    "credit": "inlandurbanist on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=1292063456272674",
+    "meters": 45,
+    "year": 2023
+  },
+  {
+    "place": "Gilly Flowers",
+    "file": "gilly-flowers-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:The Black Cat sign (40217238521).jpg",
+    "credit": "joey zanotti from Rancho Palos Verdes, CA, USA",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Black_Cat_sign_(40217238521).jpg",
+    "meters": 49,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Gilly Flowers",
+    "file": "gilly-flowers-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Feel the Bern sandwich board, Sunset Junction, Silverlake, Los Angeles, California (26950063861).jpg",
+    "credit": "Cory Doctorow from Beautiful Downtown Burbank, USA",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Feel_the_Bern_sandwich_board,_Sunset_Junction,_Silverlake,_Los_Angeles,_California_(26950063861).jpg",
+    "meters": 61,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Gilly Flowers",
+    "file": "gilly-flowers-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Honor Titus.jpg",
+    "credit": "Kelseyseg",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Honor_Titus.jpg",
+    "meters": 95,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Gilly Flowers",
+    "file": "gilly-flowers-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Assorted deli items- wood ear, shredded tofu, shredded potato, bamboo shoots, lotus root, pea shoots, vegetarian Mapo tofu.jpg",
+    "credit": "T.Tseng",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Assorted_deli_items-_wood_ear,_shredded_tofu,_shredded_potato,_bamboo_shoots,_lotus_root,_pea_shoots,_vegetarian_Mapo_tofu.jpg",
+    "meters": 99,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Gilly Flowers",
+    "file": "gilly-flowers-mapillary-5.jpg",
+    "source": "mapillary",
+    "id": "1169894296772036",
+    "credit": "cfwarren3 on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=1169894296772036",
+    "meters": 20,
+    "year": 2020
+  }
+]

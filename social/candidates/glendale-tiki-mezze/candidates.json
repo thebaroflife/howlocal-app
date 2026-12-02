@@ -1,0 +1,98 @@
+[
+  {
+    "place": "Damon's Steak House",
+    "file": "damon-s-steak-house-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:San Fernando Valley CA 20220918 (2).jpg",
+    "credit": "Sony 1992",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Fernando_Valley_CA_20220918_(2).jpg",
+    "meters": 106,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Damon's Steak House",
+    "file": "damon-s-steak-house-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:San Fernando Valley 20220307 (30).jpg",
+    "credit": "Sony 1992",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Fernando_Valley_20220307_(30).jpg",
+    "meters": 123,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Damon's Steak House",
+    "file": "damon-s-steak-house-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:San Fernando Valley 20220307 (17).jpg",
+    "credit": "Sony 1992",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Fernando_Valley_20220307_(17).jpg",
+    "meters": 124,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Damon's Steak House",
+    "file": "damon-s-steak-house-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:San Fernando Valley 20220307 (26).jpg",
+    "credit": "Sony 1992",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Fernando_Valley_20220307_(26).jpg",
+    "meters": 124,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Carousel",
+    "file": "carousel-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Carousel Restaurant Glendale-(August 2024).JPG",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Carousel_Restaurant_Glendale-(August_2024).JPG",
+    "meters": 7,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Carousel",
+    "file": "carousel-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Floris Carousel.jpg",
+    "credit": "Circle of Frans Floris (I)",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Floris_Carousel.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Carousel",
+    "file": "carousel-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Carousel Restaurant Glendale (interior) August 2024.jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Carousel_Restaurant_Glendale_(interior)_August_2024.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Carousel",
+    "file": "carousel-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Ոսպով ապուր (Armenian lentil soup) Carousel Restaurant Glendale.JPG",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:%D5%88%D5%BD%D5%BA%D5%B8%D5%BE_%D5%A1%D5%BA%D5%B8%D6%82%D6%80_(Armenian_lentil_soup)_Carousel_Restaurant_Glendale.JPG",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  }
+]
