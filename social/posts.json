@@ -7629,5 +7629,293 @@
       "https://www.yelp.com/biz/cindys-eagle-rock-restaurant-los-angeles-2",
       "https://commons.wikimedia.org/wiki/File:Cindy%27s_Coffee_Shop,_Los_Angeles.jpg"
     ]
+  },
+  {
+    "id": "silver-lake-gifts-flowers",
+    "format": "versus",
+    "hook": [
+      "Silver Lake gifts",
+      "or flowers?"
+    ],
+    "places": [
+      {
+        "osm": "node/11391069608",
+        "name": "Yolk",
+        "label": "Gift shop",
+        "group": "finds",
+        "street": "3910 Sunset Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.091797,
+        "lon": -118.280009,
+        "fact": "Gifts & kids' fashion"
+      },
+      {
+        "osm": "node/11391069611",
+        "name": "Gilly Flowers",
+        "label": "Florist",
+        "group": "plant",
+        "street": "3918 Sunset Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.091972,
+        "lon": -118.280168,
+        "fact": "Began as a 1997 stand"
+      }
+    ],
+    "apart": "steps apart",
+    "say": "Silver Lake. Gifts or flowers?",
+    "cta": [
+      "Comment A or B",
+      "Gifts or flowers first?"
+    ],
+    "caption": "Yolk is an independent design and gift store on Sunset Boulevard in Silver Lake, with artisan goods, locally made wares and kids' fashion. Its tagline is \"Free Range Design.\"\n\nSteps away, Gilly Flowers started in 1997 as an outdoor flower stand on Silver Lake Boulevard. It opened its first shop in 1998, later moved to Sunset Junction, and still sells single stems to walk-ins.\n\nGifts or flowers: which one first? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#silverlake",
+      "#giftshop",
+      "#flowershop",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://shopyolk.com/",
+      "https://www.yelp.com/biz/yolk-los-angeles",
+      "https://www.timeout.com/los-angeles/shopping/yolk",
+      "https://gillyflowers.com/pages/about",
+      "https://gillyflowers.com/",
+      "https://www.yelp.com/biz/gilly-flowers-and-events-los-angeles-3"
+    ]
+  },
+  {
+    "id": "redondo-running-art",
+    "format": "versus",
+    "hook": [
+      "Riviera Village:",
+      "running or art?"
+    ],
+    "places": [
+      {
+        "osm": "node/9278994725",
+        "name": "Village Runner",
+        "label": "Running store",
+        "group": "active",
+        "street": "255 Avenida del Norte",
+        "city": "Redondo Beach",
+        "lat": 33.818312,
+        "lon": -118.38668,
+        "fact": "Running shop since 1984"
+      },
+      {
+        "osm": "node/9278994736",
+        "name": "Cherry Co",
+        "label": "Art & gift shop",
+        "group": "art",
+        "street": "211 Avenida del Norte",
+        "city": "Redondo Beach",
+        "lat": 33.818403,
+        "lon": -118.387773,
+        "fact": "A 'Tiny Museum' room"
+      }
+    ],
+    "say": "Riviera Village, in Redondo Beach. Running or art?",
+    "cta": [
+      "Comment A or B",
+      "Running or art first?"
+    ],
+    "caption": "Village Runner opened in Redondo Beach's Riviera Village in 1984, the year the Olympics came to Los Angeles. The specialty running store fits shoes, hosts free group runs and sponsors local races.\n\nAbout 0.1 miles away, Cherry Co is a family-owned art and design shop that opened in December 2021, inspired by California and Japan. Its \"Tiny Museum Room\" shows work by local artists on a monthly rotation.\n\nRunning or art: which one first? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#redondobeach",
+      "#running",
+      "#localart",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://localanchor.com/?p=128243",
+      "https://villagerunner.com/store-locations",
+      "https://www.yelp.com/biz/village-runner-redondo-beach",
+      "https://www.yelp.com/biz/redondo-beach-4th-of-july-5k-village-runner-sponsored-redondo-beach",
+      "https://www.cherryco.art/",
+      "https://www.yelp.com/biz/cherry-co-redondo-beach"
+    ]
+  },
+  {
+    "id": "glendale-tiki-mezze",
+    "format": "versus",
+    "hook": [
+      "Glendale tiki",
+      "or mezze?"
+    ],
+    "places": [
+      {
+        "osm": "node/5740268621",
+        "name": "Damon's Steak House",
+        "label": "Tiki steakhouse",
+        "group": "eat",
+        "street": "317 North Brand Boulevard",
+        "city": "Glendale",
+        "lat": 34.150624,
+        "lon": -118.255302,
+        "fact": "Steakhouse since 1937"
+      },
+      {
+        "osm": "node/11769972170",
+        "name": "Carousel",
+        "label": "Lebanese-Armenian",
+        "group": "eat",
+        "street": "304 North Brand Boulevard",
+        "city": "Glendale",
+        "lat": 34.150219,
+        "lon": -118.254812,
+        "fact": "Family-run since 1984",
+        "photo": {
+          "name": "carousel-glendale"
+        }
+      }
+    ],
+    "apart": "across the street",
+    "say": "Glendale's Brand Boulevard. Tiki or mezze?",
+    "cta": [
+      "Comment A or B",
+      "Tiki or mezze first?"
+    ],
+    "caption": "Damon's Steak House first opened in 1937 on Central Avenue in Glendale and moved to Brand Boulevard in 1980, where it went all in on tiki: bamboo roofs, a saltwater fish tank and a wooden canoe over the tables, with steaks and coconut shrimp on the menu.\n\nAcross the street, Carousel has served Lebanese-Armenian family recipes since 1984, when it started in Hollywood, and its kitchen is still run by the family who opened it. Think kebabs, fattoush and mezze.\n\nTiki or mezze: which one first? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#glendale",
+      "#tiki",
+      "#armenianfood",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://blog.resy.com/2026/04/damons-steakhouse/",
+      "https://timeout.com/los-angeles/restaurants/damons-steakhouse",
+      "https://theinfatuation.com/los-angeles/reviews/damons-steakhouse",
+      "https://www.yelp.com/biz/damons-steak-house-glendale",
+      "https://www.carouselrestaurant.com/",
+      "https://www.yelp.com/biz/carousel-restaurant-glendale",
+      "https://commons.wikimedia.org/wiki/File:Carousel_Restaurant_Glendale-(August_2024).JPG"
+    ]
+  },
+  {
+    "id": "westwood-3-spots",
+    "format": "list",
+    "hook": [
+      "3 Westwood spots:",
+      "pick 1, 2 or 3"
+    ],
+    "places": [
+      {
+        "osm": "node/8285304713",
+        "name": "Taste of Tehran",
+        "label": "Persian restaurant",
+        "group": "eat",
+        "street": "1915 Westwood Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.047727,
+        "lon": -118.435259,
+        "fact": "Kebabs and tahdig",
+        "photo": {
+          "name": "taste-of-tehran"
+        }
+      },
+      {
+        "osm": "node/9864089982",
+        "name": "Farsi Cafe",
+        "label": "Persian restaurant",
+        "group": "eat",
+        "street": "1916 Westwood Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.047915,
+        "lon": -118.435031,
+        "fact": "Began as a market counter",
+        "photo": {
+          "name": "farsi-cafe"
+        }
+      },
+      {
+        "osm": "node/8441556945",
+        "name": "Sunnin Lebanese Cafe",
+        "label": "Lebanese restaurant",
+        "group": "eat",
+        "street": "1776 Westwood Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.050537,
+        "lon": -118.437399,
+        "fact": "Shawarma off the spit",
+        "photo": {
+          "name": "sunnin-westwood"
+        }
+      }
+    ],
+    "say": "Westwood Boulevard. Three spots: one, two or three?",
+    "ask": "Taste of Tehran, Farsi Cafe or Sunnin? Drop your zip.",
+    "cta": [
+      "Which one first?",
+      "Comment 1, 2 or 3"
+    ],
+    "caption": "1. Taste of Tehran is a fast-casual Persian spot on Westwood Boulevard, in the heart of Tehrangeles. People come for the kebabs, like beef and chicken koobideh, and there's tahdig (crispy rice) too.\n\n2. Right across the street, Farsi Cafe grew out of a grab-and-go counter inside the market next door. Try the chicken koobideh or the ghormeh sabzi stew.\n\n3. About 0.2 miles up the boulevard, Sunnin Lebanese Cafe shaves shawarma off the spit and serves kebabs with hummus and toum, a garlic sauce.\n\nWhich one first: 1, 2 or 3? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#westwood",
+      "#persianfood",
+      "#tehrangeles",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.timeout.com/los-angeles/restaurants/taste-of-tehran",
+      "https://www.yelp.com/biz/taste-of-tehran-los-angeles",
+      "https://commons.wikimedia.org/wiki/File:Restaurant_Taste_of_Tehran,_Los_Angeles.JPG",
+      "https://www.timeout.com/los-angeles/restaurants/farsi-cafe",
+      "https://theinfatuation.com/los-angeles/reviews/farsi-cafe",
+      "https://www.yelp.com/biz/farsi-cafe-los-angeles-2",
+      "https://commons.wikimedia.org/wiki/File:Farsi_Caf%C3%A9_(West_Los_Angeles,_Los_Angeles).jpg",
+      "https://www.timeout.com/los-angeles/restaurants/sunnin",
+      "https://www.laweekly.com/sunnin-westwoods-middle-east/",
+      "https://www.yelp.com/biz/sunnin-lebanese-cafe-los-angeles",
+      "https://commons.wikimedia.org/wiki/File:Sunnin_Lebanese_Cafe_(Westwood,_Los_Angeles).jpg"
+    ]
+  },
+  {
+    "id": "noho-guess-idle-hour",
+    "format": "guess",
+    "hook": [
+      "Guess this spot:",
+      "NoHo, since 1941"
+    ],
+    "places": [
+      {
+        "osm": "node/5141868827",
+        "name": "Idle Hour",
+        "label": "Historic bar",
+        "group": "drinks",
+        "street": "4824 Vineland Avenue",
+        "city": "North Hollywood",
+        "lat": 34.158358,
+        "lon": -118.370049,
+        "facts": [
+          "Built in 1941 as a barrel",
+          "Historic monument No. 977",
+          "A bulldog building out back"
+        ],
+        "photo": {
+          "name": "idle-hour-barrel"
+        }
+      }
+    ],
+    "say": "North Hollywood, since nineteen forty-one. Guess this spot!",
+    "cta": [
+      "Did you guess it?",
+      "Drop your zip in the comments"
+    ],
+    "caption": "North Hollywood, since 1941. Guess before the reveal 👀\n\nIt's Idle Hour on Vineland Avenue, built in 1941 in the shape of a giant barrel. It's one of the last buildings of its kind left in Los Angeles.\n\nThe city made it Historic-Cultural Monument No. 977 in 2010. The 1933 Group restored it and reopened it in 2015, and a replica of the old Bulldog Cafe sits on its back patio.\n\nDid you guess it? Drop your zip 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#guessthespot",
+      "#northhollywood",
+      "#lahistory",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Idle_Hour_Caf%C3%A9",
+      "https://www.idlehourbar.com/",
+      "https://www.timeout.com/los-angeles/bars/idle-hour",
+      "https://laist.com/news/food/idle-hour-north-hollywood",
+      "https://www.yelp.com/biz/idle-hour-los-angeles",
+      "https://commons.wikimedia.org/wiki/File:Idle_Hour_Cafe_North_Hollywood_2015-02-15.jpg"
+    ]
   }
 ]
