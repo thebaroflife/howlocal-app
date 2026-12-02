@@ -7647,7 +7647,15 @@
         "city": "Los Angeles",
         "lat": 34.091797,
         "lon": -118.280009,
-        "fact": "Gifts & kids' fashion"
+        "fact": "Gifts & kids' fashion",
+        "brand": {
+          "a": "#F60421",
+          "b": "#EDAA23",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://shopyolk.com/ (red logo, mustard banners)"
+        }
       },
       {
         "osm": "node/11391069611",
@@ -7658,7 +7666,15 @@
         "city": "Los Angeles",
         "lat": 34.091972,
         "lon": -118.280168,
-        "fact": "Began as a 1997 stand"
+        "fact": "Began as a 1997 stand",
+        "brand": {
+          "a": "#1C2415",
+          "b": "#AC975E",
+          "ink": "#1C2415",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://gillyflowers.com/ (dark green page, gold buttons)"
+        }
       }
     ],
     "apart": "steps apart",
@@ -7700,7 +7716,15 @@
         "city": "Redondo Beach",
         "lat": 33.818312,
         "lon": -118.38668,
-        "fact": "Running shop since 1984"
+        "fact": "Running shop since 1984",
+        "brand": {
+          "a": "#006AA2",
+          "b": "#FFFFFF",
+          "ink": "#10202E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://villagerunner.com/ (blue header, white logo)"
+        }
       },
       {
         "osm": "node/9278994736",
@@ -7711,7 +7735,15 @@
         "city": "Redondo Beach",
         "lat": 33.818403,
         "lon": -118.387773,
-        "fact": "A 'Tiny Museum' room"
+        "fact": "A 'Tiny Museum' room",
+        "brand": {
+          "a": "#FEC2BC",
+          "b": "#FFFFFF",
+          "ink": "#404040",
+          "paper": "#FFFFFF",
+          "on": "#404040",
+          "source": "https://www.cherryco.art/ (dark gray logo, pink buttons)"
+        }
       }
     ],
     "say": "Riviera Village, in Redondo Beach. Running or art?",
@@ -7719,7 +7751,7 @@
       "Comment A or B",
       "Running or art first?"
     ],
-    "caption": "Village Runner opened in Redondo Beach's Riviera Village in 1984, the year the Olympics came to Los Angeles. The specialty running store fits shoes, hosts free group runs and sponsors local races.\n\nAbout 0.1 miles away, Cherry Co is a family-owned art and design shop that opened in December 2021, inspired by California and Japan. Its \"Tiny Museum Room\" shows work by local artists on a monthly rotation.\n\nRunning or art: which one first? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "caption": "Village Runner opened in Redondo Beach's Riviera Village in 1984, the year the Olympics came to Los Angeles. The specialty running store fits runners for shoes, hosts free group runs and sponsors local races.\n\nAbout 0.1 miles away, Cherry Co is a family-owned art and design shop that opened in December 2021, inspired by California and Japan. Its \"Tiny Museum Room\" shows work by local artists on a monthly rotation.\n\nRunning or art: which one first? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
     "hashtags": [
       "#redondobeach",
       "#running",
@@ -7766,6 +7798,14 @@
         "fact": "Family-run since 1984",
         "photo": {
           "name": "carousel-glendale"
+        },
+        "brand": {
+          "a": "#9C7240",
+          "b": "#F4EDE0",
+          "ink": "#2B2118",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.carouselrestaurant.com/ (gold buttons, cream page)"
         }
       }
     ],
@@ -7812,6 +7852,14 @@
         "fact": "Kebabs and tahdig",
         "photo": {
           "name": "taste-of-tehran"
+        },
+        "brand": {
+          "a": "#14202B",
+          "b": "#C8B49E",
+          "ink": "#14202B",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:Restaurant_Taste_of_Tehran,_Los_Angeles.JPG (black signs on a tan facade)"
         }
       },
       {
@@ -7826,6 +7874,14 @@
         "fact": "Began as a market counter",
         "photo": {
           "name": "farsi-cafe"
+        },
+        "brand": {
+          "a": "#C57457",
+          "b": "#FFFFFF",
+          "ink": "#1E1A18",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:Farsi_Caf%C3%A9_(West_Los_Angeles,_Los_Angeles).jpg (terracotta awning, black letters)"
         }
       },
       {
@@ -7840,6 +7896,14 @@
         "fact": "Shawarma off the spit",
         "photo": {
           "name": "sunnin-westwood"
+        },
+        "brand": {
+          "a": "#7D3542",
+          "b": "#F1E6D6",
+          "ink": "#2A1418",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:Sunnin_Lebanese_Cafe_(Westwood,_Los_Angeles).jpg (burgundy awning, cream letters)"
         }
       }
     ],
@@ -7849,7 +7913,7 @@
       "Which one first?",
       "Comment 1, 2 or 3"
     ],
-    "caption": "1. Taste of Tehran is a fast-casual Persian spot on Westwood Boulevard, in the heart of Tehrangeles. People come for the kebabs, like beef and chicken koobideh, and there's tahdig (crispy rice) too.\n\n2. Right across the street, Farsi Cafe grew out of a grab-and-go counter inside the market next door. Try the chicken koobideh or the ghormeh sabzi stew.\n\n3. About 0.2 miles up the boulevard, Sunnin Lebanese Cafe shaves shawarma off the spit and serves kebabs with hummus and toum, a garlic sauce.\n\nWhich one first: 1, 2 or 3? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "caption": "1. Taste of Tehran is a fast-casual Persian spot on Westwood Boulevard, in the heart of Tehrangeles. People come for the kebabs, like beef and chicken koobideh, and there's tahdig (crispy rice) too.\n\n2. Right across the street, Farsi Cafe started as a grab-and-go counter inside a neighboring market. Try the chicken koobideh or the ghormeh sabzi stew.\n\n3. About 0.2 miles up the boulevard, Sunnin Lebanese Cafe shaves shawarma off the spit and serves kebabs with hummus and toum, a garlic sauce.\n\nWhich one first: 1, 2 or 3? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
     "hashtags": [
       "#westwood",
       "#persianfood",
@@ -7881,8 +7945,8 @@
       {
         "osm": "node/5141868827",
         "name": "Idle Hour",
-        "label": "Historic bar",
-        "group": "drinks",
+        "label": "Bar & restaurant",
+        "group": "eat",
         "street": "4824 Vineland Avenue",
         "city": "North Hollywood",
         "lat": 34.158358,
@@ -7894,6 +7958,14 @@
         ],
         "photo": {
           "name": "idle-hour-barrel"
+        },
+        "brand": {
+          "a": "#6B4233",
+          "b": "#EBDECF",
+          "ink": "#2A1A14",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:Idle_Hour_Cafe_North_Hollywood_2015-02-15.jpg (redwood barrel, cream letters)"
         }
       }
     ],
@@ -7916,6 +7988,113 @@
       "https://laist.com/news/food/idle-hour-north-hollywood",
       "https://www.yelp.com/biz/idle-hour-los-angeles",
       "https://commons.wikimedia.org/wiki/File:Idle_Hour_Cafe_North_Hollywood_2015-02-15.jpg"
+    ]
+  },
+  {
+    "id": "series-hollywood-micelis",
+    "format": "spotlight",
+    "series": "How Local Are You To This?!",
+    "hook": [
+      "How Local Are You",
+      "To This?!"
+    ],
+    "places": [
+      {
+        "osm": "way/423253944",
+        "name": "Miceli's",
+        "label": "Italian restaurant",
+        "group": "eat",
+        "street": "1646 North Las Palmas Avenue",
+        "city": "Los Angeles",
+        "lat": 34.10116,
+        "lon": -118.336013,
+        "facts": [
+          "Hollywood's oldest Italian"
+        ],
+        "brand": {
+          "a": "#154E5A",
+          "b": "#874457",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:Miceli%27s_in_Hollywood.jpg"
+        },
+        "photo": {
+          "name": "micelis-storefront"
+        }
+      }
+    ],
+    "cta": [
+      "How local are YOU to this?",
+      "Drop your zip in the comments"
+    ],
+    "say": "Hollywood. How local are you to this?",
+    "caption": "How Local Are You To This?!\n\nMiceli's has served Italian food half a block off Hollywood Boulevard since 1949, and it's Hollywood's oldest Italian restaurant.\n\nThe waiters sing, and the wooden booths came from the nearby Pig 'n Whistle.\n\nHow local are YOU to this? Drop your zip 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#howlocalareyoutothis",
+      "#micelis",
+      "#hollywood",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Miceli%27s",
+      "https://www.laweekly.com/micelis-celebrates-70-years-of-hollywood-history/",
+      "https://www.timeout.com/los-angeles/restaurants/micelis",
+      "https://www.yelp.com/biz/micelis-los-angeles-2",
+      "https://commons.wikimedia.org/wiki/File:Miceli%27s_in_Hollywood.jpg"
+    ]
+  },
+  {
+    "id": "series-santa-monica-classics-raes-restaurant",
+    "format": "spotlight",
+    "series": "How Local Are You To This?!",
+    "hook": [
+      "How Local Are You",
+      "To This?!"
+    ],
+    "places": [
+      {
+        "osm": "node/7050325491",
+        "name": "Rae's Restaurant",
+        "label": "Diner",
+        "group": "eat",
+        "street": "2901 Pico Boulevard",
+        "city": "Santa Monica",
+        "lat": 34.025002,
+        "lon": -118.45961,
+        "brand": {
+          "a": "#903E43",
+          "b": "#7BC5BF",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:Rae%27s_Restaurant,_Pico_Boulevard.JPG"
+        },
+        "photo": {
+          "name": "raes-restaurant-sign"
+        },
+        "facts": [
+          "Diner since 1958"
+        ]
+      }
+    ],
+    "cta": [
+      "How local are YOU to this?",
+      "Drop your zip in the comments"
+    ],
+    "say": "Santa Monica. How local are you to this?",
+    "caption": "How Local Are You To This?!\n\nRae's Restaurant has been a little turquoise diner on Pico Boulevard in Santa Monica since 1958.\n\nIt has red booths, turquoise stools and a Googie sign out front.\n\nHow local are YOU to this? Drop your zip 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#howlocalareyoutothis",
+      "#raesrestaurant",
+      "#santamonica",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://airmail.news/issues/2026-7-4/raes",
+      "https://www.timeout.com/los-angeles/restaurants/raes-restaurant",
+      "https://www.yelp.com/biz/raes-restaurant-santa-monica",
+      "https://commons.wikimedia.org/wiki/File:Rae%27s_Restaurant,_Pico_Boulevard.JPG"
     ]
   }
 ]

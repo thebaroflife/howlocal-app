@@ -1246,5 +1246,77 @@
     "name": "Pine & Crane",
     "post": "dtla-italian-taiwanese",
     "date": "2026-12-01"
+  },
+  {
+    "osm": "node/11391069608",
+    "name": "Yolk",
+    "post": "silver-lake-gifts-flowers",
+    "date": "2026-12-02"
+  },
+  {
+    "osm": "node/11391069611",
+    "name": "Gilly Flowers",
+    "post": "silver-lake-gifts-flowers",
+    "date": "2026-12-02"
+  },
+  {
+    "osm": "node/9278994725",
+    "name": "Village Runner",
+    "post": "redondo-running-art",
+    "date": "2026-12-02"
+  },
+  {
+    "osm": "node/9278994736",
+    "name": "Cherry Co",
+    "post": "redondo-running-art",
+    "date": "2026-12-02"
+  },
+  {
+    "osm": "node/5740268621",
+    "name": "Damon's Steak House",
+    "post": "glendale-tiki-mezze",
+    "date": "2026-12-02"
+  },
+  {
+    "osm": "node/11769972170",
+    "name": "Carousel",
+    "post": "glendale-tiki-mezze",
+    "date": "2026-12-02"
+  },
+  {
+    "osm": "node/8285304713",
+    "name": "Taste of Tehran",
+    "post": "westwood-3-spots",
+    "date": "2026-12-02"
+  },
+  {
+    "osm": "node/9864089982",
+    "name": "Farsi Cafe",
+    "post": "westwood-3-spots",
+    "date": "2026-12-02"
+  },
+  {
+    "osm": "node/8441556945",
+    "name": "Sunnin Lebanese Cafe",
+    "post": "westwood-3-spots",
+    "date": "2026-12-02"
+  },
+  {
+    "osm": "node/5141868827",
+    "name": "Idle Hour",
+    "post": "noho-guess-idle-hour",
+    "date": "2026-12-02"
+  },
+  {
+    "osm": "way/423253944",
+    "name": "Miceli's",
+    "post": "series-hollywood-micelis",
+    "date": "2026-12-02"
+  },
+  {
+    "osm": "node/7050325491",
+    "name": "Rae's Restaurant",
+    "post": "series-santa-monica-classics-raes-restaurant",
+    "date": "2026-12-02"
   }
 ]

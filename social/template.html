@@ -186,6 +186,25 @@ html, body {
    "?" plate, and both clear at REVEAL_AT. */
 .guess-mask { position: absolute; z-index: 4; left: 0; right: 0; display: grid; place-items: center; background: var(--yellow); color: var(--ink); font: 800 64px/1.05 "Poppins"; letter-spacing: -0.02em; text-align: center; border-radius: 0 0 26px 26px; }
 .guess-timer { position: absolute; z-index: 5; top: 120px; right: 40px; width: 120px; height: 120px; display: grid; place-items: center; border-radius: 50%; background: var(--navy-deep); color: var(--yellow); font: 800 64px/1 "Poppins"; box-shadow: 0 0 0 8px var(--yellow); }
+/* Top Picks with three spots (Jeremy, Dec 1: "three spots in one area, numbered 1-2-3"): three app
+   cards stacked as rows, the photo or map on the left, the name and fact on the right, the number
+   badge in the bottom corner. Two-spot lists keep the side-by-side look. */
+.rows .card { width: 940px; left: 70px; border-radius: 34px; display: grid; grid-template-columns: 360px 1fr; align-items: start; }
+.rows .card__awning-wrap { grid-column: 1 / -1; }
+.rows .card__photo { grid-column: 1; height: calc(290px * var(--fit, 1)); }
+.rows .card__body { grid-column: 2; padding: 10px 112px 18px 30px; }
+.rows .card--photo .card__body { padding-top: 10px; }
+.rows .card__name { margin-top: 0; font-size: calc(54px * var(--fit, 1)); }
+.rows .card--tagged .card__name { padding-right: 0; }
+.rows .card__fact { margin-top: 10px; font-size: 32px; }
+.rows .card__where { margin-top: 8px; font-size: 24px; align-items: flex-start; }
+.rows .card__where svg { width: 26px; height: 26px; margin-top: 1px; }
+.rows .card__art { width: 220px; height: 220px; right: -20px; bottom: -40px; }
+.rows .card .card__kind--chip { left: 14px; top: 46px; font-size: 24px; padding: 5px 16px 5px 5px; gap: 12px; }
+.rows .card .card__kind--chip .card__icon { width: 40px; height: 40px; }
+.rows .card .card__kind--chip .card__icon svg { width: 24px; height: 24px; }
+.rows .card__credit { font-size: 15px; right: 12px; bottom: 8px; }
+.rows .card--photo .card__tag, .rows .card__tag { top: auto; bottom: 22px; right: 22px; width: 78px; height: 78px; font-size: 46px; box-shadow: 0 0 0 5px var(--white); }
 </style>
 </head>
 <body>
@@ -242,7 +261,7 @@ function drop(node, start) {
 }
 
 /* ---- pieces ---- */
-function card(place, { top, tag = "", facts = null }) {
+function card(place, { top, tag = "", facts = null, stripes = 9, drop = 34 }) {
   const g = GROUPS[place.group] || GROUPS.finds;
   const node = el("div", "card");
   node.style.top = `${top}px`;
@@ -256,8 +275,8 @@ function card(place, { top, tag = "", facts = null }) {
       if (value) node.style.setProperty(prop, value);
     }
   }
-  const a = awning(9);
-  a.style.setProperty("--drop", "34px");
+  const a = awning(stripes);
+  a.style.setProperty("--drop", `${drop}px`);
   const wrap = el("div", "card__awning-wrap");
   wrap.append(a);
   node.append(wrap);
@@ -502,14 +521,48 @@ const FORMATS = {
     };
   },
 };
-FORMATS.list = (post) => FORMATS.versus({ ...post, tags: post.places.map((_, i) => String(i + 1)), vs: false });
+// Top Picks with three spots (Jeremy, Dec 1): numbered rows that slide in one by one, all in place
+// well before the 5 s cover frame; each number pulses while the voice reads the names at 6 s.
+FORMATS.rows = (post) => {
+  frame.classList.add("rows");
+  const cards = post.places.map((place, i) => card(place, { top: 520, tag: String(i + 1), stripes: 14, drop: 14 }));
+  cards.forEach((c, i) => {
+    stage.append(c);
+    slide(c, 1.0 + i * 0.9, i % 2 ? -1100 : 1100);
+    const badge = c.querySelector(".card__tag");
+    tracks.push([badge, (t) => ({ transform: `scale(${1 + 0.22 * Math.sin(Math.PI * at(t, 6.0 + i * 0.75, 0.5))})` })]);
+  });
+  // A post can add one line under the rows ("All on Westwood Boulevard"); none by default.
+  const apart = post.apart ? el("div", "apart", text(post.apart)) : null;
+  if (apart) {
+    pop(apart, 4.2);
+    stage.append(apart);
+  }
+  return () => {
+    const hook = frame.querySelector(".hook");
+    let top = hook.offsetTop + hook.offsetHeight + 46;
+    for (const c of cards) {
+      c.style.top = `${top}px`;
+      top += c.offsetHeight + 22;
+    }
+    top -= 22;
+    if (apart) {
+      apart.style.top = `${top + 26}px`;
+      apart.style.left = `${(1080 - apart.offsetWidth) / 2}px`;
+      top += 26 + apart.offsetHeight;
+    }
+    return top + 40;
+  };
+};
+// Top Picks: two spots side by side like a 1 vs 1 (numbered, no VS), three as numbered rows.
+FORMATS.list = (post) => (post.places.length > 2 ? FORMATS.rows(post) : FORMATS.versus({ ...post, tags: post.places.map((_, i) => String(i + 1)), vs: false }));
 
 /* ---- what render.mjs calls ---- */
 window.build = async (post) => {
   frame.replaceChildren();
   frame.style.setProperty("--photo-h", ["spotlight", "guess"].includes(post.format) ? "540px" : "270px");
   frame.style.removeProperty("--fit");
-  frame.classList.remove("side");
+  frame.classList.remove("side", "rows");
   tracks.length = 0;
   // Places without a real photo show the real street map around them instead.
   for (const place of post.places) {

@@ -81,6 +81,10 @@ From the Dec 2 batch on:
 1. **The daily mix.** The 5 regular posts are: two or three 1 vs 1 (`versus`), one Top Picks
    (`list`, three spots in one area, numbered 1-2-3), and one **Guess the spot** (`guess`, below),
    with a `spotlight` only when a place is too good to share a card. The 2 series posts stay on top.
+   A `list` with three places draws them as three numbered rows (photo or map on the left, name and
+   fact on the right), all in place by 4 s; each number pulses while the voice reads the names. A
+   list with two places keeps the side-by-side cards. Keep row facts short (about 22 characters
+   fit on one line) and set `"ask"` when the three names make the spoken choice run long.
 2. **Guess the spot** (new format). One place, its real photo shown close up and blurred under a
    yellow "Where in LA is this?" plate and a 3-2-1 countdown; at 5.6 s the photo clears, the name
    and its checked facts show, and the voice says "It's <name>! Did you get it? Drop your zip."
