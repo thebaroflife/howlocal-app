@@ -1324,5 +1324,77 @@
     "name": "Levain Bakery",
     "post": "series-beverly-hills-levain",
     "date": "2026-12-03"
+  },
+  {
+    "osm": "node/5027582622",
+    "name": "Tom Bergin's",
+    "post": "fairfax-irish-pubs",
+    "date": "2026-12-03"
+  },
+  {
+    "osm": "node/5027595421",
+    "name": "Molly Malone's",
+    "post": "fairfax-irish-pubs",
+    "date": "2026-12-03"
+  },
+  {
+    "osm": "node/8713394966",
+    "name": "Grand Casino",
+    "post": "culver-city-3-spots",
+    "date": "2026-12-03"
+  },
+  {
+    "osm": "node/13075391248",
+    "name": "Merka Saltao",
+    "post": "culver-city-3-spots",
+    "date": "2026-12-03"
+  },
+  {
+    "osm": "node/8583889131",
+    "name": "Milla Chocolates",
+    "post": "culver-city-3-spots",
+    "date": "2026-12-03"
+  },
+  {
+    "osm": "node/940376450",
+    "name": "Lucy's Drive In",
+    "post": "la-brea-guess-lucys",
+    "date": "2026-12-03"
+  },
+  {
+    "osm": "node/5859490686",
+    "name": "Poo-Bah Record Shop",
+    "post": "east-pasadena-records-bikes",
+    "date": "2026-12-03"
+  },
+  {
+    "osm": "node/6887692888",
+    "name": "Velo Pasadena",
+    "post": "east-pasadena-records-bikes",
+    "date": "2026-12-03"
+  },
+  {
+    "osm": "way/1540720844",
+    "name": "Quiltillion",
+    "post": "granada-hills-quilts-stickers",
+    "date": "2026-12-03"
+  },
+  {
+    "osm": "way/1540720846",
+    "name": "The Stkr Store",
+    "post": "granada-hills-quilts-stickers",
+    "date": "2026-12-03"
+  },
+  {
+    "osm": "node/1792518214",
+    "name": "Ye Olde King's Head",
+    "post": "series-santa-monica-classics-ye-olde-kings-head",
+    "date": "2026-12-03"
+  },
+  {
+    "osm": "node/12083845069",
+    "name": "The Iliad Bookshop",
+    "post": "series-noho-books-records-the-iliad-bookshop",
+    "date": "2026-12-03"
   }
 ]

@@ -8153,7 +8153,7 @@
     "format": "versus",
     "hook": [
       "Fairfax Irish pubs:",
-      "pick one"
+      "1936 or 1969?"
     ],
     "places": [
       {
@@ -8168,6 +8168,14 @@
         "fact": "Irish pub since 1936",
         "photo": {
           "name": "tom-bergins-sign"
+        },
+        "brand": {
+          "a": "#004906",
+          "b": "#D9A515",
+          "ink": "#1A1A1A",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://tombergins.com/ (theme green #004906, gold #D9A515)"
         }
       },
       {
@@ -8182,18 +8190,182 @@
         "fact": "Live music since 1969",
         "photo": {
           "name": "molly-malones-facade"
+        },
+        "brand": {
+          "a": "#1E1E20",
+          "b": "#D0B050",
+          "ink": "#1E1E20",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:Molly_Malones_Los_Angeles.jpg (black facade, gold letters)"
         }
       }
     ],
+    "say": "Fairfax Avenue. Two Irish pubs: pick one.",
     "cta": [
       "Comment A or B",
-      "Coffee or music first?"
+      "Which pub first?"
     ],
-    "caption": "Draft.",
+    "caption": "Tom Bergin's has been an Irish pub since 1936, and it has been in its Tudor Revival building on Fairfax Avenue since 1949. It calls itself LA's House of Irish Coffee, and cardboard shamrocks with the names of loyal regulars cover the ceiling.\n\nAbout 0.4 miles up Fairfax, Molly Malone's has been an Irish pub since 1969. It's family-owned and doubles as a live music venue for local and Irish music.\n\nIrish coffee or live music: which pub first? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
     "hashtags": [
+      "#fairfax",
+      "#irishpub",
+      "#irishcoffee",
       "#howlocal"
     ],
-    "sources": []
+    "sources": [
+      "https://tombergins.com/",
+      "https://en.wikipedia.org/wiki/Tom_Bergin%27s",
+      "https://www.yelp.com/biz/tom-bergins-los-angeles",
+      "https://www.timeout.com/los-angeles/bars/molly-malones",
+      "https://www.mollymalonesla.com/",
+      "https://www.yelp.com/biz/molly-malones-irish-pub-los-angeles-2",
+      "https://commons.wikimedia.org/wiki/File:Tom_Bergin%27s,_Faifax,_Los_Angeles,_CA.JPG",
+      "https://commons.wikimedia.org/wiki/File:Molly_Malones_Los_Angeles.jpg"
+    ]
+  },
+  {
+    "id": "culver-city-3-spots",
+    "format": "list",
+    "hook": [
+      "3 Culver City spots:",
+      "pick 1, 2 or 3"
+    ],
+    "places": [
+      {
+        "osm": "node/8713394966",
+        "name": "Grand Casino",
+        "label": "Argentine bakery",
+        "group": "bakery",
+        "street": "3826 Main Street",
+        "city": "Culver City",
+        "lat": 34.02506,
+        "lon": -118.39455,
+        "fact": "Baking here since 1987",
+        "brand": {
+          "a": "#0050A0",
+          "b": "#8CC6EE",
+          "ink": "#0B2F5E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.grandcasinobakery.com/ (blue script logo, light blue splash)"
+        }
+      },
+      {
+        "osm": "node/13075391248",
+        "name": "Merka Saltao",
+        "label": "Peruvian food",
+        "group": "eat",
+        "street": "3850 Main Street",
+        "city": "Culver City",
+        "lat": 34.02474,
+        "lon": -118.39415,
+        "fact": "Wok-fired lomo saltado",
+        "brand": {
+          "a": "#F06040",
+          "b": "#FBEBCF",
+          "ink": "#2B2B2B",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://merkasaltao.com/ (coral logo and buttons, cream page)"
+        }
+      },
+      {
+        "osm": "node/8583889131",
+        "name": "Milla Chocolates",
+        "label": "Chocolate shop",
+        "group": "sweets",
+        "street": "9414 Venice Boulevard",
+        "city": "Culver City",
+        "lat": 34.02512,
+        "lon": -118.39525,
+        "fact": "Handmade chocolates",
+        "brand": {
+          "a": "#8E6E29",
+          "b": "#C59C42",
+          "ink": "#191919",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.millachocolates.com/ (gold-brown theme)"
+        }
+      }
+    ],
+    "say": "Culver City. Three spots: one, two or three?",
+    "ask": "Grand Casino, Merka Saltao or Milla? Drop your zip.",
+    "cta": [
+      "Which one first?",
+      "Comment 1, 2 or 3"
+    ],
+    "caption": "1. Grand Casino Bakery & Café has made Argentine baked goods and dishes by hand in Culver City since 1987, empanadas included.\n\n2. Steps away, at the corner of Main Street and Culver Boulevard, Merka Saltao builds Peruvian bowls and burritos around wok-fired lomo saltado, made with steak, chicken or mushrooms.\n\n3. Around the corner on Venice Boulevard, Milla Chocolates handcrafts its chocolates in house, and its coffee bar makes a house-blend hot chocolate.\n\nWhich one first: 1, 2 or 3? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#culvercity",
+      "#empanadas",
+      "#peruvianfood",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.grandcasinobakery.com/",
+      "https://www.yelp.com/biz/grand-casino-bakery-and-caf%C3%A9-culver-city",
+      "https://merkasaltao.com/",
+      "https://www.yelp.com/biz/merka-saltao-culver-city-3",
+      "https://www.millachocolates.com/",
+      "https://millachocolates.com/pages/about",
+      "https://www.yelp.com/biz/milla-chocolates-los-angeles"
+    ]
+  },
+  {
+    "id": "la-brea-guess-lucys",
+    "format": "guess",
+    "hook": [
+      "Guess this spot:",
+      "La Brea, open 24/7"
+    ],
+    "places": [
+      {
+        "osm": "node/940376450",
+        "name": "Lucy's Drive In",
+        "label": "Drive-in",
+        "group": "eat",
+        "street": "1373 South La Brea Avenue",
+        "city": "Los Angeles",
+        "lat": 34.0481,
+        "lon": -118.34486,
+        "facts": [
+          "Open 24 hours",
+          "Breakfast every day",
+          "Burritos and burgers"
+        ],
+        "photo": {
+          "name": "lucys-drive-in"
+        },
+        "brand": {
+          "a": "#EDD500",
+          "b": "#F93339",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#1E1E1E",
+          "source": "https://www.lucysdrivein.com/ (yellow and red, like its sign)"
+        }
+      }
+    ],
+    "say": "La Brea Avenue, open around the clock. Guess this spot!",
+    "cta": [
+      "Did you guess it?",
+      "Drop your zip in the comments"
+    ],
+    "caption": "La Brea Avenue, open 24/7. Guess before the reveal 👀\n\nIt's Lucy's Drive In, the yellow stand on South La Brea Avenue that stays open 24 hours a day.\n\nIt serves breakfast every day, and its burrito list runs from bean and cheese to carne asada, al pastor and chile relleno.\n\nDid you guess it? Drop your zip 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#guessthespot",
+      "#labrea",
+      "#burritos",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.lucysdrivein.com/",
+      "https://www.lucysdrivein.com/menu-2/",
+      "https://www.yelp.com/biz/lucys-drive-in-los-angeles-3",
+      "https://commons.wikimedia.org/wiki/File:Lucy%27s_Drive_In_1373_S_La_Brea_Ave,_Los_Angeles_(July_2023).jpg"
+    ]
   },
   {
     "id": "east-pasadena-records-bikes",
@@ -8212,7 +8384,15 @@
         "city": "Pasadena",
         "lat": 34.14594,
         "lon": -118.09595,
-        "fact": "Records since 1971"
+        "fact": "Records since 1971",
+        "brand": {
+          "a": "#ED1E24",
+          "b": "#111111",
+          "ink": "#111111",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://poobah.com/ (theme accent red, black)"
+        }
       },
       {
         "osm": "node/6887692888",
@@ -8223,64 +8403,44 @@
         "city": "Pasadena",
         "lat": 34.14591,
         "lon": -118.09759,
-        "fact": "Bike shop since 1988"
+        "fact": "Bike shop since 1988",
+        "brand": {
+          "a": "#29652C",
+          "b": "#B21015",
+          "ink": "#212121",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.velopasadena.com/ (green and red theme)"
+        }
       }
     ],
+    "say": "East Pasadena. Records since nineteen seventy-one, or bikes?",
+    "ask": "Records or bikes? Drop your zip.",
     "cta": [
       "Comment A or B",
       "Records or bikes first?"
     ],
-    "caption": "Draft.",
+    "caption": "Poo-Bah Record Shop has been selling music on the eastern edge of Pasadena since 1971. It focuses on underground hip-hop and experimental music, and it buys, sells and trades.\n\nAbout 0.1 miles down Colorado Boulevard, Velo Pasadena has been a bike shop since 1988. Former pro road racer Hrach Gevrikyan founded it, and it grew from a 675-square-foot shop into a 12,000-square-foot showroom.\n\nRecords or bikes: which one first? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
     "hashtags": [
+      "#pasadena",
+      "#vinyl",
+      "#bikeshop",
       "#howlocal"
     ],
-    "sources": []
+    "sources": [
+      "https://www.timeout.com/los-angeles/shopping/poo-bah-record-shop",
+      "https://poobah.com/",
+      "https://www.yelp.com/biz/poo-bah-record-shop-pasadena",
+      "https://www.velopasadena.com/about/about-us-pg181.htm",
+      "https://www.yelp.com/biz/velo-pasadena-pasadena"
+    ]
   },
   {
-    "id": "culver-city-chicken-argentine",
+    "id": "granada-hills-quilts-stickers",
     "format": "versus",
     "hook": [
-      "Culver City:",
-      "pick one"
-    ],
-    "places": [
-      {
-        "osm": "node/8416416062",
-        "name": "Honey's Kettle",
-        "label": "Fried chicken",
-        "group": "eat",
-        "street": "",
-        "city": "Culver City",
-        "lat": 34.02315,
-        "lon": -118.39542
-      },
-      {
-        "osm": "node/8713394966",
-        "name": "Grand Casino",
-        "label": "Argentine bakery",
-        "group": "eat",
-        "street": "",
-        "city": "Culver City",
-        "lat": 34.02506,
-        "lon": -118.39455
-      }
-    ],
-    "cta": [
-      "Comment A or B",
-      "Which one first?"
-    ],
-    "caption": "Draft.",
-    "hashtags": [
-      "#howlocal"
-    ],
-    "sources": []
-  },
-  {
-    "id": "granada-hills-3-spots",
-    "format": "list",
-    "hook": [
-      "3 Granada Hills spots:",
-      "pick 1, 2 or 3"
+      "Granada Hills:",
+      "quilts or stickers?"
     ],
     "places": [
       {
@@ -8291,7 +8451,16 @@
         "street": "17537 Chatsworth Street",
         "city": "Granada Hills",
         "lat": 34.26511,
-        "lon": -118.51665
+        "lon": -118.51665,
+        "fact": "Fabric for quilters",
+        "brand": {
+          "a": "#111111",
+          "b": "#51B3B6",
+          "ink": "#111111",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.quiltillion.com/ (black wordmark and menu bar, teal links)"
+        }
       },
       {
         "osm": "way/1540720846",
@@ -8301,121 +8470,144 @@
         "street": "17535 Chatsworth Street",
         "city": "Granada Hills",
         "lat": 34.26511,
-        "lon": -118.5166
-      },
-      {
-        "osm": "way/1479980528",
-        "name": "Ghoulish Delights",
-        "label": "Antique shop",
-        "group": "finds",
-        "street": "17812 Chatsworth Street",
-        "city": "Granada Hills",
-        "lat": 34.26466,
-        "lon": -118.52205
-      },
-      {
-        "osm": "way/1479980518",
-        "name": "Deadly Wax",
-        "label": "Record store",
-        "group": "music",
-        "street": "17820 Chatsworth Street",
-        "city": "Granada Hills",
-        "lat": 34.26468,
-        "lon": -118.52234
-      }
-    ],
-    "cta": [
-      "Which one first?",
-      "Comment 1, 2 or 3"
-    ],
-    "caption": "Draft.",
-    "hashtags": [
-      "#howlocal"
-    ],
-    "sources": []
-  },
-  {
-    "id": "van-nuys-fallback",
-    "format": "list",
-    "hook": [
-      "Burbank Boulevard:",
-      "pick 1, 2 or 3"
-    ],
-    "places": [
-      {
-        "osm": "node/12276963212",
-        "name": "Dek Sen's",
-        "label": "Thai restaurant",
-        "group": "eat",
-        "street": "14845 Burbank Boulevard",
-        "city": "Los Angeles",
-        "lat": 34.17228,
-        "lon": -118.45691
-      },
-      {
-        "osm": "node/12276963213",
-        "name": "Crème Caramel LA",
-        "label": "Dessert shop",
-        "group": "sweets",
-        "street": "5616 Kester Avenue",
-        "city": "Sherman Oaks",
-        "lat": 34.17258,
-        "lon": -118.45714
-      },
-      {
-        "osm": "node/12276941931",
-        "name": "El Katracho Restaurant",
-        "label": "Honduran restaurant",
-        "group": "eat",
-        "street": "",
-        "city": "Van Nuys",
-        "lat": 34.17195,
-        "lon": -118.45659
-      }
-    ],
-    "cta": [
-      "Which one first?",
-      "Comment 1, 2 or 3"
-    ],
-    "caption": "Draft.",
-    "hashtags": [
-      "#howlocal"
-    ],
-    "sources": []
-  },
-  {
-    "id": "la-brea-guess-lucys",
-    "format": "guess",
-    "hook": [
-      "Guess this spot:",
-      "La Brea, open 24/7"
-    ],
-    "places": [
-      {
-        "osm": "node/940376450",
-        "name": "Lucy's Drive In",
-        "label": "Mexican food",
-        "group": "eat",
-        "street": "1373 South La Brea Avenue",
-        "city": "Los Angeles",
-        "lat": 34.0481,
-        "lon": -118.34486,
-        "facts": [
-          "Open 24 hours"
-        ],
-        "photo": {
-          "name": "lucys-drive-in"
+        "lon": -118.5166,
+        "fact": "Stickers & stationery",
+        "brand": {
+          "a": "#3050C0",
+          "b": "#FFFFFF",
+          "ink": "#1E2A5A",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://thestkrstore.com/ (blue logo on white)"
         }
       }
     ],
+    "apart": "next door",
+    "say": "Granada Hills. Quilts or stickers?",
+    "ask": "Quilts or stickers? Drop your zip.",
     "cta": [
-      "Did you guess it?",
-      "Drop your zip in the comments"
+      "Comment A or B",
+      "Quilts or stickers?"
     ],
-    "caption": "Draft.",
+    "caption": "Quiltillion on Chatsworth Street in Granada Hills is a quilt shop stocked with fabric, thread, batting and patterns.\n\nRight next door, The Stkr Store sells stickers and stationery, and it makes custom stickers too.\n\nQuilts or stickers: which one first? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
     "hashtags": [
+      "#granadahills",
+      "#quilting",
+      "#stickers",
       "#howlocal"
     ],
-    "sources": []
+    "sources": [
+      "https://www.quiltillion.com/",
+      "https://www.yelp.com/biz/quiltillion-granada-hills",
+      "https://thestkrstore.com/",
+      "https://www.yelp.com/biz/the-stkr-store-los-angeles-2"
+    ]
+  },
+  {
+    "id": "series-santa-monica-classics-ye-olde-kings-head",
+    "format": "spotlight",
+    "series": "How Local Are You To This?!",
+    "hook": [
+      "How Local Are You",
+      "To This?!"
+    ],
+    "places": [
+      {
+        "osm": "node/1792518214",
+        "name": "Ye Olde King's Head",
+        "label": "British pub",
+        "group": "drinks",
+        "street": "116 Santa Monica Boulevard",
+        "city": "Santa Monica",
+        "lat": 34.014617,
+        "lon": -118.497164,
+        "brand": {
+          "a": "#3E3C47",
+          "b": "#C6BBA3",
+          "ink": "#1E1D24",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:Ye_Olde_King%27s_Head_Restaurant_%26_Bar.jpg"
+        },
+        "photo": {
+          "name": "kings-head-storefront"
+        },
+        "facts": [
+          "Pub since 1974"
+        ]
+      }
+    ],
+    "cta": [
+      "How local are YOU to this?",
+      "Drop your zip in the comments"
+    ],
+    "say": "Santa Monica. How local are you to this?",
+    "caption": "How Local Are You To This?!\n\nYe Olde King's Head has been a British pub a block from Palisades Park in Santa Monica since 1974.\n\nIt serves afternoon tea, has a shop full of British groceries and opens early for UK football matches.\n\nHow local are YOU to this? Drop your zip 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#howlocalareyoutothis",
+      "#yeoldekingshead",
+      "#santamonica",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.yelp.com/biz/ye-olde-kings-head-santa-monica-8",
+      "https://www.smdp.com/yes-the-kings-head-building-is-for-sale-but-the-business-will-live-on-regardless/",
+      "https://laist.com/news/los-angeles-activities/the-laist-pub-guide-for-the-world-cup-and-any-occasion-really",
+      "https://www.santamonica.com/ja/%e3%82%a4%e3%83%99%e3%83%b3%e3%83%88/afternoon-tea-at-ye-olde-kings-head/2026-04-04",
+      "https://commons.wikimedia.org/wiki/File:Ye_Olde_King%27s_Head_Restaurant_%26_Bar.jpg"
+    ]
+  },
+  {
+    "id": "series-noho-books-records-the-iliad-bookshop",
+    "format": "spotlight",
+    "series": "How Local Are You To This?!",
+    "hook": [
+      "How Local Are You",
+      "To This?!"
+    ],
+    "places": [
+      {
+        "osm": "node/12083845069",
+        "name": "The Iliad Bookshop",
+        "label": "Bookstore",
+        "group": "books",
+        "street": "5400 Cahuenga Boulevard",
+        "city": "North Hollywood",
+        "lat": 34.168835,
+        "lon": -118.361397,
+        "brand": {
+          "a": "#E64946",
+          "b": "#2A2A2A",
+          "ink": "#2A2A2A",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://iliadbooks.com/"
+        },
+        "photo": {
+          "name": "iliad-bookshop-corner"
+        },
+        "facts": [
+          "Used books since 1987"
+        ]
+      }
+    ],
+    "cta": [
+      "How local are YOU to this?",
+      "Drop your zip in the comments"
+    ],
+    "say": "North Hollywood. How local are you to this?",
+    "caption": "How Local Are You To This?!\n\nThe Iliad Bookshop opened in 1987 next to a video store called The Odyssey, which is how it got its name.\n\nSince 2006 it has been on the corner of Chandler and Cahuenga in North Hollywood, with more than 100,000 used books and two cats, Apollo and Zeus.\n\nHow local are YOU to this? Drop your zip 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#howlocalareyoutothis",
+      "#iliadbookshop",
+      "#northhollywood",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Iliad_Bookshop",
+      "https://iliadbooks.com/",
+      "https://www.yelp.com/biz/the-iliad-bookshop-north-hollywood",
+      "https://commons.wikimedia.org/wiki/File:The_Iliad_Bookshop.jpg"
+    ]
   }
 ]
