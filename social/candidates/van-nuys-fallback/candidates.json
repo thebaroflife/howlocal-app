@@ -1,0 +1,62 @@
+[
+  {
+    "place": "Dek Sen's",
+    "file": "dek-sen-s-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Dek Sen's (Thai restaurant), Los Angeles (Oct. 2024).jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dek_Sen%27s_(Thai_restaurant),_Los_Angeles_(Oct._2024).jpg",
+    "meters": 9,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Crème Caramel LA",
+    "file": "cre-me-caramel-la-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Dek Sen's (Thai restaurant), Los Angeles (Oct. 2024).jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dek_Sen%27s_(Thai_restaurant),_Los_Angeles_(Oct._2024).jpg",
+    "meters": 48,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Crème Caramel LA",
+    "file": "cre-me-caramel-la-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Mobil Gas Station - panoramio (2).jpg",
+    "credit": "Clotee Pridgen Alloc…",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mobil_Gas_Station_-_panoramio_(2).jpg",
+    "meters": 62,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Crème Caramel LA",
+    "file": "cre-me-caramel-la-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Union 76 Gas Station, Kester-Burbank - panoramio.jpg",
+    "credit": "Clotee Pridgen Alloc…",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Union_76_Gas_Station,_Kester-Burbank_-_panoramio.jpg",
+    "meters": 64,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Crème Caramel LA",
+    "file": "cre-me-caramel-la-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Union 76 Gas Station - panoramio.jpg",
+    "credit": "Clotee Pridgen Alloc…",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Union_76_Gas_Station_-_panoramio.jpg",
+    "meters": 69,
+    "nameMatch": false,
+    "ok": true
+  }
+]
