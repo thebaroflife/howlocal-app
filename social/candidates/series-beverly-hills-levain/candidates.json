@@ -1,0 +1,49 @@
+[
+  {
+    "place": "Levain Bakery",
+    "file": "levain-bakery-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Levain Bakery - The Best Cookies in the World - Chocolate Chocolate Chip, Oatmeal Raisin, Chocolate Chip Walnut.jpg",
+    "credit": "Biskuit",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Levain_Bakery_-_The_Best_Cookies_in_the_World_-_Chocolate_Chocolate_Chip,_Oatmeal_Raisin,_Chocolate_Chip_Walnut.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Levain Bakery",
+    "file": "levain-bakery-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Storefrontny.jpg",
+    "credit": "Julie Skarratt",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Storefrontny.jpg",
+    "meters": null,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Levain Bakery",
+    "file": "levain-bakery-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Storefrontwainscott.jpg",
+    "credit": "Pamela Weekes",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Storefrontwainscott.jpg",
+    "meters": null,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Levain Bakery",
+    "file": "levain-bakery-mapillary-4.jpg",
+    "source": "mapillary",
+    "id": "1998246867224906",
+    "credit": "marker_geo on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=1998246867224906",
+    "meters": 9,
+    "year": 2024
+  }
+]
