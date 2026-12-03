@@ -8147,5 +8147,275 @@
       "https://www.beverlyhillschamber.com/levain-bakery-celebrates/",
       "https://www.lovebeverlyhills.com/itineraries/view/what-s-new-on-the-menu-in-beverly-hills"
     ]
+  },
+  {
+    "id": "fairfax-irish-pubs",
+    "format": "versus",
+    "hook": [
+      "Fairfax Irish pubs:",
+      "pick one"
+    ],
+    "places": [
+      {
+        "osm": "node/5027582622",
+        "name": "Tom Bergin's",
+        "label": "Irish pub",
+        "group": "drinks",
+        "street": "840 South Fairfax Avenue",
+        "city": "Los Angeles",
+        "lat": 34.06004,
+        "lon": -118.36261,
+        "fact": "Irish pub since 1936",
+        "photo": {
+          "name": "tom-bergins-sign"
+        }
+      },
+      {
+        "osm": "node/5027595421",
+        "name": "Molly Malone's",
+        "label": "Irish pub",
+        "group": "drinks",
+        "street": "575 South Fairfax Avenue",
+        "city": "Los Angeles",
+        "lat": 34.06528,
+        "lon": -118.36167,
+        "fact": "Live music since 1969",
+        "photo": {
+          "name": "molly-malones-facade"
+        }
+      }
+    ],
+    "cta": [
+      "Comment A or B",
+      "Coffee or music first?"
+    ],
+    "caption": "Draft.",
+    "hashtags": [
+      "#howlocal"
+    ],
+    "sources": []
+  },
+  {
+    "id": "east-pasadena-records-bikes",
+    "format": "versus",
+    "hook": [
+      "East Pasadena:",
+      "records or bikes?"
+    ],
+    "places": [
+      {
+        "osm": "node/5859490686",
+        "name": "Poo-Bah Record Shop",
+        "label": "Record store",
+        "group": "music",
+        "street": "2636 East Colorado Boulevard",
+        "city": "Pasadena",
+        "lat": 34.14594,
+        "lon": -118.09595,
+        "fact": "Records since 1971"
+      },
+      {
+        "osm": "node/6887692888",
+        "name": "Velo Pasadena",
+        "label": "Bike shop",
+        "group": "active",
+        "street": "2562 East Colorado Boulevard",
+        "city": "Pasadena",
+        "lat": 34.14591,
+        "lon": -118.09759,
+        "fact": "Bike shop since 1988"
+      }
+    ],
+    "cta": [
+      "Comment A or B",
+      "Records or bikes first?"
+    ],
+    "caption": "Draft.",
+    "hashtags": [
+      "#howlocal"
+    ],
+    "sources": []
+  },
+  {
+    "id": "culver-city-chicken-argentine",
+    "format": "versus",
+    "hook": [
+      "Culver City:",
+      "pick one"
+    ],
+    "places": [
+      {
+        "osm": "node/8416416062",
+        "name": "Honey's Kettle",
+        "label": "Fried chicken",
+        "group": "eat",
+        "street": "",
+        "city": "Culver City",
+        "lat": 34.02315,
+        "lon": -118.39542
+      },
+      {
+        "osm": "node/8713394966",
+        "name": "Grand Casino",
+        "label": "Argentine bakery",
+        "group": "eat",
+        "street": "",
+        "city": "Culver City",
+        "lat": 34.02506,
+        "lon": -118.39455
+      }
+    ],
+    "cta": [
+      "Comment A or B",
+      "Which one first?"
+    ],
+    "caption": "Draft.",
+    "hashtags": [
+      "#howlocal"
+    ],
+    "sources": []
+  },
+  {
+    "id": "granada-hills-3-spots",
+    "format": "list",
+    "hook": [
+      "3 Granada Hills spots:",
+      "pick 1, 2 or 3"
+    ],
+    "places": [
+      {
+        "osm": "way/1540720844",
+        "name": "Quiltillion",
+        "label": "Quilt shop",
+        "group": "style",
+        "street": "17537 Chatsworth Street",
+        "city": "Granada Hills",
+        "lat": 34.26511,
+        "lon": -118.51665
+      },
+      {
+        "osm": "way/1540720846",
+        "name": "The Stkr Store",
+        "label": "Sticker shop",
+        "group": "books",
+        "street": "17535 Chatsworth Street",
+        "city": "Granada Hills",
+        "lat": 34.26511,
+        "lon": -118.5166
+      },
+      {
+        "osm": "way/1479980528",
+        "name": "Ghoulish Delights",
+        "label": "Antique shop",
+        "group": "finds",
+        "street": "17812 Chatsworth Street",
+        "city": "Granada Hills",
+        "lat": 34.26466,
+        "lon": -118.52205
+      },
+      {
+        "osm": "way/1479980518",
+        "name": "Deadly Wax",
+        "label": "Record store",
+        "group": "music",
+        "street": "17820 Chatsworth Street",
+        "city": "Granada Hills",
+        "lat": 34.26468,
+        "lon": -118.52234
+      }
+    ],
+    "cta": [
+      "Which one first?",
+      "Comment 1, 2 or 3"
+    ],
+    "caption": "Draft.",
+    "hashtags": [
+      "#howlocal"
+    ],
+    "sources": []
+  },
+  {
+    "id": "van-nuys-fallback",
+    "format": "list",
+    "hook": [
+      "Burbank Boulevard:",
+      "pick 1, 2 or 3"
+    ],
+    "places": [
+      {
+        "osm": "node/12276963212",
+        "name": "Dek Sen's",
+        "label": "Thai restaurant",
+        "group": "eat",
+        "street": "14845 Burbank Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.17228,
+        "lon": -118.45691
+      },
+      {
+        "osm": "node/12276963213",
+        "name": "Crème Caramel LA",
+        "label": "Dessert shop",
+        "group": "sweets",
+        "street": "5616 Kester Avenue",
+        "city": "Sherman Oaks",
+        "lat": 34.17258,
+        "lon": -118.45714
+      },
+      {
+        "osm": "node/12276941931",
+        "name": "El Katracho Restaurant",
+        "label": "Honduran restaurant",
+        "group": "eat",
+        "street": "",
+        "city": "Van Nuys",
+        "lat": 34.17195,
+        "lon": -118.45659
+      }
+    ],
+    "cta": [
+      "Which one first?",
+      "Comment 1, 2 or 3"
+    ],
+    "caption": "Draft.",
+    "hashtags": [
+      "#howlocal"
+    ],
+    "sources": []
+  },
+  {
+    "id": "la-brea-guess-lucys",
+    "format": "guess",
+    "hook": [
+      "Guess this spot:",
+      "La Brea, open 24/7"
+    ],
+    "places": [
+      {
+        "osm": "node/940376450",
+        "name": "Lucy's Drive In",
+        "label": "Mexican food",
+        "group": "eat",
+        "street": "1373 South La Brea Avenue",
+        "city": "Los Angeles",
+        "lat": 34.0481,
+        "lon": -118.34486,
+        "facts": [
+          "Open 24 hours"
+        ],
+        "photo": {
+          "name": "lucys-drive-in"
+        }
+      }
+    ],
+    "cta": [
+      "Did you guess it?",
+      "Drop your zip in the comments"
+    ],
+    "caption": "Draft.",
+    "hashtags": [
+      "#howlocal"
+    ],
+    "sources": []
   }
 ]
