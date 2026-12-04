@@ -8609,5 +8609,389 @@
       "https://www.yelp.com/biz/the-iliad-bookshop-north-hollywood",
       "https://commons.wikimedia.org/wiki/File:The_Iliad_Bookshop.jpg"
     ]
+  },
+  {
+    "id": "hermosa-guitars-antiques",
+    "format": "versus",
+    "hook": [
+      "Hermosa guitars",
+      "or antiques?"
+    ],
+    "places": [
+      {
+        "osm": "node/14105999156",
+        "name": "Mike's Guitar Parlor",
+        "label": "Guitar shop",
+        "group": "music",
+        "street": "140 Pier Avenue",
+        "city": "Hermosa Beach",
+        "lat": 33.86243,
+        "lon": -118.39922,
+        "fact": "Vintage guitars"
+      },
+      {
+        "osm": "way/441993914",
+        "name": "Stars Antique Market",
+        "label": "Antique market",
+        "group": "finds",
+        "street": "526 Pier Avenue",
+        "city": "Hermosa Beach",
+        "lat": 33.86416,
+        "lon": -118.39629,
+        "fact": "7,000 sq ft of antiques"
+      }
+    ],
+    "say": "Hermosa Beach, on Pier Avenue. Guitars or antiques?",
+    "ask": "Guitars or antiques? Drop your zip.",
+    "cta": [
+      "Comment A or B",
+      "Guitars or antiques first?"
+    ],
+    "caption": "Mike's Guitar Parlor sells fine vintage and new guitars on Pier Avenue, steps from the pier in Hermosa Beach. Owner Mike Longacre has been playing, buying and selling guitars for more than 30 years, and he does setups too.\n\nAbout 0.2 miles up Pier Avenue, Stars Antique Market fills a 7,000-square-foot store, which it calls \"the barn,\" with antiques and vintage finds from its dealers.\n\nGuitars or antiques: which one first? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#hermosabeach",
+      "#vintageguitars",
+      "#antiques",
+      "#howlocal"
+    ],
+    "sources": [
+      "http://mikesguitarparlor.com/",
+      "https://www.yelp.com/biz/mikes-guitar-parlor-hermosa-beach",
+      "https://www.starsantiquemarket.com/",
+      "https://www.yelp.com/biz/stars-antique-market-hermosa-beach"
+    ]
+  },
+  {
+    "id": "sherman-oaks-3-spots",
+    "format": "list",
+    "hook": [
+      "Sherman Oaks trio:",
+      "pick 1, 2 or 3"
+    ],
+    "places": [
+      {
+        "osm": "node/12276963212",
+        "name": "Dek Sen's",
+        "label": "Thai restaurant",
+        "group": "eat",
+        "street": "14845 Burbank Boulevard",
+        "city": "Sherman Oaks",
+        "lat": 34.17228,
+        "lon": -118.45691,
+        "fact": "Comforting Thai food",
+        "photo": {
+          "name": "dek-sens"
+        }
+      },
+      {
+        "osm": "node/12276941931",
+        "name": "El Katracho",
+        "label": "Honduran food",
+        "group": "eat",
+        "street": "14838 Burbank Boulevard",
+        "city": "Sherman Oaks",
+        "lat": 34.17195,
+        "lon": -118.45659,
+        "fact": "Honduran baleadas"
+      },
+      {
+        "osm": "node/12276963213",
+        "name": "Crème Caramel LA",
+        "label": "Dessert shop",
+        "group": "bakery",
+        "street": "5616 Kester Avenue",
+        "city": "Sherman Oaks",
+        "lat": 34.17258,
+        "lon": -118.45714,
+        "fact": "Filipino-style flan"
+      }
+    ],
+    "say": "Sherman Oaks. Three spots on one corner: one, two or three?",
+    "ask": "Dek Sen's, El Katracho or Crème Caramel? Drop your zip.",
+    "cta": [
+      "Which one first?",
+      "Comment 1, 2 or 3"
+    ],
+    "caption": "1. Dek Sen's by Rustic Spoon serves Thai food on Burbank Boulevard in Sherman Oaks.\n\n2. Steps away, El Katracho cooks Honduran food, like baleadas: thick flour tortillas folded around beans, cheese and cream.\n\n3. On the same corner, Crème Caramel LA makes Filipino-inspired sweets, starting with its namesake crème caramel, a take on leche flan.\n\nWhich one first: 1, 2 or 3? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#shermanoaks",
+      "#thaifood",
+      "#flan",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.yelp.ca/biz/dek-sens-by-rustic-spoon-los-angeles",
+      "https://www.deksens.com/",
+      "https://commons.wikimedia.org/wiki/File:Dek_Sen%27s_(Thai_restaurant),_Los_Angeles_(Oct._2024).jpg",
+      "https://www.yelp.com/biz/el-katracho-restaurant-sherman-oaks-2",
+      "https://laist.com/news/food/at-home-in-hond",
+      "https://pleasurepalate.blogspot.com/2009/02/honduran-deliciousness-in-sherman-oaks.html",
+      "https://www.yelp.com/biz/cr%C3%A8me-caramel-la-sherman-oaks-2",
+      "https://www.pbssocal.org/food-discovery/food/creme-caramel-la-filipino-inspired-sweets-in-sherman-oaks",
+      "https://www.timeout.com/los-angeles/restaurants/creme-caramel-la"
+    ]
+  },
+  {
+    "id": "los-feliz-guess-tiki-ti",
+    "format": "guess",
+    "hook": [
+      "Guess this spot:",
+      "Los Feliz, since 1961"
+    ],
+    "places": [
+      {
+        "osm": "node/4580768557",
+        "name": "Tiki-Ti",
+        "label": "Tiki bar",
+        "group": "drinks",
+        "street": "4427 Sunset Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.09748,
+        "lon": -118.28576,
+        "facts": [
+          "Tiki bar since 1961",
+          "Once a violin repair shop",
+          "90+ drinks on the menu"
+        ],
+        "photo": {
+          "name": "tiki-ti"
+        }
+      }
+    ],
+    "say": "Los Feliz, since nineteen sixty-one. Guess this spot!",
+    "cta": [
+      "Did you guess it?",
+      "Drop your zip in the comments"
+    ],
+    "caption": "Los Feliz, since 1961. Guess before the reveal 👀\n\nIt's Tiki-Ti on Sunset Boulevard. Filipino immigrant Ray Buhen opened it in 1961, and his family still runs it.\n\nThe tiny bar sits in a former violin repair shop, and its menu lists more than 90 drinks.\n\nDid you guess it? Drop your zip 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#guessthespot",
+      "#losfeliz",
+      "#tikibar",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.laconservancy.org/learn/historic-places/tiki-ti/",
+      "https://en.wikipedia.org/wiki/Tiki_Ti",
+      "https://www.tastingtable.com/2026939/best-dive-bar-california-tiki-ti-sunset-blvd/",
+      "https://www.tiki-ti.com/",
+      "https://www.yelp.com/biz/tiki-ti-cocktail-lounge-los-angeles",
+      "https://commons.wikimedia.org/wiki/File:TikiTi_02.JPG"
+    ]
+  },
+  {
+    "id": "burbank-car-books-vintage",
+    "format": "versus",
+    "hook": [
+      "Burbank car books",
+      "or vintage?"
+    ],
+    "places": [
+      {
+        "osm": "node/4832809221",
+        "name": "Autobooks-Aerobooks",
+        "label": "Bookstore",
+        "group": "books",
+        "street": "2900 West Magnolia Boulevard",
+        "city": "Burbank",
+        "lat": 34.1703,
+        "lon": -118.33895,
+        "fact": "Car books since 1951",
+        "photo": {
+          "name": "autobooks-aerobooks"
+        }
+      },
+      {
+        "osm": "way/471928858",
+        "name": "Playclothes",
+        "label": "Vintage store",
+        "group": "style",
+        "street": "3100 West Magnolia Boulevard",
+        "city": "Burbank",
+        "lat": 34.16961,
+        "lon": -118.34098,
+        "fact": "Vintage, 1940s to '80s"
+      }
+    ],
+    "say": "Burbank. Car books since nineteen fifty-one, or vintage?",
+    "ask": "Car books or vintage? Drop your zip.",
+    "cta": [
+      "Comment A or B",
+      "Car books or vintage first?"
+    ],
+    "caption": "Autobooks-Aerobooks has sold car books, plus some aviation titles, on Magnolia Boulevard in Burbank since 1951. Back then, this stretch was lined with hot-rod shops.\n\nAbout 0.1 miles down Magnolia, Playclothes is a costume-designer favorite, with vintage clothing mostly from the 1940s to the '80s for men, women and kids, plus pieces for the home.\n\nCar books or vintage: which one first? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#burbank",
+      "#carbooks",
+      "#vintageshopping",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://autos.yahoo.com/automotive-bookstore-offers-digital-age-151800348.html",
+      "https://www.laweekly.com/best-specialty-bookstore-auto-aviation/",
+      "https://www.autobooks-aerobooks.com/",
+      "https://www.yelp.com/biz/autobooks-aerobooks-burbank",
+      "https://commons.wikimedia.org/wiki/File:Autobooks-Aerobooks.jpg",
+      "https://www.timeout.com/los-angeles/shopping/playclothes",
+      "https://visitburbank.com/what-to-do/shopping/playclothes-vintage-fashions/",
+      "https://www.yelp.com/biz/playclothes-vintage-burbank-2"
+    ]
+  },
+  {
+    "id": "old-pasadena-diner-momos",
+    "format": "versus",
+    "hook": [
+      "Old Pasadena:",
+      "diner or momos?"
+    ],
+    "places": [
+      {
+        "osm": "node/1138377871",
+        "name": "Russell's",
+        "label": "Diner",
+        "group": "eat",
+        "street": "30 North Fair Oaks Avenue",
+        "city": "Pasadena",
+        "lat": 34.1465,
+        "lon": -118.15033,
+        "fact": "Diner since 1930"
+      },
+      {
+        "osm": "node/4002282004",
+        "name": "Tibet Nepal House",
+        "label": "Himalayan food",
+        "group": "eat",
+        "street": "36 East Holly Street",
+        "city": "Pasadena",
+        "lat": 34.14752,
+        "lon": -118.1497,
+        "fact": "Handcrafted momos"
+      }
+    ],
+    "say": "Old Pasadena. A diner since nineteen thirty, or momos?",
+    "cta": [
+      "Comment A or B",
+      "Diner or momos first?"
+    ],
+    "caption": "Russell's has been a diner in Old Pasadena since 1930, when Frank Gale opened it. Expect red barstools, wooden booths and classic breakfasts like pancakes.\n\nAbout 0.1 miles away on Holly Street, Tibet Nepal House cooks Tibetan and Nepali food: handcrafted momos, curries and thukpa noodle soup.\n\nDiner or momos: which one first? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#oldpasadena",
+      "#diner",
+      "#momos",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.visitpasadena.com/directory/russells/",
+      "https://www.filmnoirblonde.com/tag/pasadena/",
+      "https://www.yelp.ca/biz/russells-pasadena-2",
+      "https://tibetnepalrestaurant.com/",
+      "https://www.yelp.com/biz/tibet-nepal-house-pasadena"
+    ]
+  },
+  {
+    "id": "series-san-bernardino-mitla",
+    "format": "spotlight",
+    "series": "How Local Are You To This?!",
+    "hook": [
+      "How Local Are You",
+      "To This?!"
+    ],
+    "places": [
+      {
+        "osm": "way/838949272",
+        "name": "Mitla Cafe",
+        "label": "Mexican restaurant",
+        "group": "eat",
+        "street": "602 North Mount Vernon Avenue",
+        "city": "San Bernardino",
+        "lat": 34.11041,
+        "lon": -117.31422,
+        "facts": [
+          "On Route 66 since 1937"
+        ],
+        "brand": {
+          "a": "#45627E",
+          "b": "#F69829",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "Sign in https://commons.wikimedia.org/wiki/File:Mitla_Cafe_east_exterior.jpg; accent from https://www.mitlacafesb.com/"
+        },
+        "photo": {
+          "name": "mitla-cafe-east"
+        }
+      }
+    ],
+    "cta": [
+      "How local are YOU to this?",
+      "Drop your zip in the comments"
+    ],
+    "say": "San Bernardino. How local are you to this?",
+    "caption": "How Local Are You To This?!\n\nMitla Cafe has served Mexican food on Mount Vernon Avenue in San Bernardino since 1937, right on old Route 66.\n\nIt's known for its tacos dorados, and Taco Bell's founder got the idea for his hard-shell taco from Mitla's first owner, Lucia Rodriguez.\n\nHow local are YOU to this? Drop your zip 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#howlocalareyoutothis",
+      "#mitlacafe",
+      "#sanbernardino",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.yelp.ca/biz/mitla-cafe-san-bernardino",
+      "https://savingplaces.org/stories/the-mitla-cafe",
+      "https://www.mitlacafesb.com/",
+      "https://commons.wikimedia.org/wiki/File:Mitla_Cafe_east_exterior.jpg"
+    ]
+  },
+  {
+    "id": "series-westside-music-shops-mccabes-guitar-shop",
+    "format": "spotlight",
+    "series": "How Local Are You To This?!",
+    "hook": [
+      "How Local Are You",
+      "To This?!"
+    ],
+    "places": [
+      {
+        "osm": "node/9046292293",
+        "name": "McCabe's Guitar Shop",
+        "label": "Guitar shop",
+        "group": "music",
+        "street": "3101 Pico Boulevard",
+        "city": "Santa Monica",
+        "lat": 34.02595,
+        "lon": -118.45756,
+        "brand": {
+          "a": "#9CC0E4",
+          "b": "#1E1E1E",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#1E1E1E",
+          "source": "https://commons.wikimedia.org/wiki/File:McCabe%27s_Guitar_Shop,_Santa_Monica.JPG (sign)"
+        },
+        "photo": {
+          "name": "mccabes-storefront"
+        },
+        "facts": [
+          "Guitars since 1958"
+        ]
+      }
+    ],
+    "cta": [
+      "How local are YOU to this?",
+      "Drop your zip in the comments"
+    ],
+    "say": "Santa Monica. How local are you to this?",
+    "caption": "How Local Are You To This?!\n\nMcCabe's Guitar Shop has sold guitars, banjos, mandolins and ukuleles on Pico Boulevard in Santa Monica since 1958.\n\nIts back room has hosted concerts since 1969.\n\nHow local are YOU to this? Drop your zip 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#howlocalareyoutothis",
+      "#mccabesguitarshop",
+      "#santamonica",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.yelp.com/biz/mccabes-guitar-shop-santa-monica",
+      "https://en.wikipedia.org/wiki/McCabe%27s_Guitar_Shop",
+      "https://www.mccabes.com/",
+      "https://commons.wikimedia.org/wiki/File:McCabe%27s_Guitar_Shop,_Santa_Monica.JPG"
+    ]
   }
 ]
