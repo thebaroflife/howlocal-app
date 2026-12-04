@@ -8865,7 +8865,10 @@
         "city": "Pasadena",
         "lat": 34.14752,
         "lon": -118.1497,
-        "fact": "Handcrafted momos"
+        "fact": "Handcrafted momos",
+        "photo": {
+          "name": "tibet-nepal-house-sign"
+        }
       }
     ],
     "say": "Old Pasadena. A diner since nineteen thirty, or momos?",
@@ -8885,7 +8888,8 @@
       "https://www.filmnoirblonde.com/tag/pasadena/",
       "https://www.yelp.ca/biz/russells-pasadena-2",
       "https://tibetnepalrestaurant.com/",
-      "https://www.yelp.com/biz/tibet-nepal-house-pasadena"
+      "https://www.yelp.com/biz/tibet-nepal-house-pasadena",
+      "https://commons.wikimedia.org/wiki/File:Tibet_Nepal_House_Pasadena_-_2.jpg"
     ]
   },
   {
