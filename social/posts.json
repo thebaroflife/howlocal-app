@@ -8627,7 +8627,15 @@
         "city": "Hermosa Beach",
         "lat": 33.86243,
         "lon": -118.39922,
-        "fact": "Vintage guitars"
+        "fact": "Vintage guitars",
+        "brand": {
+          "a": "#EDB610",
+          "b": "#333333",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#1E1E1E",
+          "source": "https://mikesguitarparlor.com/ (site accent gold #EDB610, dark gray #333333)"
+        }
       },
       {
         "osm": "way/441993914",
@@ -8638,7 +8646,15 @@
         "city": "Hermosa Beach",
         "lat": 33.86416,
         "lon": -118.39629,
-        "fact": "7,000 sq ft of antiques"
+        "fact": "7,000 sq ft of antiques",
+        "brand": {
+          "a": "#7A3A3A",
+          "b": "#1E1E1E",
+          "ink": "#2B1A1A",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.starsantiquemarket.com/ (its red barn in the home-page photo)"
+        }
       }
     ],
     "say": "Hermosa Beach, on Pier Avenue. Guitars or antiques?",
@@ -8647,7 +8663,7 @@
       "Comment A or B",
       "Guitars or antiques first?"
     ],
-    "caption": "Mike's Guitar Parlor sells fine vintage and new guitars on Pier Avenue, steps from the pier in Hermosa Beach. Owner Mike Longacre has been playing, buying and selling guitars for more than 30 years, and he does setups too.\n\nAbout 0.2 miles up Pier Avenue, Stars Antique Market fills a 7,000-square-foot store, which it calls \"the barn,\" with antiques and vintage finds from its dealers.\n\nGuitars or antiques: which one first? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "caption": "Mike's Guitar Parlor sells fine vintage and new guitars on Pier Avenue, steps from the pier in Hermosa Beach. Owner Mike Longacre has been playing, buying and selling guitars for more than 30 years, and he does setups too.\n\nAbout 0.2 miles up Pier Avenue, Stars Antique Market packs antiques and vintage finds from its dealers into a 7,000-square-foot store it calls \"the barn.\"\n\nGuitars or antiques: which one first? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
     "hashtags": [
       "#hermosabeach",
       "#vintageguitars",
@@ -8681,6 +8697,14 @@
         "fact": "Comforting Thai food",
         "photo": {
           "name": "dek-sens"
+        },
+        "brand": {
+          "a": "#F8E058",
+          "b": "#90A880",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#1E1E1E",
+          "source": "https://www.deksens.com/ (yellow header, sage-green page) and the yellow sign in the Commons photo"
         }
       },
       {
@@ -8697,22 +8721,30 @@
       {
         "osm": "node/12276963213",
         "name": "Crème Caramel LA",
-        "label": "Dessert shop",
+        "label": "Custard & coffee",
         "group": "bakery",
         "street": "5616 Kester Avenue",
         "city": "Sherman Oaks",
         "lat": 34.17258,
         "lon": -118.45714,
-        "fact": "Filipino-style flan"
+        "fact": "Filipino-style flan",
+        "brand": {
+          "a": "#209858",
+          "b": "#202020",
+          "ink": "#202020",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.cremecaramella.com/ (logo: black letters on a green banner)"
+        }
       }
     ],
-    "say": "Sherman Oaks. Three spots on one corner: one, two or three?",
+    "say": "Sherman Oaks. Three spots: one, two or three?",
     "ask": "Dek Sen's, El Katracho or Crème Caramel? Drop your zip.",
     "cta": [
       "Which one first?",
       "Comment 1, 2 or 3"
     ],
-    "caption": "1. Dek Sen's by Rustic Spoon serves Thai food on Burbank Boulevard in Sherman Oaks.\n\n2. Steps away, El Katracho cooks Honduran food, like baleadas: thick flour tortillas folded around beans, cheese and cream.\n\n3. On the same corner, Crème Caramel LA makes Filipino-inspired sweets, starting with its namesake crème caramel, a take on leche flan.\n\nWhich one first: 1, 2 or 3? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "caption": "1. Dek Sen's by Rustic Spoon serves Thai food on Burbank Boulevard in Sherman Oaks.\n\n2. Steps away, El Katracho cooks Honduran food, like baleadas: thick flour tortillas folded around beans, cheese and cream.\n\n3. Next door to Dek Sen's, Crème Caramel LA is a Filipina-owned custard and coffee shop. Its desserts are based on a family recipe for leche flan, and it opened its Sherman Oaks shop in 2013.\n\nWhich one first: 1, 2 or 3? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
     "hashtags": [
       "#shermanoaks",
       "#thaifood",
@@ -8724,8 +8756,10 @@
       "https://www.deksens.com/",
       "https://commons.wikimedia.org/wiki/File:Dek_Sen%27s_(Thai_restaurant),_Los_Angeles_(Oct._2024).jpg",
       "https://www.yelp.com/biz/el-katracho-restaurant-sherman-oaks-2",
+      "https://www.atly.com/location/ElKatrachoRestaurant",
       "https://laist.com/news/food/at-home-in-hond",
       "https://pleasurepalate.blogspot.com/2009/02/honduran-deliciousness-in-sherman-oaks.html",
+      "https://www.cremecaramella.com/",
       "https://www.yelp.com/biz/cr%C3%A8me-caramel-la-sherman-oaks-2",
       "https://www.pbssocal.org/food-discovery/food/creme-caramel-la-filipino-inspired-sweets-in-sherman-oaks",
       "https://www.timeout.com/los-angeles/restaurants/creme-caramel-la"
@@ -8755,6 +8789,14 @@
         ],
         "photo": {
           "name": "tiki-ti"
+        },
+        "brand": {
+          "a": "#E82020",
+          "b": "#088040",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.tiki-ti.com/ (green page, red TIKI-TI letters)"
         }
       }
     ],
@@ -8799,6 +8841,14 @@
         "fact": "Car books since 1951",
         "photo": {
           "name": "autobooks-aerobooks"
+        },
+        "brand": {
+          "a": "#D03028",
+          "b": "#3088B8",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.autobooks-aerobooks.com/ (logo: red wings, blue ring)"
         }
       },
       {
@@ -8810,7 +8860,15 @@
         "city": "Burbank",
         "lat": 34.16961,
         "lon": -118.34098,
-        "fact": "Vintage, 1940s to '80s"
+        "fact": "Vintage, 1920s to 2000s",
+        "brand": {
+          "a": "#D86898",
+          "b": "#F8C8C8",
+          "ink": "#300000",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://playclothesvintage.com/ (pink buttons and banner, dark red script)"
+        }
       }
     ],
     "say": "Burbank. Car books since nineteen fifty-one, or vintage?",
@@ -8819,7 +8877,7 @@
       "Comment A or B",
       "Car books or vintage first?"
     ],
-    "caption": "Autobooks-Aerobooks has sold car books, plus some aviation titles, on Magnolia Boulevard in Burbank since 1951. Back then, this stretch was lined with hot-rod shops.\n\nAbout 0.1 miles down Magnolia, Playclothes is a costume-designer favorite, with vintage clothing mostly from the 1940s to the '80s for men, women and kids, plus pieces for the home.\n\nCar books or vintage: which one first? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "caption": "Autobooks-Aerobooks has sold car books, plus some aviation titles, since 1951. Its corner store on Magnolia Boulevard in Burbank sits on a stretch that was lined with hot-rod shops in the 1940s, '50s and '60s.\n\nAbout 0.1 miles down Magnolia, Playclothes fills 4,500 square feet with vintage clothing, home accessories and furniture from the 1920s to the 2000s. It rents costumes too.\n\nCar books or vintage: which one first? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
     "hashtags": [
       "#burbank",
       "#carbooks",
@@ -8832,6 +8890,7 @@
       "https://www.autobooks-aerobooks.com/",
       "https://www.yelp.com/biz/autobooks-aerobooks-burbank",
       "https://commons.wikimedia.org/wiki/File:Autobooks-Aerobooks.jpg",
+      "https://playclothesvintage.com/",
       "https://www.timeout.com/los-angeles/shopping/playclothes",
       "https://visitburbank.com/what-to-do/shopping/playclothes-vintage-fashions/",
       "https://www.yelp.com/biz/playclothes-vintage-burbank-2"
@@ -8868,6 +8927,14 @@
         "fact": "Handcrafted momos",
         "photo": {
           "name": "tibet-nepal-house-sign"
+        },
+        "brand": {
+          "a": "#282828",
+          "b": "#E0D8B0",
+          "ink": "#282828",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:Tibet_Nepal_House_Pasadena_-_2.jpg (dark letters on its cream sign)"
         }
       }
     ],
@@ -8931,7 +8998,7 @@
       "Drop your zip in the comments"
     ],
     "say": "San Bernardino. How local are you to this?",
-    "caption": "How Local Are You To This?!\n\nMitla Cafe has served Mexican food on Mount Vernon Avenue in San Bernardino since 1937, right on old Route 66.\n\nIt's known for its tacos dorados, and Taco Bell's founder got the idea for his hard-shell taco from Mitla's first owner, Lucia Rodriguez.\n\nHow local are YOU to this? Drop your zip 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "caption": "How Local Are You To This?!\n\nMitla Cafe has served tacos dorados on Mount Vernon Avenue in San Bernardino since 1937, when Route 66 ran right past its door.\n\nTaco Bell's founder got the idea for his hard-shell taco from Mitla's first owner, Lucia Rodriguez.\n\nHow local are YOU to this? Drop your zip 👇\n\nFollow @howlocal.la for a new LA spot every day.",
     "hashtags": [
       "#howlocalareyoutothis",
       "#mitlacafe",
@@ -8984,7 +9051,7 @@
       "Drop your zip in the comments"
     ],
     "say": "Santa Monica. How local are you to this?",
-    "caption": "How Local Are You To This?!\n\nMcCabe's Guitar Shop has sold guitars, banjos, mandolins and ukuleles on Pico Boulevard in Santa Monica since 1958.\n\nIts back room has hosted concerts since 1969.\n\nHow local are YOU to this? Drop your zip 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "caption": "How Local Are You To This?!\n\nMcCabe's Guitar Shop on Pico Boulevard in Santa Monica has sold guitars, banjos, mandolins and ukuleles since 1958.\n\nIts back room has hosted concerts since 1969.\n\nHow local are YOU to this? Drop your zip 👇\n\nFollow @howlocal.la for a new LA spot every day.",
     "hashtags": [
       "#howlocalareyoutothis",
       "#mccabesguitarshop",

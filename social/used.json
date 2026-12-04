@@ -1396,5 +1396,77 @@
     "name": "The Iliad Bookshop",
     "post": "series-noho-books-records-the-iliad-bookshop",
     "date": "2026-12-03"
+  },
+  {
+    "osm": "way/838949272",
+    "name": "Mitla Cafe",
+    "post": "series-san-bernardino-mitla",
+    "date": "2026-12-04"
+  },
+  {
+    "osm": "node/9046292293",
+    "name": "McCabe's Guitar Shop",
+    "post": "series-westside-music-shops-mccabes-guitar-shop",
+    "date": "2026-12-04"
+  },
+  {
+    "osm": "node/14105999156",
+    "name": "Mike's Guitar Parlor",
+    "post": "hermosa-guitars-antiques",
+    "date": "2026-12-04"
+  },
+  {
+    "osm": "way/441993914",
+    "name": "Stars Antique Market",
+    "post": "hermosa-guitars-antiques",
+    "date": "2026-12-04"
+  },
+  {
+    "osm": "node/12276963212",
+    "name": "Dek Sen's",
+    "post": "sherman-oaks-3-spots",
+    "date": "2026-12-04"
+  },
+  {
+    "osm": "node/12276941931",
+    "name": "El Katracho",
+    "post": "sherman-oaks-3-spots",
+    "date": "2026-12-04"
+  },
+  {
+    "osm": "node/12276963213",
+    "name": "Crème Caramel LA",
+    "post": "sherman-oaks-3-spots",
+    "date": "2026-12-04"
+  },
+  {
+    "osm": "node/4580768557",
+    "name": "Tiki-Ti",
+    "post": "los-feliz-guess-tiki-ti",
+    "date": "2026-12-04"
+  },
+  {
+    "osm": "node/4832809221",
+    "name": "Autobooks-Aerobooks",
+    "post": "burbank-car-books-vintage",
+    "date": "2026-12-04"
+  },
+  {
+    "osm": "way/471928858",
+    "name": "Playclothes",
+    "post": "burbank-car-books-vintage",
+    "date": "2026-12-04"
+  },
+  {
+    "osm": "node/1138377871",
+    "name": "Russell's",
+    "post": "old-pasadena-diner-momos",
+    "date": "2026-12-04"
+  },
+  {
+    "osm": "node/4002282004",
+    "name": "Tibet Nepal House",
+    "post": "old-pasadena-diner-momos",
+    "date": "2026-12-04"
   }
 ]
