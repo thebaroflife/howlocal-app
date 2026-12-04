@@ -1,0 +1,61 @@
+[
+  {
+    "place": "Tiki-Ti",
+    "file": "tiki-ti-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:TikiTi 01.JPG",
+    "credit": "Minnaert",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:TikiTi_01.JPG",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Tiki-Ti",
+    "file": "tiki-ti-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:TikiTi 02.JPG",
+    "credit": "Minnaert",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:TikiTi_02.JPG",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Tiki-Ti",
+    "file": "tiki-ti-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Tiki Ti Bar.jpg",
+    "credit": "Sam Howzit",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tiki_Ti_Bar.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Tiki-Ti",
+    "file": "tiki-ti-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Tiki Ti.jpg",
+    "credit": "Courtney \"Coco\" Mault",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tiki_Ti.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Tiki-Ti",
+    "file": "tiki-ti-mapillary-5.jpg",
+    "source": "mapillary",
+    "id": "4094100417400849",
+    "credit": "inlandurbanist on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=4094100417400849",
+    "meters": 13,
+    "year": 2023
+  }
+]

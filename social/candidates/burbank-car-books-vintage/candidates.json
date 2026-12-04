@@ -1,0 +1,96 @@
+[
+  {
+    "place": "Autobooks-Aerobooks",
+    "file": "autobooks-aerobooks-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Autobooks-Aerobooks.jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Autobooks-Aerobooks.jpg",
+    "meters": 18,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Autobooks-Aerobooks",
+    "file": "autobooks-aerobooks-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Magnolia Park United Methodist Church.jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Magnolia_Park_United_Methodist_Church.jpg",
+    "meters": 44,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Autobooks-Aerobooks",
+    "file": "autobooks-aerobooks-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Magnolia Boulevard, Los Angeles County.jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Magnolia_Boulevard,_Los_Angeles_County.jpg",
+    "meters": 116,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Autobooks-Aerobooks",
+    "file": "autobooks-aerobooks-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Magnolia Boulevard, Los Angeles County (cropped).jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Magnolia_Boulevard,_Los_Angeles_County_(cropped).jpg",
+    "meters": 116,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Autobooks-Aerobooks",
+    "file": "autobooks-aerobooks-mapillary-5.jpg",
+    "source": "mapillary",
+    "id": "1445283065847128",
+    "credit": "marker_geo on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=1445283065847128",
+    "meters": 18,
+    "year": 2019
+  },
+  {
+    "place": "Playclothes",
+    "file": "playclothes-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:The Mystic Museum, Burbank, California.jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Mystic_Museum,_Burbank,_California.jpg",
+    "meters": 90,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Playclothes",
+    "file": "playclothes-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:The Mystic Museum, Burbank, California (2).jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Mystic_Museum,_Burbank,_California_(2).jpg",
+    "meters": 107,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Playclothes",
+    "file": "playclothes-mapillary-3.jpg",
+    "source": "mapillary",
+    "id": "2824238621159701",
+    "credit": "marker_geo on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=2824238621159701",
+    "meters": 19,
+    "year": 2019
+  }
+]

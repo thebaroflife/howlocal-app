@@ -1,0 +1,72 @@
+[
+  {
+    "place": "Mike's Guitar Parlor",
+    "file": "mike-s-guitar-parlor-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Hermosa Beach Clock.jpg",
+    "credit": "Laura Alier",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hermosa_Beach_Clock.jpg",
+    "meters": 80,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Mike's Guitar Parlor",
+    "file": "mike-s-guitar-parlor-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Genesis eGV70 (2024) (55251836622).jpg",
+    "credit": "Charles from Port Chester, New York",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Genesis_eGV70_(2024)_(55251836622).jpg",
+    "meters": 83,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Mike's Guitar Parlor",
+    "file": "mike-s-guitar-parlor-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Linda Reinstein 2012.jpg",
+    "credit": "PeaceCorps2007",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Linda_Reinstein_2012.jpg",
+    "meters": 119,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Mike's Guitar Parlor",
+    "file": "mike-s-guitar-parlor-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Hermosa Beach, California (6026563549).jpg",
+    "credit": "Ken Lund from Reno, Nevada, USA",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hermosa_Beach,_California_(6026563549).jpg",
+    "meters": 124,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Mike's Guitar Parlor",
+    "file": "mike-s-guitar-parlor-mapillary-5.jpg",
+    "source": "mapillary",
+    "id": "1010817697684916",
+    "credit": "GoProMAX3M on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=1010817697684916",
+    "meters": 29,
+    "year": 2025
+  },
+  {
+    "place": "Stars Antique Market",
+    "file": "stars-antique-market-mapillary-1.jpg",
+    "source": "mapillary",
+    "id": "160268666214002",
+    "credit": "marker_geo on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=160268666214002",
+    "meters": 45,
+    "year": 2021
+  }
+]
