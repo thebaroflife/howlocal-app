@@ -1,0 +1,61 @@
+[
+  {
+    "place": "The Black Cat",
+    "file": "the-black-cat-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:The Black Cat sign (40217238521).jpg",
+    "credit": "joey zanotti from Rancho Palos Verdes, CA, USA",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Black_Cat_sign_(40217238521).jpg",
+    "meters": 28,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "The Black Cat",
+    "file": "the-black-cat-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Feel the Bern sandwich board, Sunset Junction, Silverlake, Los Angeles, California (26950063861).jpg",
+    "credit": "Cory Doctorow from Beautiful Downtown Burbank, USA",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Feel_the_Bern_sandwich_board,_Sunset_Junction,_Silverlake,_Los_Angeles,_California_(26950063861).jpg",
+    "meters": 74,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "The Black Cat",
+    "file": "the-black-cat-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:The Black Cat, for Edgar Allan Poe's “Selected Tales of Mystery,” 1909 MET DP884357.jpg",
+    "credit": "John Byam Liston Shaw",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Black_Cat,_for_Edgar_Allan_Poe%27s_%E2%80%9CSelected_Tales_of_Mystery,%E2%80%9D_1909_MET_DP884357.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "The Black Cat",
+    "file": "the-black-cat-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:The Black Cat, for Edgar Allan Poe’s “Tales of Mystery and the Imagination,” Chicago, 1895-96 MET DP-21168-001.jpg",
+    "credit": "Aubrey Beardsley",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Black_Cat,_for_Edgar_Allan_Poe%E2%80%99s_%E2%80%9CTales_of_Mystery_and_the_Imagination,%E2%80%9D_Chicago,_1895-96_MET_DP-21168-001.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "The Black Cat",
+    "file": "the-black-cat-mapillary-5.jpg",
+    "source": "mapillary",
+    "id": "4107563316160501",
+    "credit": "inlandurbanist on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=4107563316160501",
+    "meters": 38,
+    "year": 2023
+  }
+]

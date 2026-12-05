@@ -1,0 +1,36 @@
+[
+  {
+    "place": "The Bicycle Stand",
+    "file": "the-bicycle-stand-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Blick vom Fahrradständer in den Sonnenuntergang.jpg",
+    "credit": "Mummelgrummel",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Blick_vom_Fahrradst%C3%A4nder_in_den_Sonnenuntergang.jpg",
+    "meters": null,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "The Bicycle Stand",
+    "file": "the-bicycle-stand-mapillary-2.jpg",
+    "source": "mapillary",
+    "id": "1200241087073483",
+    "credit": "lvl5 on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=1200241087073483",
+    "meters": 23,
+    "year": 2018
+  },
+  {
+    "place": "Babcock & Cooke",
+    "file": "babcock-cooke-mapillary-1.jpg",
+    "source": "mapillary",
+    "id": "481817386267672",
+    "credit": "lvl5 on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=481817386267672",
+    "meters": 25,
+    "year": 2018
+  }
+]

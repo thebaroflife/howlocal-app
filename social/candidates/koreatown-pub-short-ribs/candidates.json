@@ -1,0 +1,96 @@
+[
+  {
+    "place": "Dan Sung Sa",
+    "file": "dan-sung-sa-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Founder's Church of Religious Science.jpg",
+    "credit": "Downtowngal",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Founder%27s_Church_of_Religious_Science.jpg",
+    "meters": 39,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Dan Sung Sa",
+    "file": "dan-sung-sa-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:6th Street at Catalina, Los Angeles, looking west.jpg",
+    "credit": "Downtowngal",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:6th_Street_at_Catalina,_Los_Angeles,_looking_west.jpg",
+    "meters": 101,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Dan Sung Sa",
+    "file": "dan-sung-sa-mapillary-3.jpg",
+    "source": "mapillary",
+    "id": "1799272850255003",
+    "credit": "mikaeljudah on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=1799272850255003",
+    "meters": 11,
+    "year": 2019
+  },
+  {
+    "place": "Seongbukdong",
+    "file": "seongbukdong-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Founder's Church of Religious Science.jpg",
+    "credit": "Downtowngal",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Founder%27s_Church_of_Religious_Science.jpg",
+    "meters": 60,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Seongbukdong",
+    "file": "seongbukdong-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:6th Street at Catalina, Los Angeles, looking west.jpg",
+    "credit": "Downtowngal",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:6th_Street_at_Catalina,_Los_Angeles,_looking_west.jpg",
+    "meters": 126,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Seongbukdong",
+    "file": "seongbukdong-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Seongbuk-dong, Seoul.jpg",
+    "credit": "Anthony Surace",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Seongbuk-dong,_Seoul.jpg",
+    "meters": null,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Seongbukdong",
+    "file": "seongbukdong-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Seongbuk Seongbuk-dong Community Service Center.jpg",
+    "credit": "안우석",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Seongbuk_Seongbuk-dong_Community_Service_Center.jpg",
+    "meters": 9578037,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Seongbukdong",
+    "file": "seongbukdong-mapillary-5.jpg",
+    "source": "mapillary",
+    "id": "209694124083583",
+    "credit": "cfwarren3 on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=209694124083583",
+    "meters": 19,
+    "year": 2020
+  }
+]
