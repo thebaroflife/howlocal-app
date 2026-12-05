@@ -9082,7 +9082,15 @@
         "city": "Long Beach",
         "lat": 33.76457,
         "lon": -118.15177,
-        "fact": "Vintage bike repair"
+        "fact": "Vintage bike repair",
+        "brand": {
+          "a": "#FC6F15",
+          "b": "#1E1E1E",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.thebicyclestand.org/ (orange logo on a dark page)"
+        }
       },
       {
         "osm": "node/9901090245",
@@ -9135,7 +9143,15 @@
         "city": "Los Angeles",
         "lat": 34.11471,
         "lon": -118.23587,
-        "fact": "A pinball room inside"
+        "fact": "A pinball room inside",
+        "brand": {
+          "a": "#C30017",
+          "b": "#111111",
+          "ink": "#111111",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://revengeof.com/ (red logo, black header)"
+        }
       },
       {
         "osm": "node/14055273264",
@@ -9146,7 +9162,15 @@
         "city": "Los Angeles",
         "lat": 34.11372,
         "lon": -118.23609,
-        "fact": "California native plants"
+        "fact": "California native plants",
+        "brand": {
+          "a": "#476245",
+          "b": "#1E1E1E",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://plant-material.com/ (green script logo on white)"
+        }
       }
     ],
     "say": "Eagle Rock Boulevard. Comics or plants?",
@@ -9173,7 +9197,7 @@
     "id": "koreatown-pub-short-ribs",
     "format": "versus",
     "hook": [
-      "Koreatown's 1997 pub",
+      "K-town's 1997 pub",
       "or short ribs?"
     ],
     "places": [
@@ -9186,11 +9210,19 @@
         "city": "Los Angeles",
         "lat": 34.06374,
         "lon": -118.29456,
-        "fact": "Korean pub since 1997"
+        "fact": "Korean pub since 1997",
+        "brand": {
+          "a": "#B20600",
+          "b": "#111111",
+          "ink": "#111111",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://dansungsala.com/ (red stamp logo on a black page)"
+        }
       },
       {
         "osm": "node/12377109000",
-        "name": "Seongbukdong",
+        "name": "Seong Buk Dong",
         "label": "Korean restaurant",
         "group": "eat",
         "street": "3303 West 6th Street",
@@ -9207,7 +9239,7 @@
       "Comment A or B",
       "Pub or short ribs first?"
     ],
-    "caption": "Dan Sung Sa opened on 6th Street in Koreatown in 1997, inspired by the roadside tent bars of Seoul. It's a spot for soju and anju, Korean bar bites.\n\nSteps away, Seongbukdong serves galbi jjim (braised short ribs), braised mackerel and stone-pot bibimbap.\n\nPub or short ribs: which one first? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "caption": "Dan Sung Sa opened in Koreatown in 1997, inspired by the roadside tent bars of Seoul. It's a spot for soju and anju, Korean bar bites.\n\nSteps away, Seong Buk Dong serves galbi jjim (braised short ribs), braised mackerel and stone-pot bibimbap.\n\nPub or short ribs: which one first? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
     "hashtags": [
       "#koreatown",
       "#koreanfood",
@@ -9252,7 +9284,15 @@
         "city": "Los Angeles",
         "lat": 34.05786,
         "lon": -118.23751,
-        "fact": "On Olvera since 1944"
+        "fact": "On Olvera since 1944",
+        "brand": {
+          "a": "#006847",
+          "b": "#C30C1F",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.juanitascafela.com/ (green buttons and band, red logo letters)"
+        }
       },
       {
         "osm": "node/4946245021",
@@ -9263,7 +9303,15 @@
         "city": "Los Angeles",
         "lat": 34.05803,
         "lon": -118.23757,
-        "fact": "Family-run since 1947"
+        "fact": "Family-run since 1947",
+        "brand": {
+          "a": "#F9D862",
+          "b": "#3A231F",
+          "ink": "#3A231F",
+          "paper": "#FFFFFF",
+          "on": "#1E1E1E",
+          "source": "https://www.lasanitas.com/ (yellow band, dark brown text and button)"
+        }
       }
     ],
     "say": "Olvera Street, in downtown L.A. Three spots: one, two or three?",
@@ -9272,7 +9320,7 @@
       "Which one first?",
       "Comment 1, 2 or 3"
     ],
-    "caption": "1. La Luz del Dia has served Michoacán-style tacos and other Mexican dishes on Olvera Street since 1959, with tortillas made by hand from its own masa.\n\n2. Juanita's Cafe has been part of Olvera Street since 1944, and Huell Howser stopped by in 1997.\n\n3. Las Anitas has served homestyle Mexican food on Olvera Street since 1947, when Ana Natalia Guerrero founded it. The same family still runs it.\n\nWhich one first: 1, 2 or 3? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "caption": "1. La Luz del Dia has served Michoacán-style tacos and other Mexican dishes on Olvera Street since 1959, with tortillas made by hand from its own masa.\n\n2. Juanita's Cafe has served traditional Mexican home cooking on Olvera Street since 1944, and four generations have kept it going. Huell Howser stopped by in 1997.\n\n3. Las Anitas has served homestyle Mexican food on Olvera Street since 1947, when Ana Natalia Guerrero founded it. The same family still owns and runs it.\n\nWhich one first: 1, 2 or 3? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
     "hashtags": [
       "#olverastreet",
       "#mexicanfood",
@@ -9284,6 +9332,7 @@
       "https://downtownla.com/go/la-luz-del-dia",
       "https://www.yelp.com/biz/la-luz-del-dia-los-angeles-4",
       "https://www.laweekly.com/?p=26730",
+      "https://www.juanitascafela.com/",
       "https://www.pbs.org/video/olvera-street-food-dinrsf",
       "https://www.yelp.com/biz/juanitas-caf%C3%A9-los-angeles-2",
       "https://www.lasanitas.com/",
@@ -9314,6 +9363,14 @@
         ],
         "photo": {
           "name": "the-black-cat-sign"
+        },
+        "brand": {
+          "a": "#1E1E1E",
+          "b": "#D7AC73",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.theblackcatla.com/ (black-and-white cat sign, tan page) and the sign in the Commons photo"
         }
       }
     ],
@@ -9429,7 +9486,7 @@
       "Drop your zip in the comments"
     ],
     "say": "Pasadena. How local are you to this?",
-    "caption": "How Local Are You To This?!\n\nMijares has been run by the same family since it opened in Pasadena in 1920.\n\nFounder Jesucita Mijares started out selling handmade tortillas, and handmade tortillas are still on the menu.\n\nHow local are YOU to this? Drop your zip 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "caption": "How Local Are You To This?!\n\nMijares has been run by the same family since it opened in Pasadena in 1920.\n\nFounder Jesucita Mijares opened a small tortilla factory and built the restaurant around her original recipes. Its tamales and salsas are still made with a volcanic stone molino.\n\nHow local are YOU to this? Drop your zip 👇\n\nFollow @howlocal.la for a new LA spot every day.",
     "hashtags": [
       "#howlocalareyoutothis",
       "#mijares",
