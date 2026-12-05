@@ -9064,5 +9064,384 @@
       "https://www.mccabes.com/",
       "https://commons.wikimedia.org/wiki/File:McCabe%27s_Guitar_Shop,_Santa_Monica.JPG"
     ]
+  },
+  {
+    "id": "long-beach-bikes-cards",
+    "format": "versus",
+    "hook": [
+      "Long Beach bikes",
+      "or cards?"
+    ],
+    "places": [
+      {
+        "osm": "node/11546928361",
+        "name": "The Bicycle Stand",
+        "label": "Bike shop",
+        "group": "active",
+        "street": "3425 East Broadway",
+        "city": "Long Beach",
+        "lat": 33.76457,
+        "lon": -118.15177,
+        "fact": "Vintage bike repair"
+      },
+      {
+        "osm": "node/9901090245",
+        "name": "Babcock & Cooke",
+        "label": "Cards & stationery",
+        "group": "finds",
+        "street": "3405 East Broadway",
+        "city": "Long Beach",
+        "lat": 33.76456,
+        "lon": -118.15216,
+        "fact": "Funny greeting cards"
+      }
+    ],
+    "apart": "steps apart",
+    "say": "Long Beach, on Broadway. Bikes or cards?",
+    "ask": "Bikes or cards? Drop your zip.",
+    "cta": [
+      "Comment A or B",
+      "Bikes or cards first?"
+    ],
+    "caption": "Owners Nicole and Evan run The Bicycle Stand on Broadway in Long Beach, where they repair and restore vintage, race and road bikes.\n\nSteps away, Babcock & Cooke has sold stationery, journals and greeting cards near Broadway and Redondo Avenue for decades, and its cards are known for their sense of humor.\n\nBikes or cards: which one first? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#longbeach",
+      "#vintagebikes",
+      "#stationery",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.thebicyclestand.org/",
+      "https://www.levyelectric.com/shop/long-beach/the-bicycle-stand",
+      "https://www.yelp.com/biz/the-bicycle-stand-long-beach-2",
+      "https://www.visitlongbeach.com/blog/long-beach-stationery-shops/",
+      "https://www.yelp.com/biz/babcock-and-cooke-long-beach-2"
+    ]
+  },
+  {
+    "id": "eagle-rock-blvd-comics-plants",
+    "format": "versus",
+    "hook": [
+      "Eagle Rock Blvd:",
+      "comics or plants?"
+    ],
+    "places": [
+      {
+        "osm": "node/13958383109",
+        "name": "Revenge Of",
+        "label": "Comics & pinball",
+        "group": "books",
+        "street": "3420 Eagle Rock Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.11471,
+        "lon": -118.23587,
+        "fact": "A pinball room inside"
+      },
+      {
+        "osm": "node/14055273264",
+        "name": "Plant Material",
+        "label": "Plant nursery",
+        "group": "plant",
+        "street": "3350 Eagle Rock Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.11372,
+        "lon": -118.23609,
+        "fact": "California native plants"
+      }
+    ],
+    "say": "Eagle Rock Boulevard. Comics or plants?",
+    "ask": "Comics or plants? Drop your zip.",
+    "cta": [
+      "Comment A or B",
+      "Comics or plants first?"
+    ],
+    "caption": "Revenge Of sells comics, graphic novels and books on Eagle Rock Boulevard, and it has a pinball room too.\n\nAbout 0.1 miles down the boulevard, Plant Material sells California native plants, garden tools and art objects.\n\nComics or plants: which one first? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#comics",
+      "#pinball",
+      "#nativeplants",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://revengeof.com/pages/about",
+      "https://www.yelp.ca/biz/revenge-of-los-angeles",
+      "https://plant-material.com/",
+      "https://www.yelp.com/biz/plant-material-los-angeles-2"
+    ]
+  },
+  {
+    "id": "koreatown-pub-short-ribs",
+    "format": "versus",
+    "hook": [
+      "Koreatown's 1997 pub",
+      "or short ribs?"
+    ],
+    "places": [
+      {
+        "osm": "node/12377108999",
+        "name": "Dan Sung Sa",
+        "label": "Korean pub",
+        "group": "eat",
+        "street": "3317 West 6th Street",
+        "city": "Los Angeles",
+        "lat": 34.06374,
+        "lon": -118.29456,
+        "fact": "Korean pub since 1997"
+      },
+      {
+        "osm": "node/12377109000",
+        "name": "Seongbukdong",
+        "label": "Korean restaurant",
+        "group": "eat",
+        "street": "3303 West 6th Street",
+        "city": "Los Angeles",
+        "lat": 34.064,
+        "lon": -118.29438,
+        "fact": "Braised short ribs"
+      }
+    ],
+    "apart": "steps apart",
+    "say": "Koreatown. A pub since nineteen ninety-seven, or short ribs?",
+    "ask": "Pub or short ribs? Drop your zip.",
+    "cta": [
+      "Comment A or B",
+      "Pub or short ribs first?"
+    ],
+    "caption": "Dan Sung Sa opened on 6th Street in Koreatown in 1997, inspired by the roadside tent bars of Seoul. It's a spot for soju and anju, Korean bar bites.\n\nSteps away, Seongbukdong serves galbi jjim (braised short ribs), braised mackerel and stone-pot bibimbap.\n\nPub or short ribs: which one first? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#koreatown",
+      "#koreanfood",
+      "#soju",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://en.koreadaily.com/?p=64068",
+      "https://www.timeout.com/los-angeles/restaurants/dan-sung-sa",
+      "https://www.theinfatuation.com/los-angeles/reviews/dan-sung-sa",
+      "https://www.yelp.com/biz/dan-sung-sa-los-angeles",
+      "https://www.laweekly.com/braised-short-ribs-at-seongbukdong/",
+      "https://theinfatuation.com/los-angeles/reviews/seongbukdong",
+      "https://www.yelp.com/biz/seong-buk-dong-los-angeles"
+    ]
+  },
+  {
+    "id": "olvera-street-3-spots",
+    "format": "list",
+    "hook": [
+      "Olvera Street trio:",
+      "pick 1, 2 or 3"
+    ],
+    "places": [
+      {
+        "osm": "node/14256899997",
+        "name": "La Luz del Dia",
+        "label": "Mexican restaurant",
+        "group": "eat",
+        "street": "1 Olvera Street",
+        "city": "Los Angeles",
+        "lat": 34.05705,
+        "lon": -118.23857,
+        "fact": "Handmade tortillas"
+      },
+      {
+        "osm": "node/4946281521",
+        "name": "Juanita's Cafe",
+        "label": "Mexican restaurant",
+        "group": "eat",
+        "street": "20 Olvera Street",
+        "city": "Los Angeles",
+        "lat": 34.05786,
+        "lon": -118.23751,
+        "fact": "On Olvera since 1944"
+      },
+      {
+        "osm": "node/4946245021",
+        "name": "Las Anitas",
+        "label": "Mexican restaurant",
+        "group": "eat",
+        "street": "26 Olvera Street",
+        "city": "Los Angeles",
+        "lat": 34.05803,
+        "lon": -118.23757,
+        "fact": "Family-run since 1947"
+      }
+    ],
+    "say": "Olvera Street, in downtown L.A. Three spots: one, two or three?",
+    "ask": "La Luz del Dia, Juanita's or Las Anitas? Drop your zip.",
+    "cta": [
+      "Which one first?",
+      "Comment 1, 2 or 3"
+    ],
+    "caption": "1. La Luz del Dia has served Michoacán-style tacos and other Mexican dishes on Olvera Street since 1959, with tortillas made by hand from its own masa.\n\n2. Juanita's Cafe has been part of Olvera Street since 1944, and Huell Howser stopped by in 1997.\n\n3. Las Anitas has served homestyle Mexican food on Olvera Street since 1947, when Ana Natalia Guerrero founded it. The same family still runs it.\n\nWhich one first: 1, 2 or 3? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#olverastreet",
+      "#mexicanfood",
+      "#dtla",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://lataco.com/olvera-street-taco-restaurant",
+      "https://downtownla.com/go/la-luz-del-dia",
+      "https://www.yelp.com/biz/la-luz-del-dia-los-angeles-4",
+      "https://www.laweekly.com/?p=26730",
+      "https://www.pbs.org/video/olvera-street-food-dinrsf",
+      "https://www.yelp.com/biz/juanitas-caf%C3%A9-los-angeles-2",
+      "https://www.lasanitas.com/",
+      "https://www.yelp.com/biz/las-anitas-los-angeles"
+    ]
+  },
+  {
+    "id": "silver-lake-guess-black-cat",
+    "format": "guess",
+    "hook": [
+      "Guess this spot:",
+      "Silver Lake, 1967"
+    ],
+    "places": [
+      {
+        "osm": "node/2717554656",
+        "name": "The Black Cat",
+        "label": "Bar & restaurant",
+        "group": "eat",
+        "street": "3909 Sunset Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.09211,
+        "lon": -118.279796,
+        "facts": [
+          "LGBTQ protest site, 1967",
+          "Historic monument No. 939",
+          "Restaurant here since 2012"
+        ],
+        "photo": {
+          "name": "the-black-cat-sign"
+        }
+      }
+    ],
+    "say": "Silver Lake, nineteen sixty-seven. Guess this spot!",
+    "cta": [
+      "Did you guess it?",
+      "Drop your zip in the comments"
+    ],
+    "caption": "Silver Lake, 1967. Guess before the reveal 👀\n\nIt's The Black Cat on Sunset Boulevard. In 1967, the bar at this address was the site of one of the first protests in the U.S. against police brutality toward LGBTQ people, more than two years before Stonewall.\n\nThe city named the site Historic-Cultural Monument No. 939 in 2008. Since 2012, it has been a bar and restaurant called The Black Cat, with photos of the 1967 events inside.\n\nDid you guess it? Drop your zip 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#guessthespot",
+      "#silverlake",
+      "#lahistory",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Black_Cat_Tavern",
+      "https://www.theblackcatla.com/",
+      "https://www.yelp.com/biz/the-black-cat-los-angeles",
+      "https://commons.wikimedia.org/wiki/File:The_Black_Cat_sign_(40217238521).jpg"
+    ]
+  },
+  {
+    "id": "series-burbank-chili-pizza-chili-johns",
+    "format": "spotlight",
+    "series": "How Local Are You To This?!",
+    "hook": [
+      "How Local Are You",
+      "To This?!"
+    ],
+    "places": [
+      {
+        "osm": "node/1262174257",
+        "name": "Chili John's",
+        "label": "Chili parlor",
+        "group": "eat",
+        "street": "2018 West Burbank Boulevard",
+        "city": "Burbank",
+        "lat": 34.180014,
+        "lon": -118.333646,
+        "brand": {
+          "a": "#E00000",
+          "b": "#282020",
+          "ink": "#282020",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://chilijohnsofca.com/ (red logo and dark page band)"
+        },
+        "photo": {
+          "name": "chili-johns-corner"
+        },
+        "facts": [
+          "Chili since 1946"
+        ]
+      }
+    ],
+    "cta": [
+      "How local are YOU to this?",
+      "Drop your zip in the comments"
+    ],
+    "say": "Burbank. How local are you to this?",
+    "caption": "How Local Are You To This?!\n\nChili John's has served chili on Burbank Boulevard since 1946, from a recipe that goes back to John Isaac's bar in Green Bay, Wisconsin.\n\nHis son Ernie opened the Burbank spot, put in its U-shaped counter and painted the mountain lake mural.\n\nHow local are YOU to this? Drop your zip 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#howlocalareyoutothis",
+      "#chilijohns",
+      "#burbank",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Chili_John%27s",
+      "https://www.yelp.com/biz/chili-johns-burbank-3",
+      "https://chilijohnsofca.com/",
+      "https://www.yahoo.com/news/one-l-oldest-restaurants-risk-192734817.html",
+      "https://commons.wikimedia.org/wiki/File:Chili_johns_burbank.jpg"
+    ]
+  },
+  {
+    "id": "series-pasadena-mijares",
+    "format": "spotlight",
+    "series": "How Local Are You To This?!",
+    "hook": [
+      "How Local Are You",
+      "To This?!"
+    ],
+    "places": [
+      {
+        "osm": "node/13481166632",
+        "name": "Mijares",
+        "label": "Mexican restaurant",
+        "group": "eat",
+        "street": "145 Palmetto Drive",
+        "city": "Pasadena",
+        "lat": 34.137519,
+        "lon": -118.153938,
+        "facts": [
+          "Family-run since 1920"
+        ],
+        "brand": {
+          "a": "#0A4D5B",
+          "b": "#ED1C24",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.mijaresrestaurant.com/ (site teal and red)"
+        },
+        "photo": {
+          "name": "mijares-roadside-sign"
+        }
+      }
+    ],
+    "cta": [
+      "How local are YOU to this?",
+      "Drop your zip in the comments"
+    ],
+    "say": "Pasadena. How local are you to this?",
+    "caption": "How Local Are You To This?!\n\nMijares has been run by the same family since it opened in Pasadena in 1920.\n\nFounder Jesucita Mijares started out selling handmade tortillas, and handmade tortillas are still on the menu.\n\nHow local are YOU to this? Drop your zip 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "hashtags": [
+      "#howlocalareyoutothis",
+      "#mijares",
+      "#pasadena",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.yelp.com/biz/mijares-mexican-restaurant-pasadena-3",
+      "https://www.mijaresrestaurant.com/",
+      "https://theinfatuation.com/los-angeles/reviews/mijares-mexican-restaurant",
+      "https://www.pasadenanow.com/weekendr/mijares-restaurant-at-105-pasadenas-casa-de-comida-casera-still-feeds-the-soul/",
+      "https://commons.wikimedia.org/wiki/File:Mijares_backlit.png"
+    ]
   }
 ]
