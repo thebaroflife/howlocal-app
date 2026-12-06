@@ -9544,7 +9544,7 @@
         "city": "Los Angeles",
         "lat": 34.031179,
         "lon": -118.446977,
-        "fact": "Family-owned, 60+ years",
+        "fact": "60+ years on Pico",
         "photo": {
           "name": "the-talpa-sign"
         },
@@ -9563,7 +9563,7 @@
       "Comment A or B",
       "Which one are you picking?"
     ],
-    "caption": "West LA Mexican food: Don Antonio's or The Talpa? 🌮\n\nDon Antonio's, on Pico Boulevard, feels like an underground cave inside. Its margaritas are blended to order, you'll probably eat too many warm chips before the food arrives, and there's usually a wait.\n\nRight next door, The Talpa has served made-from-scratch Mexican food for over 60 years. It's family-owned and named for Talpa de Allende, a town in Jalisco, Mexico.\n\nNext door to each other: which one are you picking? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "caption": "West LA Mexican food: Don Antonio's or The Talpa? 🌮\n\nDon Antonio's, on Pico Boulevard, feels like an underground cave inside. Its margaritas are blended to order, and there's usually a wait. You'll probably eat too many warm chips before the food arrives.\n\nRight next door, The Talpa has served made-from-scratch Mexican food for over 60 years. It's family-owned and named for Talpa de Allende, a town in Jalisco, Mexico.\n\nNext door to each other: which one are you picking? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
     "hashtags": [
       "#westla",
       "#mexicanfood",
@@ -9610,7 +9610,9 @@
           "paper": "#FFFFFF",
           "on": "#FFFFFF",
           "source": "https://thelobster.com/about (site red #B62A29)"
-        }
+        },
+        "focus": "50% 40%",
+        "cardFocus": "7% 50%"
       },
       {
         "osm": "node/3439710000",
@@ -9632,7 +9634,9 @@
           "paper": "#FFFFFF",
           "on": "#FFFFFF",
           "source": "https://commons.wikimedia.org/wiki/File:Mariasol_Restaurant,_Santa_Monica_Pier-7919251784.jpg (teal sign letters #527FA2, yellow roof #BDA448)"
-        }
+        },
+        "focus": "50% 57%",
+        "cardFocus": "52% 50%"
       },
       {
         "osm": "node/5458174065",
@@ -9654,7 +9658,9 @@
           "paper": "#FFFFFF",
           "on": "#013367",
           "source": "https://www.blueplatetaco.com/ (site CSS: turquoise #0CBEDD, navy #013367)"
-        }
+        },
+        "focus": "50% 62%",
+        "cardFocus": "4% 50%"
       }
     ],
     "say": "Best food near the Santa Monica Pier. Three local favorites.",
@@ -9662,7 +9668,7 @@
       "Which one first?",
       "Comment 1, 2 or 3"
     ],
-    "caption": "Best food near the Santa Monica Pier: 3 local favorites 🌊\n\n1. The Lobster first opened as a seafood shack on the pier in 1923. Today it's a two-story restaurant with glass walls, right next to the pier's famous sign.\n\n2. Mariasol sits at the west end of the pier, with Mexican food inspired by beachside spots in places like Cabo San Lucas and Puerto Vallarta. It has rooftop dining and ocean-facing patios, and seating is first come, first served.\n\n3. About 0.1 miles up Ocean Avenue, Blue Plate Taco serves Baja-style Mexican food, seafood tacos and handcrafted margaritas, with an outdoor patio.\n\nWhich one are you picking: 1, 2 or 3? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "caption": "Best food near the Santa Monica Pier: 3 local favorites 🌊\n\n1. The Lobster first opened as a seafood shack on the pier in 1923. Today it's a two-story restaurant with glass walls, right next to the pier's famous sign.\n\n2. Mariasol sits at the west end of the pier, with Mexican food inspired by beachside spots in places like Cabo San Lucas and Puerto Vallarta. It has rooftop dining and ocean-facing patios, and seating is first come, first served.\n\n3. About 0.1 miles up Ocean Avenue from The Lobster, Blue Plate Taco serves Baja-style Mexican food, seafood tacos and handcrafted margaritas, with an outdoor patio.\n\nWhich one are you picking: 1, 2 or 3? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
     "hashtags": [
       "#santamonicapier",
       "#santamonica",

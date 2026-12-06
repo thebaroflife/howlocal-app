@@ -71,10 +71,15 @@ for (const p of todo) {
     if (pl.logo && pl.logo.kind !== "business") problems.push(`logo for ${pl.name}: logos only come from the business`);
     pl.logo = resolvePicture(pl.logo, "logo", problems);
   }
+  // One photo that shows the places side by side, for the opener (template.html, "openerPhoto").
+  if (p.openerPhoto) p.openerPhoto = resolvePicture(p.openerPhoto, "opener photo", problems);
   if (!["versus", "spotlight", "list", "guess"].includes(p.format)) problems.push(`unknown format ${p.format}`);
   // Guess the spot only works with a real photo of the place: a map would give the answer away.
   if (p.format === "guess" && (p.places?.length !== 1 || !p.places[0].photo || p.places[0].photo.kind === "map")) problems.push("a guess post needs exactly one place with a real photo");
   if (p.format === "guess" && p.hook.join(" ").toLowerCase().includes(p.places[0].name.toLowerCase())) problems.push("a guess post's hook gives the name away");
+  // Content reset (Dec 5): frame 1 is a real photo of the place, never a map card, a title card or a
+  // logo (template.html's opener). A post with no real photo isn't made.
+  if (p.format !== "guess" && !p.openerPhoto && !(p.places || []).some((pl) => pl.photo && ["cc", "own", "business"].includes(pl.photo.kind))) problems.push("frame 1 must be a real photo of the place (content reset, Dec 5): add a free Commons or Mapillary photo, or one Jeremy shot, or drop the post");
   if (!p.places?.length || p.places.some((pl) => !pl.name || !pl.street || !pl.city)) problems.push("a place is missing its name or address");
   if (!p.sources?.length) problems.push("no sources: every fact must be checked on the web first");
   if (p.hook.some((line) => line.length > 24)) problems.push("a hook line is longer than 24 characters");
@@ -208,7 +213,8 @@ for (const post of todo) {
   ff.stdin.end();
   await done;
   if (VOICE) await withBed(file, join(voiceDir, `${post.id}-fb.wav`), join(out, `${post.id}-fb.mp4`));
-  await page.evaluate(() => window.seek(8));
+  // The cover is frame 0 when the post opens on its real photos (content reset, Dec 5).
+  await page.evaluate((t) => window.seek(t), layout.opener ? 0 : 8);
   await page.screenshot({ path: join(out, `${post.id}-cover.png`) });
   for (const pl of post.places) {
     if (!used.some((u) => u.osm === pl.osm && u.post === post.id)) used.push({ osm: pl.osm, name: pl.name, post: post.id, date: today });

@@ -73,6 +73,21 @@ html, body {
 }
 .hook span { display: block; }
 .hook span + span { color: var(--yellow); }
+.hook, .brand { text-shadow: 0 4px 18px rgba(4, 8, 18, 0.6); }
+
+/* The opener (content reset, Dec 5): frame 1 is the real photo of the place, never a map card, a
+   title card or a logo. The post's real photos fill the frame under the hook from the very first
+   frame, fade out at OPEN_HOLD for the cards, and come back for the ending so the loop lands on the
+   same picture. A blurred copy of the first photo fills the space behind the hook. */
+.opener { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: var(--navy-deep); }
+.opener__bg { position: absolute; left: -90px; top: -90px; width: 1260px; height: 2100px; object-fit: cover; filter: blur(34px) brightness(0.5) saturate(1.15); }
+.opener::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 700px; background: linear-gradient(rgba(16, 26, 46, 0.78), rgba(16, 26, 46, 0.35) 70%, transparent); }
+.opener__band { position: absolute; z-index: 1; left: 0; width: 1080px; overflow: hidden; background: var(--navy); }
+.opener__band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.opener__name { position: absolute; left: 26px; z-index: 1; display: flex; align-items: center; gap: 14px; max-width: 900px; padding: 8px 28px 8px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.96); color: var(--ink); font: 700 40px/1.1 "Poppins"; letter-spacing: -0.01em; box-shadow: 0 8px 22px rgba(4, 8, 18, 0.4); white-space: nowrap; }
+.opener__name i { flex: none; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--yellow); color: var(--ink); font: 800 34px/1 "Poppins"; font-style: normal; }
+.opener__credit { position: absolute; left: 30px; z-index: 1; font: 500 19px/1.2 "Poppins"; color: rgba(255, 255, 255, 0.94); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); }
+.opener .vs { z-index: 2; width: 150px; height: 150px; margin-left: -75px; font-size: 60px; }
 
 /* A storefront card, like the cards in the app. */
 .card {
@@ -221,6 +236,11 @@ let stage = frame; // the cards, badges and ask go in here, under the header (ma
 const OUTRO_AT = 11.2;
 // Guess the spot: the photo clears and the name shows here (right before the spoken ask at 6 s).
 const REVEAL_AT = 5.6;
+// The opener (content reset, Dec 5): the real photos hold the screen this long, then fade out for
+// the cards, which come in OPEN_LEAD later than they used to. It fades back in at OUTRO_AT.
+const OPEN_HOLD = 1.4;
+const OPEN_LEAD = 0.5;
+let lead = 0; // OPEN_LEAD when the post opens on its photos, 0 otherwise (set in build)
 
 function el(tag, cls, html) {
   const node = document.createElement(tag);
@@ -287,6 +307,9 @@ function card(place, { top, tag = "", facts = null, stripes = 9, drop = 34 }) {
     const img = el("img", "shot");
     img.src = place.photo.file;
     img.alt = "";
+    // A wide photo can aim its card at the sign ("cardFocus", CSS object-position) while the opener
+    // shows all of it.
+    if (place.cardFocus) img.style.objectPosition = place.cardFocus;
     box.append(img);
     if (place.logo) box.append(el("div", "card__logo", `<img src="${text(place.logo.file)}" alt="">`));
     if (place.photo.kind === "map") box.append(el("div", "card__pin", PIN_SVG));
@@ -362,6 +385,116 @@ function header(post) {
   frame.append(hook);
 }
 
+// The opener (content reset, Dec 5): the post's real photos, big, under the hook from frame 0, as
+// full-width bands (one band per place: 1 for a spotlight, 2 for a 1 vs 1 with a VS on the seam, 3
+// for Top Picks), each with its name chip and credit. Maps never open a post, so a place without a
+// real photo is left out of it; a post with no real photo at all keeps the old navy opening (render.mjs
+// stops it). A guess post keeps its own blurred reveal. A place can aim its band with "focus" (CSS
+// object-position, e.g. "50% 70%" to show the lower part of the photo).
+// When one photo shows the places side by side (two neighbors on one street), the post sets
+// "openerPhoto": the opener is then that one photo at its full width and shape, with each place's name
+// chip under its half (first place on the left) and the VS between the chips.
+function opener(post) {
+  if (post.format === "guess") return null;
+  const pick = ["versus", "list"].includes(post.format);
+  const tagOf = (i) => (!pick ? "" : post.format === "list" ? String(i + 1) : (post.tags || ["A", "B"])[i] || "");
+  const chip = (place, i) => el("p", "opener__name", `${tagOf(i) ? `<i>${text(tagOf(i))}</i>` : ""}<span>${text(place.name)}</span>`);
+  const pushIn = (img) => tracks.push([img, (t) => ({ transform: `scale(${t < OUTRO_AT ? 1 + 0.05 * outCubic(at(t, 0, OPEN_HOLD + 0.5)) : 1})` })]);
+  const fade = (box) => tracks.push([box, (t) => ({ opacity: Math.max(1 - at(t, OPEN_HOLD, 0.5), at(t, OUTRO_AT, 0.5)) })]);
+  const shared = post.openerPhoto && post.openerPhoto.kind !== "map" ? post.openerPhoto : null;
+  if (shared) {
+    const box = el("div", "opener");
+    const bg = el("img", "opener__bg");
+    bg.src = shared.file;
+    bg.alt = "";
+    box.append(bg);
+    const band = el("div", "opener__band");
+    const img = el("img");
+    img.src = shared.file;
+    img.alt = "";
+    band.append(img);
+    const line = photoCredit(shared);
+    const credit = line ? el("p", "opener__credit", text(line)) : null;
+    if (credit) band.append(credit);
+    box.append(band);
+    pushIn(img);
+    const chips = post.places.map((place, i) => {
+      const c = chip(place, i);
+      box.append(c);
+      return c;
+    });
+    const vs = post.format === "versus" && post.vs !== false ? el("div", "vs", "VS") : null;
+    if (vs) box.append(vs);
+    frame.append(box);
+    fade(box);
+    return () => {
+      const hook = frame.querySelector(".hook");
+      const top = hook.offsetTop + hook.offsetHeight + 44;
+      const h = Math.min(Math.round((1080 * img.naturalHeight) / img.naturalWidth), 1660 - top - 150);
+      band.style.top = `${top}px`;
+      band.style.height = `${h}px`;
+      if (credit) Object.assign(credit.style, { top: "14px", right: "24px", left: "auto" });
+      const row = top + h + 36;
+      chips.forEach((c, i) => {
+        c.style.top = `${row}px`;
+        c.style.left = i === 0 ? "26px" : "auto";
+        c.style.right = i === 0 ? "auto" : "26px";
+      });
+      if (vs) vs.style.top = `${row + chips[0].offsetHeight / 2 - 75}px`;
+    };
+  }
+  const shots = post.places.filter((p) => p.photo && p.photo.kind !== "map");
+  if (!shots.length) return null;
+  const box = el("div", "opener");
+  const bg = el("img", "opener__bg");
+  bg.src = shots[0].photo.file;
+  bg.alt = "";
+  box.append(bg);
+  const bands = shots.map((place) => {
+    const band = el("div", "opener__band");
+    const img = el("img");
+    img.src = place.photo.file;
+    img.alt = "";
+    if (place.focus) img.style.objectPosition = place.focus;
+    band.append(img);
+    const name = chip(place, post.places.indexOf(place));
+    band.append(name);
+    const line = photoCredit(place.photo);
+    const credit = line ? el("p", "opener__credit", text(line)) : null;
+    if (credit) band.append(credit);
+    box.append(band);
+    // A slow push-in while the photos hold the screen; back to 1 for the ending, like frame 0.
+    pushIn(img);
+    return { band, name, credit };
+  });
+  const vs = post.format === "versus" && bands.length === 2 && post.vs !== false ? el("div", "vs", "VS") : null;
+  if (vs) box.append(vs);
+  frame.append(box);
+  fade(box);
+  return () => {
+    const hook = frame.querySelector(".hook");
+    const top = hook.offsetTop + hook.offsetHeight + 44;
+    const gap = bands.length > 2 ? 12 : 0;
+    const h = Math.round((1660 - top - gap * (bands.length - 1)) / bands.length);
+    bands.forEach(({ band, name, credit }, i) => {
+      band.style.top = `${top + i * (h + gap)}px`;
+      band.style.height = `${h}px`;
+      // Name chips at the bottom left, except the top band of a 1 vs 1, whose chip sits at its top
+      // so the VS badge on the seam covers no chip. Credits along each band's top edge: the first
+      // band's on the right, the others' on the left, clear of TikTok's buttons down the right side.
+      const chipTop = bands.length === 2 && i === 0;
+      name.style.top = chipTop ? "24px" : "auto";
+      name.style.bottom = chipTop ? "auto" : "24px";
+      if (credit) {
+        credit.style.top = "14px";
+        credit.style.left = i === 0 ? "auto" : "30px";
+        credit.style.right = i === 0 ? "24px" : "auto";
+      }
+    });
+    if (vs) vs.style.top = `${top + h - 75}px`;
+  };
+}
+
 function cta(post, top, start) {
   const box = el("div", "cta", `<p class="cta__big">${text(post.cta[0])}</p><p class="cta__small"><span class="one">${text(post.cta[1] || "")}</span><span class="two">${post.format === "guess" ? "Follow for a new LA spot daily" : post.format === "spotlight" ? "Save it in the HowLocal app" : "Save your pick in the HowLocal app"}</span></p>`);
   box.style.top = `${top}px`;
@@ -411,13 +544,13 @@ const FORMATS = {
     };
     tracks.push([a, (t) => {
       const { dx, dy, s } = solo();
-      const enter = outBack(at(t, 1.2, 0.6));
+      const enter = outBack(at(t, 1.2 + lead, 0.6));
       const settle = outCubic(at(t, 4.4, 0.6));
       const swipe = Math.sin(Math.PI * at(t, 8.6, 1.2)); // a quick swipe right and back
       const x = (1 - enter) * -1100 + swipe * 70 + dx * (1 - settle);
       const y = dy * (1 - settle);
       const scale = s + (1 - s) * settle;
-      return { opacity: at(t, 1.2, 0.2), transform: `translate(${x}px, ${y}px) rotate(${swipe * 6}deg) scale(${scale})` };
+      return { opacity: at(t, 1.2 + lead, 0.2), transform: `translate(${x}px, ${y}px) rotate(${swipe * 6}deg) scale(${scale})` };
     }]);
     tracks.push([stamp, (t) => ({ opacity: Math.sin(Math.PI * at(t, 8.6, 1.2)) })]);
     slide(b, 4.8, 1100);
@@ -446,11 +579,11 @@ const FORMATS = {
         const tall = Math.max(a.offsetHeight, b.offsetHeight);
         a.style.minHeight = b.style.minHeight = `${tall}px`;
         const seam = a.offsetTop + a.querySelector(".card__photo").offsetTop + a.querySelector(".card__photo").offsetHeight;
-        const vs = frame.querySelector(".vs");
+        const vs = stage.querySelector(".vs");
         if (vs) {
           vs.style.top = `${seam - 200}px`; // on the pictures, clear of both names
         }
-        const apart = frame.querySelector(".apart");
+        const apart = stage.querySelector(".apart");
         let end = a.offsetTop + tall;
         if (apart) {
           apart.style.top = `${end + 34}px`;
@@ -461,9 +594,9 @@ const FORMATS = {
       }
       const gap = post.vs === false ? 60 : 120;
       b.style.top = `${a.offsetTop + a.offsetHeight + gap}px`;
-      const vs = frame.querySelector(".vs");
+      const vs = stage.querySelector(".vs");
       if (vs) vs.style.top = `${a.offsetTop + a.offsetHeight + gap / 2 - 85}px`;
-      const apart = frame.querySelector(".apart");
+      const apart = stage.querySelector(".apart");
       if (apart) {
         apart.style.top = `${a.offsetTop + a.offsetHeight + gap / 2 - 26}px`;
         apart.style.left = post.vs === false ? `${(1080 - apart.offsetWidth) / 2}px` : "640px";
@@ -475,9 +608,9 @@ const FORMATS = {
   // One place, with a few checked facts.
   spotlight(post) {
     const c = card(post.places[0], { top: 500, facts: post.places[0].facts || [] });
-    rise(c, 1.0, 0.6, 140);
+    rise(c, 1.0 + lead, 0.6, 140);
     stage.append(c);
-    c.querySelectorAll(".fact").forEach((f, i) => rise(f, 2.0 + i * 0.8, 0.45, 30));
+    c.querySelectorAll(".fact").forEach((f, i) => rise(f, 2.0 + lead + i * 0.8, 0.45, 30));
     return () => {
       const hook = frame.querySelector(".hook");
       c.style.top = `${hook.offsetTop + hook.offsetHeight + 60}px`;
@@ -528,7 +661,7 @@ FORMATS.rows = (post) => {
   const cards = post.places.map((place, i) => card(place, { top: 520, tag: String(i + 1), stripes: 14, drop: 14 }));
   cards.forEach((c, i) => {
     stage.append(c);
-    slide(c, 1.0 + i * 0.9, i % 2 ? -1100 : 1100);
+    slide(c, 1.0 + lead + i * 0.9, i % 2 ? -1100 : 1100);
     const badge = c.querySelector(".card__tag");
     tracks.push([badge, (t) => ({ transform: `scale(${1 + 0.22 * Math.sin(Math.PI * at(t, 6.0 + i * 0.75, 0.5))})` })]);
   });
@@ -573,6 +706,8 @@ window.build = async (post) => {
       /* no map: the card keeps its plain look */
     }
   }
+  const openerLayout = opener(post);
+  lead = openerLayout ? OPEN_LEAD : 0;
   header(post);
   stage = el("div", "stage");
   frame.append(stage);
@@ -583,6 +718,7 @@ window.build = async (post) => {
   const layout = FORMATS[post.format](post);
   await document.fonts.ready;
   await Promise.all([...frame.querySelectorAll("img")].map((img) => (img.complete ? null : new Promise((ok, bad) => { img.onload = ok; img.onerror = () => bad(new Error(`picture didn't load: ${img.src}`)); }))));
+  if (openerLayout) openerLayout();
   let ctaTop = layout();
   cta(post, ctaTop, post.format === "spotlight" ? 4.8 : 6.6);
   const box = frame.querySelector(".cta");
@@ -594,7 +730,7 @@ window.build = async (post) => {
     box.style.top = `${layout()}px`;
   }
   window.seek(0);
-  return { overflow: box.offsetTop + box.offsetHeight > 1640 };
+  return { overflow: box.offsetTop + box.offsetHeight > 1640, opener: Boolean(openerLayout) };
 };
 
 window.seek = (t) => {

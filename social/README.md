@@ -107,6 +107,28 @@ From the Dec 2 batch on:
    a fake "part 2" or a made-up ranking. Top Picks numbers are the viewing order, not a ranking: the
    hook says "Top picks in <area>" or "3 spots in <area>", never "best".
 
+## Content reset (Muse and Claude, Dec 5)
+
+@howlocal.la had 102 videos, 12 followers and 26 likes on Dec 5: map-card posts lose people in the
+first second. From the Dec 6 batch on (where this differs from the sections above, this wins):
+
+1. **2 posts a day, fewer and better:** one 1 vs 1 (`versus`) where both places have a real free
+   photo, and one search post, "Best [food or shop type] in [neighborhood]", with 3 real spots, each
+   with a real free photo, framed as "3 local favorites" (never a rating). No series posts. If there
+   aren't enough real photos, make 1 strong post instead of 2 weak ones.
+2. **Frame 1 is a real photo of the place**, never a map card, a title card or a logo.
+   `template.html`'s opener shows the post's real photos full width under the hook from frame 0
+   (one band per place, with its name chip and credit), fades out at about 1.5 s for the cards, and
+   comes back for the last half second, so the loop lands on the first frame. `render.mjs` stops a
+   post with no real photo, and the cover PNG is frame 0. A place can aim its opener band with
+   `"focus"` and its card photo with `"cardFocus"` (CSS object-position, e.g. `"7% 50%"`). When one
+   photo shows both places side by side, the post sets `"openerPhoto": { "name": "..." }`: the
+   opener shows that one photo with the name chips and VS under it.
+3. **The search words** ("best tacos in Culver City", "Glendale coffee shop", or the two names
+   people search for) go in the hook, on screen from frame 0, and in the caption's first line.
+4. Under 15 seconds (the videos are 12), the ending loops into the start, and the caption asks for
+   a comment ("Which one are you picking? 👇"). Suggested posting times: 11 AM and 6 PM.
+
 ## The voice (Jeremy, Nov 23)
 
 Every video speaks twice, for TikTok's Local Feed: the neighborhood or city from the first frames

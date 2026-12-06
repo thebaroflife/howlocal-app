@@ -1540,5 +1540,35 @@
     "name": "Mijares",
     "post": "series-pasadena-mijares",
     "date": "2026-12-05"
+  },
+  {
+    "osm": "node/10059097831",
+    "name": "Don Antonio's",
+    "post": "west-la-don-antonios-talpa",
+    "date": "2026-12-06"
+  },
+  {
+    "osm": "node/8634288862",
+    "name": "The Talpa",
+    "post": "west-la-don-antonios-talpa",
+    "date": "2026-12-06"
+  },
+  {
+    "osm": "way/440858057",
+    "name": "The Lobster",
+    "post": "santa-monica-pier-3-spots",
+    "date": "2026-12-06"
+  },
+  {
+    "osm": "node/3439710000",
+    "name": "Mariasol",
+    "post": "santa-monica-pier-3-spots",
+    "date": "2026-12-06"
+  },
+  {
+    "osm": "node/5458174065",
+    "name": "Blue Plate Taco",
+    "post": "santa-monica-pier-3-spots",
+    "date": "2026-12-06"
   }
 ]
