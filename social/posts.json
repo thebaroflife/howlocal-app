@@ -9500,5 +9500,462 @@
       "https://www.pasadenanow.com/weekendr/mijares-restaurant-at-105-pasadenas-casa-de-comida-casera-still-feeds-the-soul/",
       "https://commons.wikimedia.org/wiki/File:Mijares_backlit.png"
     ]
+  },
+  {
+    "id": "draft-1206-los-feliz",
+    "format": "list",
+    "hook": [
+      "draft",
+      "draft"
+    ],
+    "places": [
+      {
+        "osm": "node/914089911",
+        "name": "House of Pies",
+        "label": "American restaurant",
+        "group": "eat",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.105079,
+        "lon": -118.292031
+      },
+      {
+        "osm": "node/911489256",
+        "name": "The Dresden",
+        "label": "Seafood restaurant",
+        "group": "eat",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.103174,
+        "lon": -118.291633
+      },
+      {
+        "osm": "node/911479204",
+        "name": "Yuca's",
+        "label": "Mexican food",
+        "group": "eat",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.109119,
+        "lon": -118.287278
+      }
+    ],
+    "cta": [
+      "draft",
+      "draft"
+    ],
+    "caption": "Draft for the photo finder only; removed before the batch commit.",
+    "hashtags": [
+      "#howlocal"
+    ],
+    "sources": [
+      "draft"
+    ]
+  },
+  {
+    "id": "draft-1206-santa-monica",
+    "format": "list",
+    "hook": [
+      "draft",
+      "draft"
+    ],
+    "places": [
+      {
+        "osm": "node/3439710000",
+        "name": "Mariasol",
+        "label": "Restaurant",
+        "group": "eat",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.007681,
+        "lon": -118.499717
+      },
+      {
+        "osm": "node/5458174065",
+        "name": "Blue Plate Taco",
+        "label": "Mexican restaurant",
+        "group": "eat",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.012587,
+        "lon": -118.49592
+      },
+      {
+        "osm": "node/8294497873",
+        "name": "Circle Bar",
+        "label": "Bar",
+        "group": "drinks",
+        "street": "draft",
+        "city": "draft",
+        "lat": 33.998861,
+        "lon": -118.480648
+      },
+      {
+        "osm": "node/8968918703",
+        "name": "Britannia Pub",
+        "label": "Pub",
+        "group": "drinks",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.01601,
+        "lon": -118.49547
+      },
+      {
+        "osm": "node/10301705597",
+        "name": "The Misfit",
+        "label": "American restaurant",
+        "group": "eat",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.015444,
+        "lon": -118.49663
+      }
+    ],
+    "cta": [
+      "draft",
+      "draft"
+    ],
+    "caption": "Draft for the photo finder only; removed before the batch commit.",
+    "hashtags": [
+      "#howlocal"
+    ],
+    "sources": [
+      "draft"
+    ]
+  },
+  {
+    "id": "draft-1206-westwood",
+    "format": "list",
+    "hook": [
+      "draft",
+      "draft"
+    ],
+    "places": [
+      {
+        "osm": "node/2377323785",
+        "name": "Diddy Riese",
+        "label": "Ice cream shop",
+        "group": "sweets",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.063028,
+        "lon": -118.446874
+      },
+      {
+        "osm": "node/5021323224",
+        "name": "Saffron & Rose",
+        "label": "Ice cream shop",
+        "group": "sweets",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.05545,
+        "lon": -118.442086
+      },
+      {
+        "osm": "node/5044879722",
+        "name": "Emporium Thai",
+        "label": "Thai restaurant",
+        "group": "eat",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.057219,
+        "lon": -118.443151
+      },
+      {
+        "osm": "node/8842968423",
+        "name": "Tuscan Son",
+        "label": "Italian restaurant",
+        "group": "eat",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.051525,
+        "lon": -118.432206
+      }
+    ],
+    "cta": [
+      "draft",
+      "draft"
+    ],
+    "caption": "Draft for the photo finder only; removed before the batch commit.",
+    "hashtags": [
+      "#howlocal"
+    ],
+    "sources": [
+      "draft"
+    ]
+  },
+  {
+    "id": "draft-1206-burbank-valley",
+    "format": "list",
+    "hook": [
+      "draft",
+      "draft"
+    ],
+    "places": [
+      {
+        "osm": "node/5644514775",
+        "name": "Lou the French on the Block",
+        "label": "Bakery",
+        "group": "bakery",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.152045,
+        "lon": -118.343318
+      },
+      {
+        "osm": "node/12247353540",
+        "name": "Palma Ristorante",
+        "label": "Restaurant",
+        "group": "eat",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.18337,
+        "lon": -118.309813
+      },
+      {
+        "osm": "way/471865819",
+        "name": "Tallyrand",
+        "label": "Burger spot",
+        "group": "eat",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.166806,
+        "lon": -118.323
+      },
+      {
+        "osm": "way/432106958",
+        "name": "Art's Deli",
+        "label": "Restaurant",
+        "group": "eat",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.142945,
+        "lon": -118.399439
+      },
+      {
+        "osm": "way/429687971",
+        "name": "North Hollywood Diner",
+        "label": "Restaurant",
+        "group": "eat",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.16511,
+        "lon": -118.378267
+      }
+    ],
+    "cta": [
+      "draft",
+      "draft"
+    ],
+    "caption": "Draft for the photo finder only; removed before the batch commit.",
+    "hashtags": [
+      "#howlocal"
+    ],
+    "sources": [
+      "draft"
+    ]
+  },
+  {
+    "id": "draft-1206-downtown",
+    "format": "list",
+    "hook": [
+      "draft",
+      "draft"
+    ],
+    "places": [
+      {
+        "osm": "node/5253160938",
+        "name": "Wonder Bakery",
+        "label": "Café",
+        "group": "coffee",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.065237,
+        "lon": -118.237035
+      },
+      {
+        "osm": "node/4946311922",
+        "name": "Mitsuru Cafe",
+        "label": "Japanese restaurant",
+        "group": "eat",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.048994,
+        "lon": -118.240073
+      },
+      {
+        "osm": "node/8243829334",
+        "name": "Otomisan",
+        "label": "Restaurant",
+        "group": "eat",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.042928,
+        "lon": -118.208359
+      }
+    ],
+    "cta": [
+      "draft",
+      "draft"
+    ],
+    "caption": "Draft for the photo finder only; removed before the batch commit.",
+    "hashtags": [
+      "#howlocal"
+    ],
+    "sources": [
+      "draft"
+    ]
+  },
+  {
+    "id": "draft-1206-glendale-silver-lake",
+    "format": "list",
+    "hook": [
+      "draft",
+      "draft"
+    ],
+    "places": [
+      {
+        "osm": "way/428420881",
+        "name": "Victoria's Tacos & Grill",
+        "label": "Mexican restaurant",
+        "group": "eat",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.13003,
+        "lon": -118.260381
+      },
+      {
+        "osm": "node/9459459368",
+        "name": "Raffi's Place",
+        "label": "Armenian restaurant",
+        "group": "eat",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.146541,
+        "lon": -118.253356
+      },
+      {
+        "osm": "node/4166608938",
+        "name": "Cafe Tropical",
+        "label": "Coffee shop",
+        "group": "coffee",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.0829,
+        "lon": -118.273553
+      },
+      {
+        "osm": "node/4129351441",
+        "name": "Millie's Cafe",
+        "label": "Breakfast spot",
+        "group": "eat",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.08928,
+        "lon": -118.276929
+      },
+      {
+        "osm": "node/679520105",
+        "name": "Snow White Cafe",
+        "label": "Café",
+        "group": "coffee",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.101729,
+        "lon": -118.33827
+      }
+    ],
+    "cta": [
+      "draft",
+      "draft"
+    ],
+    "caption": "Draft for the photo finder only; removed before the batch commit.",
+    "hashtags": [
+      "#howlocal"
+    ],
+    "sources": [
+      "draft"
+    ]
+  },
+  {
+    "id": "draft-1206-more",
+    "format": "list",
+    "hook": [
+      "draft",
+      "draft"
+    ],
+    "places": [
+      {
+        "osm": "way/412319721",
+        "name": "Hinano Cafe",
+        "label": "Burger spot",
+        "group": "eat",
+        "street": "draft",
+        "city": "draft",
+        "lat": 33.979498,
+        "lon": -118.466557
+      },
+      {
+        "osm": "node/5640830057",
+        "name": "Joe Jost's",
+        "label": "Pub",
+        "group": "drinks",
+        "street": "draft",
+        "city": "draft",
+        "lat": 33.782731,
+        "lon": -118.15872
+      },
+      {
+        "osm": "node/12163801801",
+        "name": "Burrito Express",
+        "label": "Café",
+        "group": "coffee",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.16923,
+        "lon": -118.117653
+      },
+      {
+        "osm": "way/424953468",
+        "name": "Hide Sushi",
+        "label": "Sushi bar",
+        "group": "eat",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.040158,
+        "lon": -118.442725
+      },
+      {
+        "osm": "node/9559516375",
+        "name": "Nanbankan",
+        "label": "Japanese restaurant",
+        "group": "eat",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.046091,
+        "lon": -118.449262
+      },
+      {
+        "osm": "node/8339846677",
+        "name": "John O'Groats",
+        "label": "Restaurant",
+        "group": "eat",
+        "street": "draft",
+        "city": "draft",
+        "lat": 34.044818,
+        "lon": -118.419342
+      }
+    ],
+    "cta": [
+      "draft",
+      "draft"
+    ],
+    "caption": "Draft for the photo finder only; removed before the batch commit.",
+    "hashtags": [
+      "#howlocal"
+    ],
+    "sources": [
+      "draft"
+    ]
   }
 ]
