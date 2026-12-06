@@ -1,0 +1,120 @@
+[
+  {
+    "place": "Wonder Bakery",
+    "file": "wonder-bakery-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:A Modern Bakery- the work of Wonder Bakery, Wood Green, London, England, UK, 1944 D23149.jpg",
+    "credit": "Ministry of Information Photo Division Photographer",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:A_Modern_Bakery-_the_work_of_Wonder_Bakery,_Wood_Green,_London,_England,_UK,_1944_D23149.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Wonder Bakery",
+    "file": "wonder-bakery-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:A Modern Bakery- the work of Wonder Bakery, Wood Green, London, England, UK, 1944 D23148.jpg",
+    "credit": "Ministry of Information Photo Division Photographer",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:A_Modern_Bakery-_the_work_of_Wonder_Bakery,_Wood_Green,_London,_England,_UK,_1944_D23148.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Wonder Bakery",
+    "file": "wonder-bakery-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:A Modern Bakery- the work of Wonder Bakery, Wood Green, London, England, UK, 1944 D23140.jpg",
+    "credit": "Ministry of Information Photo Division Photographer",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:A_Modern_Bakery-_the_work_of_Wonder_Bakery,_Wood_Green,_London,_England,_UK,_1944_D23140.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Wonder Bakery",
+    "file": "wonder-bakery-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:A Modern Bakery- the work of Wonder Bakery, Wood Green, London, England, UK, 1944 D23141.jpg",
+    "credit": "Ministry of Information Photo Division Photographer",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:A_Modern_Bakery-_the_work_of_Wonder_Bakery,_Wood_Green,_London,_England,_UK,_1944_D23141.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Wonder Bakery",
+    "file": "wonder-bakery-mapillary-5.jpg",
+    "source": "mapillary",
+    "id": "1438234340108227",
+    "credit": "dan613 on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=1438234340108227",
+    "meters": 3,
+    "year": 2024
+  },
+  {
+    "place": "Wonder Bakery",
+    "file": "wonder-bakery-mapillary-6.jpg",
+    "source": "mapillary",
+    "id": "1417035422337966",
+    "credit": "yin2009 on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=1417035422337966",
+    "meters": 22,
+    "year": 2024
+  },
+  {
+    "place": "Mitsuru Cafe",
+    "file": "mitsuru-cafe-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Little Tokyo 1980 - panoramio (1).jpg",
+    "credit": "Mamusi Taka",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Little_Tokyo_1980_-_panoramio_(1).jpg",
+    "meters": 10,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Mitsuru Cafe",
+    "file": "mitsuru-cafe-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Japanese Village Plaza July 2022 (2).JPG",
+    "credit": "Benoît Prieur",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Japanese_Village_Plaza_July_2022_(2).JPG",
+    "meters": 14,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Mitsuru Cafe",
+    "file": "mitsuru-cafe-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Little Tokyo, Los Angeles, CA, USA - panoramio (49).jpg",
+    "credit": "kajikawa",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Little_Tokyo,_Los_Angeles,_CA,_USA_-_panoramio_(49).jpg",
+    "meters": 18,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Mitsuru Cafe",
+    "file": "mitsuru-cafe-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Japanese Village Plaza July 2022 (1).JPG",
+    "credit": "Benoît Prieur",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Japanese_Village_Plaza_July_2022_(1).JPG",
+    "meters": 20,
+    "nameMatch": false,
+    "ok": true
+  }
+]
