@@ -1570,5 +1570,35 @@
     "name": "Blue Plate Taco",
     "post": "santa-monica-pier-3-spots",
     "date": "2026-12-06"
+  },
+  {
+    "osm": "node/12247353540",
+    "name": "Palma Ristorante",
+    "post": "burbank-palma-corner-cottage",
+    "date": "2026-12-07"
+  },
+  {
+    "osm": "way/471926291",
+    "name": "Corner Cottage",
+    "post": "burbank-palma-corner-cottage",
+    "date": "2026-12-07"
+  },
+  {
+    "osm": "node/13406889141",
+    "name": "Golden Dragon",
+    "post": "chinatown-3-spots",
+    "date": "2026-12-07"
+  },
+  {
+    "osm": "node/5253160938",
+    "name": "Wonder Bakery",
+    "post": "chinatown-3-spots",
+    "date": "2026-12-07"
+  },
+  {
+    "osm": "node/13352203298",
+    "name": "Tian's Dim Sum",
+    "post": "chinatown-3-spots",
+    "date": "2026-12-07"
   }
 ]

@@ -9718,7 +9718,9 @@
           "paper": "#FFFFFF",
           "on": "#1E1E1E",
           "source": "https://palmausa.com/ (reservation buttons #F09E25) and the navy dining-room wall #21283A in the Commons photo"
-        }
+        },
+        "focus": "50% 17%",
+        "cardFocus": "50% 0%"
       },
       {
         "osm": "way/471926291",
@@ -9740,7 +9742,8 @@
           "paper": "#FFFFFF",
           "on": "#FFFFFF",
           "source": "https://commons.wikimedia.org/wiki/File:Cottage_Beef_Bowl,_Burbank.jpg (blue sign letters #51789C, cream-yellow stand #DBC693; no website)"
-        }
+        },
+        "cardFocus": "62% 50%"
       }
     ],
     "say": "Burbank. Palma or Corner Cottage?",
@@ -9798,7 +9801,9 @@
           "paper": "#FFFFFF",
           "on": "#FFFFFF",
           "source": "https://commons.wikimedia.org/wiki/File:Los_Angeles,_California_(September_9,_2022)_-_133.jpg (sign box #6B4943, green facade #4D705D)"
-        }
+        },
+        "focus": "50% 62%",
+        "cardFocus": "50% 0%"
       },
       {
         "osm": "node/5253160938",
@@ -9820,7 +9825,9 @@
           "paper": "#FFFFFF",
           "on": "#FFFFFF",
           "source": "https://www.wonderbakery.com/ (menu purple #896DB5, lavender band #CAB9DE)"
-        }
+        },
+        "focus": "50% 37%",
+        "cardFocus": "50% 20%"
       },
       {
         "osm": "node/13352203298",
@@ -9842,7 +9849,9 @@
           "paper": "#FFFFFF",
           "on": "#1E1E1E",
           "source": "https://commons.wikimedia.org/wiki/File:Los_Angeles,_California_(September_9,_2022)_-_197.jpg (yellow sign #F6E645 with red lettering #974347; ordertiansdimsum.com didn't load)"
-        }
+        },
+        "focus": "50% 33%",
+        "cardFocus": "50% 0%"
       }
     ],
     "say": "Best food in Chinatown, L.A. Three local favorites.",
@@ -9851,7 +9860,7 @@
       "Which one first?",
       "Comment 1, 2 or 3"
     ],
-    "caption": "Best food in Chinatown LA: 3 local favorites 🥟\n\n1. Golden Dragon is an old-school Cantonese restaurant on Broadway known for dim sum, like xiao long bao and steamed cheung fun noodles. Inside, look for crystal chandeliers, carved wood furniture and little fu dogs at the entrance.\n\n2. Steps away on Broadway, Wonder Bakery has been making moon cakes since 1973. Its cases are full of Chinese and European pastries, buns and cakes.\n\n3. About a quarter mile away on Hill Street, Tian's Dim Sum serves pan-fried turnip cakes, chive and pork dumplings and BBQ pork rolls. There are no dim sum carts: you order from the waiter.\n\nWhich one are you picking: 1, 2 or 3? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
+    "caption": "Best food in Chinatown LA: 3 local favorites 🥟\n\n1. Golden Dragon is an old-school Cantonese restaurant on Broadway known for dim sum, like xiao long bao and steamed cheung fun noodles. Look for crystal chandeliers and carved wood furniture inside, and little fu dogs at the entrance.\n\n2. Steps away on Broadway, Wonder Bakery has been making moon cakes since 1973. Its cases are full of Chinese and European pastries, buns and cakes.\n\n3. About a quarter mile away on Hill Street, Tian's Dim Sum serves pan-fried turnip cakes, chive and pork dumplings, and BBQ pork rolls. There are no dim sum carts: you order from the waiter.\n\nWhich one are you picking: 1, 2 or 3? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
     "hashtags": [
       "#chinatownla",
       "#dimsum",
