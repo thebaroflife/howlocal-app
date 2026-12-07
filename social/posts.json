@@ -9688,5 +9688,277 @@
       "https://commons.wikimedia.org/wiki/File:Mariasol_Restaurant,_Santa_Monica_Pier-7919251784.jpg",
       "https://commons.wikimedia.org/wiki/File:Blue_Plate_Taco_Restaurant_%26_Bar_on_Ocean_in_Santa_Monica.jpg"
     ]
+  },
+  {
+    "id": "burbank-palma-corner-cottage",
+    "format": "versus",
+    "hook": [
+      "Burbank eats:",
+      "Palma or",
+      "Corner Cottage?"
+    ],
+    "places": [
+      {
+        "osm": "node/12247353540",
+        "name": "Palma Ristorante",
+        "label": "Italian restaurant",
+        "group": "eat",
+        "street": "269 East Palm Avenue",
+        "city": "Burbank",
+        "lat": 34.18337,
+        "lon": -118.30981,
+        "photo": {
+          "name": "palma-ristorante-wall"
+        }
+      },
+      {
+        "osm": "way/471926291",
+        "name": "Corner Cottage",
+        "label": "Breakfast spot",
+        "group": "eat",
+        "street": "310 South Victory Boulevard",
+        "city": "Burbank",
+        "lat": 34.1708,
+        "lon": -118.31491,
+        "photo": {
+          "name": "corner-cottage-sign"
+        }
+      }
+    ],
+    "cta": [
+      "Comment A or B",
+      "Which one are you picking?"
+    ],
+    "caption": "Draft",
+    "hashtags": [
+      "#howlocal"
+    ],
+    "sources": []
+  },
+  {
+    "id": "chinatown-3-spots",
+    "format": "list",
+    "hook": [
+      "Best food in",
+      "Chinatown LA:",
+      "3 local favorites"
+    ],
+    "places": [
+      {
+        "osm": "node/13406889141",
+        "name": "Golden Dragon",
+        "label": "Dim sum restaurant",
+        "group": "eat",
+        "street": "960 North Broadway",
+        "city": "Los Angeles",
+        "lat": 34.06551,
+        "lon": -118.23628,
+        "photo": {
+          "name": "golden-dragon-sign"
+        }
+      },
+      {
+        "osm": "node/5253160938",
+        "name": "Wonder Bakery",
+        "label": "Bakery",
+        "group": "eat",
+        "street": "943 North Broadway",
+        "city": "Los Angeles",
+        "lat": 34.06524,
+        "lon": -118.23704,
+        "photo": {
+          "name": "wonder-bakery-storefront"
+        }
+      },
+      {
+        "osm": "node/4121132666",
+        "name": "Yang Chow",
+        "label": "Chinese restaurant",
+        "group": "eat",
+        "street": "819 North Broadway",
+        "city": "Los Angeles",
+        "lat": 34.06285,
+        "lon": -118.23829
+      },
+      {
+        "osm": "node/13352203298",
+        "name": "Tian's Dim Sum & Fast Food",
+        "label": "Chinese restaurant",
+        "group": "eat",
+        "street": "809 North Hill Street",
+        "city": "Los Angeles",
+        "lat": 34.06307,
+        "lon": -118.23963
+      },
+      {
+        "osm": "node/4121132656",
+        "name": "Hop Woo BBQ & Seafood Restaurant",
+        "label": "Chinese restaurant",
+        "group": "eat",
+        "street": "845 North Broadway",
+        "city": "Los Angeles",
+        "lat": 34.06363,
+        "lon": -118.23787
+      },
+      {
+        "osm": "node/5322526878",
+        "name": "Broadway Cuisine",
+        "label": "Chinese restaurant",
+        "group": "eat",
+        "street": "913 North Broadway",
+        "city": "Los Angeles",
+        "lat": 34.06442,
+        "lon": -118.23747
+      },
+      {
+        "osm": "node/9740535754",
+        "name": "Pearl River Deli",
+        "label": "Chinese restaurant",
+        "group": "eat",
+        "street": "935 Mei Ling Way",
+        "city": "Los Angeles",
+        "lat": 34.06517,
+        "lon": -118.23808
+      },
+      {
+        "osm": "node/12912909729",
+        "name": "ABC Seafood",
+        "label": "Chinese restaurant",
+        "group": "eat",
+        "street": "205 Ord Street",
+        "city": "Los Angeles",
+        "lat": 34.06017,
+        "lon": -118.23841
+      },
+      {
+        "osm": "node/4908362224",
+        "name": "The Little Jewel of New Orleans",
+        "label": "Cajun restaurant",
+        "group": "eat",
+        "street": "207 Ord Street",
+        "city": "Los Angeles",
+        "lat": 34.06009,
+        "lon": -118.23819
+      },
+      {
+        "osm": "node/4294018639",
+        "name": "Foo Chow Restaurant",
+        "label": "Chinese restaurant",
+        "group": "eat",
+        "street": "949 North Hill Street",
+        "city": "Los Angeles",
+        "lat": 34.06589,
+        "lon": -118.2382
+      },
+      {
+        "osm": "node/13406684234",
+        "name": "Kim Chuy Restaurant",
+        "label": "Chinese restaurant",
+        "group": "eat",
+        "street": "727 North Broadway",
+        "city": "Los Angeles",
+        "lat": 34.06124,
+        "lon": -118.23917
+      },
+      {
+        "osm": "node/4121132655",
+        "name": "Hong Kong BBQ",
+        "label": "Chinese restaurant",
+        "group": "eat",
+        "street": "803 North Broadway",
+        "city": "Los Angeles",
+        "lat": 34.06267,
+        "lon": -118.23834
+      }
+    ],
+    "cta": [
+      "Which one first?",
+      "Comment 1, 2 or 3"
+    ],
+    "caption": "Draft",
+    "hashtags": [
+      "#howlocal"
+    ],
+    "sources": []
+  },
+  {
+    "id": "boyle-heights-fallback",
+    "format": "list",
+    "hook": [
+      "Best food in",
+      "Boyle Heights:",
+      "3 local favorites"
+    ],
+    "places": [
+      {
+        "osm": "node/11846290491",
+        "name": "George's Burger Stand",
+        "label": "Burger spot",
+        "group": "eat",
+        "street": "2311 East Cesar E Chavez Avenue",
+        "city": "Los Angeles",
+        "lat": 34.04723,
+        "lon": -118.20837
+      },
+      {
+        "osm": "way/427755028",
+        "name": "Jim's Burgers",
+        "label": "Burger spot",
+        "group": "eat",
+        "street": "1901 East 1st Street",
+        "city": "Los Angeles",
+        "lat": 34.04665,
+        "lon": -118.21712
+      },
+      {
+        "osm": "node/12207977996",
+        "name": "Santa Cecilia Restaurant",
+        "label": "Mexican restaurant",
+        "group": "eat",
+        "street": "1707 Mariachi Plaza",
+        "city": "Los Angeles",
+        "lat": 34.04758,
+        "lon": -118.2194
+      },
+      {
+        "osm": "node/8243829334",
+        "name": "Otomisan Japanese Restaurant",
+        "label": "Japanese restaurant",
+        "group": "eat",
+        "street": "2506 East 1st Street",
+        "city": "Los Angeles",
+        "lat": 34.04293,
+        "lon": -118.20836
+      },
+      {
+        "osm": "node/11848628111",
+        "name": "El 7 Mares",
+        "label": "Seafood restaurant",
+        "group": "eat",
+        "street": "Cesar E Chavez Avenue",
+        "city": "Los Angeles",
+        "lat": 34.0447,
+        "lon": -118.20261
+      },
+      {
+        "osm": "node/12207977994",
+        "name": "Pioneer Chicken",
+        "label": "Chicken spot",
+        "group": "eat",
+        "street": "904 South Soto Street",
+        "city": "Los Angeles",
+        "lat": 34.03411,
+        "lon": -118.21561
+      }
+    ],
+    "cta": [
+      "Which one first?",
+      "Comment 1, 2 or 3"
+    ],
+    "caption": "Draft",
+    "hashtags": [
+      "#howlocal"
+    ],
+    "sources": []
   }
 ]
