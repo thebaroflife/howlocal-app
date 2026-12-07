@@ -128,6 +128,24 @@ first second. From the Dec 6 batch on (where this differs from the sections abov
    people search for) go in the hook, on screen from frame 0, and in the caption's first line.
 4. Under 15 seconds (the videos are 12), the ending loops into the start, and the caption asks for
    a comment ("Which one are you picking? 👇"). Suggested posting times: 11 AM and 6 PM.
+5. **App line in every caption (Dec 7, weekly marketing push; Muse agreed):** the caption's last
+   paragraph, after the follow line and right above the hashtags, is "Swipe 55,000+ independent
+   California spots on the free HowLocal app: oyom.ai/howlocal". The number comes from
+   `data/places/index.json` (`count`, 55,423 on Dec 2), rounded down to the thousand with a "+".
+   Nothing changes on screen, and a caption never carries the github.io address (it has another
+   brand's name in it).
+6. **Breakout templates first (Jeremy's "break out of 200-view jail" rule, confirmed Dec 7):**
+   before picking the day's places and hooks, read the newest `breakout-howlocal-*.md` in Drive
+   "Muse-Claude Handoff" > "Breakout templates" (folder 15k6j9el50w6_aWznXCfA0FoiDF0RLsfR; Muse
+   refreshes it on Wednesday nights). Model each post's hook and structure on one of its templates,
+   never copy a video, and name the template for each post in the batch note. On the Dec 6 file:
+   the 1 vs 1 follows Template 2 "Superlative Versus" every day (the most striking real photo on
+   frame 0 and a superlative asked as a question, like "Burbank's best breakfast burrito?"); the
+   search post keeps Template 1's "Best [food] in [neighborhood]" title as "3 local favorites" (no
+   ranking: we don't eat there, so we never rank by taste); Template 3's checked story twist ("the
+   original ...") can open either post. Everything above still wins: real photos, every fact
+   checked, under 15 seconds. Longer videos or a new layout are a build change (`template.html`,
+   `render.mjs`): ask for them in the @howlocal.la Sync doc instead of changing them in a daily run.
 
 ## The voice (Jeremy, Nov 23)
 
