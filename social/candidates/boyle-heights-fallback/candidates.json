@@ -1,0 +1,95 @@
+[
+  {
+    "place": "George's Burger Stand",
+    "file": "george-s-burger-stand-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:FORD-CROWN-VIC.jpg",
+    "credit": "Accord14",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:FORD-CROWN-VIC.jpg",
+    "meters": 150,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Jim's Burgers",
+    "file": "jim-s-burgers-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Jim's Burgers, East Los Angeles.JPG",
+    "credit": "Los Angeles",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jim%27s_Burgers,_East_Los_Angeles.JPG",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "El 7 Mares",
+    "file": "el-7-mares-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:VALIANT WAGON.jpg",
+    "credit": "Accord14",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:VALIANT_WAGON.jpg",
+    "meters": 138,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "El 7 Mares",
+    "file": "el-7-mares-mapillary-2.jpg",
+    "source": "mapillary",
+    "id": "745333742829580",
+    "credit": "cfwarren3 on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=745333742829580",
+    "meters": 44,
+    "year": 2020
+  },
+  {
+    "place": "El 7 Mares",
+    "file": "el-7-mares-mapillary-3.jpg",
+    "source": "mapillary",
+    "id": "791685138438415",
+    "credit": "cfwarren3 on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=791685138438415",
+    "meters": 60,
+    "year": 2020
+  },
+  {
+    "place": "Pioneer Chicken",
+    "file": "pioneer-chicken-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Pioneer Chicken.jpg",
+    "credit": "Self",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pioneer_Chicken.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Pioneer Chicken",
+    "file": "pioneer-chicken-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Pioneer Chicken Meal.jpg",
+    "credit": "Self",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pioneer_Chicken_Meal.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Pioneer Chicken",
+    "file": "pioneer-chicken-mapillary-3.jpg",
+    "source": "mapillary",
+    "id": "285907933181611",
+    "credit": "turne514 on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=285907933181611",
+    "meters": 25,
+    "year": 2020
+  }
+]
