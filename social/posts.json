@@ -9701,39 +9701,73 @@
       {
         "osm": "node/12247353540",
         "name": "Palma Ristorante",
-        "label": "Italian restaurant",
+        "label": "Steak & seafood",
         "group": "eat",
         "street": "269 East Palm Avenue",
         "city": "Burbank",
         "lat": 34.18337,
         "lon": -118.30981,
+        "fact": "Fine dining, dress code",
         "photo": {
           "name": "palma-ristorante-wall"
+        },
+        "brand": {
+          "a": "#F09E25",
+          "b": "#21283A",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#1E1E1E",
+          "source": "https://palmausa.com/ (reservation buttons #F09E25) and the navy dining-room wall #21283A in the Commons photo"
         }
       },
       {
         "osm": "way/471926291",
         "name": "Corner Cottage",
-        "label": "Breakfast spot",
+        "label": "Burrito stand",
         "group": "eat",
         "street": "310 South Victory Boulevard",
         "city": "Burbank",
         "lat": 34.1708,
         "lon": -118.31491,
+        "fact": "Lines every morning",
         "photo": {
           "name": "corner-cottage-sign"
+        },
+        "brand": {
+          "a": "#51789C",
+          "b": "#DBC693",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:Cottage_Beef_Bowl,_Burbank.jpg (blue sign letters #51789C, cream-yellow stand #DBC693; no website)"
         }
       }
     ],
+    "say": "Burbank. Palma or Corner Cottage?",
+    "ask": "Palma or Corner Cottage? Drop your zip.",
     "cta": [
       "Comment A or B",
       "Which one are you picking?"
     ],
-    "caption": "Draft",
+    "caption": "Burbank eats: Palma or Corner Cottage? 🍽️\n\nPalma Ristorante is a fine-dining steak and seafood house steps from Downtown Burbank, with oysters, steaks from an open kitchen and handmade pasta. A wine cellar sits at the heart of the room. There's a dress code, so leave the hat at home.\n\nCorner Cottage is a small, canary-yellow burrito stand at Victory Boulevard and Verdugo Avenue. People line up every morning for its breakfast burritos: egg, potatoes and cheese, plus bacon, ham or sausage if you want.\n\nAbout 0.9 miles apart: which one are you picking? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
     "hashtags": [
+      "#burbank",
+      "#breakfastburrito",
+      "#lafood",
       "#howlocal"
     ],
-    "sources": []
+    "sources": [
+      "https://palmausa.com/",
+      "https://palmausa.com/about-us/",
+      "https://palmausa.com/faqs/",
+      "https://www.yelp.com/biz/palma-ristorante-burbank",
+      "https://www.timeout.com/los-angeles/restaurants/corner-cottage",
+      "https://www.lataco.com/legendary-breakfast-burritos-in-burbank",
+      "https://www.theinfatuation.com/los-angeles/reviews/cottage-corner",
+      "https://www.yelp.com/biz/corner-cottage-burbank",
+      "https://commons.wikimedia.org/wiki/File:Palma_Ristorante,_Burbank,_California.jpg",
+      "https://commons.wikimedia.org/wiki/File:Cottage_Beef_Bowl,_Burbank.jpg"
+    ]
   },
   {
     "id": "chinatown-3-spots",
@@ -9753,212 +9787,90 @@
         "city": "Los Angeles",
         "lat": 34.06551,
         "lon": -118.23628,
+        "fact": "Cantonese dim sum",
         "photo": {
           "name": "golden-dragon-sign"
+        },
+        "brand": {
+          "a": "#6B4943",
+          "b": "#4D705D",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:Los_Angeles,_California_(September_9,_2022)_-_133.jpg (sign box #6B4943, green facade #4D705D)"
         }
       },
       {
         "osm": "node/5253160938",
         "name": "Wonder Bakery",
-        "label": "Bakery",
+        "label": "Chinese bakery",
         "group": "eat",
         "street": "943 North Broadway",
         "city": "Los Angeles",
         "lat": 34.06524,
         "lon": -118.23704,
+        "fact": "Moon cakes since 1973",
         "photo": {
           "name": "wonder-bakery-storefront"
+        },
+        "brand": {
+          "a": "#896DB5",
+          "b": "#CAB9DE",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.wonderbakery.com/ (menu purple #896DB5, lavender band #CAB9DE)"
         }
       },
       {
-        "osm": "node/4121132666",
-        "name": "Yang Chow",
-        "label": "Chinese restaurant",
-        "group": "eat",
-        "street": "819 North Broadway",
-        "city": "Los Angeles",
-        "lat": 34.06285,
-        "lon": -118.23829
-      },
-      {
         "osm": "node/13352203298",
-        "name": "Tian's Dim Sum & Fast Food",
-        "label": "Chinese restaurant",
+        "name": "Tian's Dim Sum",
+        "label": "Dim sum restaurant",
         "group": "eat",
         "street": "809 North Hill Street",
         "city": "Los Angeles",
         "lat": 34.06307,
-        "lon": -118.23963
-      },
-      {
-        "osm": "node/4121132656",
-        "name": "Hop Woo BBQ & Seafood Restaurant",
-        "label": "Chinese restaurant",
-        "group": "eat",
-        "street": "845 North Broadway",
-        "city": "Los Angeles",
-        "lat": 34.06363,
-        "lon": -118.23787
-      },
-      {
-        "osm": "node/5322526878",
-        "name": "Broadway Cuisine",
-        "label": "Chinese restaurant",
-        "group": "eat",
-        "street": "913 North Broadway",
-        "city": "Los Angeles",
-        "lat": 34.06442,
-        "lon": -118.23747
-      },
-      {
-        "osm": "node/9740535754",
-        "name": "Pearl River Deli",
-        "label": "Chinese restaurant",
-        "group": "eat",
-        "street": "935 Mei Ling Way",
-        "city": "Los Angeles",
-        "lat": 34.06517,
-        "lon": -118.23808
-      },
-      {
-        "osm": "node/12912909729",
-        "name": "ABC Seafood",
-        "label": "Chinese restaurant",
-        "group": "eat",
-        "street": "205 Ord Street",
-        "city": "Los Angeles",
-        "lat": 34.06017,
-        "lon": -118.23841
-      },
-      {
-        "osm": "node/4908362224",
-        "name": "The Little Jewel of New Orleans",
-        "label": "Cajun restaurant",
-        "group": "eat",
-        "street": "207 Ord Street",
-        "city": "Los Angeles",
-        "lat": 34.06009,
-        "lon": -118.23819
-      },
-      {
-        "osm": "node/4294018639",
-        "name": "Foo Chow Restaurant",
-        "label": "Chinese restaurant",
-        "group": "eat",
-        "street": "949 North Hill Street",
-        "city": "Los Angeles",
-        "lat": 34.06589,
-        "lon": -118.2382
-      },
-      {
-        "osm": "node/13406684234",
-        "name": "Kim Chuy Restaurant",
-        "label": "Chinese restaurant",
-        "group": "eat",
-        "street": "727 North Broadway",
-        "city": "Los Angeles",
-        "lat": 34.06124,
-        "lon": -118.23917
-      },
-      {
-        "osm": "node/4121132655",
-        "name": "Hong Kong BBQ",
-        "label": "Chinese restaurant",
-        "group": "eat",
-        "street": "803 North Broadway",
-        "city": "Los Angeles",
-        "lat": 34.06267,
-        "lon": -118.23834
+        "lon": -118.23963,
+        "fact": "Dim sum and fast food",
+        "photo": {
+          "name": "tians-dim-sum-sign"
+        },
+        "brand": {
+          "a": "#F6E645",
+          "b": "#974347",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#1E1E1E",
+          "source": "https://commons.wikimedia.org/wiki/File:Los_Angeles,_California_(September_9,_2022)_-_197.jpg (yellow sign #F6E645 with red lettering #974347; ordertiansdimsum.com didn't load)"
+        }
       }
     ],
+    "say": "Best food in Chinatown, L.A. Three local favorites.",
+    "ask": "Golden Dragon, Wonder Bakery or Tian's? Drop your zip.",
     "cta": [
       "Which one first?",
       "Comment 1, 2 or 3"
     ],
-    "caption": "Draft",
+    "caption": "Best food in Chinatown LA: 3 local favorites 🥟\n\n1. Golden Dragon is an old-school Cantonese restaurant on Broadway known for dim sum, like xiao long bao and steamed cheung fun noodles. Inside, look for crystal chandeliers, carved wood furniture and little fu dogs at the entrance.\n\n2. Steps away on Broadway, Wonder Bakery has been making moon cakes since 1973. Its cases are full of Chinese and European pastries, buns and cakes.\n\n3. About a quarter mile away on Hill Street, Tian's Dim Sum serves pan-fried turnip cakes, chive and pork dumplings and BBQ pork rolls. There are no dim sum carts: you order from the waiter.\n\nWhich one are you picking: 1, 2 or 3? 👇\n\nFollow @howlocal.la for a new LA spot every day.",
     "hashtags": [
+      "#chinatownla",
+      "#dimsum",
+      "#lafood",
       "#howlocal"
     ],
-    "sources": []
-  },
-  {
-    "id": "boyle-heights-fallback",
-    "format": "list",
-    "hook": [
-      "Best food in",
-      "Boyle Heights:",
-      "3 local favorites"
-    ],
-    "places": [
-      {
-        "osm": "node/11846290491",
-        "name": "George's Burger Stand",
-        "label": "Burger spot",
-        "group": "eat",
-        "street": "2311 East Cesar E Chavez Avenue",
-        "city": "Los Angeles",
-        "lat": 34.04723,
-        "lon": -118.20837
-      },
-      {
-        "osm": "way/427755028",
-        "name": "Jim's Burgers",
-        "label": "Burger spot",
-        "group": "eat",
-        "street": "1901 East 1st Street",
-        "city": "Los Angeles",
-        "lat": 34.04665,
-        "lon": -118.21712
-      },
-      {
-        "osm": "node/12207977996",
-        "name": "Santa Cecilia Restaurant",
-        "label": "Mexican restaurant",
-        "group": "eat",
-        "street": "1707 Mariachi Plaza",
-        "city": "Los Angeles",
-        "lat": 34.04758,
-        "lon": -118.2194
-      },
-      {
-        "osm": "node/8243829334",
-        "name": "Otomisan Japanese Restaurant",
-        "label": "Japanese restaurant",
-        "group": "eat",
-        "street": "2506 East 1st Street",
-        "city": "Los Angeles",
-        "lat": 34.04293,
-        "lon": -118.20836
-      },
-      {
-        "osm": "node/11848628111",
-        "name": "El 7 Mares",
-        "label": "Seafood restaurant",
-        "group": "eat",
-        "street": "Cesar E Chavez Avenue",
-        "city": "Los Angeles",
-        "lat": 34.0447,
-        "lon": -118.20261
-      },
-      {
-        "osm": "node/12207977994",
-        "name": "Pioneer Chicken",
-        "label": "Chicken spot",
-        "group": "eat",
-        "street": "904 South Soto Street",
-        "city": "Los Angeles",
-        "lat": 34.03411,
-        "lon": -118.21561
-      }
-    ],
-    "cta": [
-      "Which one first?",
-      "Comment 1, 2 or 3"
-    ],
-    "caption": "Draft",
-    "hashtags": [
-      "#howlocal"
-    ],
-    "sources": []
+    "sources": [
+      "https://www.theinfatuation.com/los-angeles/guides/classic-chinese-restaurants-los-angeles-chinatown",
+      "https://www.theinfatuation.com/los-angeles/reviews/golden-dragon-restaurant",
+      "https://goldendragontg.com/",
+      "https://www.yelp.com/biz/golden-dragon-restaurant-los-angeles",
+      "https://www.wonderbakery.com/",
+      "https://www.timeout.com/los-angeles/restaurants/wonder-bakery",
+      "https://www.yelp.com/biz/wonder-bakery-los-angeles",
+      "https://www.yelp.com/biz/tians-dim-sum-and-fast-food-los-angeles-2",
+      "https://www.yellowpages.com/los-angeles-ca/mip/tians-dim-sum-fast-food-472235930",
+      "https://commons.wikimedia.org/wiki/File:Los_Angeles,_California_(September_9,_2022)_-_133.jpg",
+      "https://commons.wikimedia.org/wiki/File:Los_Angeles,_California_(September_9,_2022)_-_165.jpg",
+      "https://commons.wikimedia.org/wiki/File:Los_Angeles,_California_(September_9,_2022)_-_197.jpg"
+    ]
   }
 ]
