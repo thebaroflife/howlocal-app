@@ -9903,7 +9903,8 @@
         "fact": "Slow-cooked carnitas",
         "photo": {
           "name": "villa-moreliana-taco"
-        }
+        },
+        "focus": "50% 50%"
       },
       {
         "osm": "node/10746685280",
@@ -9917,6 +9918,15 @@
         "fact": "Donuts since 1972",
         "photo": {
           "name": "donut-man-gcm-boards"
+        },
+        "focus": "50% 30%",
+        "brand": {
+          "a": "#E3CC53",
+          "b": "#261A11",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#1E1E1E",
+          "source": "https://commons.wikimedia.org/wiki/File:Los_Angeles,_California_(September_8,_2022)_-_286.jpg (the yellow Donut Man logo #E3CC53 on its black menu boards #261A11)"
         }
       },
       {
@@ -9931,22 +9941,157 @@
         "fact": "Oysters, clams and uni",
         "photo": {
           "name": "oyster-gourmet-sign"
-        }
+        },
+        "focus": "50% 88%",
+        "cardFocus": "0% 70%"
       }
     ],
-    "say": "Best food at Grand Central Market. Three local favorites.",
+    "say": "Best food at Grand Central Market, in downtown L.A. Three local favorites.",
     "ask": "Carnitas, donuts or oysters? Drop your zip.",
     "cta": [
       "Which one first?",
       "Comment 1, 2 or 3"
     ],
-    "caption": "",
+    "caption": "Best food at Grand Central Market: 3 local favorites 🌮🍩🦪\n\n1. Villa Moreliana is a carnitas specialist: slow-cooked pork made the way it's done in Michoacán, Mexico, the traditional birthplace of carnitas. Its founder, chef Fernando Villagomez, learned the business from his family in Mexico.\n\n2. The Donut Man, a Glendora original, has been making donuts since 1972. Its famous fresh strawberry donut is a glazed donut sliced open and filled with fresh strawberries. This market stall, its second location, opened in 2020.\n\n3. The Oyster Gourmet comes from Christophe Happillon, a master écailler (shellfish master). Oysters come first, with clams, mussels, scallops and sea urchin too.\n\nAll three are under one roof at 317 South Broadway, in downtown LA. Which one are you picking: 1, 2 or 3? 👇\n\nFollow @howlocal.la for a new LA spot every day.\n\nSwipe 55,000+ independent California spots on the free HowLocal app: oyom.ai/howlocal",
     "hashtags": [
       "#grandcentralmarket",
       "#dtla",
       "#lafood",
       "#howlocal"
     ],
-    "sources": []
+    "sources": [
+      "https://grandcentralmarket.com/vendors/",
+      "https://grandcentralmarket.com/vendor/villa-moreliana/",
+      "https://grandcentralmarket.com/vendor/the-donut-man/",
+      "https://grandcentralmarket.com/vendor/the-oyster-gourmet/",
+      "https://www.yelp.com/biz/villa-moreliana-los-angeles-5",
+      "https://www.yelp.com/biz/the-donut-man-los-angeles",
+      "https://www.yelp.com/biz/the-oyster-gourmet-los-angeles-3",
+      "https://spectrumnews1.com/ca/southern-california/news/2019/05/21/mexican-specialties-from-one-chef-at-grand-central-market--running-on-empty",
+      "https://www.timeout.com/los-angeles/news/the-donut-mans-grand-central-market-stall-opens-this-friday-062320",
+      "https://theinfatuation.com/los-angeles/reviews/the-donut-man-gcm",
+      "https://commons.wikimedia.org/wiki/File:Villa_Moreliana_-_February_2024_-_Sarah_Stierch_01.jpg",
+      "https://commons.wikimedia.org/wiki/File:Los_Angeles,_California_(September_8,_2022)_-_286.jpg",
+      "https://commons.wikimedia.org/wiki/File:Grand_Central_Market_-_February_2024_-_Sarah_Stierch_01.jpg"
+    ]
+  },
+  {
+    "id": "thai-town-pool",
+    "format": "versus",
+    "hook": [
+      "pool"
+    ],
+    "places": [
+      {
+        "osm": "node/12269687079",
+        "name": "Ruen Pair",
+        "label": "Thai restaurant",
+        "group": "eat",
+        "street": "5257 Hollywood Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.102062,
+        "lon": -118.305495
+      },
+      {
+        "osm": "node/3035083715",
+        "name": "Thai Patio",
+        "label": "Thai restaurant",
+        "group": "eat",
+        "street": "5273 Hollywood Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.10191,
+        "lon": -118.305925
+      },
+      {
+        "osm": "node/3035083716",
+        "name": "Crispy Pork Gang",
+        "label": "Thai restaurant",
+        "group": "eat",
+        "street": "5253 Hollywood Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.101948,
+        "lon": -118.305495
+      },
+      {
+        "osm": "node/6421986450",
+        "name": "Sanamluang Cafe",
+        "label": "Thai restaurant",
+        "group": "eat",
+        "street": "5176 Hollywood Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.101421,
+        "lon": -118.302935
+      },
+      {
+        "osm": "node/9938076017",
+        "name": "Lacha Somtum",
+        "label": "Thai restaurant",
+        "group": "eat",
+        "street": "5171-5169 Hollywood Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.101887,
+        "lon": -118.302824
+      },
+      {
+        "osm": "way/420152148",
+        "name": "Ocha Classic Restaurant",
+        "label": "Thai restaurant",
+        "group": "eat",
+        "street": "5310 Hollywood Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.101505,
+        "lon": -118.306299
+      },
+      {
+        "osm": "way/419970553",
+        "name": "ข้าวต้ม ฮอลลีวูด (Hollywood Thai)",
+        "label": "Thai restaurant",
+        "group": "eat",
+        "street": "5241 Hollywood Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.101976,
+        "lon": -118.304763
+      },
+      {
+        "osm": "way/421685272",
+        "name": "ตำหนัก ไทย (Tumnak Thai)",
+        "label": "Thai restaurant",
+        "group": "eat",
+        "street": "5267 Hollywood Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.102371,
+        "lon": -118.305708
+      },
+      {
+        "osm": "node/14100128763",
+        "name": "Bhan Kanom Cafe",
+        "label": "Thai food",
+        "group": "eat",
+        "street": "5271 Hollywood Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.10211,
+        "lon": -118.305926
+      },
+      {
+        "osm": "node/11757296415",
+        "name": "Roasted Duck by Pa Ord",
+        "label": "Thai restaurant",
+        "group": "eat",
+        "street": "5136 Hollywood Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.101492,
+        "lon": -118.301875
+      },
+      {
+        "osm": "node/3042690616",
+        "name": "Kruang Tedd Thai Cuisine",
+        "label": "Thai restaurant",
+        "group": "eat",
+        "street": "5151 Hollywood Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.101975,
+        "lon": -118.302272
+      }
+    ]
   }
 ]
