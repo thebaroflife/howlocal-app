@@ -10052,5 +10052,306 @@
         "lon": -118.333817
       }
     ]
+  },
+  {
+    "id": "grand-central-market-3-spots",
+    "format": "list",
+    "hook": [
+      "Best food at",
+      "Grand Central Market:",
+      "3 local favorites"
+    ],
+    "places": [
+      {
+        "osm": "node/10746685303",
+        "name": "Villa Moreliana",
+        "label": "Mexican food",
+        "group": "eat",
+        "street": "317 South Broadway",
+        "city": "Los Angeles",
+        "lat": 34.050594,
+        "lon": -118.248621
+      },
+      {
+        "osm": "node/10746685282",
+        "name": "Fat and Flour",
+        "label": "Bakery",
+        "group": "bakery",
+        "street": "317 South Broadway",
+        "city": "Los Angeles",
+        "lat": 34.050782,
+        "lon": -118.248677
+      },
+      {
+        "osm": "node/10746685295",
+        "name": "Oyster Gourmet",
+        "label": "Seafood restaurant",
+        "group": "eat",
+        "street": "317 South Broadway",
+        "city": "Los Angeles",
+        "lat": 34.051153,
+        "lon": -118.249303
+      },
+      {
+        "osm": "node/10746685300",
+        "name": "Tacos Tumbras a Tomas",
+        "label": "Mexican food",
+        "group": "eat",
+        "street": "317 South Broadway",
+        "city": "Los Angeles",
+        "lat": 34.050796,
+        "lon": -118.249159
+      },
+      {
+        "osm": "node/10746685304",
+        "name": "Wexler's Deli",
+        "label": "Sandwich shop",
+        "group": "eat",
+        "street": "317 South Broadway",
+        "city": "Los Angeles",
+        "lat": 34.050853,
+        "lon": -118.248884
+      },
+      {
+        "osm": "node/8971277111",
+        "name": "Sticky Rice",
+        "label": "Thai food",
+        "group": "eat",
+        "street": "317 South Broadway",
+        "city": "Los Angeles",
+        "lat": 34.050726,
+        "lon": -118.24881
+      },
+      {
+        "osm": "node/10746685280",
+        "name": "Donut Man",
+        "label": "Donut shop",
+        "group": "sweets",
+        "street": "317 South Broadway",
+        "city": "Los Angeles",
+        "lat": 34.050508,
+        "lon": -118.248731
+      },
+      {
+        "osm": "node/10746685272",
+        "name": "Ana Maria",
+        "label": "Mexican food",
+        "group": "eat",
+        "street": "317 South Broadway",
+        "city": "Los Angeles",
+        "lat": 34.050898,
+        "lon": -118.249073
+      },
+      {
+        "osm": "node/10746685286",
+        "name": "Jose Chiquito",
+        "label": "Breakfast spot",
+        "group": "eat",
+        "street": "317 South Broadway",
+        "city": "Los Angeles",
+        "lat": 34.050731,
+        "lon": -118.249042
+      },
+      {
+        "osm": "node/7396358385",
+        "name": "Berlin Currywurst",
+        "label": "Hot dog stand",
+        "group": "eat",
+        "street": "317 South Broadway",
+        "city": "Los Angeles",
+        "lat": 34.050629,
+        "lon": -118.248647
+      },
+      {
+        "osm": "node/10746685297",
+        "name": "Ramen Hood",
+        "label": "Noodle house",
+        "group": "eat",
+        "street": "317 South Broadway",
+        "city": "Los Angeles",
+        "lat": 34.050639,
+        "lon": -118.248692
+      },
+      {
+        "osm": "node/10746685298",
+        "name": "Sari Sari Store",
+        "label": "Filipino food",
+        "group": "eat",
+        "street": "317 South Broadway",
+        "city": "Los Angeles",
+        "lat": 34.05108,
+        "lon": -118.249177
+      },
+      {
+        "osm": "node/10746685296",
+        "name": "PBJ LA",
+        "label": "Sandwich shop",
+        "group": "eat",
+        "street": "317 South Broadway",
+        "city": "Los Angeles",
+        "lat": 34.05093,
+        "lon": -118.249128
+      },
+      {
+        "osm": "node/14042122755",
+        "name": "La Sandunga Oaxacan Cuisine",
+        "label": "Mexican restaurant",
+        "group": "eat",
+        "street": "317 South Broadway",
+        "city": "Los Angeles",
+        "lat": 34.050878,
+        "lon": -118.249066
+      },
+      {
+        "osm": "node/10746685279",
+        "name": "Clark Street Bread",
+        "label": "Bakery",
+        "group": "bakery",
+        "street": "317 South Broadway",
+        "city": "Los Angeles",
+        "lat": 34.050771,
+        "lon": -118.248571
+      }
+    ]
+  },
+  {
+    "id": "farmers-market-pool",
+    "format": "list",
+    "hook": [
+      "The Original",
+      "Farmers Market"
+    ],
+    "places": [
+      {
+        "osm": "node/9377841716",
+        "name": "Bennetts Ice Cream",
+        "label": "Ice cream shop",
+        "group": "sweets",
+        "street": "",
+        "city": "Los Angeles",
+        "lat": 34.07207,
+        "lon": -118.359848
+      },
+      {
+        "osm": "node/9377841714",
+        "name": "Fritzi Coop",
+        "label": "Chicken spot",
+        "group": "eat",
+        "street": "",
+        "city": "Los Angeles",
+        "lat": 34.072151,
+        "lon": -118.359871
+      },
+      {
+        "osm": "node/9377845722",
+        "name": "The Gumbo Pot",
+        "label": "Restaurant",
+        "group": "eat",
+        "street": "",
+        "city": "Los Angeles",
+        "lat": 34.072017,
+        "lon": -118.360794
+      },
+      {
+        "osm": "node/9377845725",
+        "name": "Pampas Grill",
+        "label": "Brazilian restaurant",
+        "group": "eat",
+        "street": "",
+        "city": "Los Angeles",
+        "lat": 34.072193,
+        "lon": -118.360349
+      },
+      {
+        "osm": "node/14434445768",
+        "name": "Singapore's Banana Leaf",
+        "label": "Chinese restaurant",
+        "group": "eat",
+        "street": "6333 West 3rd Street",
+        "city": "Los Angeles",
+        "lat": 34.071757,
+        "lon": -118.360298
+      },
+      {
+        "osm": "node/4231137014",
+        "name": "Du-par’s Restaurant",
+        "label": "Breakfast spot",
+        "group": "eat",
+        "street": "",
+        "city": "Los Angeles",
+        "lat": 34.071937,
+        "lon": -118.360996
+      },
+      {
+        "osm": "node/9377841715",
+        "name": "Kip’s Toyland",
+        "label": "Toy store",
+        "group": "play",
+        "street": "",
+        "city": "Los Angeles",
+        "lat": 34.072204,
+        "lon": -118.360138
+      },
+      {
+        "osm": "node/14220036202",
+        "name": "Marconda’s Meats",
+        "label": "Butcher",
+        "group": "market",
+        "street": "",
+        "city": "Los Angeles",
+        "lat": 34.072223,
+        "lon": -118.360709
+      },
+      {
+        "osm": "node/9377845731",
+        "name": "Phil's Deli",
+        "label": "Sandwich shop",
+        "group": "eat",
+        "street": "",
+        "city": "Los Angeles",
+        "lat": 34.072082,
+        "lon": -118.360123
+      },
+      {
+        "osm": "node/9377845728",
+        "name": "Sticker Planet",
+        "label": "Stationery shop",
+        "group": "books",
+        "street": "",
+        "city": "Los Angeles",
+        "lat": 34.071858,
+        "lon": -118.360444
+      },
+      {
+        "osm": "node/9377845720",
+        "name": "French Crêpe Company",
+        "label": "Crêperie",
+        "group": "eat",
+        "street": "",
+        "city": "Los Angeles",
+        "lat": 34.071968,
+        "lon": -118.360598
+      },
+      {
+        "osm": "node/9377841712",
+        "name": "Bryan's Pit Barbecue",
+        "label": "BBQ joint",
+        "group": "eat",
+        "street": "",
+        "city": "Los Angeles",
+        "lat": 34.072156,
+        "lon": -118.359923
+      },
+      {
+        "osm": "node/14229581701",
+        "name": "Magic Nut and Candy Company",
+        "label": "Restaurant",
+        "group": "eat",
+        "street": "",
+        "city": "Los Angeles",
+        "lat": 34.072059,
+        "lon": -118.360567
+      }
+    ]
   }
 ]
