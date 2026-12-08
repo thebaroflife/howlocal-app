@@ -9883,584 +9883,70 @@
     ]
   },
   {
-    "id": "pasadena-burrito-express-connals",
-    "format": "versus",
-    "hook": [
-      "Pasadena classics:",
-      "Burrito Express",
-      "or Connal's?"
-    ],
-    "places": [
-      {
-        "osm": "node/12163801801",
-        "name": "Burrito Express",
-        "label": "Café",
-        "group": "coffee",
-        "street": "1597 East Washington Boulevard",
-        "city": "Pasadena",
-        "lat": 34.16923,
-        "lon": -118.117653
-      },
-      {
-        "osm": "node/12163801701",
-        "name": "Sandwiches by Connal’s",
-        "label": "Café",
-        "group": "coffee",
-        "street": "1505 East Washington Boulevard",
-        "city": "Pasadena",
-        "lat": 34.16922,
-        "lon": -118.119554
-      },
-      {
-        "osm": "node/618444015",
-        "name": "Tops Burgers",
-        "label": "Burger spot",
-        "group": "eat",
-        "street": "1792 East Walnut Street",
-        "city": "Pasadena",
-        "lat": 34.149417,
-        "lon": -118.113513
-      },
-      {
-        "osm": "node/4635880553",
-        "name": "Roma Market",
-        "label": "Deli",
-        "group": "market",
-        "street": "",
-        "city": "Pasadena",
-        "lat": 34.161841,
-        "lon": -118.132277
-      }
-    ]
-  },
-  {
-    "id": "noho-3-spots",
-    "format": "list",
-    "hook": [
-      "Best food in",
-      "North Hollywood:",
-      "3 local favorites"
-    ],
-    "places": [
-      {
-        "osm": "way/429687971",
-        "name": "North Hollywood Diner",
-        "label": "Restaurant",
-        "group": "eat",
-        "street": "11329 Magnolia Boulevard",
-        "city": "North Hollywood",
-        "lat": 34.16511,
-        "lon": -118.378267
-      },
-      {
-        "osm": "node/4682071737",
-        "name": "Republic Of Pie",
-        "label": "Coffee roaster",
-        "group": "coffee",
-        "street": "11118 Magnolia",
-        "city": "North Hollywood",
-        "lat": 34.164787,
-        "lon": -118.373108
-      },
-      {
-        "osm": "node/4683215424",
-        "name": "Eat",
-        "label": "Café",
-        "group": "coffee",
-        "street": "11108 W Magnolia Blvd",
-        "city": "North Hollywood",
-        "lat": 34.164728,
-        "lon": -118.372798
-      },
-      {
-        "osm": "node/4682110696",
-        "name": "Vicious Dogs",
-        "label": "Restaurant",
-        "group": "eat",
-        "street": "5231 Lankershim Blvd",
-        "city": "North Hollywood",
-        "lat": 34.165756,
-        "lon": -118.375443
-      },
-      {
-        "osm": "way/431685613",
-        "name": "Crown Chili Burger",
-        "label": "Mexican food",
-        "group": "eat",
-        "street": "11050 Hartsook Street",
-        "city": "North Hollywood",
-        "lat": 34.162885,
-        "lon": -118.373178
-      },
-      {
-        "osm": "way/429687969",
-        "name": "The Witch's Cottage",
-        "label": "Coffee shop",
-        "group": "coffee",
-        "street": "5303 Lankershim Boulevard",
-        "city": "North Hollywood",
-        "lat": 34.167149,
-        "lon": -118.37628
-      },
-      {
-        "osm": "way/431685493",
-        "name": "El Tejano",
-        "label": "Mexican restaurant",
-        "group": "eat",
-        "street": "11122 Magnolia Boulevard",
-        "city": "North Hollywood",
-        "lat": 34.164602,
-        "lon": -118.373251
-      }
-    ]
-  },
-  {
-    "id": "mid-city-okis-dog",
-    "format": "versus",
-    "hook": [
-      "Mid-City hot dogs"
-    ],
-    "places": [
-      {
-        "osm": "node/7062286306",
-        "name": "Oki's Dog",
-        "label": "American restaurant",
-        "group": "eat",
-        "street": "4061 West Pico Boulevard",
-        "city": "Los Angeles",
-        "lat": 34.048903,
-        "lon": -118.335835
-      },
-      {
-        "osm": "node/14113006846",
-        "name": "Tacos el Compita",
-        "label": "Mexican food",
-        "group": "eat",
-        "street": "",
-        "city": "Los Angeles",
-        "lat": 34.048573,
-        "lon": -118.332746
-      },
-      {
-        "osm": "node/8120041360",
-        "name": "Chef Arango",
-        "label": "Restaurant",
-        "group": "eat",
-        "street": "4506 W Pico Blvd",
-        "city": "Los Angeles",
-        "lat": 34.048352,
-        "lon": -118.333817
-      }
-    ]
-  },
-  {
     "id": "grand-central-market-3-spots",
     "format": "list",
     "hook": [
-      "Best food at",
-      "Grand Central Market:",
+      "Best food at Grand",
+      "Central Market:",
       "3 local favorites"
     ],
     "places": [
       {
         "osm": "node/10746685303",
         "name": "Villa Moreliana",
-        "label": "Mexican food",
+        "label": "Carnitas stand",
         "group": "eat",
         "street": "317 South Broadway",
         "city": "Los Angeles",
         "lat": 34.050594,
-        "lon": -118.248621
-      },
-      {
-        "osm": "node/10746685282",
-        "name": "Fat and Flour",
-        "label": "Bakery",
-        "group": "bakery",
-        "street": "317 South Broadway",
-        "city": "Los Angeles",
-        "lat": 34.050782,
-        "lon": -118.248677
-      },
-      {
-        "osm": "node/10746685295",
-        "name": "Oyster Gourmet",
-        "label": "Seafood restaurant",
-        "group": "eat",
-        "street": "317 South Broadway",
-        "city": "Los Angeles",
-        "lat": 34.051153,
-        "lon": -118.249303
-      },
-      {
-        "osm": "node/10746685300",
-        "name": "Tacos Tumbras a Tomas",
-        "label": "Mexican food",
-        "group": "eat",
-        "street": "317 South Broadway",
-        "city": "Los Angeles",
-        "lat": 34.050796,
-        "lon": -118.249159
-      },
-      {
-        "osm": "node/10746685304",
-        "name": "Wexler's Deli",
-        "label": "Sandwich shop",
-        "group": "eat",
-        "street": "317 South Broadway",
-        "city": "Los Angeles",
-        "lat": 34.050853,
-        "lon": -118.248884
-      },
-      {
-        "osm": "node/8971277111",
-        "name": "Sticky Rice",
-        "label": "Thai food",
-        "group": "eat",
-        "street": "317 South Broadway",
-        "city": "Los Angeles",
-        "lat": 34.050726,
-        "lon": -118.24881
+        "lon": -118.248621,
+        "fact": "Slow-cooked carnitas",
+        "photo": {
+          "name": "villa-moreliana-taco"
+        }
       },
       {
         "osm": "node/10746685280",
-        "name": "Donut Man",
+        "name": "The Donut Man",
         "label": "Donut shop",
         "group": "sweets",
         "street": "317 South Broadway",
         "city": "Los Angeles",
         "lat": 34.050508,
-        "lon": -118.248731
+        "lon": -118.248731,
+        "fact": "Donuts since 1972",
+        "photo": {
+          "name": "donut-man-gcm-boards"
+        }
       },
       {
-        "osm": "node/10746685272",
-        "name": "Ana Maria",
-        "label": "Mexican food",
+        "osm": "node/10746685295",
+        "name": "The Oyster Gourmet",
+        "label": "Oyster bar",
         "group": "eat",
         "street": "317 South Broadway",
         "city": "Los Angeles",
-        "lat": 34.050898,
-        "lon": -118.249073
-      },
-      {
-        "osm": "node/10746685286",
-        "name": "Jose Chiquito",
-        "label": "Breakfast spot",
-        "group": "eat",
-        "street": "317 South Broadway",
-        "city": "Los Angeles",
-        "lat": 34.050731,
-        "lon": -118.249042
-      },
-      {
-        "osm": "node/7396358385",
-        "name": "Berlin Currywurst",
-        "label": "Hot dog stand",
-        "group": "eat",
-        "street": "317 South Broadway",
-        "city": "Los Angeles",
-        "lat": 34.050629,
-        "lon": -118.248647
-      },
-      {
-        "osm": "node/10746685297",
-        "name": "Ramen Hood",
-        "label": "Noodle house",
-        "group": "eat",
-        "street": "317 South Broadway",
-        "city": "Los Angeles",
-        "lat": 34.050639,
-        "lon": -118.248692
-      },
-      {
-        "osm": "node/10746685298",
-        "name": "Sari Sari Store",
-        "label": "Filipino food",
-        "group": "eat",
-        "street": "317 South Broadway",
-        "city": "Los Angeles",
-        "lat": 34.05108,
-        "lon": -118.249177
-      },
-      {
-        "osm": "node/10746685296",
-        "name": "PBJ LA",
-        "label": "Sandwich shop",
-        "group": "eat",
-        "street": "317 South Broadway",
-        "city": "Los Angeles",
-        "lat": 34.05093,
-        "lon": -118.249128
-      },
-      {
-        "osm": "node/14042122755",
-        "name": "La Sandunga Oaxacan Cuisine",
-        "label": "Mexican restaurant",
-        "group": "eat",
-        "street": "317 South Broadway",
-        "city": "Los Angeles",
-        "lat": 34.050878,
-        "lon": -118.249066
-      },
-      {
-        "osm": "node/10746685279",
-        "name": "Clark Street Bread",
-        "label": "Bakery",
-        "group": "bakery",
-        "street": "317 South Broadway",
-        "city": "Los Angeles",
-        "lat": 34.050771,
-        "lon": -118.248571
+        "lat": 34.051153,
+        "lon": -118.249303,
+        "fact": "Oysters, clams and uni",
+        "photo": {
+          "name": "oyster-gourmet-sign"
+        }
       }
-    ]
-  },
-  {
-    "id": "farmers-market-pool",
-    "format": "list",
-    "hook": [
-      "The Original",
-      "Farmers Market"
     ],
-    "places": [
-      {
-        "osm": "node/9377841716",
-        "name": "Bennetts Ice Cream",
-        "label": "Ice cream shop",
-        "group": "sweets",
-        "street": "",
-        "city": "Los Angeles",
-        "lat": 34.07207,
-        "lon": -118.359848
-      },
-      {
-        "osm": "node/9377841714",
-        "name": "Fritzi Coop",
-        "label": "Chicken spot",
-        "group": "eat",
-        "street": "",
-        "city": "Los Angeles",
-        "lat": 34.072151,
-        "lon": -118.359871
-      },
-      {
-        "osm": "node/9377845722",
-        "name": "The Gumbo Pot",
-        "label": "Restaurant",
-        "group": "eat",
-        "street": "",
-        "city": "Los Angeles",
-        "lat": 34.072017,
-        "lon": -118.360794
-      },
-      {
-        "osm": "node/9377845725",
-        "name": "Pampas Grill",
-        "label": "Brazilian restaurant",
-        "group": "eat",
-        "street": "",
-        "city": "Los Angeles",
-        "lat": 34.072193,
-        "lon": -118.360349
-      },
-      {
-        "osm": "node/14434445768",
-        "name": "Singapore's Banana Leaf",
-        "label": "Chinese restaurant",
-        "group": "eat",
-        "street": "6333 West 3rd Street",
-        "city": "Los Angeles",
-        "lat": 34.071757,
-        "lon": -118.360298
-      },
-      {
-        "osm": "node/4231137014",
-        "name": "Du-par’s Restaurant",
-        "label": "Breakfast spot",
-        "group": "eat",
-        "street": "",
-        "city": "Los Angeles",
-        "lat": 34.071937,
-        "lon": -118.360996
-      },
-      {
-        "osm": "node/9377841715",
-        "name": "Kip’s Toyland",
-        "label": "Toy store",
-        "group": "play",
-        "street": "",
-        "city": "Los Angeles",
-        "lat": 34.072204,
-        "lon": -118.360138
-      },
-      {
-        "osm": "node/14220036202",
-        "name": "Marconda’s Meats",
-        "label": "Butcher",
-        "group": "market",
-        "street": "",
-        "city": "Los Angeles",
-        "lat": 34.072223,
-        "lon": -118.360709
-      },
-      {
-        "osm": "node/9377845731",
-        "name": "Phil's Deli",
-        "label": "Sandwich shop",
-        "group": "eat",
-        "street": "",
-        "city": "Los Angeles",
-        "lat": 34.072082,
-        "lon": -118.360123
-      },
-      {
-        "osm": "node/9377845728",
-        "name": "Sticker Planet",
-        "label": "Stationery shop",
-        "group": "books",
-        "street": "",
-        "city": "Los Angeles",
-        "lat": 34.071858,
-        "lon": -118.360444
-      },
-      {
-        "osm": "node/9377845720",
-        "name": "French Crêpe Company",
-        "label": "Crêperie",
-        "group": "eat",
-        "street": "",
-        "city": "Los Angeles",
-        "lat": 34.071968,
-        "lon": -118.360598
-      },
-      {
-        "osm": "node/9377841712",
-        "name": "Bryan's Pit Barbecue",
-        "label": "BBQ joint",
-        "group": "eat",
-        "street": "",
-        "city": "Los Angeles",
-        "lat": 34.072156,
-        "lon": -118.359923
-      },
-      {
-        "osm": "node/14229581701",
-        "name": "Magic Nut and Candy Company",
-        "label": "Restaurant",
-        "group": "eat",
-        "street": "",
-        "city": "Los Angeles",
-        "lat": 34.072059,
-        "lon": -118.360567
-      }
-    ]
-  },
-  {
-    "id": "photo-pool-2026-12-08",
-    "format": "list",
-    "hook": [
-      "pool"
+    "say": "Best food at Grand Central Market. Three local favorites.",
+    "ask": "Carnitas, donuts or oysters? Drop your zip.",
+    "cta": [
+      "Which one first?",
+      "Comment 1, 2 or 3"
     ],
-    "places": [
-      {
-        "osm": "node/12156721404",
-        "name": "The Old Sasoon Bakery",
-        "label": "Café",
-        "group": "coffee",
-        "street": "1132 N Allen Ave",
-        "city": "Pasadena",
-        "lat": 34.165579,
-        "lon": -118.112882
-      },
-      {
-        "osm": "node/11387161752",
-        "name": "Sarkis Pastry",
-        "label": "Pastry shop",
-        "group": "bakery",
-        "street": "1776 East Washington Boulevard",
-        "city": "Pasadena",
-        "lat": 34.169008,
-        "lon": -118.113966
-      },
-      {
-        "osm": "node/12879580658",
-        "name": "Woon",
-        "label": "Chinese restaurant",
-        "group": "eat",
-        "street": "1392 East Washington Boulevard",
-        "city": "Pasadena",
-        "lat": 34.168929,
-        "lon": -118.121874
-      },
-      {
-        "osm": "node/10794397999",
-        "name": "Millie's Cafe",
-        "label": "Brunch spot",
-        "group": "eat",
-        "street": "1399 East Washington Boulevard",
-        "city": "Pasadena",
-        "lat": 34.169196,
-        "lon": -118.121757
-      },
-      {
-        "osm": "node/1759305679",
-        "name": "Bacchus' Kitchen",
-        "label": "American restaurant",
-        "group": "eat",
-        "street": "1384 East Washington Boulevard",
-        "city": "Pasadena",
-        "lat": 34.168926,
-        "lon": -118.122037
-      },
-      {
-        "osm": "node/13327408997",
-        "name": "Saparai Di 786 Degrees",
-        "label": "Pizza place",
-        "group": "eat",
-        "street": "1709 East Washington Boulevard",
-        "city": "Pasadena",
-        "lat": 34.169368,
-        "lon": -118.115238
-      },
-      {
-        "osm": "node/7427775887",
-        "name": "Shawerma Masters",
-        "label": "Middle Eastern restaurant",
-        "group": "eat",
-        "street": "1802 East Washington Boulevard",
-        "city": "Pasadena",
-        "lat": 34.168733,
-        "lon": -118.113436
-      },
-      {
-        "osm": "node/4946311922",
-        "name": "Mitsuru Cafe",
-        "label": "Japanese restaurant",
-        "group": "eat",
-        "street": "117 Japanese Village Plaza Mall",
-        "city": "Los Angeles",
-        "lat": 34.048994,
-        "lon": -118.240073
-      },
-      {
-        "osm": "node/6481712720",
-        "name": "Marugame Monzo",
-        "label": "Japanese restaurant",
-        "group": "eat",
-        "street": "329 East 1st Street",
-        "city": "Los Angeles",
-        "lat": 34.049939,
-        "lon": -118.240027
-      },
-      {
-        "osm": "node/6488887072",
-        "name": "Sushi Gen",
-        "label": "Sushi bar",
-        "group": "eat",
-        "street": "422 East 2nd Street",
-        "city": "Los Angeles",
-        "lat": 34.046779,
-        "lon": -118.238686
-      }
-    ]
+    "caption": "",
+    "hashtags": [
+      "#grandcentralmarket",
+      "#dtla",
+      "#lafood",
+      "#howlocal"
+    ],
+    "sources": []
   }
 ]
