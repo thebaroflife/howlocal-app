@@ -10353,5 +10353,114 @@
         "lon": -118.360567
       }
     ]
+  },
+  {
+    "id": "photo-pool-2026-12-08",
+    "format": "list",
+    "hook": [
+      "pool"
+    ],
+    "places": [
+      {
+        "osm": "node/12156721404",
+        "name": "The Old Sasoon Bakery",
+        "label": "Café",
+        "group": "coffee",
+        "street": "1132 N Allen Ave",
+        "city": "Pasadena",
+        "lat": 34.165579,
+        "lon": -118.112882
+      },
+      {
+        "osm": "node/11387161752",
+        "name": "Sarkis Pastry",
+        "label": "Pastry shop",
+        "group": "bakery",
+        "street": "1776 East Washington Boulevard",
+        "city": "Pasadena",
+        "lat": 34.169008,
+        "lon": -118.113966
+      },
+      {
+        "osm": "node/12879580658",
+        "name": "Woon",
+        "label": "Chinese restaurant",
+        "group": "eat",
+        "street": "1392 East Washington Boulevard",
+        "city": "Pasadena",
+        "lat": 34.168929,
+        "lon": -118.121874
+      },
+      {
+        "osm": "node/10794397999",
+        "name": "Millie's Cafe",
+        "label": "Brunch spot",
+        "group": "eat",
+        "street": "1399 East Washington Boulevard",
+        "city": "Pasadena",
+        "lat": 34.169196,
+        "lon": -118.121757
+      },
+      {
+        "osm": "node/1759305679",
+        "name": "Bacchus' Kitchen",
+        "label": "American restaurant",
+        "group": "eat",
+        "street": "1384 East Washington Boulevard",
+        "city": "Pasadena",
+        "lat": 34.168926,
+        "lon": -118.122037
+      },
+      {
+        "osm": "node/13327408997",
+        "name": "Saparai Di 786 Degrees",
+        "label": "Pizza place",
+        "group": "eat",
+        "street": "1709 East Washington Boulevard",
+        "city": "Pasadena",
+        "lat": 34.169368,
+        "lon": -118.115238
+      },
+      {
+        "osm": "node/7427775887",
+        "name": "Shawerma Masters",
+        "label": "Middle Eastern restaurant",
+        "group": "eat",
+        "street": "1802 East Washington Boulevard",
+        "city": "Pasadena",
+        "lat": 34.168733,
+        "lon": -118.113436
+      },
+      {
+        "osm": "node/4946311922",
+        "name": "Mitsuru Cafe",
+        "label": "Japanese restaurant",
+        "group": "eat",
+        "street": "117 Japanese Village Plaza Mall",
+        "city": "Los Angeles",
+        "lat": 34.048994,
+        "lon": -118.240073
+      },
+      {
+        "osm": "node/6481712720",
+        "name": "Marugame Monzo",
+        "label": "Japanese restaurant",
+        "group": "eat",
+        "street": "329 East 1st Street",
+        "city": "Los Angeles",
+        "lat": 34.049939,
+        "lon": -118.240027
+      },
+      {
+        "osm": "node/6488887072",
+        "name": "Sushi Gen",
+        "label": "Sushi bar",
+        "group": "eat",
+        "street": "422 East 2nd Street",
+        "city": "Los Angeles",
+        "lat": 34.046779,
+        "lon": -118.238686
+      }
+    ]
   }
 ]
