@@ -9993,9 +9993,17 @@
         "city": "Hawthorne",
         "lat": 33.92525,
         "lon": -118.35219,
-        "fact": "Googie diner since 1957",
+        "fact": "Open since 1957",
         "photo": {
           "name": "chips-googie-sign"
+        },
+        "brand": {
+          "a": "#114834",
+          "b": "#A8907D",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:Chips_Diner,_April_2024.jpg (green steel pylons #114834, tan fascia #A8907D; no website of its own)"
         }
       },
       {
@@ -10010,7 +10018,16 @@
         "fact": "Planes land overhead",
         "photo": {
           "name": "proud-bird-x1-lawn"
-        }
+        },
+        "brand": {
+          "a": "#9B483E",
+          "b": "#BD5E4B",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:PROUD_BIRD_RESTARAUNT_AND_MUSEUM_(2813603839).jpg (red PROUD BIRD letters #9B483E, the orange Bell X-1 on its lawn #BD5E4B; theproudbird.com is behind a Cloudflare check)"
+        },
+        "cardFocus": "100% 50%"
       }
     ],
     "say": "Best food near L.A.X.? Chips or The Proud Bird?",
@@ -10032,6 +10049,7 @@
       "https://laist.com/news/food/the-proud-bird-reopens",
       "https://www.lamag.com/culturefiles/plane-spotting-proud-bird/",
       "https://www.yelp.com/biz/the-proud-bird-food-bazaar-and-events-center-los-angeles",
+      "https://www.aopa.org/news-and-media/all-news/2022/september/pilot/destinations-proud-bird",
       "https://commons.wikimedia.org/wiki/File:Chips_Diner,_April_2024.jpg",
       "https://commons.wikimedia.org/wiki/File:PROUD_BIRD_RESTARAUNT_AND_MUSEUM_(2813603839).jpg"
     ]
@@ -10057,6 +10075,15 @@
         "fact": "Kabobs since 1982",
         "photo": {
           "name": "shaherzad-sign"
+        },
+        "focus": "50% 69%",
+        "brand": {
+          "a": "#997E62",
+          "b": "#FFFFFF",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:Tehrangeles_Nima2.JPG (bronze Shaherzad lettering #997E62 on its white facade; no website in the listing)"
         }
       },
       {
@@ -10071,6 +10098,15 @@
         "fact": "Family-run since 2000",
         "photo": {
           "name": "emporium-thai-front"
+        },
+        "focus": "50% 95%",
+        "brand": {
+          "a": "#A4546F",
+          "b": "#2A2432",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:Coco_waiting_(thai_restaurant_in_Westwood),_Los_Angeles.JPG (the elephant sign's rose #A4546F on its dark panel #2A2432; ethaicuisine.com is behind a Cloudflare check)"
         }
       },
       {
@@ -10085,6 +10121,15 @@
         "fact": "Froyo since 1986",
         "photo": {
           "name": "bigg-chill-front"
+        },
+        "focus": "50% 60%",
+        "brand": {
+          "a": "#50A8D8",
+          "b": "#F898B8",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://www.thebiggchill.com/ (aqua lettering #50A8D8, neon pink #F898B8)"
         }
       }
     ],
@@ -10094,7 +10139,7 @@
       "Which one first?",
       "Comment 1, 2 or 3"
     ],
-    "caption": "Best food in Westwood: 3 local favorites 🥙🍜🍦\n\n1. Shaherzad has been open since 1982 and was one of the first Persian restaurants in Westwood. People come for big kabob platters and bread from a huge clay oven.\n\n2. Emporium Thai is a family-run Southern Thai spot that John and Jane Sungkamee opened in 2000. Regulars order the crispy Phuket wings and the southern curry seafood, a family recipe that goes back three generations.\n\n3. The Bigg Chill has served frozen yogurt since 1986, and a mother and daughter have run it since 1990. Its flavors rotate daily from a list of more than 400.\n\nAll three are in Westwood. Which one are you picking: 1, 2 or 3? 👇\n\nFollow @howlocal.la for a new LA spot every day.\n\nSwipe 55,000+ independent California spots on the free HowLocal app: oyom.ai/howlocal",
+    "caption": "Best food in Westwood: 3 local favorites 🥙🍜🍦\n\n1. Shaherzad has been open since 1982 and was one of the first Persian restaurants in Westwood. People come for big kabob platters and bread from a huge clay oven.\n\n2. Emporium Thai is a family-run Southern Thai spot that John and Jane Sungkamee opened in 2000. Its crispy Phuket wings are famous, and its southern curry seafood is a family recipe that goes back more than three generations.\n\n3. The Bigg Chill has served frozen yogurt since 1986, and a mother and daughter have run it since 1990. Its flavors rotate daily from a list of more than 400.\n\nAll three are in Westwood. Which one are you picking: 1, 2 or 3? 👇\n\nFollow @howlocal.la for a new LA spot every day.\n\nSwipe 55,000+ independent California spots on the free HowLocal app: oyom.ai/howlocal",
     "hashtags": [
       "#westwood",
       "#ucla",
@@ -10111,6 +10156,7 @@
       "https://www.yelp.com/biz/emporium-thai-los-angeles-5",
       "https://en.wikipedia.org/wiki/The_Bigg_Chill",
       "https://www.yelp.com/biz/the-bigg-chill-frozen-yogurt-los-angeles",
+      "https://www.thebiggchill.com/",
       "https://commons.wikimedia.org/wiki/File:Tehrangeles_Nima2.JPG",
       "https://commons.wikimedia.org/wiki/File:Coco_waiting_(thai_restaurant_in_Westwood),_Los_Angeles.JPG",
       "https://commons.wikimedia.org/wiki/File:The_Bigg_Chill_v2.jpg"

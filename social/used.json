@@ -1618,5 +1618,35 @@
     "name": "The Oyster Gourmet",
     "post": "grand-central-market-3-spots",
     "date": "2026-12-08"
+  },
+  {
+    "osm": "way/388760902",
+    "name": "Chips",
+    "post": "near-lax-chips-proud-bird",
+    "date": "2026-12-09"
+  },
+  {
+    "osm": "way/413226263",
+    "name": "The Proud Bird",
+    "post": "near-lax-chips-proud-bird",
+    "date": "2026-12-09"
+  },
+  {
+    "osm": "node/9966745656",
+    "name": "Shaherzad",
+    "post": "westwood-3-local-favorites",
+    "date": "2026-12-09"
+  },
+  {
+    "osm": "node/5044879722",
+    "name": "Emporium Thai",
+    "post": "westwood-3-local-favorites",
+    "date": "2026-12-09"
+  },
+  {
+    "osm": "node/8279689417",
+    "name": "The Bigg Chill",
+    "post": "westwood-3-local-favorites",
+    "date": "2026-12-09"
   }
 ]
