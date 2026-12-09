@@ -9974,5 +9974,420 @@
       "https://commons.wikimedia.org/wiki/File:Los_Angeles,_California_(September_8,_2022)_-_286.jpg",
       "https://commons.wikimedia.org/wiki/File:Grand_Central_Market_-_February_2024_-_Sarah_Stierch_01.jpg"
     ]
+  },
+  {
+    "id": "pool-1209-los-feliz",
+    "format": "list",
+    "hook": [
+      "Photo pool",
+      "not a post"
+    ],
+    "places": [
+      {
+        "osm": "node/911489256",
+        "name": "The Dresden Restaurant & Lounge",
+        "label": "Seafood restaurant",
+        "group": "eat",
+        "street": "1760 North Vermont Avenue, Los Angeles",
+        "city": "",
+        "lat": 34.103174,
+        "lon": -118.291633
+      },
+      {
+        "osm": "node/914089911",
+        "name": "House of Pies",
+        "label": "American restaurant",
+        "group": "eat",
+        "street": "1869 North Vermont Avenue, Los Angeles",
+        "city": "",
+        "lat": 34.105079,
+        "lon": -118.292031
+      },
+      {
+        "osm": "node/911489245",
+        "name": "Palermo Italian Restaurant",
+        "label": "Italian restaurant",
+        "group": "eat",
+        "street": "1858 North Vermont Avenue, Los Angeles",
+        "city": "",
+        "lat": 34.10484,
+        "lon": -118.291633
+      },
+      {
+        "osm": "node/902322543",
+        "name": "Figaro Bistrot",
+        "label": "French restaurant",
+        "group": "eat",
+        "street": "1802 North Vermont Avenue, Los Angeles",
+        "city": "",
+        "lat": 34.103813,
+        "lon": -118.291617
+      },
+      {
+        "osm": "node/2970140075",
+        "name": "Rocco's Italian Market and Deli",
+        "label": "Deli",
+        "group": "eat",
+        "street": "1761 North Vermont Avenue, Los Angeles",
+        "city": "",
+        "lat": 34.103121,
+        "lon": -118.291938
+      },
+      {
+        "osm": "node/2970140077",
+        "name": "il Capriccio",
+        "label": "Italian restaurant",
+        "group": "eat",
+        "street": "1757 North Vermont Avenue, Los Angeles",
+        "city": "",
+        "lat": 34.10303,
+        "lon": -118.291928
+      },
+      {
+        "osm": "node/1985879234",
+        "name": "Ye Rustic Inn",
+        "label": "Wing spot",
+        "group": "eat",
+        "street": "1831 Hillhurst Ave, Los Angeles",
+        "city": "",
+        "lat": 34.104351,
+        "lon": -118.287788
+      },
+      {
+        "osm": "node/5434451761",
+        "name": "Mustard Seed Cafe",
+        "label": "Brunch spot",
+        "group": "eat",
+        "street": "1948 Hillhurst Avenue, Los Angeles",
+        "city": "",
+        "lat": 34.106786,
+        "lon": -118.287299
+      },
+      {
+        "osm": "node/902322530",
+        "name": "Alcove Cafe & Bakery",
+        "label": "American restaurant",
+        "group": "eat",
+        "street": "1929 Hillhurst Avenue, Los Angeles",
+        "city": "",
+        "lat": 34.106234,
+        "lon": -118.28771
+      },
+      {
+        "osm": "node/10780619406",
+        "name": "Goldburger",
+        "label": "Burger spot",
+        "group": "eat",
+        "street": "1820 North Vermont Avenue",
+        "city": "",
+        "lat": 34.104284,
+        "lon": -118.291628
+      }
+    ],
+    "cta": [
+      "",
+      ""
+    ],
+    "caption": "",
+    "hashtags": [],
+    "sources": []
+  },
+  {
+    "id": "pool-1209-lax",
+    "format": "list",
+    "hook": [
+      "Photo pool",
+      "not a post"
+    ],
+    "places": [
+      {
+        "osm": "way/413226263",
+        "name": "The Proud Bird",
+        "label": "Restaurant",
+        "group": "eat",
+        "street": "",
+        "city": "",
+        "lat": 33.935627,
+        "lon": -118.377687
+      },
+      {
+        "osm": "way/388760902",
+        "name": "Chips Restaurant",
+        "label": "Restaurant",
+        "group": "eat",
+        "street": "",
+        "city": "",
+        "lat": 33.92525,
+        "lon": -118.352187
+      },
+      {
+        "osm": "node/6519108086",
+        "name": "Aliki‘s Greek Tavern",
+        "label": "Greek restaurant",
+        "group": "eat",
+        "street": "5862 Arbor Vitae Street, Los Angeles",
+        "city": "",
+        "lat": 33.952514,
+        "lon": -118.385064
+      },
+      {
+        "osm": "node/12591273367",
+        "name": "Paco's Tacos Cantina",
+        "label": "Mexican food",
+        "group": "eat",
+        "street": "",
+        "city": "",
+        "lat": 33.959681,
+        "lon": -118.394082
+      },
+      {
+        "osm": "node/2100265638",
+        "name": "The Coffee Company",
+        "label": "Breakfast spot",
+        "group": "eat",
+        "street": "8751 La Tijera Boulevard, Los Angeles",
+        "city": "",
+        "lat": 33.957493,
+        "lon": -118.394611
+      },
+      {
+        "osm": "node/9709625238",
+        "name": "The Serving Spoon",
+        "label": "Southern restaurant",
+        "group": "eat",
+        "street": "1403 Centinela Avenue, Inglewood",
+        "city": "",
+        "lat": 33.976321,
+        "lon": -118.363325
+      },
+      {
+        "osm": "node/4519304310",
+        "name": "Casa Gamino Family Restaurant",
+        "label": "Mexican restaurant",
+        "group": "eat",
+        "street": "4937 West Century Boulevard, Inglewood",
+        "city": "",
+        "lat": 33.94564,
+        "lon": -118.364758
+      }
+    ],
+    "cta": [
+      "",
+      ""
+    ],
+    "caption": "",
+    "hashtags": [],
+    "sources": []
+  },
+  {
+    "id": "pool-1209-valley",
+    "format": "list",
+    "hook": [
+      "Photo pool",
+      "not a post"
+    ],
+    "places": [
+      {
+        "osm": "way/471865819",
+        "name": "Tallyrand",
+        "label": "Burger spot",
+        "group": "eat",
+        "street": "1700 West Olive Avenue, Burbank",
+        "city": "",
+        "lat": 34.166806,
+        "lon": -118.323
+      },
+      {
+        "osm": "way/432307523",
+        "name": "Smokehouse Restaurant",
+        "label": "Restaurant",
+        "group": "eat",
+        "street": "",
+        "city": "",
+        "lat": 34.145519,
+        "lon": -118.341394
+      },
+      {
+        "osm": "way/429687971",
+        "name": "North Hollywood Diner",
+        "label": "Restaurant",
+        "group": "eat",
+        "street": "11329 Magnolia Boulevard",
+        "city": "",
+        "lat": 34.16511,
+        "lon": -118.378267
+      },
+      {
+        "osm": "node/12952674588",
+        "name": "Original Thai (Noho) Restaurant",
+        "label": "Thai restaurant",
+        "group": "eat",
+        "street": "11235 Magnolia Boulevard",
+        "city": "",
+        "lat": 34.165037,
+        "lon": -118.376047
+      },
+      {
+        "osm": "node/4683224552",
+        "name": "The Brickyard Pub",
+        "label": "Pub",
+        "group": "drinks",
+        "street": "11130 W Magnolia Blvd",
+        "city": "",
+        "lat": 34.164669,
+        "lon": -118.373566
+      },
+      {
+        "osm": "way/431383561",
+        "name": "Valley Inn Restaurant",
+        "label": "Restaurant",
+        "group": "eat",
+        "street": "",
+        "city": "",
+        "lat": 34.153657,
+        "lon": -118.469455
+      }
+    ],
+    "cta": [
+      "",
+      ""
+    ],
+    "caption": "",
+    "hashtags": [],
+    "sources": []
+  },
+  {
+    "id": "pool-1209-west",
+    "format": "list",
+    "hook": [
+      "Photo pool",
+      "not a post"
+    ],
+    "places": [
+      {
+        "osm": "node/8842968423",
+        "name": "Tuscan Son",
+        "label": "Italian restaurant",
+        "group": "eat",
+        "street": "10700 Santa Monica Boulevard, Los Angeles",
+        "city": "",
+        "lat": 34.051525,
+        "lon": -118.432206
+      },
+      {
+        "osm": "node/5044879722",
+        "name": "Emporium Thai",
+        "label": "Thai restaurant",
+        "group": "eat",
+        "street": "1275 Westwood Boulevard",
+        "city": "",
+        "lat": 34.057219,
+        "lon": -118.443151
+      },
+      {
+        "osm": "node/2377323785",
+        "name": "Diddy Riese",
+        "label": "Ice cream shop",
+        "group": "sweets",
+        "street": "926 Broxton Avenue",
+        "city": "",
+        "lat": 34.063028,
+        "lon": -118.446874
+      },
+      {
+        "osm": "node/5021323224",
+        "name": "Saffron & Rose Persian Ice Cream",
+        "label": "Ice cream shop",
+        "group": "sweets",
+        "street": "1387 Westwood Boulevard, Los Angeles",
+        "city": "",
+        "lat": 34.05545,
+        "lon": -118.442086
+      },
+      {
+        "osm": "node/9313092853",
+        "name": "Delphi",
+        "label": "Greek restaurant",
+        "group": "eat",
+        "street": "1383 Westwood Boulevard, Los Angeles",
+        "city": "",
+        "lat": 34.055499,
+        "lon": -118.442115
+      },
+      {
+        "osm": "node/8504797830",
+        "name": "Westwood Thai Cafe",
+        "label": "Thai restaurant",
+        "group": "eat",
+        "street": "1375 Westwood Boulevard, Los Angeles",
+        "city": "",
+        "lat": 34.055651,
+        "lon": -118.442205
+      }
+    ],
+    "cta": [
+      "",
+      ""
+    ],
+    "caption": "",
+    "hashtags": [],
+    "sources": []
+  },
+  {
+    "id": "pool-1209-pasadena",
+    "format": "list",
+    "hook": [
+      "Photo pool",
+      "not a post"
+    ],
+    "places": [
+      {
+        "osm": "node/12163801801",
+        "name": "Burrito Express",
+        "label": "Café",
+        "group": "coffee",
+        "street": "1597 East Washington Boulevard",
+        "city": "",
+        "lat": 34.16923,
+        "lon": -118.117653
+      },
+      {
+        "osm": "node/1759305679",
+        "name": "Bacchus' Kitchen",
+        "label": "American restaurant",
+        "group": "eat",
+        "street": "1384 East Washington Boulevard, Pasadena",
+        "city": "",
+        "lat": 34.168926,
+        "lon": -118.122037
+      },
+      {
+        "osm": "node/12879580658",
+        "name": "Woon",
+        "label": "Chinese restaurant",
+        "group": "eat",
+        "street": "1392 East Washington Boulevard, Pasadena",
+        "city": "",
+        "lat": 34.168929,
+        "lon": -118.121874
+      },
+      {
+        "osm": "node/12163801701",
+        "name": "Sandwiches by Connal’s",
+        "label": "Café",
+        "group": "coffee",
+        "street": "1505 East Washington Boulevard, Pasadena",
+        "city": "",
+        "lat": 34.16922,
+        "lon": -118.119554
+      }
+    ],
+    "cta": [
+      "",
+      ""
+    ],
+    "caption": "",
+    "hashtags": [],
+    "sources": []
   }
 ]
