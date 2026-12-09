@@ -9976,303 +9976,88 @@
     ]
   },
   {
-    "id": "pool-1209-los-feliz",
-    "format": "list",
+    "id": "near-lax-chips-proud-bird",
+    "format": "versus",
     "hook": [
-      "Photo pool",
-      "not a post"
+      "Best food near LAX?",
+      "Chips or",
+      "The Proud Bird?"
     ],
     "places": [
       {
-        "osm": "node/911489256",
-        "name": "The Dresden Restaurant & Lounge",
-        "label": "Seafood restaurant",
+        "osm": "way/388760902",
+        "name": "Chips",
+        "label": "Googie coffee shop",
         "group": "eat",
-        "street": "1760 North Vermont Avenue, Los Angeles",
-        "city": "",
-        "lat": 34.103174,
-        "lon": -118.291633
+        "street": "11908 Hawthorne Boulevard",
+        "city": "Hawthorne",
+        "lat": 33.92525,
+        "lon": -118.35219,
+        "fact": "Googie diner since 1957",
+        "photo": {
+          "name": "chips-googie-sign"
+        }
       },
-      {
-        "osm": "node/914089911",
-        "name": "House of Pies",
-        "label": "American restaurant",
-        "group": "eat",
-        "street": "1869 North Vermont Avenue, Los Angeles",
-        "city": "",
-        "lat": 34.105079,
-        "lon": -118.292031
-      },
-      {
-        "osm": "node/911489245",
-        "name": "Palermo Italian Restaurant",
-        "label": "Italian restaurant",
-        "group": "eat",
-        "street": "1858 North Vermont Avenue, Los Angeles",
-        "city": "",
-        "lat": 34.10484,
-        "lon": -118.291633
-      },
-      {
-        "osm": "node/902322543",
-        "name": "Figaro Bistrot",
-        "label": "French restaurant",
-        "group": "eat",
-        "street": "1802 North Vermont Avenue, Los Angeles",
-        "city": "",
-        "lat": 34.103813,
-        "lon": -118.291617
-      },
-      {
-        "osm": "node/2970140075",
-        "name": "Rocco's Italian Market and Deli",
-        "label": "Deli",
-        "group": "eat",
-        "street": "1761 North Vermont Avenue, Los Angeles",
-        "city": "",
-        "lat": 34.103121,
-        "lon": -118.291938
-      },
-      {
-        "osm": "node/2970140077",
-        "name": "il Capriccio",
-        "label": "Italian restaurant",
-        "group": "eat",
-        "street": "1757 North Vermont Avenue, Los Angeles",
-        "city": "",
-        "lat": 34.10303,
-        "lon": -118.291928
-      },
-      {
-        "osm": "node/1985879234",
-        "name": "Ye Rustic Inn",
-        "label": "Wing spot",
-        "group": "eat",
-        "street": "1831 Hillhurst Ave, Los Angeles",
-        "city": "",
-        "lat": 34.104351,
-        "lon": -118.287788
-      },
-      {
-        "osm": "node/5434451761",
-        "name": "Mustard Seed Cafe",
-        "label": "Brunch spot",
-        "group": "eat",
-        "street": "1948 Hillhurst Avenue, Los Angeles",
-        "city": "",
-        "lat": 34.106786,
-        "lon": -118.287299
-      },
-      {
-        "osm": "node/902322530",
-        "name": "Alcove Cafe & Bakery",
-        "label": "American restaurant",
-        "group": "eat",
-        "street": "1929 Hillhurst Avenue, Los Angeles",
-        "city": "",
-        "lat": 34.106234,
-        "lon": -118.28771
-      },
-      {
-        "osm": "node/10780619406",
-        "name": "Goldburger",
-        "label": "Burger spot",
-        "group": "eat",
-        "street": "1820 North Vermont Avenue",
-        "city": "",
-        "lat": 34.104284,
-        "lon": -118.291628
-      }
-    ],
-    "cta": [
-      "",
-      ""
-    ],
-    "caption": "",
-    "hashtags": [],
-    "sources": []
-  },
-  {
-    "id": "pool-1209-lax",
-    "format": "list",
-    "hook": [
-      "Photo pool",
-      "not a post"
-    ],
-    "places": [
       {
         "osm": "way/413226263",
         "name": "The Proud Bird",
-        "label": "Restaurant",
+        "label": "Food hall by LAX",
         "group": "eat",
-        "street": "",
-        "city": "",
-        "lat": 33.935627,
-        "lon": -118.377687
-      },
-      {
-        "osm": "way/388760902",
-        "name": "Chips Restaurant",
-        "label": "Restaurant",
-        "group": "eat",
-        "street": "",
-        "city": "",
-        "lat": 33.92525,
-        "lon": -118.352187
-      },
-      {
-        "osm": "node/6519108086",
-        "name": "Aliki‘s Greek Tavern",
-        "label": "Greek restaurant",
-        "group": "eat",
-        "street": "5862 Arbor Vitae Street, Los Angeles",
-        "city": "",
-        "lat": 33.952514,
-        "lon": -118.385064
-      },
-      {
-        "osm": "node/12591273367",
-        "name": "Paco's Tacos Cantina",
-        "label": "Mexican food",
-        "group": "eat",
-        "street": "",
-        "city": "",
-        "lat": 33.959681,
-        "lon": -118.394082
-      },
-      {
-        "osm": "node/2100265638",
-        "name": "The Coffee Company",
-        "label": "Breakfast spot",
-        "group": "eat",
-        "street": "8751 La Tijera Boulevard, Los Angeles",
-        "city": "",
-        "lat": 33.957493,
-        "lon": -118.394611
-      },
-      {
-        "osm": "node/9709625238",
-        "name": "The Serving Spoon",
-        "label": "Southern restaurant",
-        "group": "eat",
-        "street": "1403 Centinela Avenue, Inglewood",
-        "city": "",
-        "lat": 33.976321,
-        "lon": -118.363325
-      },
-      {
-        "osm": "node/4519304310",
-        "name": "Casa Gamino Family Restaurant",
-        "label": "Mexican restaurant",
-        "group": "eat",
-        "street": "4937 West Century Boulevard, Inglewood",
-        "city": "",
-        "lat": 33.94564,
-        "lon": -118.364758
+        "street": "11022 Aviation Boulevard",
+        "city": "Los Angeles",
+        "lat": 33.93563,
+        "lon": -118.37769,
+        "fact": "Planes land overhead",
+        "photo": {
+          "name": "proud-bird-x1-lawn"
+        }
       }
     ],
+    "say": "Best food near L.A.X.? Chips or The Proud Bird?",
     "cta": [
-      "",
-      ""
+      "Comment A or B",
+      "Which one are you picking?"
     ],
-    "caption": "",
-    "hashtags": [],
-    "sources": []
+    "caption": "Best food near LAX: Chips or The Proud Bird? ✈️\n\nChips is a Googie coffee shop on Hawthorne Boulevard, designed by architect Harry Harrison and finished in 1957. It has been open ever since, and five steel mesh drums out front spell out its name.\n\nThe Proud Bird sits at the east end of LAX's runways, so planes come in right overhead. It's reportedly named after Continental Airlines' old slogan, \"The proud bird with the golden tail,\" and vintage military planes are on display outside. Today it's a food hall.\n\nAbout 1.6 miles apart: which one are you picking? 👇\n\nFollow @howlocal.la for a new LA spot every day.\n\nSwipe 55,000+ independent California spots on the free HowLocal app: oyom.ai/howlocal",
+    "hashtags": [
+      "#lax",
+      "#hawthorne",
+      "#lafood",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.laconservancy.org/locations/chips",
+      "https://en.wikipedia.org/wiki/Chips_(coffee_shop)",
+      "https://www.yelp.com/biz/chips-hawthorne",
+      "https://laist.com/news/food/the-proud-bird-reopens",
+      "https://www.lamag.com/culturefiles/plane-spotting-proud-bird/",
+      "https://www.yelp.com/biz/the-proud-bird-food-bazaar-and-events-center-los-angeles",
+      "https://commons.wikimedia.org/wiki/File:Chips_Diner,_April_2024.jpg",
+      "https://commons.wikimedia.org/wiki/File:PROUD_BIRD_RESTARAUNT_AND_MUSEUM_(2813603839).jpg"
+    ]
   },
   {
-    "id": "pool-1209-valley",
+    "id": "westwood-3-local-favorites",
     "format": "list",
     "hook": [
-      "Photo pool",
-      "not a post"
+      "Best food in",
+      "Westwood:",
+      "3 local favorites"
     ],
     "places": [
       {
-        "osm": "way/471865819",
-        "name": "Tallyrand",
-        "label": "Burger spot",
+        "osm": "node/9966745656",
+        "name": "Shaherzad",
+        "label": "Persian restaurant",
         "group": "eat",
-        "street": "1700 West Olive Avenue, Burbank",
-        "city": "",
-        "lat": 34.166806,
-        "lon": -118.323
-      },
-      {
-        "osm": "way/432307523",
-        "name": "Smokehouse Restaurant",
-        "label": "Restaurant",
-        "group": "eat",
-        "street": "",
-        "city": "",
-        "lat": 34.145519,
-        "lon": -118.341394
-      },
-      {
-        "osm": "way/429687971",
-        "name": "North Hollywood Diner",
-        "label": "Restaurant",
-        "group": "eat",
-        "street": "11329 Magnolia Boulevard",
-        "city": "",
-        "lat": 34.16511,
-        "lon": -118.378267
-      },
-      {
-        "osm": "node/12952674588",
-        "name": "Original Thai (Noho) Restaurant",
-        "label": "Thai restaurant",
-        "group": "eat",
-        "street": "11235 Magnolia Boulevard",
-        "city": "",
-        "lat": 34.165037,
-        "lon": -118.376047
-      },
-      {
-        "osm": "node/4683224552",
-        "name": "The Brickyard Pub",
-        "label": "Pub",
-        "group": "drinks",
-        "street": "11130 W Magnolia Blvd",
-        "city": "",
-        "lat": 34.164669,
-        "lon": -118.373566
-      },
-      {
-        "osm": "way/431383561",
-        "name": "Valley Inn Restaurant",
-        "label": "Restaurant",
-        "group": "eat",
-        "street": "",
-        "city": "",
-        "lat": 34.153657,
-        "lon": -118.469455
-      }
-    ],
-    "cta": [
-      "",
-      ""
-    ],
-    "caption": "",
-    "hashtags": [],
-    "sources": []
-  },
-  {
-    "id": "pool-1209-west",
-    "format": "list",
-    "hook": [
-      "Photo pool",
-      "not a post"
-    ],
-    "places": [
-      {
-        "osm": "node/8842968423",
-        "name": "Tuscan Son",
-        "label": "Italian restaurant",
-        "group": "eat",
-        "street": "10700 Santa Monica Boulevard, Los Angeles",
-        "city": "",
-        "lat": 34.051525,
-        "lon": -118.432206
+        "street": "1422 Westwood Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.05494,
+        "lon": -118.44122,
+        "fact": "Kabobs since 1982",
+        "photo": {
+          "name": "shaherzad-sign"
+        }
       },
       {
         "osm": "node/5044879722",
@@ -10280,114 +10065,55 @@
         "label": "Thai restaurant",
         "group": "eat",
         "street": "1275 Westwood Boulevard",
-        "city": "",
-        "lat": 34.057219,
-        "lon": -118.443151
+        "city": "Los Angeles",
+        "lat": 34.05722,
+        "lon": -118.44315,
+        "fact": "Family-run since 2000",
+        "photo": {
+          "name": "emporium-thai-front"
+        }
       },
       {
-        "osm": "node/2377323785",
-        "name": "Diddy Riese",
-        "label": "Ice cream shop",
-        "group": "sweets",
-        "street": "926 Broxton Avenue",
-        "city": "",
-        "lat": 34.063028,
-        "lon": -118.446874
-      },
-      {
-        "osm": "node/5021323224",
-        "name": "Saffron & Rose Persian Ice Cream",
-        "label": "Ice cream shop",
-        "group": "sweets",
-        "street": "1387 Westwood Boulevard, Los Angeles",
-        "city": "",
-        "lat": 34.05545,
-        "lon": -118.442086
-      },
-      {
-        "osm": "node/9313092853",
-        "name": "Delphi",
-        "label": "Greek restaurant",
+        "osm": "node/8279689417",
+        "name": "The Bigg Chill",
+        "label": "Frozen yogurt",
         "group": "eat",
-        "street": "1383 Westwood Boulevard, Los Angeles",
-        "city": "",
-        "lat": 34.055499,
-        "lon": -118.442115
-      },
-      {
-        "osm": "node/8504797830",
-        "name": "Westwood Thai Cafe",
-        "label": "Thai restaurant",
-        "group": "eat",
-        "street": "1375 Westwood Boulevard, Los Angeles",
-        "city": "",
-        "lat": 34.055651,
-        "lon": -118.442205
+        "street": "10850 West Olympic Boulevard",
+        "city": "Los Angeles",
+        "lat": 34.04373,
+        "lon": -118.43139,
+        "fact": "Froyo since 1986",
+        "photo": {
+          "name": "bigg-chill-front"
+        }
       }
     ],
+    "say": "Best food in Westwood. Three local favorites.",
+    "ask": "Shaherzad, Emporium Thai or The Bigg Chill? Drop your zip.",
     "cta": [
-      "",
-      ""
+      "Which one first?",
+      "Comment 1, 2 or 3"
     ],
-    "caption": "",
-    "hashtags": [],
-    "sources": []
-  },
-  {
-    "id": "pool-1209-pasadena",
-    "format": "list",
-    "hook": [
-      "Photo pool",
-      "not a post"
+    "caption": "Best food in Westwood: 3 local favorites 🥙🍜🍦\n\n1. Shaherzad has been open since 1982 and was one of the first Persian restaurants in Westwood. People come for big kabob platters and bread from a huge clay oven.\n\n2. Emporium Thai is a family-run Southern Thai spot that John and Jane Sungkamee opened in 2000. Regulars order the crispy Phuket wings and the southern curry seafood, a family recipe that goes back three generations.\n\n3. The Bigg Chill has served frozen yogurt since 1986, and a mother and daughter have run it since 1990. Its flavors rotate daily from a list of more than 400.\n\nAll three are in Westwood. Which one are you picking: 1, 2 or 3? 👇\n\nFollow @howlocal.la for a new LA spot every day.\n\nSwipe 55,000+ independent California spots on the free HowLocal app: oyom.ai/howlocal",
+    "hashtags": [
+      "#westwood",
+      "#ucla",
+      "#lafood",
+      "#howlocal"
     ],
-    "places": [
-      {
-        "osm": "node/12163801801",
-        "name": "Burrito Express",
-        "label": "Café",
-        "group": "coffee",
-        "street": "1597 East Washington Boulevard",
-        "city": "",
-        "lat": 34.16923,
-        "lon": -118.117653
-      },
-      {
-        "osm": "node/1759305679",
-        "name": "Bacchus' Kitchen",
-        "label": "American restaurant",
-        "group": "eat",
-        "street": "1384 East Washington Boulevard, Pasadena",
-        "city": "",
-        "lat": 34.168926,
-        "lon": -118.122037
-      },
-      {
-        "osm": "node/12879580658",
-        "name": "Woon",
-        "label": "Chinese restaurant",
-        "group": "eat",
-        "street": "1392 East Washington Boulevard, Pasadena",
-        "city": "",
-        "lat": 34.168929,
-        "lon": -118.121874
-      },
-      {
-        "osm": "node/12163801701",
-        "name": "Sandwiches by Connal’s",
-        "label": "Café",
-        "group": "coffee",
-        "street": "1505 East Washington Boulevard, Pasadena",
-        "city": "",
-        "lat": 34.16922,
-        "lon": -118.119554
-      }
-    ],
-    "cta": [
-      "",
-      ""
-    ],
-    "caption": "",
-    "hashtags": [],
-    "sources": []
+    "sources": [
+      "https://www.theinfatuation.com/los-angeles/reviews/shaherzad-restaurant",
+      "https://www.yelp.com/biz/shaherzad-los-angeles",
+      "https://www.timeout.com/los-angeles/restaurants/shaherzad",
+      "https://www.theinfatuation.com/los-angeles/reviews/emporium-thai",
+      "https://whatnow.com/los-angeles/restaurants/a-thai-dining-spot-blending-tradition-and-contemporary-vision-is-set-to-open-in-los-angeles/",
+      "https://socalpulse.com/?p=212979",
+      "https://www.yelp.com/biz/emporium-thai-los-angeles-5",
+      "https://en.wikipedia.org/wiki/The_Bigg_Chill",
+      "https://www.yelp.com/biz/the-bigg-chill-frozen-yogurt-los-angeles",
+      "https://commons.wikimedia.org/wiki/File:Tehrangeles_Nima2.JPG",
+      "https://commons.wikimedia.org/wiki/File:Coco_waiting_(thai_restaurant_in_Westwood),_Los_Angeles.JPG",
+      "https://commons.wikimedia.org/wiki/File:The_Bigg_Chill_v2.jpg"
+    ]
   }
 ]
