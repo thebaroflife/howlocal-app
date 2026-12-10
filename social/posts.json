@@ -10183,6 +10183,15 @@
         "fact": "Custom cakes to order",
         "photo": {
           "name": "lotus-bakery-front"
+        },
+        "focus": "50% 50%",
+        "brand": {
+          "a": "#A14447",
+          "b": "#D5C5A0",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:Lotus_Bakery,_San_Fernando_20250611_174509.jpg (sampled from the storefront: red awning #A14447, beige facade #D5C5A0)"
         }
       },
       {
@@ -10197,6 +10206,16 @@
         "fact": "Family-owned Mexican",
         "photo": {
           "name": "el-abuelo-front"
+        },
+        "focus": "50% 83%",
+        "cardFocus": "0% 100%",
+        "brand": {
+          "a": "#9C4742",
+          "b": "#F3C78B",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:Mexican_bakery_%26_Restaurant,_Maclay_Ave,_San_Fernando_20250611_172029.jpg (red EL ABUELO RESTAURANT letters #9C4742 on its yellow facade #F3C78B; no website in the listing)"
         }
       },
       {
@@ -10211,6 +10230,16 @@
         "fact": "Mexican pan dulce",
         "photo": {
           "name": "elys-bakery-front"
+        },
+        "focus": "50% 64%",
+        "cardFocus": "50% 30%",
+        "brand": {
+          "a": "#C55675",
+          "b": "#0D82A2",
+          "ink": "#1E1E1E",
+          "paper": "#FFFFFF",
+          "on": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:Mexican_bakery,_Maclay_Ave,_San_Fernando_20250611_172031.jpg (rose Ely's Bakery lettering #C55675 on its door, the mural's blue #0D82A2; no website in the listing)"
         }
       }
     ],

@@ -1648,5 +1648,23 @@
     "name": "The Bigg Chill",
     "post": "westwood-3-local-favorites",
     "date": "2026-12-09"
+  },
+  {
+    "osm": "way/1067766479",
+    "name": "Lotus Bakery",
+    "post": "san-fernando-3-local-favorites",
+    "date": "2026-12-10"
+  },
+  {
+    "osm": "way/1069848578",
+    "name": "El Abuelo",
+    "post": "san-fernando-3-local-favorites",
+    "date": "2026-12-10"
+  },
+  {
+    "osm": "way/1069848580",
+    "name": "Ely's Bakery",
+    "post": "san-fernando-3-local-favorites",
+    "date": "2026-12-10"
   }
 ]
