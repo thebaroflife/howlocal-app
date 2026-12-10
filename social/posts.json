@@ -10161,5 +10161,82 @@
       "https://commons.wikimedia.org/wiki/File:Coco_waiting_(thai_restaurant_in_Westwood),_Los_Angeles.JPG",
       "https://commons.wikimedia.org/wiki/File:The_Bigg_Chill_v2.jpg"
     ]
+  },
+  {
+    "id": "san-fernando-3-local-favorites",
+    "format": "list",
+    "hook": [
+      "Best food in",
+      "San Fernando:",
+      "3 local favorites"
+    ],
+    "places": [
+      {
+        "osm": "way/1067766479",
+        "name": "Lotus Bakery",
+        "label": "Cake bakery",
+        "group": "bakery",
+        "street": "200 North Maclay Avenue",
+        "city": "San Fernando",
+        "lat": 34.28497,
+        "lon": -118.43866,
+        "fact": "Custom cakes to order",
+        "photo": {
+          "name": "lotus-bakery-front"
+        }
+      },
+      {
+        "osm": "way/1069848578",
+        "name": "El Abuelo",
+        "label": "Mexican restaurant",
+        "group": "eat",
+        "street": "452 North Maclay Avenue",
+        "city": "San Fernando",
+        "lat": 34.28736,
+        "lon": -118.43531,
+        "fact": "Family-owned Mexican",
+        "photo": {
+          "name": "el-abuelo-front"
+        }
+      },
+      {
+        "osm": "way/1069848580",
+        "name": "Ely's Bakery",
+        "label": "Mexican bakery",
+        "group": "bakery",
+        "street": "450 North Maclay Avenue",
+        "city": "San Fernando",
+        "lat": 34.28731,
+        "lon": -118.43539,
+        "fact": "Mexican pan dulce",
+        "photo": {
+          "name": "elys-bakery-front"
+        }
+      }
+    ],
+    "say": "Best food in San Fernando. Three local favorites.",
+    "ask": "Lotus Bakery, El Abuelo or Ely's Bakery? Drop your zip.",
+    "cta": [
+      "Which one first?",
+      "Comment 1, 2 or 3"
+    ],
+    "caption": "Best food in San Fernando: 3 local favorites 🎂🌮🥐\n\n1. Lotus Bakery is a cake shop on Maclay Avenue. It makes its signature cakes to order, plus European-style cakes from scratch and fruit tarts.\n\n2. El Abuelo is a family-owned Mexican restaurant, as its sign out front says. The menu runs from breakfast plates like chilaquiles and huevos con machaca to burritos.\n\n3. Ely's Bakery, right next door to El Abuelo, sells Mexican pan dulce and cakes.\n\nAll three are on Maclay Avenue in San Fernando. Which one are you picking: 1, 2 or 3? 👇\n\nFollow @howlocal.la for a new LA spot every day.\n\nSwipe 55,000+ independent California spots on the free HowLocal app: oyom.ai/howlocal",
+    "hashtags": [
+      "#sanfernando",
+      "#sanfernandovalley",
+      "#lafood",
+      "#howlocal"
+    ],
+    "sources": [
+      "https://www.yelp.com/biz/lotus-bakery-san-fernando",
+      "https://www.lotusbakeryonline.com/",
+      "https://www.yelp.com/biz/el-abuelo-restaurant-san-fernando",
+      "https://www.allmenus.com/ca/san-fernando/300648-el-abuelo/menu/",
+      "https://www.yelp.com/biz/ely-s-bakery-san-fernando",
+      "https://www.atly.com/location/Ely's-Bakery",
+      "https://commons.wikimedia.org/wiki/File:Lotus_Bakery,_San_Fernando_20250611_174509.jpg",
+      "https://commons.wikimedia.org/wiki/File:Mexican_bakery_%26_Restaurant,_Maclay_Ave,_San_Fernando_20250611_172029.jpg",
+      "https://commons.wikimedia.org/wiki/File:Mexican_bakery,_Maclay_Ave,_San_Fernando_20250611_172031.jpg"
+    ]
   }
 ]
