@@ -160,6 +160,48 @@ carry over to all four posts (weekly marketing push, Dec 13; Muse agreed Dec 14)
    independent California spots on the free HowLocal app: oyom.ai/howlocal". It is HowLocal's own app
    link, so the "no oyom.ai pitch in HowLocal content" rule doesn't remove it.
 
+### How to make them (built Dec 15)
+
+They are posts in `posts.json` like any other, drawn by `highlight.html`. Copy the Dec 15 ones:
+
+| `format` | Highlight | Copy this post | What it needs |
+|---|---|---|---|
+| `pickone` | PICK ONE! | `giant-donuts-kindles-dales` | 2 `places`, `title` (2 lines for the band) |
+| `youlocal` | YOU LOCAL? | `legacy-burrito-express` | 1 place, `legacy` (its number), `open` (first frame), `best` (its best item) |
+| `ab` | A/B | `kuya-lord-a-or-b` | 2 `options` (two dishes at one place), or 2 `places`; `title` |
+| `toppicks` | TOP PICKS | `arts-district-top-picks` | about 3 `places` in one neighborhood, `open` (first frame) |
+
+- **Every spot** has a `fact` (yellow), `more` (white), `where`, and `source`: the page the fact comes
+  from. No fact or no photo means the spot is held: the render stops. A `rating` needs its `value`, `by`,
+  `source` and `date`. In a PICK ONE!, show stars on both spots or on neither.
+- **`views`** frames each photo as `[x, y, w]`: the point to center (0 to 1) and how much of the photo's
+  width to show. `split` is the two-photo opening, `full` the spot's own scene, `story` the story card;
+  `lift` moves the photo up (px) when the spot card covers what matters.
+- **Time:** `seconds` (under 15), `cuts` (when each spot comes in, then the end card) and `lines` (what
+  the voice says, and when; the first one at 0). Write "A, or B?" so the voice reads the letter A.
+- **End card:** `end.next` names the next spot. The YOU LOCAL? and the day's last post also name
+  tomorrow's first spot: write it in `next.json`, and the next batch opens with it.
+- **Recap frame:** the clean photo, for Muse's 4-image recap. It shows from 0.4 to 0.6 s after the last
+  cut; put a time in the middle of that in the captions doc.
+- **Legacy Spot numbers** continue from `used.json` (`"legacy": 1` is Burrito Express, Dec 15).
+
+```
+node social/render.mjs --stills <ids>    # a still of every scene in social/out/stills/: look first
+node social/render.mjs --stories <ids>   # only the story cards, in a few seconds
+node social/render.mjs <ids>             # videos, -fb copies, covers and story cards
+```
+
+Upload copies go under 3 MB. These photos are detailed, so two-pass encoding keeps more of the picture
+than a higher crf: `-b:v 1500k -preset slow -pass 1`, then `-pass 2` (about 2.85 MB for 14 s).
+
+The story cards come out as `social/out/<date>-story-pickone.png`, `-story-youlocal.png`, `-story-ab.png`
+and `-story-toppicks.png` (under 1 MB, words in the top 70%). **Put them in Drive first**: the story pack
+job picks them up at 10:17 AM. In Drive the videos are named `1 - pickone - <id>.mp4`,
+`2 - youlocal - <id>.mp4`, `3 - ab - <id>.mp4` and `4 - toppicks - <id>.mp4`, each with its `-fb` copy.
+
+Photos fill the whole screen here, so fetch them big: about 1800 px wide for a tall photo and 2700 px
+for a wide one (the Fetch photos job saves 1280 px). Blur any license plate that can be read.
+
 ## The voice (Jeremy, Nov 23)
 
 Every video speaks twice, for TikTok's Local Feed: the neighborhood or city from the first frames
@@ -266,7 +308,9 @@ node social/suggest.mjs Burbank      # ideas in one city
 
 | File | What it is |
 |---|---|
-| `template.html` | The look and motion of each format |
+| `template.html` | The look and motion of the older formats |
+| `highlight.html` | The look and motion of the four daily highlight posts, and their story cards |
+| `next.json` | Tomorrow's first spot, as named on today's end cards |
 | `render.mjs` | Steps the template frame by frame and encodes the video |
 | `voice.py`, `voice.json` | The free voice: makes each post's spoken track; name fixes in `say_like` |
 | `suggest.mjs` | Finds matchup ideas in the listings |

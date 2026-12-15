@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HowLocal highlight post</title>
+<!-- The four daily highlight posts (Jeremy via Muse, Dec 14): PICK ONE!, YOU LOCAL?, A/B and TOP
+     PICKS, plus their four story cards, drawn at 1080x1920. social/render.mjs loads a post into it:
+     build(post) + seek(t) for the video, story(post) for the matching story card.
+     Frame 0 is always the real photo, edge to edge and already moving, with the title on it. The
+     ending comes back to that same picture, so the replay starts without a jump. -->
+<style>
+@font-face { font-family: "Poppins"; font-weight: 500; src: url("../assets/fonts/poppins-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 600; src: url("../assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 800; src: url("../assets/fonts/poppins-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 800; src: url("../assets/fonts/poppins-latin-ext-800-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F; }
+
+:root {
+  --navy-deep: #101A2E;
+  --navy: #14203A;
+  --yellow: #FEC300;
+  --white: #FFFFFF;
+  --mist: #B9C3DA;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--navy-deep); color: var(--white); font-family: "Poppins", "Noto Color Emoji", sans-serif; -webkit-font-smoothing: antialiased; }
+.frame { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--navy-deep); }
+.layer { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }
+.scene { z-index: 7; background: var(--navy-deep); }
+.shot { position: absolute; overflow: hidden; background: var(--navy-deep); }
+.shot img { position: absolute; display: block; max-width: none; }
+.shade { position: absolute; inset: 0; }
+.credit { position: absolute; z-index: 3; font: 500 19px/1.2 "Poppins"; color: rgba(255, 255, 255, 0.92); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9), 0 0 2px rgba(0, 0, 0, 0.7); white-space: nowrap; }
+
+.credit--on { padding: 4px 10px 3px; border-radius: 9px; background: rgba(16, 26, 46, 0.58); text-shadow: none; } /* over a busy or pale photo */
+
+/* The striped awning from the logo. */
+.awning { display: flex; position: absolute; left: 0; right: 0; top: 0; filter: drop-shadow(0 10px 12px rgba(4, 8, 18, 0.45)); }
+.awning span { flex: 1; display: flex; flex-direction: column; }
+.awning span::before { content: ""; height: var(--drop, 64px); background: var(--c, var(--white)); }
+.awning span::after { content: ""; aspect-ratio: 2 / 1; margin-top: -1px; border-radius: 0 0 999px 999px; background: var(--c, var(--white)); }
+.awning span:nth-child(even) { --c: var(--yellow); }
+
+/* Wordmark and highlight name, top left, below TikTok's own tabs, on screen the whole time. */
+.bug { position: absolute; z-index: 20; left: 46px; top: 252px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.bug__mark { padding: 8px 18px 7px; border-radius: 14px; background: rgba(16, 26, 46, 0.86); font: 800 34px/1 "Poppins"; letter-spacing: 0.01em; }
+.bug__mark b { color: var(--yellow); font-weight: 800; }
+.bug__tag { padding: 11px 20px 10px; border-radius: 14px; background: var(--yellow); color: var(--navy-deep); font: 800 36px/1 "Poppins"; letter-spacing: -0.005em; box-shadow: 0 8px 20px rgba(4, 8, 18, 0.4); }
+
+/* The title band across the middle of a two-way post: the navy storefront sign between two spots. */
+.band { position: absolute; z-index: 5; left: 0; width: 1080px; display: flex; align-items: center; gap: 28px; padding: 0 46px; background: var(--navy-deep); border-top: 9px solid var(--yellow); border-bottom: 9px solid var(--yellow); box-shadow: 0 0 44px rgba(4, 8, 18, 0.65); }
+.band__vs { flex: none; display: grid; place-items: center; width: 146px; height: 146px; border-radius: 50%; background: var(--yellow); color: var(--navy-deep); font: 800 62px/1 "Poppins"; letter-spacing: -0.03em; }
+.band__text { flex: 1; min-width: 0; }
+.band__one { font: 800 54px/1.12 "Poppins"; letter-spacing: -0.02em; white-space: nowrap; }
+.band__two { font: 800 88px/1.02 "Poppins"; letter-spacing: -0.03em; color: var(--yellow); white-space: nowrap; }
+
+/* The two choices of an A/B post: the letter and what it stands for, on the photo from frame 0. */
+.choice { position: absolute; z-index: 6; left: 46px; display: flex; align-items: center; }
+.letter { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 150px; height: 150px; border-radius: 50%; background: var(--yellow); color: var(--navy-deep); font: 800 98px/1 "Poppins"; box-shadow: 0 0 0 9px var(--navy-deep), 0 14px 30px rgba(4, 8, 18, 0.55); }
+.choice__name { margin-left: -44px; padding: 15px 34px 13px 70px; border-radius: 0 26px 26px 0; background: rgba(16, 26, 46, 0.94); font: 800 56px/1.05 "Poppins"; letter-spacing: -0.025em; color: var(--yellow); white-space: nowrap; }
+.choice__name i { display: block; margin-top: 3px; font: 600 34px/1.15 "Poppins"; font-style: normal; letter-spacing: 0; color: var(--white); }
+
+/* The opening words on a one-photo post. */
+.open { position: absolute; z-index: 6; left: 46px; width: 880px; }
+.open__ribbon { display: inline-block; padding: 12px 22px 10px; border-radius: 14px; background: var(--yellow); color: var(--navy-deep); font: 800 42px/1 "Poppins"; letter-spacing: -0.005em; }
+.open__series { margin-top: 18px; font: 800 44px/1.1 "Poppins"; letter-spacing: -0.015em; color: var(--white); text-shadow: 0 3px 14px rgba(4, 8, 18, 0.8); }
+.open__big { margin-top: 10px; font: 800 84px/1.02 "Poppins"; letter-spacing: -0.03em; color: var(--yellow); text-shadow: 0 4px 20px rgba(4, 8, 18, 0.85); text-wrap: balance; }
+.open__big span { display: block; }
+.open__big .w { color: var(--white); }
+.open__dish { margin-top: 16px; font: 600 42px/1.15 "Poppins"; letter-spacing: -0.01em; text-shadow: 0 2px 10px rgba(4, 8, 18, 0.8); }
+.open__dish b { font-weight: 800; }
+.pin { display: inline-flex; align-items: center; gap: 12px; font: 600 38px/1.1 "Poppins"; color: var(--white); text-shadow: 0 2px 10px rgba(4, 8, 18, 0.8); }
+.pin svg { width: 36px; height: 46px; flex: none; }
+
+/* The spot card: navy, with a little awning in the business's own colors. */
+.card { position: absolute; z-index: 7; left: 46px; width: 886px; padding: 74px 40px 34px; border-radius: 40px; background: rgba(16, 26, 46, 0.95); box-shadow: 0 26px 60px rgba(4, 8, 18, 0.6); overflow: hidden; }
+.card .awning { --drop: 20px; filter: drop-shadow(0 5px 5px rgba(4, 8, 18, 0.35)); }
+.card .awning span { --c: var(--a, var(--yellow)); }
+.card .awning span:nth-child(even) { --c: var(--b, var(--white)); }
+.card__name { font: 800 70px/1.04 "Poppins"; letter-spacing: -0.03em; }
+.card--badge .card__name { padding-left: 116px; }
+.card__badge { position: absolute; left: 36px; top: 70px; display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; background: var(--yellow); color: var(--navy-deep); font: 800 58px/1 "Poppins"; }
+.card--badge .card__name { min-height: 84px; display: flex; align-items: center; }
+.card__fact { margin-top: 12px; font: 800 47px/1.12 "Poppins"; letter-spacing: -0.02em; color: var(--yellow); text-wrap: balance; }
+.card__more { margin-top: 10px; font: 600 36px/1.22 "Poppins"; color: var(--white); text-wrap: balance; }
+.card__foot { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; font: 600 31px/1.2 "Poppins"; color: var(--mist); }
+.card__foot .pin { font: inherit; color: inherit; text-shadow: none; gap: 9px; }
+.card__foot .pin svg { width: 24px; height: 31px; }
+.star { display: inline-flex; align-items: center; gap: 9px; color: var(--white); }
+.star svg { width: 32px; height: 32px; flex: none; }
+.star b { font-weight: 800; }
+.star i { font-style: normal; color: var(--mist); font-weight: 500; }
+
+/* The end card: the question, then what's next. */
+.end { position: absolute; z-index: 9; left: 60px; width: 960px; top: 400px; text-align: center; }
+.end__q { font: 800 124px/0.98 "Poppins"; letter-spacing: -0.035em; color: var(--yellow); text-wrap: balance; }
+.end__q span { display: block; }
+.end__sub { margin-top: 24px; font: 800 48px/1.15 "Poppins"; letter-spacing: -0.015em; }
+.next { margin: 34px auto 0; width: 800px; display: flex; flex-direction: column; gap: 16px; }
+.ticket { position: relative; display: flex; align-items: stretch; border-radius: 28px; overflow: hidden; background: var(--white); color: var(--navy-deep); text-align: left; box-shadow: 0 18px 40px rgba(4, 8, 18, 0.5); }
+.ticket__when { flex: none; width: 206px; display: grid; place-items: center; padding: 0 12px; background: var(--yellow); font: 800 30px/1.08 "Poppins"; text-align: center; letter-spacing: 0; }
+.ticket__what { padding: 20px 26px 18px; }
+.ticket__what b { display: block; font: 800 43px/1.1 "Poppins"; letter-spacing: -0.025em; }
+.ticket__what i { display: block; margin-top: 4px; font: 600 28px/1.2 "Poppins"; font-style: normal; color: #515C78; }
+.end__app { margin-top: 30px; font: 600 35px/1.35 "Poppins"; color: var(--white); }
+.end__app b { font-weight: 800; color: var(--yellow); }
+
+/* ---- story cards (1080x1920 stills; words in the top 70%, the bottom 250 px stay clear) ---- */
+.story { background: radial-gradient(1100px 900px at 50% 34%, #1A2849 0%, var(--navy-deep) 72%); }
+.story .mark { position: absolute; left: 0; right: 0; top: 190px; text-align: center; font: 800 46px/1 "Poppins"; letter-spacing: 0.01em; }
+.story .mark b { color: var(--yellow); font-weight: 800; }
+.story__title { position: absolute; left: 40px; right: 40px; top: 254px; text-align: center; font: 800 150px/0.96 "Poppins"; letter-spacing: -0.035em; color: var(--yellow); }
+.story__title span { display: block; }
+.story__title .w { color: var(--white); }
+.story__sub { position: absolute; left: 50px; right: 50px; text-align: center; font: 800 52px/1.1 "Poppins"; letter-spacing: -0.02em; text-wrap: balance; }
+.scard { position: absolute; border-radius: 34px; overflow: hidden; background: #FFFFFF; color: var(--navy-deep); box-shadow: 0 30px 30px -16px rgba(4, 8, 18, 0.55); }
+.scard .awning { z-index: 4; --drop: 18px; filter: drop-shadow(0 5px 5px rgba(4, 8, 18, 0.3)); }
+.scard .awning span { --c: var(--a, var(--yellow)); }
+.scard .awning span:nth-child(even) { --c: var(--b, var(--white)); }
+.scard__body { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px 24px 22px; }
+.scard__name { font: 800 54px/1.04 "Poppins"; letter-spacing: -0.03em; }
+.scard__fact { margin-top: 10px; font: 600 37px/1.18 "Poppins"; }
+.scard__star { margin-top: 10px; font: 600 28px/1.2 "Poppins"; }
+.scard__star .star { color: var(--navy-deep); gap: 7px; }
+.scard__star .star svg { width: 28px; height: 28px; }
+.scard__star .star i { color: #515C78; }
+.scard .credit { font-size: 16px; }
+.svs { position: absolute; z-index: 8; display: grid; place-items: center; width: 136px; height: 136px; border-radius: 50%; background: var(--yellow); color: var(--navy-deep); font: 800 58px/1 "Poppins"; letter-spacing: -0.03em; box-shadow: 0 0 0 11px var(--navy-deep); }
+.sletter { position: absolute; z-index: 8; display: grid; place-items: center; width: 124px; height: 124px; border-radius: 50%; background: var(--yellow); color: var(--navy-deep); font: 800 82px/1 "Poppins"; box-shadow: 0 0 0 9px var(--navy-deep); }
+.srow { position: absolute; left: 46px; width: 988px; height: 272px; border-radius: 32px; overflow: hidden; background: #FFFFFF; color: var(--navy-deep); box-shadow: 0 18px 40px rgba(4, 8, 18, 0.45); }
+.srow__num { position: absolute; z-index: 5; left: 14px; top: 14px; display: grid; place-items: center; width: 78px; height: 78px; border-radius: 50%; background: var(--yellow); font: 800 48px/1 "Poppins"; box-shadow: 0 0 0 6px var(--navy-deep); }
+.srow__text { position: absolute; left: 388px; right: 20px; top: 50%; transform: translateY(-50%); }
+.srow__name { font: 800 60px/1.02 "Poppins"; letter-spacing: -0.03em; }
+.srow__fact { margin-top: 6px; font: 600 40px/1.14 "Poppins"; text-wrap: balance; }
+.srow .scard__star { margin-top: 8px; font-size: 31px; }
+.srow .credit { font-size: 16px; }
+</style>
+</head>
+<body>
+<div class="frame" id="frame"></div>
+<script type="module">
+const frame = document.getElementById("frame");
+const tracks = []; // [element, (t) => style]
+const sizing = []; // run once the pictures have loaded and the fonts are in
+let T = 13; // length of the video in seconds (post.seconds)
+
+const PIN = '<svg viewBox="0 0 40 52"><path d="M20 51s17-17.6 17-30.5A17 17 0 0 0 3 20.5C3 33.4 20 51 20 51z" fill="#FEC300"/><circle cx="20" cy="20.5" r="6.5" fill="#101A2E"/></svg>';
+const STAR = '<svg viewBox="0 0 24 24"><path d="M12 1.8l3.15 6.5 7.15 1-5.2 5 1.27 7.1L12 18l-6.37 3.4L6.9 14.3l-5.2-5 7.15-1z" fill="#FEC300" stroke="#FEC300" stroke-width="1" stroke-linejoin="round"/></svg>';
+
+const text = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+function el(tag, cls, html) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (html != null) node.innerHTML = html;
+  return node;
+}
+const awning = (n) => el("div", "awning", "<span></span>".repeat(n));
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const outCubic = (x) => 1 - (1 - x) ** 3;
+const inOut = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
+const outBack = (x) => 1 + 2.1 * (x - 1) ** 3 + 1.1 * (x - 1) ** 2;
+const at = (t, start, dur) => clamp((t - start) / dur);
+const track = (node, style) => tracks.push([node, style]);
+
+/* ---- pieces ---- */
+
+// Openly licensed photos must credit the photographer and license; a business's own photo its name.
+function photoCredit(photo) {
+  if (photo.kind === "cc") return `Photo: ${photo.credit}, ${photo.license}`;
+  if (photo.kind === "business") return `Photo: ${photo.credit}`;
+  return "";
+}
+
+// A photo in a box. view = [x, y, w]: the point of the picture to center (0-1) and how much of its
+// width to show (1 = all of it); the box is always filled. speed = how fast it slowly pushes in
+// (share of its size per second); `clock` turns video time into this picture's own time; `center` is
+// where in the box the point goes, when a band covers part of the box.
+function shot(photo, box, view = [0.5, 0.5, 0], { speed = 0, start = 1, clock = (t) => t, center = [box.w / 2, box.h / 2] } = {}) {
+  const wrap = el("div", "shot");
+  Object.assign(wrap.style, { left: `${box.x}px`, top: `${box.y}px`, width: `${box.w}px`, height: `${box.h}px` });
+  const img = el("img");
+  img.src = photo.file;
+  img.alt = "";
+  wrap.append(img);
+  sizing.push(() => {
+    const [cx, cy, w] = view;
+    const cover = Math.max(box.w / img.naturalWidth, box.h / img.naturalHeight);
+    const scale = Math.max(cover, w ? box.w / (w * img.naturalWidth) : 0);
+    const iw = img.naturalWidth * scale;
+    const ih = img.naturalHeight * scale;
+    const left = Math.min(0, Math.max(box.w - iw, center[0] - cx * iw));
+    const top = Math.min(0, Math.max(box.h - ih, center[1] - cy * ih));
+    Object.assign(img.style, { width: `${iw}px`, height: `${ih}px`, left: `${left}px`, top: `${top}px`, transformOrigin: `${center[0] - left}px ${center[1] - top}px` });
+  });
+  if (speed) track(img, (t) => ({ transform: `scale(${start + speed * clock(t)})` }));
+  return wrap;
+}
+
+function rating(r) {
+  if (!r) return "";
+  const n = r.count ? ` <i>(${text(r.count)} reviews)</i>` : "";
+  return `<span class="star">${STAR}<span><b>${text(r.value)}</b> on ${text(r.by)}${n}</span></span>`;
+}
+
+function colors(node, brand) {
+  if (brand?.a) node.style.setProperty("--a", brand.a);
+  if (brand?.b) node.style.setProperty("--b", brand.b);
+}
+
+function card(side, badge) {
+  const node = el("div", `card${badge ? " card--badge" : ""}`);
+  colors(node, side.brand);
+  node.append(awning(13));
+  if (badge) node.append(el("div", "card__badge", text(badge)));
+  node.append(el("h2", "card__name", `<span>${text(side.name)}</span>`));
+  if (side.fact) node.append(el("p", "card__fact", text(side.fact)));
+  if (side.more) node.append(el("p", "card__more", text(side.more)));
+  node.append(el("p", "card__foot", `${rating(side.rating)}${side.where ? `<span class="pin">${PIN}<span>${text(side.where)}</span></span>` : ""}`));
+  sizing.push(() => {
+    // A long name shrinks until it fits on one line.
+    const name = node.querySelector(".card__name");
+    const span = name.querySelector("span");
+    for (let size = 70; size > 46 && span.getBoundingClientRect().height > size * 1.3; size -= 2) name.style.fontSize = `${size}px`;
+    node.style.top = `${1476 - node.offsetHeight}px`; // clear of TikTok's caption
+  });
+  return node;
+}
+
+// A scene that slides in over the one before it, with a yellow leading edge.
+function slideIn(layer, start) {
+  layer.append(Object.assign(el("div"), { style: "position:absolute;z-index:12;left:0;top:0;bottom:0;width:14px;background:#FEC300" }));
+  const edge = layer.lastChild;
+  track(layer, (t) => ({ visibility: t < start ? "hidden" : "visible", transform: `translateX(${(1 - outCubic(at(t, start, 0.34))) * 1094}px)` }));
+  track(edge, (t) => ({ opacity: 1 - at(t, start + 0.22, 0.16) }));
+}
+// The last spot slides off and the opening picture is underneath again.
+function slideOff(layer, start) {
+  track(layer, (t) => (t < start ? {} : { visibility: t > start + 0.36 ? "hidden" : "visible", transform: `translateX(${-outCubic(at(t, start, 0.34)) * 1094}px)` }));
+}
+function rise(node, start, { dur = 0.42, dist = 70, out = Infinity } = {}) {
+  track(node, (t) => {
+    const k = outCubic(at(t, start, dur));
+    return { opacity: Math.min(at(t, start, dur * 0.6), 1 - at(t, out, 0.22)), transform: `translateY(${(1 - k) * dist}px)` };
+  });
+}
+
+// One spot (or one dish), its photo filling the screen down to the card. views.lift moves the photo up
+// (px) when the card would cover what matters in it, or down when it's below 0.
+function spotScene(side, { start, badge }) {
+  const layer = el("div", "layer scene");
+  const v = side.views || {};
+  const box = { x: 0, y: -(v.lift || 0), w: 1080, h: v.tall || 1440 };
+  const end = box.y + box.h;
+  layer.append(shot(side.photo, box, v.full, { speed: v.speed ?? 0.018, start: v.speed ? 1 : 1.015, clock: (t) => Math.max(0, t - start) }));
+  layer.append(Object.assign(el("div", "shade"), { style: `background:linear-gradient(rgba(16,26,46,.5), rgba(16,26,46,0) 400px), linear-gradient(transparent ${end - 420}px, rgba(16,26,46,.75) ${end - 170}px, #101A2E ${end - 6}px)` }));
+  const c = card(side, badge);
+  layer.append(c);
+  rise(c, start + 0.3, { dist: 130 });
+  const line = photoCredit(side.photo);
+  if (line) layer.append(Object.assign(el("p", "credit", text(line)), { style: "left:56px;top:1492px" }));
+  return layer;
+}
+
+// The end card over the opening picture: a beat with the clean picture first (post.recap, the frame
+// Muse uses in her recap), then the question and what's next, then back to the opening.
+function endCard(post, start) {
+  const out = T - 0.62;
+  const veil = Object.assign(el("div", "layer"), { style: "background:#101A2E;z-index:8" });
+  track(veil, (t) => ({ opacity: 0.86 * Math.min(at(t, start + 0.62, 0.22), 1 - at(t, out, 0.36)) }));
+  const box = el("div", "end");
+  box.append(el("p", "end__q", post.end.q.map((q) => `<span>${text(q)}</span>`).join("")));
+  if (post.end.sub) box.append(el("p", "end__sub", text(post.end.sub)));
+  const next = el("div", "next");
+  for (const n of post.end.next) next.append(el("div", "ticket", `<span class="ticket__when">${text(n.when)}</span><span class="ticket__what"><b>${text(n.what)}</b>${n.note ? `<i>${text(n.note)}</i>` : ""}</span>`));
+  box.append(next);
+  box.append(el("p", "end__app", "Save your pick in the HowLocal app<br>Follow <b>@howlocal.la</b>"));
+  [...box.children].forEach((child, i) => rise(child, start + 0.66 + i * 0.09, { dur: 0.3, dist: 50, out }));
+  sizing.push(() => {
+    box.style.top = `${Math.max(250, Math.round(800 - box.offsetHeight / 2))}px`;
+    // A long name on a ticket shrinks until it fits on one line.
+    for (const b of box.querySelectorAll(".ticket__what b")) for (let size = 43; size > 30 && b.offsetHeight > size * 1.5; size -= 1) b.style.fontSize = `${size}px`;
+  });
+  frame.append(veil, box);
+}
+
+// Opening words and badges: there on frame 0, gone once the first spot covers them, back for the loop.
+const bookend = (cut) => (t) => ({ opacity: t < T / 2 ? 1 : inOut(at(t, T - 0.5, 0.42)), visibility: t > cut + 0.5 && t < T - 0.5 ? "hidden" : "visible" });
+
+/* ---- the four formats ---- */
+
+// PICK ONE! and A/B: two photos that fill the screen, with the title on a band between them.
+function twoWay(post) {
+  const sides = post.options || post.places;
+  const letters = post.format === "ab" ? ["A", "B"] : null;
+  const [c1, c2, c3] = post.cuts;
+  // The same two pictures open and close the video; their push-in runs straight through the loop.
+  const clock = (t) => (t < T / 2 ? t : t - T);
+  const base = el("div", "layer");
+  const split = post.split || { top: 950, band: 196 };
+  // The two pictures meet in the middle, under the band; each is centered in the part you can see.
+  const mid = split.top + split.band / 2;
+  const boxes = [{ x: 0, y: 0, w: 1080, h: mid }, { x: 0, y: mid, w: 1080, h: 1920 - mid }];
+  const centers = [[540, split.top / 2 + 30], [540, split.band / 2 + (1920 - split.top - split.band) / 2]];
+  sides.forEach((side, i) => {
+    base.append(shot(side.photo, boxes[i], side.views?.split, { speed: 0.012, start: 1.06, clock, center: centers[i] }));
+    const line = photoCredit(side.photo);
+    if (line) base.append(Object.assign(el("p", "credit credit--on", text(line)), { style: i ? `left:46px;top:${split.top + split.band + 12}px` : `right:24px;top:${split.top - 40}px` }));
+  });
+  base.insertBefore(Object.assign(el("div", "shade"), { style: "background:linear-gradient(rgba(16,26,46,.42), rgba(16,26,46,0) 330px)" }), null);
+  frame.append(base);
+  const band = el("div", "band", `${letters ? "" : '<div class="band__vs">VS</div>'}<div class="band__text"><p class="band__one">${text(post.title[0])}</p><p class="band__two">${text(post.title[1])}</p></div>`);
+  Object.assign(band.style, { top: `${split.top}px`, height: `${split.band}px` });
+  sizing.push(() => {
+    for (const [cls, max, min] of [[".band__one", 54, 38], [".band__two", 88, 60]]) {
+      const p = band.querySelector(cls);
+      for (let size = max; size > min && p.scrollWidth > p.clientWidth + 1; size -= 1) p.style.fontSize = `${size}px`;
+    }
+  });
+  // On the clean beat near the end the band keeps only its stripe, so the picture stands by itself.
+  track(band, bookend(c1));
+  frame.append(band);
+  const seam = Object.assign(el("div"), { style: `position:absolute;left:0;width:1080px;top:${split.top + split.band / 2 - 7}px;height:14px;background:#FEC300;z-index:4` });
+  const marks = [];
+  if (letters) letters.forEach((l, i) => {
+    marks.push(Object.assign(el("div", "choice", `<span class="letter">${l}</span><p class="choice__name">${text(sides[i].short || sides[i].name)}${sides[i].tag ? `<i>${text(sides[i].tag)}</i>` : ""}</p>`), { style: `top:${i ? split.top + split.band + 52 : split.top - 190}px` }));
+  });
+  for (const m of marks) track(m, (t) => ({ opacity: t < T / 2 ? 1 : inOut(at(t, T - 0.5, 0.42)) }));
+  track(seam, (t) => ({ opacity: t > c3 - 0.2 ? 1 - at(t, c3 + 0.62, 0.2) : 0 }));
+  base.append(seam, ...marks);
+  const scenes = sides.map((side, i) => spotScene(side, { start: [c1, c2][i], badge: letters?.[i] }));
+  scenes.forEach((s, i) => { slideIn(s, [c1, c2][i]); frame.append(s); });
+  track(scenes[0], (t) => (t > c2 + 0.4 ? { visibility: "hidden" } : {}));
+  slideOff(scenes[1], c3);
+  endCard(post, c3);
+}
+
+// One photo fills the first frame, with the fact or title over its lower part (or its upper part).
+function opening(post, cut) {
+  const clock = (t) => (t < T / 2 ? t : t - T);
+  const base = el("div", "layer");
+  const o = post.open;
+  base.append(shot(o.photo, { x: 0, y: 0, w: 1080, h: 1920 }, o.view, { speed: 0.011, start: 1.05, clock }));
+  const shade = Object.assign(el("div", "shade"), { style: o.at === "top"
+    ? "background:linear-gradient(rgba(16,26,46,.9), rgba(16,26,46,.72) 560px, rgba(16,26,46,0) 900px)"
+    : "background:linear-gradient(rgba(16,26,46,.4), rgba(16,26,46,0) 330px), linear-gradient(transparent 860px, rgba(16,26,46,.86) 1120px, rgba(16,26,46,.95) 1500px)" });
+  base.append(shade);
+  track(shade, (t) => ({ opacity: t < T / 2 ? 1 : 0.35 + 0.65 * inOut(at(t, T - 0.5, 0.42)) }));
+  const line = photoCredit(o.photo);
+  if (line) base.append(Object.assign(el("p", "credit credit--on", text(line)), { style: "left:46px;top:1488px" }));
+  frame.append(base);
+  const words = el("div", "open", `${o.ribbon ? `<p class="open__ribbon">${text(o.ribbon)}</p>` : ""}${o.series ? `<p class="open__series">${text(o.series)}</p>` : ""}<h1 class="open__big"${o.size ? ` style="font-size:${o.size}px"` : ""}>${o.big.map((b, i) => `<span${o.white === i ? ' class="w"' : ""}>${text(b)}</span>`).join("")}</h1>${o.dish ? `<p class="open__dish">Order <b>${text(o.dish)}</b></p>` : ""}${o.where ? `<p class="pin" style="margin-top:18px">${PIN}<span>${text(o.where)}</span></p>` : ""}`);
+  sizing.push(() => { words.style.top = o.at === "top" ? "392px" : `${1462 - words.offsetHeight}px`; });
+  track(words, bookend(cut));
+  frame.append(words);
+}
+
+const FORMATS = {
+  pickone: twoWay,
+  ab: twoWay,
+  // YOU LOCAL?: the day's Legacy Spot. The fact first, then its best item, then its card.
+  youlocal(post) {
+    const [c1, c2, c3] = post.cuts;
+    opening(post, c1);
+    const best = spotScene(post.best, { start: c1 });
+    const spot = spotScene(post.places[0], { start: c2 });
+    slideIn(best, c1);
+    slideIn(spot, c2);
+    track(best, (t) => (t > c2 + 0.4 ? { visibility: "hidden" } : {}));
+    slideOff(spot, c3);
+    frame.append(best, spot);
+    endCard(post, c3);
+  },
+  // TOP PICKS: about three spots in one neighborhood, each with its best item in one line.
+  toppicks(post) {
+    const cuts = post.cuts;
+    opening(post, cuts[0]);
+    post.places.forEach((place, i) => {
+      const s = spotScene(place, { start: cuts[i], badge: String(i + 1) });
+      slideIn(s, cuts[i]);
+      if (i < post.places.length - 1) track(s, (t) => (t > cuts[i + 1] + 0.4 ? { visibility: "hidden" } : {}));
+      else slideOff(s, cuts.at(-1));
+      frame.append(s);
+    });
+    endCard(post, cuts.at(-1));
+  },
+};
+
+const TAGS = { pickone: "PICK ONE!", youlocal: "YOU LOCAL?", ab: "A/B", toppicks: "TOP PICKS" };
+
+async function settle() {
+  await document.fonts.ready;
+  await Promise.all([...frame.querySelectorAll("img")].map((img) => (img.complete && img.naturalWidth ? null : new Promise((ok, bad) => { img.onload = ok; img.onerror = () => bad(new Error(`picture didn't load: ${img.src}`)); }))));
+  for (const fit of sizing) fit();
+}
+function reset(cls) {
+  frame.replaceChildren();
+  frame.className = cls;
+  tracks.length = 0;
+  sizing.length = 0;
+}
+
+/* ---- what render.mjs calls ---- */
+window.build = async (post) => {
+  reset("frame");
+  T = post.seconds;
+  FORMATS[post.format](post);
+  const top = awning(11);
+  top.style.zIndex = 19;
+  top.style.setProperty("--drop", "58px");
+  frame.append(top, el("div", "bug", `<span class="bug__mark">HOW<b>LOCAL</b></span><span class="bug__tag">${text(TAGS[post.format])}</span>`));
+  await settle();
+  window.seek(0);
+  // Every word must stay inside the frame and above TikTok's caption.
+  const bad = [];
+  for (const node of frame.querySelectorAll(".card, .open, .end, .band__one, .band__two, .bug")) {
+    const b = node.offsetParent ? { l: node.offsetLeft, r: node.offsetLeft + node.offsetWidth, t: node.offsetTop, b: node.offsetTop + node.offsetHeight } : null;
+    if (b && node.matches(".card, .open, .end") && (b.b > 1500 || b.t < 225)) bad.push(`${node.className} ${Math.round(b.t)}-${Math.round(b.b)}`);
+    if (node.scrollWidth > node.clientWidth + 2) bad.push(`${node.className} is too wide`);
+  }
+  return { overflow: bad };
+};
+
+window.seek = (t) => {
+  const styles = new Map();
+  for (const [node, style] of tracks) styles.set(node, { ...styles.get(node), ...style(t) });
+  for (const [node, style] of styles) Object.assign(node.style, style);
+};
+
+/* ---- the story cards ---- */
+function storyCard(side, box, photoH, { credit = true } = {}) {
+  const node = el("div", "scard");
+  Object.assign(node.style, { left: `${box.x}px`, top: `${box.y}px`, width: `${box.w}px`, height: `${box.h}px` });
+  colors(node, side.brand);
+  node.append(awning(box.w > 700 ? 13 : 7));
+  node.append(shot(side.photo, { x: 0, y: 0, w: box.w, h: photoH }, side.views?.story || side.views?.split));
+  const line = photoCredit(side.photo);
+  if (line && credit) node.append(Object.assign(el("p", "credit", text(line)), { style: `right:12px;top:${photoH - 26}px` }));
+  const s = { ...side, ...side.story };
+  node.append(el("div", "scard__body", `<h2 class="scard__name">${text(s.name)}</h2><p class="scard__fact">${text(s.fact)}</p>${s.rating ? `<p class="scard__star">${rating(s.rating)}</p>` : ""}`));
+  node.querySelector(".scard__body").style.top = `${photoH}px`;
+  return node;
+}
+
+const STORIES = {
+  pickone(post) {
+    const cards = post.places.map((p, i) => storyCard(p, { x: i ? 552 : 46, y: 528, w: 482, h: 856 }, 560));
+    frame.append(...cards, Object.assign(el("div", "svs", "VS"), { style: "left:472px;top:750px" }));
+    return { title: ["PICK ONE!"], sub: post.story.sub, subTop: 420 };
+  },
+  // Everything below y 1330 stays empty for the poll sticker.
+  ab(post) {
+    const cards = post.options.map((p, i) => storyCard(p, { x: i ? 552 : 46, y: 566, w: 482, h: 754 }, 530));
+    frame.append(...cards, ...["A", "B"].map((l, i) => Object.assign(el("div", "sletter", l), { style: `left:${i ? 572 : 66}px;top:950px` })));
+    return { title: ["A or B?"], sub: post.story.sub, subTop: 420 };
+  },
+  youlocal(post) {
+    const p = post.places[0];
+    const c = storyCard({ ...p, photo: post.open.photo, views: { story: post.story.view } }, { x: 46, y: 568, w: 988, h: 830 }, 440);
+    c.querySelector(".scard__body").innerHTML = `<h2 class="scard__name" style="font-size:84px">${text(p.name)}</h2><p class="pin" style="margin-top:8px;color:#101A2E;text-shadow:none;font-size:46px;font-weight:800">${PIN}<span>${text(post.story.where)}</span></p><p class="scard__fact" style="font-size:42px;margin-top:10px">${text(post.story.fact)}</p>${p.rating ? `<p class="scard__star" style="font-size:38px;margin-top:10px">${rating(p.rating)}</p>` : ""}`;
+    c.querySelector(".scard__body").style.padding = "18px 40px";
+    frame.append(c, Object.assign(el("p", "open__ribbon", text(post.open.ribbon)), { style: "position:absolute;z-index:9;left:50%;top:466px;transform:translateX(-50%);font-size:52px;white-space:nowrap" }));
+    return { title: ["How Local Are You", "To This?!"], size: 104, white: 0, sub: "", subTop: 0 };
+  },
+  toppicks(post) {
+    post.places.forEach((p, i) => {
+      const s = { ...p, ...p.story };
+      const row = el("div", "srow");
+      row.style.top = `${520 + i * 294}px`;
+      row.append(shot(p.photo, { x: 0, y: 0, w: 364, h: 272 }, p.views?.story || p.views?.full));
+      const line = photoCredit(p.photo);
+      row.append(Object.assign(el("p", "credit", text(line)), { style: "left:12px;top:246px" }));
+      row.append(el("div", "srow__num", String(i + 1)), el("div", "srow__text", `<h2 class="srow__name">${text(s.name)}</h2><p class="srow__fact">${text(s.fact)}</p>${s.rating ? `<p class="scard__star">${rating(s.rating)}</p>` : ""}`));
+      frame.append(row);
+    });
+    return { title: ["TOP PICKS"], sub: post.story.sub, subTop: 420 };
+  },
+};
+
+window.story = async (post) => {
+  reset("frame story");
+  const top = awning(11);
+  top.style.setProperty("--drop", "64px");
+  frame.append(top, el("p", "mark", "HOW<b>LOCAL</b>"));
+  const s = STORIES[post.format](post);
+  const title = el("h1", "story__title", s.title.map((x, i) => `<span${s.white === i ? ' class="w"' : ""}>${text(x)}</span>`).join(""));
+  if (s.size) title.style.fontSize = `${s.size}px`;
+  frame.append(title);
+  if (s.sub) frame.append(Object.assign(el("p", "story__sub", text(s.sub)), { style: `top:${s.subTop}px` }));
+  await settle();
+  // Big words stay in the top 70% (1344 px), and nothing runs out of its card.
+  const bottom = Math.max(...[...frame.querySelectorAll("h1, h2, p:not(.credit)")].map((n) => n.getBoundingClientRect().bottom));
+  const cards = [...frame.querySelectorAll(".scard, .srow")];
+  const overflow = cards.filter((c) => [...c.querySelectorAll("h2, p:not(.credit)")].some((n) => { const a = n.getBoundingClientRect(), b = c.getBoundingClientRect(); return a.right > b.right + 1 || a.bottom > b.bottom - 8 || n.scrollWidth > n.clientWidth + 2; })).map((c) => c.textContent.slice(0, 40));
+  return { bottom: Math.round(bottom), overflow };
+};
+</script>
+</body>
+</html>

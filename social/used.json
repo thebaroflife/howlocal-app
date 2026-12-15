@@ -1666,5 +1666,48 @@
     "name": "Ely's Bakery",
     "post": "san-fernando-3-local-favorites",
     "date": "2026-12-10"
+  },
+  {
+    "osm": "node/4045204826",
+    "name": "Kindle's Donuts",
+    "post": "giant-donuts-kindles-dales",
+    "date": "2026-12-15"
+  },
+  {
+    "osm": "way/450492918",
+    "name": "Dale's Donuts",
+    "post": "giant-donuts-kindles-dales",
+    "date": "2026-12-15"
+  },
+  {
+    "osm": "node/12163801801",
+    "name": "Burrito Express",
+    "post": "legacy-burrito-express",
+    "date": "2026-12-15",
+    "legacy": 1
+  },
+  {
+    "osm": "node/12981784001",
+    "name": "Kuya Lord",
+    "post": "kuya-lord-a-or-b",
+    "date": "2026-12-15"
+  },
+  {
+    "osm": "node/5953394925",
+    "name": "Bavel",
+    "post": "arts-district-top-picks",
+    "date": "2026-12-15"
+  },
+  {
+    "osm": "node/6478721824",
+    "name": "Bestia",
+    "post": "arts-district-top-picks",
+    "date": "2026-12-15"
+  },
+  {
+    "osm": "node/6481712723",
+    "name": "Tony's Saloon",
+    "post": "arts-district-top-picks",
+    "date": "2026-12-15"
   }
 ]

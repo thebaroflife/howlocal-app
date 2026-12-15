@@ -10267,5 +10267,726 @@
       "https://commons.wikimedia.org/wiki/File:Mexican_bakery_%26_Restaurant,_Maclay_Ave,_San_Fernando_20250611_172029.jpg",
       "https://commons.wikimedia.org/wiki/File:Mexican_bakery,_Maclay_Ave,_San_Fernando_20250611_172031.jpg"
     ]
+  },
+  {
+    "id": "giant-donuts-kindles-dales",
+    "format": "pickone",
+    "seconds": 13.8,
+    "cuts": [
+      2.95,
+      6.6,
+      10.35
+    ],
+    "title": [
+      "LA's giant donuts:",
+      "Which one first?"
+    ],
+    "split": {
+      "top": 944,
+      "band": 208
+    },
+    "places": [
+      {
+        "osm": "node/4045204826",
+        "name": "Kindle's Donuts",
+        "group": "bakery",
+        "street": "10003 South Normandie Avenue",
+        "city": "Los Angeles",
+        "zip": "90044",
+        "lat": 33.94527,
+        "lon": -118.30048,
+        "fact": "The very first Big Donut Drive-In",
+        "more": "Known for a Texas donut as big as your head",
+        "where": "Los Angeles 90044",
+        "source": "https://losangelesexplorersguild.com/2022/01/21/giant-donuts-of-los-angeles/ (first one); https://www.roadside-wonderland.com/post/kindles-donuts (Texas donut)",
+        "photo": {
+          "name": "kindles-giant-donut"
+        },
+        "views": {
+          "split": [
+            0.5,
+            0.48,
+            1
+          ],
+          "full": [
+            0.5,
+            0.5,
+            1
+          ],
+          "lift": 150,
+          "story": [
+            0.56,
+            0.46,
+            0.8
+          ]
+        },
+        "brand": {
+          "a": "#995CB0",
+          "b": "#DFBB79",
+          "source": "https://commons.wikimedia.org/wiki/File:Kindle%27s_Donuts_10003_S_Normandie_Ave._Los_Angeles,_CA_90044_02.jpg (purple roof #995CB0, the donut #DFBB79)"
+        },
+        "story": {
+          "name": "Kindle's Donuts",
+          "fact": "The very first Big Donut Drive-In, with a donut as big as your head."
+        }
+      },
+      {
+        "osm": "way/450492918",
+        "name": "Dale's Donuts",
+        "group": "bakery",
+        "street": "15904 South Atlantic Avenue",
+        "city": "Compton",
+        "zip": "90221",
+        "lat": 33.88854,
+        "lon": -118.19262,
+        "fact": "Giant donut No. 5 of the original ten",
+        "more": "The boldest letters of them all",
+        "where": "Compton 90221",
+        "source": "https://losangelesexplorersguild.com/2022/01/21/giant-donuts-of-los-angeles/",
+        "photo": {
+          "name": "dales-giant-donut-sky"
+        },
+        "views": {
+          "split": [
+            0.47,
+            0.4,
+            1
+          ],
+          "full": [
+            0.46,
+            0.46,
+            0.92
+          ],
+          "story": [
+            0.47,
+            0.4,
+            0.8
+          ]
+        },
+        "brand": {
+          "a": "#C05A1E",
+          "b": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:Dale%27s_Donuts_15904_S._Atlantic_Ave_Compton_CA_01.jpg (orange walls #C05A1E, white window trim)"
+        },
+        "story": {
+          "name": "Dale's Donuts",
+          "fact": "No. 5 of the original ten giant donuts, with the boldest letters."
+        }
+      }
+    ],
+    "lines": [
+      {
+        "text": "L.A.'s giant donuts. Which one first?",
+        "at": 0,
+        "by": 2.95
+      },
+      {
+        "text": "Kindle's was the very first, with a donut as big as your head.",
+        "at": 3.0,
+        "by": 6.62
+      },
+      {
+        "text": "Dale's, in Compton, was number five, with the boldest letters.",
+        "at": 6.65,
+        "by": 10.4
+      },
+      {
+        "text": "Kindle's or Dale's? Drop your zip.",
+        "at": 10.45,
+        "by": 13.1
+      }
+    ],
+    "end": {
+      "q": [
+        "Which one",
+        "first?"
+      ],
+      "sub": "Kindle's or Dale's? Drop your zip 👇",
+      "next": [
+        {
+          "when": "UP NEXT",
+          "what": "Burrito Express",
+          "note": "Pasadena, Legacy Spot #1"
+        }
+      ]
+    },
+    "story": {
+      "sub": "LA's giant donuts: which one first?"
+    },
+    "caption": "Kindle's Donuts or Dale's Donuts: who makes the best donuts in Los Angeles? 🍩\n\nBoth sell donuts under a giant donut. Kindle's, in South LA, was the very first Big Donut Drive-In. It's known for a Texas donut as big as your head.\n\nDale's, in Compton, was No. 5 of the original ten, and it has the boldest letters of them all.\n\nSave these for your next donut run:\nKindle's: 10003 S Normandie Ave, Los Angeles 90044\nDale's: 15904 S Atlantic Ave, Compton 90221\n\nThey're about 7 miles apart. Which one first? Drop your zip 👇\n\nFollow @howlocal.la for a new LA spot every day.\n\nSwipe 55,000+ independent California spots on the free HowLocal app: oyom.ai/howlocal",
+    "hashtags": [
+      "#donuts",
+      "#compton",
+      "#southla",
+      "#lafood",
+      "#howlocal"
+    ],
+    "location": "Kindle's Donuts, Los Angeles",
+    "sources": [
+      "https://losangelesexplorersguild.com/2022/01/21/giant-donuts-of-los-angeles/",
+      "https://thelosangelesbeat.com/2013/06/offbeat-l-a-attack-of-the-giant-donuts-happy-national-donut-day",
+      "https://www.roadside-wonderland.com/post/kindles-donuts",
+      "https://en.wikipedia.org/wiki/Big_donuts_of_Southern_California",
+      "https://local.yahoo.com/info-20421463-kindle-s-donuts-los-angeles/",
+      "https://www.roadsideamerica.com/tip/12026",
+      "https://www.yelp.com/biz/kindles-donuts-los-angeles",
+      "https://www.yelp.com/biz/dales-donuts-compton",
+      "https://commons.wikimedia.org/wiki/File:Kindle%27s_Donuts_10003_S_Normandie_Ave._Los_Angeles,_CA_90044_02.jpg",
+      "https://commons.wikimedia.org/wiki/File:Dale%27s_Donuts_15904_S._Atlantic_Ave_Compton_CA_01.jpg"
+    ]
+  },
+  {
+    "id": "legacy-burrito-express",
+    "format": "youlocal",
+    "legacy": 1,
+    "seconds": 14.1,
+    "cuts": [
+      3.95,
+      7.7,
+      11.15
+    ],
+    "places": [
+      {
+        "osm": "node/12163801801",
+        "name": "Burrito Express",
+        "group": "eat",
+        "street": "1597 East Washington Boulevard",
+        "city": "Pasadena",
+        "zip": "91104",
+        "lat": 34.16923,
+        "lon": -118.11765,
+        "fact": "Open since May 1978",
+        "more": "The owners say the original recipes have never changed",
+        "where": "Pasadena 91104",
+        "rating": {
+          "value": "4.4",
+          "by": "Google",
+          "count": "662",
+          "source": "https://wanderlog.com/place/details/3290360/burrito-express",
+          "date": "2026-12-15"
+        },
+        "source": "https://en.wikipedia.org/wiki/Burrito_Express ; https://burritoexpresspasadena.com/",
+        "photo": {
+          "name": "burrito-express-sign"
+        },
+        "views": {
+          "full": [
+            0.463,
+            0.4,
+            0.8
+          ]
+        },
+        "brand": {
+          "a": "#5F8B9B",
+          "b": "#D9CFA6",
+          "source": "https://commons.wikimedia.org/wiki/File:Burrito_express_sign_2020.jpg (teal sign board #5F8B9B, cream letters #D9CFA6)"
+        }
+      }
+    ],
+    "best": {
+      "name": "The Ross Perot Burrito",
+      "fact": "“It's full of it,” says the menu",
+      "more": "Beef, pork AND chicken, rice, beans, cheese, sour cream and guacamole",
+      "where": "Burrito Express, Pasadena",
+      "source": "https://commons.wikimedia.org/wiki/File:Burrito_exress_ito_perot.jpg (the menu board itself); https://en.wikipedia.org/wiki/Burrito_Express",
+      "photo": {
+        "name": "burrito-express-perot-menu"
+      },
+      "views": {
+        "full": [
+          0.5,
+          0.5,
+          1
+        ],
+        "lift": -90,
+        "speed": 0.005
+      },
+      "brand": {
+        "a": "#5F8B9B",
+        "b": "#D9CFA6",
+        "source": "https://commons.wikimedia.org/wiki/File:Burrito_express_sign_2020.jpg (teal sign board #5F8B9B, cream letters #D9CFA6)"
+      }
+    },
+    "open": {
+      "photo": {
+        "name": "burrito-express-sign"
+      },
+      "view": [
+        0.463,
+        0.5,
+        0.75
+      ],
+      "at": "bottom",
+      "ribbon": "LEGACY SPOT #1",
+      "series": "How Local Are You To This?!",
+      "big": [
+        "Opened by a",
+        "highway patrol",
+        "officer in 1978"
+      ],
+      "dish": "the Ross Perot burrito",
+      "where": "Pasadena 91104"
+    },
+    "lines": [
+      {
+        "text": "A highway patrol officer opened this Pasadena burrito spot.",
+        "at": 0,
+        "by": 3.95
+      },
+      {
+        "text": "Order the Ross Perot burrito. The menu says: it's full of it.",
+        "at": 4.0,
+        "by": 7.75
+      },
+      {
+        "text": "Burrito Express. Open since nineteen seventy-eight.",
+        "at": 7.8,
+        "by": 11.2
+      },
+      {
+        "text": "How local are you to this? Drop your zip.",
+        "at": 11.25,
+        "by": 13.6
+      }
+    ],
+    "end": {
+      "q": [
+        "How local are",
+        "you to this?!"
+      ],
+      "sub": "Drop your zip 👇",
+      "next": [
+        {
+          "when": "UP NEXT",
+          "what": "Kuya Lord: A or B?",
+          "note": "East Hollywood"
+        },
+        {
+          "when": "TOMORROW",
+          "what": "NoHo Diner or Tonga Hut?",
+          "note": "North Hollywood"
+        }
+      ]
+    },
+    "story": {
+      "view": [
+        0.463,
+        0.335,
+        0.97
+      ],
+      "where": "Pasadena 91104",
+      "fact": "Opened by a highway patrol officer in 1978. Order the Ross Perot burrito."
+    },
+    "caption": "Burrito Express: best burritos in Pasadena? How local are you to this?! 🌯\n\nLegacy Spot #1. Victor Cuadra, a California Highway Patrol officer, opened it with his wife Lila in May 1978. Its owners since 2008 say they've never changed the original recipes.\n\nWhat to order: the Ross Perot burrito, with beef, pork AND chicken, rice, beans, cheese, sour cream and guacamole. The menu says \"it's full of it.\"\n\nSave it for burrito night:\n1597 E Washington Blvd, Pasadena 91104\n4.4 stars on Google (662 reviews, as of Dec 15)\n\nHow local are YOU to this? Drop your zip, and tell us who should be Legacy Spot #2 👇 @burritoexpresspasadena\n\nFollow @howlocal.la for a new LA spot every day.\n\nSwipe 55,000+ independent California spots on the free HowLocal app: oyom.ai/howlocal",
+    "hashtags": [
+      "#howlocalareyoutothis",
+      "#pasadena",
+      "#burritos",
+      "#lafood",
+      "#howlocal"
+    ],
+    "location": "Burrito Express, Pasadena",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Burrito_Express",
+      "https://burritoexpresspasadena.com/",
+      "https://wanderlog.com/place/details/3290360/burrito-express",
+      "https://www.yelp.com/biz/burrito-express-pasadena",
+      "https://www.tiktok.com/@burritoexpresspasadena",
+      "https://commons.wikimedia.org/wiki/File:Burrito_express_sign_2020.jpg",
+      "https://commons.wikimedia.org/wiki/File:Burrito_exress_ito_perot.jpg"
+    ]
+  },
+  {
+    "id": "kuya-lord-a-or-b",
+    "format": "ab",
+    "seconds": 14.0,
+    "cuts": [
+      3.15,
+      7.2,
+      11.2
+    ],
+    "title": [
+      "Kuya Lord, East Hollywood:",
+      "A or B?"
+    ],
+    "split": {
+      "top": 944,
+      "band": 196
+    },
+    "places": [
+      {
+        "osm": "node/12981784001",
+        "name": "Kuya Lord",
+        "group": "eat",
+        "street": "5003 Melrose Avenue",
+        "city": "Los Angeles",
+        "zip": "90038",
+        "lat": 34.08365,
+        "lon": -118.30947,
+        "fact": "Chef Lord Maynard Llera won the 2024 James Beard Award, Best Chef: California",
+        "source": "https://kuyalord.com/",
+        "photo": {
+          "name": "kuya-lord-lucenachon"
+        },
+        "rating": {
+          "value": "8.7/10",
+          "by": "The Infatuation",
+          "source": "https://www.theinfatuation.com/los-angeles/reviews/kuya-lord",
+          "date": "2026-12-15"
+        }
+      }
+    ],
+    "options": [
+      {
+        "name": "Lucenachon",
+        "tag": "crispy pork belly",
+        "fact": "Crispy pork belly, four days in the making",
+        "more": "Filipino-style porchetta with garlic and lemongrass",
+        "where": "Kuya Lord, East Hollywood",
+        "source": "https://kuyalord.com/ (4-day process, garlic and lemongrass); https://www.theinfatuation.com/los-angeles/reviews/kuya-lord (house specialty)",
+        "photo": {
+          "name": "kuya-lord-lucenachon"
+        },
+        "views": {
+          "split": [
+            0.5,
+            0.5,
+            0.92
+          ],
+          "full": [
+            0.55,
+            0.5,
+            0.57
+          ],
+          "story": [
+            0.5,
+            0.5,
+            0.8
+          ]
+        },
+        "brand": {
+          "a": "#A23B3F",
+          "b": "#2F8A72",
+          "source": "https://commons.wikimedia.org/wiki/Category:Kuya_Lord (storefront photo: red door frames #A23B3F, green tables and chairs #2F8A72)"
+        },
+        "story": {
+          "name": "Lucenachon",
+          "fact": "Crispy pork belly, four days in the making"
+        }
+      },
+      {
+        "name": "Longanisa plate",
+        "tag": "sausage and a fried egg",
+        "fact": "House-made Filipino sausage",
+        "more": "With garlic rice, a fried egg and pickled papaya",
+        "where": "Kuya Lord, East Hollywood",
+        "source": "https://www.tatlerasia.com/dining/the-industry/kuya-lord-filipino-food-los-angeles ; https://www.theinfatuation.com/los-angeles/reviews/kuya-lord",
+        "photo": {
+          "name": "kuya-lord-longanisa"
+        },
+        "views": {
+          "split": [
+            0.5,
+            0.5,
+            0.92
+          ],
+          "full": [
+            0.5,
+            0.5,
+            0.57
+          ],
+          "story": [
+            0.5,
+            0.5,
+            0.8
+          ]
+        },
+        "brand": {
+          "a": "#A23B3F",
+          "b": "#2F8A72",
+          "source": "https://commons.wikimedia.org/wiki/Category:Kuya_Lord (storefront photo: red door frames #A23B3F, green tables and chairs #2F8A72)"
+        },
+        "story": {
+          "name": "Longanisa plate",
+          "fact": "House-made sausage with a fried egg"
+        }
+      }
+    ],
+    "lines": [
+      {
+        "text": "You're at Kuya Lord, in East Hollywood. A, or B?",
+        "at": 0,
+        "by": 3.15
+      },
+      {
+        "text": "A: Lucenachon. Crispy pork belly, four days in the making.",
+        "at": 3.2,
+        "by": 7.2
+      },
+      {
+        "text": "B: the longanisa plate. House-made sausage, and a fried egg.",
+        "at": 7.25,
+        "by": 11.2
+      },
+      {
+        "text": "A, or B? Tell us in the comments.",
+        "at": 11.3,
+        "by": 13.5
+      }
+    ],
+    "end": {
+      "q": [
+        "A or B?"
+      ],
+      "sub": "Comment your pick 👇",
+      "next": [
+        {
+          "when": "UP NEXT",
+          "what": "Top Picks: Arts District",
+          "note": "Bavel, Bestia, Tony's Saloon"
+        }
+      ]
+    },
+    "story": {
+      "sub": "You're at Kuya Lord in East Hollywood. What are you ordering?"
+    },
+    "caption": "Kuya Lord in East Hollywood: best Filipino food in Los Angeles? A or B? 🍳\n\nA: Lucenachon, the house specialty. Crispy rolled pork belly with garlic and lemongrass, and it takes four days to make.\n\nB: the longanisa plate. House-made Filipino sausage with garlic rice, a fried egg and pickled papaya.\n\nGood to know: chef Lord Maynard Llera won the 2024 James Beard Award for Best Chef: California.\nSave it: 5003 Melrose Ave, Los Angeles 90038\n\nComment A or B 👇 @kuyalord_la\n\nFollow @howlocal.la for a new LA spot every day.\n\nSwipe 55,000+ independent California spots on the free HowLocal app: oyom.ai/howlocal",
+    "hashtags": [
+      "#filipinofood",
+      "#easthollywood",
+      "#kuyalord",
+      "#lafood",
+      "#howlocal"
+    ],
+    "location": "Kuya Lord, Los Angeles",
+    "sources": [
+      "https://kuyalord.com/",
+      "https://www.theinfatuation.com/los-angeles/reviews/kuya-lord",
+      "https://www.opentable.com/blog/kuya-lord-los-angeles/",
+      "https://www.tatlerasia.com/dining/the-industry/kuya-lord-filipino-food-los-angeles",
+      "https://www.timeout.com/los-angeles/restaurants/kuya-lord",
+      "https://www.yelp.com/biz/kuya-lord-los-angeles",
+      "https://www.tiktok.com/@kuyalord_la",
+      "https://commons.wikimedia.org/wiki/File:Kuya_Lord_lucenachon_plate.jpg",
+      "https://commons.wikimedia.org/wiki/File:Kuya_Lord_longanisa_plate.jpg"
+    ]
+  },
+  {
+    "id": "arts-district-top-picks",
+    "format": "toppicks",
+    "seconds": 14.2,
+    "cuts": [
+      2.9,
+      5.35,
+      8.75,
+      11.8
+    ],
+    "places": [
+      {
+        "osm": "node/5953394925",
+        "name": "Bavel",
+        "group": "eat",
+        "street": "500 Mateo Street",
+        "city": "Los Angeles",
+        "zip": "90013",
+        "lat": 34.04144,
+        "lon": -118.23272,
+        "fact": "Order the duck 'nduja hummus",
+        "more": "It comes with buttery pita",
+        "where": "500 Mateo St",
+        "rating": {
+          "value": "9.2/10",
+          "by": "The Infatuation",
+          "source": "https://www.theinfatuation.com/los-angeles/guides/where-to-eat-drink-in-the-arts-district",
+          "date": "2026-12-15"
+        },
+        "source": "https://www.theinfatuation.com/los-angeles/guides/where-to-eat-drink-in-the-arts-district",
+        "photo": {
+          "name": "bavel-hummus"
+        },
+        "views": {
+          "full": [
+            0.45,
+            0.5,
+            0.81
+          ],
+          "story": [
+            0.47,
+            0.43,
+            0.84
+          ]
+        },
+        "brand": {
+          "a": "#B68C72",
+          "b": "#FFE9DA",
+          "source": "https://baveldtla.com/ (clay #B68C72, blush #FFE9DA)"
+        },
+        "story": {
+          "name": "Bavel",
+          "fact": "Duck 'nduja hummus"
+        }
+      },
+      {
+        "osm": "node/6478721824",
+        "name": "Bestia",
+        "group": "eat",
+        "street": "2121 East 7th Place",
+        "city": "Los Angeles",
+        "zip": "90021",
+        "lat": 34.03371,
+        "lon": -118.22921,
+        "fact": "Order the cavatelli with truffles",
+        "more": "House-made ricotta pasta, with sausage",
+        "where": "2121 E 7th Pl",
+        "rating": {
+          "value": "9.1/10",
+          "by": "The Infatuation",
+          "source": "https://www.theinfatuation.com/los-angeles/guides/where-to-eat-drink-in-the-arts-district",
+          "date": "2026-12-15"
+        },
+        "source": "https://www.theinfatuation.com/los-angeles/guides/where-to-eat-drink-in-the-arts-district",
+        "photo": {
+          "name": "bestia-cavatelli"
+        },
+        "views": {
+          "full": [
+            0.5,
+            0.5,
+            0.59
+          ],
+          "story": [
+            0.5,
+            0.47,
+            0.72
+          ]
+        },
+        "story": {
+          "name": "Bestia",
+          "fact": "Cavatelli with truffles and sausage"
+        }
+      },
+      {
+        "osm": "node/6481712723",
+        "name": "Tony's Saloon",
+        "group": "eat",
+        "street": "2017 East 7th Street",
+        "city": "Los Angeles",
+        "zip": "90021",
+        "lat": 34.03472,
+        "lon": -118.23166,
+        "fact": "Go for cocktails and ping-pong",
+        "more": "An old roadside saloon with darts on the back patio",
+        "where": "2017 E 7th St",
+        "source": "https://downtownla.com/go/tony-s-saloon",
+        "photo": {
+          "name": "tonys-saloon-bar"
+        },
+        "views": {
+          "full": [
+            0.45,
+            0.5,
+            0.57
+          ],
+          "story": [
+            0.5,
+            0.45,
+            0.8
+          ]
+        },
+        "brand": {
+          "a": "#B60205",
+          "b": "#00AD2D",
+          "source": "https://commons.wikimedia.org/wiki/File:Tony%27s_Saloon_-_February_2024_-_Sarah_Stierch_03.jpg (its red lights #B60205, green lanterns #00AD2D)"
+        },
+        "story": {
+          "name": "Tony's Saloon",
+          "fact": "Cocktails and ping-pong"
+        }
+      }
+    ],
+    "open": {
+      "photo": {
+        "name": "bestia-cavatelli"
+      },
+      "view": [
+        0.47,
+        0.5,
+        0.436
+      ],
+      "at": "top",
+      "size": 108,
+      "big": [
+        "Arts District:",
+        "3 spots, and",
+        "what to order"
+      ],
+      "white": 0
+    },
+    "lines": [
+      {
+        "text": "Three spots in the Arts District, and what to order.",
+        "at": 0,
+        "by": 2.92
+      },
+      {
+        "text": "One. Bavel: duck nduja hummus.",
+        "at": 2.95,
+        "by": 5.35
+      },
+      {
+        "text": "Two. Bestia: cavatelli with truffles and sausage.",
+        "at": 5.4,
+        "by": 8.75
+      },
+      {
+        "text": "Three. Tony's Saloon: cocktails and ping-pong.",
+        "at": 8.8,
+        "by": 11.85
+      },
+      {
+        "text": "Which one first?",
+        "at": 11.9,
+        "by": 13.6
+      }
+    ],
+    "end": {
+      "q": [
+        "Which one",
+        "first?"
+      ],
+      "sub": "Comment 1, 2 or 3 👇",
+      "next": [
+        {
+          "when": "TOMORROW",
+          "what": "NoHo Diner or Tonga Hut?",
+          "note": "Pick One, North Hollywood"
+        }
+      ]
+    },
+    "story": {
+      "sub": "Arts District, Los Angeles"
+    },
+    "caption": "Bavel, Bestia and Tony's Saloon: best food and drinks in the Arts District, Los Angeles 🍝\n\n1. Bavel: the duck 'nduja hummus, with buttery pita. 9.2/10 on The Infatuation.\n2. Bestia: the ricotta cavatelli with truffles and sausage. 9.1/10 on The Infatuation.\n3. Tony's Saloon: cocktails in an old roadside saloon, with darts and ping-pong on the back patio.\n\nSave this for your next night out:\nBavel: 500 Mateo St, opens 5 PM daily\nBestia: 2121 E 7th Pl, opens 5 PM daily\nTony's Saloon: 2017 E 7th St\n\nWhich one first: 1, 2 or 3? And which neighborhood should we do next? 👇\n\nFollow @howlocal.la for a new LA spot every day.\n\nSwipe 55,000+ independent California spots on the free HowLocal app: oyom.ai/howlocal",
+    "hashtags": [
+      "#artsdistrict",
+      "#dtla",
+      "#larestaurants",
+      "#lafood",
+      "#howlocal"
+    ],
+    "location": "Arts District, Los Angeles",
+    "sources": [
+      "https://www.theinfatuation.com/los-angeles/guides/where-to-eat-drink-in-the-arts-district",
+      "https://www.theinfatuation.com/los-angeles/reviews/bavel",
+      "https://www.theinfatuation.com/los-angeles/reviews/bestia",
+      "https://baveldtla.com/",
+      "https://bestiala.com/",
+      "https://www.timeout.com/los-angeles/restaurants/bestia",
+      "https://downtownla.com/go/tony-s-saloon",
+      "https://www.yelp.com/biz/tonys-saloon-los-angeles",
+      "https://commons.wikimedia.org/wiki/File:Bavel_hummus.jpg",
+      "https://commons.wikimedia.org/wiki/File:Bestia_-_February_2024_-_Sarah_Stierch_06.jpg",
+      "https://commons.wikimedia.org/wiki/File:Tony%27s_Saloon_-_February_2024_-_Sarah_Stierch_03.jpg"
+    ]
   }
 ]

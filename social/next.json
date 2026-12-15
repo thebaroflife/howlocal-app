@@ -1,0 +1,24 @@
+{
+  "about": "The spot that today's last end cards promise for tomorrow. The next batch opens with it (PICK ONE!), then replaces this file with the next day's.",
+  "date": "2026-12-16",
+  "format": "pickone",
+  "say": "NoHo Diner or Tonga Hut?",
+  "area": "North Hollywood",
+  "places": [
+    {
+      "name": "NoHo Diner",
+      "osm": "way/429687971",
+      "address": "11329 Magnolia Blvd, North Hollywood",
+      "photo": "noho-diner-sign",
+      "checked": "Yelp page updated June 2026 (read Dec 15). Still to find: one fact or best item with its source. The sign says open 24 hours; check that and its opening year before using them."
+    },
+    {
+      "name": "Tonga Hut",
+      "osm": "node/12207977998",
+      "address": "12808 Victory Blvd, North Hollywood",
+      "photo": "tonga-hut-front",
+      "tiktok": "@tongahut",
+      "checked": "tongahut.com calls it LA's oldest tiki bar, since 1958. Yelp page updated December 2026 (read Dec 15)."
+    }
+  ]
+}

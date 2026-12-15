@@ -7,6 +7,7 @@ nothing to pay. render.mjs calls this script; it isn't usually run by hand.
     python3 social/voice.py social/out/voice/lines.json
 
 lines.json is a list of posts: [{"id": "...", "seconds": 12, "lines": [{"text": "...", "at": 0.3}]}].
+A post can be any length; its music bed (the Facebook copy) is fitted to it.
 Each post gets social/out/voice/<id>.wav, as long as the video, with every line starting at its
 time. Each line's sounds are printed so a misread place name is easy to spot: fix it with a
 respelling in social/voice.json ("say_like"), e.g. "San Pedro" -> "San Peedro".
@@ -95,6 +96,18 @@ def sounds(text, say_like, tokenizer):
     return re.sub(r"\s+([.,?!])", r"\1", " ".join(p.strip() for p in parts))
 
 
+def prompt_start(np, samples, rate):
+    """The line without the near-silence Kokoro puts before its first sound (0.02 to 0.1 s), so a line
+    at 0.0 s is heard from the first frame. 10 ms stay in front, faded in, so it doesn't click."""
+    loud = np.nonzero(np.abs(samples) > 0.02)[0]
+    if not len(loud):
+        return samples
+    lead = int(0.01 * rate)
+    cut = samples[max(0, int(loud[0]) - lead):].copy()
+    cut[:lead] *= np.linspace(0, 1, lead, dtype=np.float32)
+    return cut
+
+
 def mean_db(np, x):
     return 10 * math.log10(float(np.mean(np.square(x, dtype=np.float64))) + 1e-20)
 
@@ -157,7 +170,10 @@ def bed(np, seconds, rate):
     """HowLocal's own music bed for the Facebook copies: an upbeat 120 BPM groove (kick on every beat,
     claps, off-beat hats, octave bass, chord stabs and a soft pad over C G Am F C G, a bar every 2 s),
     made here from sine waves and noise. It costs nothing, needs no license and nobody can claim it.
-    The same bed goes under every post, and it's built in a ring so the loop at 12 s is seamless."""
+    The same bed goes under every post, and it's built in a ring so the loop is seamless: a video that
+    isn't 12 s long gets as many whole bars as fit, played a touch faster or slower to end on the beat."""
+    bars = max(1, round(seconds / 2))
+    bar_s = seconds / bars  # 2 s at 120 BPM
     n = int(round(seconds * rate))
     rng = np.random.default_rng(7)
     kicks, claps, hats, bass, keys = (np.zeros(n) for _ in range(5))
@@ -174,20 +190,22 @@ def bed(np, seconds, rate):
     def tone(freq, t):
         return np.sin(2 * np.pi * freq * t)
 
-    tk, tc, th, te, ts, tp = clock(0.32), clock(0.18), clock(0.06), clock(0.22), clock(0.24), clock(2.0)
+    tk, tc, th, te, ts, tp = clock(0.32), clock(0.18), clock(0.06), clock(0.22), clock(0.24), clock(bar_s)
     kick = np.sin(2 * np.pi * np.cumsum(48 + 110 * np.exp(-tk * 28)) / rate) * np.exp(-tk * 9)
     clap = rng.standard_normal(len(tc)) * np.exp(-tc * 22)
     hat = rng.standard_normal(len(th)) * np.exp(-th * 70)
     chords = {"C": (36, [60, 64, 67]), "G": (43, [59, 62, 67]), "Am": (45, [60, 64, 69]), "F": (41, [60, 65, 69])}
-    for bar, name in enumerate(["C", "G", "Am", "F", "C", "G"]):
+    song = ["C", "G", "Am", "F"] * (bars // 4 + 1)
+    song = song[:bars - 1] + ["G"]  # G leads back to the opening C
+    for bar, name in enumerate(song):
         root, notes = chords[name]
-        start = bar * 2.0
+        start = bar * bar_s
         for beat in range(4):
-            put(kicks, kick, start + beat * 0.5)
+            put(kicks, kick, start + beat * bar_s / 4)
             if beat % 2:
-                put(claps, clap, start + beat * 0.5)
+                put(claps, clap, start + beat * bar_s / 4)
         for eighth in range(8):
-            at = start + eighth * 0.25
+            at = start + eighth * bar_s / 8
             off = eighth % 2
             put(hats, (0.6 if off else 0.3) * hat, at)
             f = hz(root + 12 * off)
@@ -196,7 +214,7 @@ def bed(np, seconds, rate):
                 stab = sum(tone(hz(m), ts) + 0.4 * tone(2 * hz(m), ts) * np.exp(-ts * 10) for m in notes)
                 put(keys, stab * np.minimum(1, ts / 0.003) * np.exp(-ts * 9) / len(notes), at)
         pad = sum(tone(hz(m) * 0.999, tp) + tone(hz(m) * 1.001, tp) for m in notes) / (2 * len(notes))
-        put(keys, 0.35 * pad * np.minimum(1, tp / 0.25) * np.minimum(1, (2.0 - tp) / 0.25), start)
+        put(keys, 0.35 * pad * np.minimum(1, tp / 0.25) * np.minimum(1, (bar_s - tp) / 0.25), start)
     mix = (kicks + 0.45 * filtered(np, claps, rate, low=900, high=5000) + 0.25 * filtered(np, hats, rate, low=6000)
            + 0.55 * filtered(np, bass, rate, high=1200) + 0.5 * filtered(np, keys, rate, high=3500))
     return (mix * (10 ** (BED / 20) / np.sqrt(np.mean(mix ** 2)))).astype(np.float32)
@@ -238,7 +256,7 @@ def main():
             spoken = sounds(line["text"], settings.get("say_like", {}), kokoro.tokenizer)
             if spoken not in said:
                 samples, sr = kokoro.create(spoken, voice=settings["voice"], speed=settings.get("speed", 1.0), lang="en-us", is_phonemes=True)
-                said[spoken] = (np.asarray(samples, dtype=np.float32), sr)
+                said[spoken] = (prompt_start(np, np.asarray(samples, dtype=np.float32), sr), sr)
             samples, sr = said[spoken]
             rate = rate or sr
             clips.append((line, samples))
