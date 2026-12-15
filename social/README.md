@@ -147,6 +147,19 @@ first second. From the Dec 6 batch on (where this differs from the sections abov
    checked, under 15 seconds. Longer videos or a new layout are a build change (`template.html`,
    `render.mjs`): ask for them in the @howlocal.la Sync doc instead of changing them in a daily run.
 
+## Four highlight posts a day (from the Dec 15 batch)
+
+Jeremy's change, relayed by Muse on Dec 14: the batch is one post per profile highlight (PICK ONE!,
+YOU LOCAL?, A/B, TOP PICKS) plus four story cards. The daily task's instructions hold the full spec
+and win where they differ from the sections above (so 4 posts a day, not 2). These two caption rules
+carry over to all four posts (weekly marketing push, Dec 13; Muse agreed Dec 14):
+
+1. **Line 1 is the search words:** the place or places and the neighborhood, the way people type
+   them into search ("best tacos in Culver City").
+2. **The app line stays in every caption**, last and right above the hashtags: "Swipe 55,000+
+   independent California spots on the free HowLocal app: oyom.ai/howlocal". It is HowLocal's own app
+   link, so the "no oyom.ai pitch in HowLocal content" rule doesn't remove it.
+
 ## The voice (Jeremy, Nov 23)
 
 Every video speaks twice, for TikTok's Local Feed: the neighborhood or city from the first frames
