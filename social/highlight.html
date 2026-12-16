@@ -246,13 +246,14 @@ function rise(node, start, { dur = 0.42, dist = 70, out = Infinity } = {}) {
 
 // One spot (or one dish), its photo filling the screen down to the card. views.lift moves the photo up
 // (px) when the card would cover what matters in it, or down when it's below 0.
+// views.fade = [from, to] sets where (px) the photo fades out, to hide something low in it.
 function spotScene(side, { start, badge }) {
   const layer = el("div", "layer scene");
   const v = side.views || {};
   const box = { x: 0, y: -(v.lift || 0), w: 1080, h: v.tall || 1440 };
   const end = box.y + box.h;
   layer.append(shot(side.photo, box, v.full, { speed: v.speed ?? 0.018, start: v.speed ? 1 : 1.015, clock: (t) => Math.max(0, t - start) }));
-  layer.append(Object.assign(el("div", "shade"), { style: `background:linear-gradient(rgba(16,26,46,.5), rgba(16,26,46,0) 400px), linear-gradient(transparent ${end - 420}px, rgba(16,26,46,.75) ${end - 170}px, #101A2E ${end - 6}px)` }));
+  layer.append(Object.assign(el("div", "shade"), { style: `background:linear-gradient(rgba(16,26,46,.5), rgba(16,26,46,0) 400px), ${v.fade ? `linear-gradient(transparent ${v.fade[0]}px, #101A2E ${v.fade[1]}px)` : `linear-gradient(transparent ${end - 420}px, rgba(16,26,46,.75) ${end - 170}px, #101A2E ${end - 6}px)`}` }));
   const c = card(side, badge);
   layer.append(c);
   rise(c, start + 0.3, { dist: 130 });
@@ -271,7 +272,7 @@ function endCard(post, start) {
   box.append(el("p", "end__q", post.end.q.map((q) => `<span>${text(q)}</span>`).join("")));
   if (post.end.sub) box.append(el("p", "end__sub", text(post.end.sub)));
   const next = el("div", "next");
-  for (const n of post.end.next) next.append(el("div", "ticket", `<span class="ticket__when">${text(n.when)}</span><span class="ticket__what"><b>${text(n.what)}</b>${n.note ? `<i>${text(n.note)}</i>` : ""}</span>`));
+  for (const n of post.end.next) next.append(el("div", "ticket", `<span class="ticket__when"${n.when.length > 7 ? ' style="font-size:27px"' : ""}>${text(n.when)}</span><span class="ticket__what"><b>${text(n.what)}</b>${n.note ? `<i>${text(n.note)}</i>` : ""}</span>`));
   box.append(next);
   box.append(el("p", "end__app", "Save your pick in the HowLocal app<br>Follow <b>@howlocal.la</b>"));
   [...box.children].forEach((child, i) => rise(child, start + 0.66 + i * 0.09, { dur: 0.3, dist: 50, out }));
@@ -455,9 +456,14 @@ const STORIES = {
   },
   youlocal(post) {
     const p = post.places[0];
-    const c = storyCard({ ...p, photo: post.open.photo, views: { story: post.story.view } }, { x: 46, y: 568, w: 988, h: 830 }, 440);
+    const c = storyCard({ ...p, photo: post.open.photo, views: { story: post.story.view } }, { x: 46, y: 568, w: 988, h: 830 }, post.story.photo || 440);
     c.querySelector(".scard__body").innerHTML = `<h2 class="scard__name" style="font-size:84px">${text(p.name)}</h2><p class="pin" style="margin-top:8px;color:#101A2E;text-shadow:none;font-size:46px;font-weight:800">${PIN}<span>${text(post.story.where)}</span></p><p class="scard__fact" style="font-size:42px;margin-top:10px">${text(post.story.fact)}</p>${p.rating ? `<p class="scard__star" style="font-size:38px;margin-top:10px">${rating(p.rating)}</p>` : ""}`;
     c.querySelector(".scard__body").style.padding = "18px 40px";
+    sizing.push(() => {
+      // A long name shrinks until it fits on one line.
+      const name = c.querySelector(".scard__name");
+      for (let size = 84; size > 58 && name.offsetHeight > size * 1.5; size -= 1) name.style.fontSize = `${size}px`;
+    });
     frame.append(c, Object.assign(el("p", "open__ribbon", text(post.open.ribbon)), { style: "position:absolute;z-index:9;left:50%;top:466px;transform:translateX(-50%);font-size:52px;white-space:nowrap" }));
     return { title: ["How Local Are You", "To This?!"], size: 104, white: 0, sub: "", subTop: 0 };
   },

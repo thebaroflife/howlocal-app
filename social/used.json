@@ -1709,5 +1709,48 @@
     "name": "Tony's Saloon",
     "post": "arts-district-top-picks",
     "date": "2026-12-15"
+  },
+  {
+    "osm": "way/429687971",
+    "name": "NoHo Diner",
+    "post": "noho-diner-or-tonga-hut",
+    "date": "2026-12-16"
+  },
+  {
+    "osm": "node/12207977998",
+    "name": "Tonga Hut",
+    "post": "noho-diner-or-tonga-hut",
+    "date": "2026-12-16"
+  },
+  {
+    "osm": "node/529213054",
+    "name": "The Original Pantry Cafe",
+    "post": "legacy-original-pantry",
+    "date": "2026-12-16",
+    "legacy": 2
+  },
+  {
+    "osm": "node/13969678969",
+    "name": "Yangji Gamjatang",
+    "post": "yangji-gamjatang-a-or-b",
+    "date": "2026-12-16"
+  },
+  {
+    "osm": "node/5038088922",
+    "name": "Pizzeria Mozza",
+    "post": "hollywood-top-picks",
+    "date": "2026-12-16"
+  },
+  {
+    "osm": "node/4259746599",
+    "name": "Luv2Eat Thai Bistro",
+    "post": "hollywood-top-picks",
+    "date": "2026-12-16"
+  },
+  {
+    "osm": "node/7590568085",
+    "name": "Gwen",
+    "post": "hollywood-top-picks",
+    "date": "2026-12-16"
   }
 ]

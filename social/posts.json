@@ -10988,5 +10988,727 @@
       "https://commons.wikimedia.org/wiki/File:Bestia_-_February_2024_-_Sarah_Stierch_06.jpg",
       "https://commons.wikimedia.org/wiki/File:Tony%27s_Saloon_-_February_2024_-_Sarah_Stierch_03.jpg"
     ]
+  },
+  {
+    "id": "noho-diner-or-tonga-hut",
+    "format": "pickone",
+    "seconds": 14.2,
+    "cuts": [
+      3.0,
+      6.7,
+      11.1
+    ],
+    "title": [
+      "NoHo Diner or Tonga Hut:",
+      "Which one first?"
+    ],
+    "split": {
+      "top": 944,
+      "band": 208
+    },
+    "places": [
+      {
+        "osm": "way/429687971",
+        "name": "NoHo Diner",
+        "group": "eat",
+        "street": "11329 Magnolia Boulevard",
+        "city": "North Hollywood",
+        "zip": "91601",
+        "lat": 34.16511,
+        "lon": -118.37827,
+        "fact": "The sign says “Since 1959”",
+        "more": "Popular order: grilled liver and onions",
+        "where": "11329 Magnolia Blvd",
+        "source": "https://commons.wikimedia.org/wiki/File:Los_Angeles_CA_20180414_(8).jpg (the sign itself: \"Since 1959\"; Yelp's title says \"Open Since 1969\", so the post quotes the sign and states no founding year); https://www.ubereats.com/store/noho-diner-11329-magnolia-boulevard/ILYd7g9bSrGOzGIHf3uQFA (Grilled Liver and Onions, marked Popular)",
+        "photo": {
+          "name": "noho-diner-sign"
+        },
+        "views": {
+          "split": [
+            0.56,
+            0.436,
+            0.98
+          ],
+          "full": [
+            0.555,
+            0.4,
+            0.86
+          ],
+          "lift": 50,
+          "fade": [
+            1050,
+            1195
+          ],
+          "story": [
+            0.572,
+            0.43,
+            0.84
+          ]
+        },
+        "brand": {
+          "a": "#8A3F49",
+          "b": "#E9E6C4",
+          "source": "https://commons.wikimedia.org/wiki/File:Los_Angeles_CA_20180414_(8).jpg (sign letters #8A3F49, cream board #E9E6C4)"
+        },
+        "story": {
+          "name": "NoHo Diner",
+          "fact": "The sign says “Since 1959.” Popular order: liver and onions."
+        }
+      },
+      {
+        "osm": "node/12207977998",
+        "name": "Tonga Hut",
+        "group": "eat",
+        "street": "12808 Victory Boulevard",
+        "city": "North Hollywood",
+        "zip": "91606",
+        "lat": 34.18649,
+        "lon": -118.41219,
+        "fact": "LA's oldest tiki bar, since 1958",
+        "more": "Order the flaming Scorpion Bowl",
+        "where": "12808 Victory Blvd, 21+",
+        "source": "https://www.tongahut.com/ (LA's oldest tiki bar, est. 1958); https://www.timeout.com/los-angeles/bars/best-tiki-bars-in-los-angeles (June 2026: oldest operating tiki bar, \"always-popular flaming Scorpion Bowl\", the drooling fountain); https://www.tongahut.com/north-hollywood.html (hours, 21 and over only)",
+        "photo": {
+          "name": "tonga-hut-lounge"
+        },
+        "views": {
+          "split": [
+            0.47,
+            0.3,
+            0.86
+          ],
+          "full": [
+            0.425,
+            0.5,
+            0.6
+          ],
+          "tall": 1350,
+          "story": [
+            0.5,
+            0.5,
+            0.645
+          ]
+        },
+        "brand": {
+          "a": "#B5A23F",
+          "b": "#8E8294",
+          "source": "https://commons.wikimedia.org/wiki/File:Tonga_Hut_in_North_Hollywood.JPG (mustard wall #B5A23F, mauve letters #8E8294)"
+        },
+        "story": {
+          "name": "Tonga Hut",
+          "fact": "LA's oldest tiki bar, since 1958. Get the flaming Scorpion Bowl."
+        }
+      }
+    ],
+    "lines": [
+      {
+        "text": "NoHo Diner, or Tonga Hut? Which one first?",
+        "at": 0,
+        "by": 3.05
+      },
+      {
+        "text": "NoHo Diner. The sign says: since nineteen fifty-nine.",
+        "at": 3.05,
+        "by": 6.75
+      },
+      {
+        "text": "Tonga Hut: L.A.'s oldest tiki bar. Get the flaming Scorpion Bowl.",
+        "at": 6.75,
+        "by": 11.15
+      },
+      {
+        "text": "Diner, or tiki bar? Drop your zip.",
+        "at": 11.2,
+        "by": 13.5
+      }
+    ],
+    "end": {
+      "q": [
+        "Which one",
+        "first?"
+      ],
+      "sub": "Diner or tiki bar? Drop your zip 👇",
+      "next": [
+        {
+          "when": "UP NEXT",
+          "what": "The Original Pantry Cafe",
+          "note": "Downtown LA, Legacy Spot #2"
+        }
+      ]
+    },
+    "story": {
+      "sub": "North Hollywood: which one first?"
+    },
+    "caption": "NoHo Diner or Tonga Hut: best diner or best tiki bar in North Hollywood? 🍳🍹\n\nNoHo Diner: the sign on Magnolia says \"Since 1959.\" Grilled liver and onions is marked Popular on its Uber Eats menu.\n\nTonga Hut: LA's oldest tiki bar, open since 1958. Order the flaming Scorpion Bowl, and say hi to the tiki fountain that drools.\n\nSave these for your next night in the Valley:\nNoHo Diner: 11329 Magnolia Blvd, North Hollywood 91601\nTonga Hut: 12808 Victory Blvd, North Hollywood 91606 (21 and over)\n\nThey're about 2.4 miles apart. Which one first? Drop your zip 👇 @tongahut\n\nFollow @howlocal.la for a new LA spot every day.\n\nSwipe 55,000+ independent California spots on the free HowLocal app: oyom.ai/howlocal",
+    "hashtags": [
+      "#northhollywood",
+      "#noho",
+      "#tikibar",
+      "#lafood",
+      "#howlocal"
+    ],
+    "location": "North Hollywood, Los Angeles",
+    "sources": [
+      "https://www.yelp.com/biz/north-hollywood-diner-north-hollywood",
+      "https://www.discoverlosangeles.com/eat-drink/noho-diner",
+      "https://www.ubereats.com/store/noho-diner-11329-magnolia-boulevard/ILYd7g9bSrGOzGIHf3uQFA",
+      "https://www.tongahut.com/",
+      "https://www.tongahut.com/north-hollywood.html",
+      "https://www.timeout.com/los-angeles/bars/best-tiki-bars-in-los-angeles",
+      "https://secretlosangeles.com/tonga-hut-oldest-tiki-bar-la/",
+      "https://thelosangelesbeat.com/2018/03/tonga-hut-tiki-culture-thrives-in-so-cal",
+      "https://www.yelp.com/biz/tonga-hut-tiki-lounge-north-hollywood",
+      "https://www.tiktok.com/@tongahut",
+      "https://commons.wikimedia.org/wiki/File:Los_Angeles_CA_20180414_(8).jpg",
+      "https://commons.wikimedia.org/wiki/File:Tonga_Hut_in_North_Hollywood.JPG",
+      "https://commons.wikimedia.org/wiki/File:Tonga_Hut_interior_19-B.jpg"
+    ]
+  },
+  {
+    "id": "legacy-original-pantry",
+    "format": "youlocal",
+    "legacy": 2,
+    "seconds": 14.2,
+    "cuts": [
+      4.15,
+      7.45,
+      11.15
+    ],
+    "places": [
+      {
+        "osm": "node/529213054",
+        "name": "The Original Pantry Cafe",
+        "group": "eat",
+        "street": "877 South Figueroa Street",
+        "city": "Los Angeles",
+        "zip": "90017",
+        "lat": 34.04637,
+        "lon": -118.2629,
+        "fact": "Since 1924, reopened Nov. 2026",
+        "more": "The first restaurant LA ever named a historic monument",
+        "where": "Downtown LA 90017",
+        "source": "https://labusinessjournal.com/small-business/downtowns-classic-pantry-restaurant-reopens-its-doors/ (reopened Nov. 19, 2026); https://www.originalpantryla.com/ (since 1924, open daily from 7 AM); https://en.wikipedia.org/wiki/Original_Pantry_Cafe (Historic-Cultural Monument No. 255, the first restaurant so designated; claimed never to have closed)",
+        "photo": {
+          "name": "original-pantry-corner"
+        },
+        "views": {
+          "full": [
+            0.62,
+            0.235,
+            0.66
+          ]
+        },
+        "brand": {
+          "a": "#B32D25",
+          "b": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:Original_Pantry_Cafe,_Los_Angeles_USA_-_panoramio.jpg (its red-and-white striped awning; red walls #B32D25)"
+        }
+      }
+    ],
+    "best": {
+      "name": "Buttermilk pancakes",
+      "fact": "Made from scratch now",
+      "more": "Back with the famous coleslaw and sourdough toast",
+      "where": "The Original Pantry Cafe",
+      "source": "https://laist.com/news/food/the-original-pantry-cafe-returns-with-a-new-menu-and-mission (Nov. 11, 2026: pancakes now made from scratch; the famous coleslaw and sourdough toast are back)",
+      "photo": {
+        "name": "original-pantry-line"
+      },
+      "views": {
+        "full": [
+          0.5,
+          0.5,
+          0.39
+        ],
+        "lift": 130
+      },
+      "brand": {
+        "a": "#B32D25",
+        "b": "#FFFFFF",
+        "source": "https://commons.wikimedia.org/wiki/File:Original_Pantry_Cafe,_Los_Angeles_USA_-_panoramio.jpg (its red-and-white striped awning; red walls #B32D25)"
+      }
+    },
+    "open": {
+      "photo": {
+        "name": "original-pantry-corner"
+      },
+      "view": [
+        0.52,
+        0.42,
+        0.75
+      ],
+      "at": "bottom",
+      "ribbon": "LEGACY SPOT #2",
+      "series": "How Local Are You To This?!",
+      "big": [
+        "LA's diner that",
+        "“never closed”",
+        "is open again"
+      ],
+      "dish": "the buttermilk pancakes",
+      "where": "Downtown LA 90017"
+    },
+    "lines": [
+      {
+        "text": "This L.A. diner bragged it never closed. Then it did. Now it's back!",
+        "at": 0,
+        "by": 4.2
+      },
+      {
+        "text": "Order the buttermilk pancakes. They're made from scratch now.",
+        "at": 4.2,
+        "by": 7.5
+      },
+      {
+        "text": "The Original Pantry. Downtown, since nineteen twenty-four.",
+        "at": 7.5,
+        "by": 11.2
+      },
+      {
+        "text": "How local are you to this? Drop your zip.",
+        "at": 11.25,
+        "by": 13.5
+      }
+    ],
+    "end": {
+      "q": [
+        "How local are",
+        "you to this?!"
+      ],
+      "sub": "Drop your zip 👇",
+      "next": [
+        {
+          "when": "UP NEXT",
+          "what": "Yangji Gamjatang: A or B?",
+          "note": "Koreatown stews"
+        },
+        {
+          "when": "TOMORROW",
+          "what": "République or Gjusta?",
+          "note": "Pick One, LA brunch"
+        }
+      ]
+    },
+    "story": {
+      "view": [
+        0.53,
+        0.2436,
+        0.94
+      ],
+      "photo": 500,
+      "where": "Downtown LA 90017",
+      "fact": "The diner that “never closed” is open again. Order the buttermilk pancakes."
+    },
+    "caption": "The Original Pantry Cafe: best pancakes in Downtown LA? How local are you to this?! 🥞\n\nLegacy Spot #2. It opened in 1924 and bragged that it never closed. It was the first restaurant Los Angeles ever named a historic monument.\n\nThen it closed in March 2025. On November 19, 2026, it came back with longtime staff, and all its profits now go to shelters for unhoused Angelenos, run by the nonprofit Hope the Mission.\n\nWhat to order: the buttermilk pancakes, now made from scratch. The famous coleslaw and sourdough toast are back too.\n\nSave it for breakfast downtown:\n877 S Figueroa St, Los Angeles 90017\nSunday to Thursday 7 AM to 9 PM, Friday and Saturday 7 AM to 11 PM. Not 24 hours yet, whatever the old sign says.\n\nHow local are YOU to this? Drop your zip, and tell us who should be Legacy Spot #3 👇 @theoriginalpantrycafe\n\nFollow @howlocal.la for a new LA spot every day.\n\nSwipe 55,000+ independent California spots on the free HowLocal app: oyom.ai/howlocal",
+    "hashtags": [
+      "#howlocalareyoutothis",
+      "#dtla",
+      "#pancakes",
+      "#lafood",
+      "#howlocal"
+    ],
+    "location": "The Original Pantry Cafe, Los Angeles",
+    "sources": [
+      "https://www.originalpantryla.com/",
+      "https://www.tiktok.com/@theoriginalpantrycafe",
+      "https://labusinessjournal.com/small-business/downtowns-classic-pantry-restaurant-reopens-its-doors/",
+      "https://laist.com/news/food/the-original-pantry-cafe-returns-with-a-new-menu-and-mission",
+      "https://lamag.com/food/our-first-look-and-taste-of-the-revamped-original-pantry/",
+      "https://www.timeout.com/los-angeles/news/the-century-old-original-pantry-cafe-will-officially-reopen-in-downtown-l-a-next-month-after-nearly-two-years-102726",
+      "https://en.wikipedia.org/wiki/Original_Pantry_Cafe",
+      "https://commons.wikimedia.org/wiki/File:Original_Pantry_Cafe,_Los_Angeles_USA_-_panoramio.jpg",
+      "https://commons.wikimedia.org/wiki/File:Original_Pantry_Cafe_Los_Angeles.jpg"
+    ]
+  },
+  {
+    "id": "yangji-gamjatang-a-or-b",
+    "format": "ab",
+    "seconds": 14.2,
+    "cuts": [
+      3.6,
+      7.9,
+      11.3
+    ],
+    "title": [
+      "Yangji Gamjatang, Koreatown:",
+      "A or B?"
+    ],
+    "split": {
+      "top": 944,
+      "band": 196
+    },
+    "places": [
+      {
+        "osm": "node/13969678969",
+        "name": "Yangji Gamjatang",
+        "group": "eat",
+        "street": "3470 West 6th Street",
+        "city": "Los Angeles",
+        "zip": "90020",
+        "lat": 34.06302,
+        "lon": -118.29752,
+        "fact": "No. 103 on Opinionated About Dining's 2026 Cheap Eats in North America list",
+        "source": "https://joinpearl.co/lists/2026-oad-cheap-eats-in-north-america-ranked",
+        "photo": {
+          "name": "yangji-gamjatang"
+        }
+      }
+    ],
+    "options": [
+      {
+        "name": "Army stew",
+        "tag": "Spam, sausage and ramen",
+        "fact": "Spam, sausage, kimchi and ramen in one pot",
+        "more": "Budae jjigae, literally “army base stew”",
+        "where": "Yangji Gamjatang, Koreatown",
+        "source": "https://www.allmenus.com/ca/los-angeles/490022-yangji-gamjatang/menu/ (Army base stew: Spam, tofu, sausage, ramen, kimchi, green scallion and mushroom); https://en.wikipedia.org/wiki/Budae-jjigae (the name)",
+        "photo": {
+          "name": "yangji-army-stew"
+        },
+        "views": {
+          "split": [
+            0.49,
+            0.48,
+            0.77
+          ],
+          "full": [
+            0.49,
+            0.48,
+            0.56
+          ],
+          "story": [
+            0.49,
+            0.48,
+            0.66
+          ]
+        },
+        "story": {
+          "name": "Army stew",
+          "fact": "Spam, sausage, kimchi and ramen"
+        }
+      },
+      {
+        "name": "Pork neck stew",
+        "tag": "Gamjatang, the house dish",
+        "fact": "Gamjatang: it's in the name",
+        "more": "Pork neck bones and potato under perilla leaves",
+        "where": "Yangji Gamjatang, Koreatown",
+        "source": "https://www.allmenus.com/ca/los-angeles/490022-yangji-gamjatang/menu/ ; https://postmates.com/store/yangji-gamjatang/MHtuWcO0QreFj1ypI0dVsA (Pork Neck Bone Soup, gamjatang: pork neck bones, potatoes and cabbage topped with perilla leaves, green onion and wild sesame seed; marked Popular)",
+        "photo": {
+          "name": "yangji-gamjatang"
+        },
+        "views": {
+          "split": [
+            0.5,
+            0.55,
+            0.72
+          ],
+          "full": [
+            0.5,
+            0.52,
+            0.56
+          ],
+          "story": [
+            0.5,
+            0.56,
+            0.6
+          ]
+        },
+        "story": {
+          "name": "Pork neck stew",
+          "fact": "Gamjatang, the dish it's named after"
+        }
+      }
+    ],
+    "lines": [
+      {
+        "text": "You're at Yangji Gamjatang, in Koreatown. A, or B?",
+        "at": 0,
+        "by": 3.65
+      },
+      {
+        "text": "A: army stew. Spam, sausage, kimchi and ramen in one pot.",
+        "at": 3.65,
+        "by": 7.95
+      },
+      {
+        "text": "B: pork neck stew, the dish this place is named after.",
+        "at": 7.95,
+        "by": 11.35
+      },
+      {
+        "text": "A, or B? Tell us in the comments.",
+        "at": 11.4,
+        "by": 13.7
+      }
+    ],
+    "end": {
+      "q": [
+        "A or B?"
+      ],
+      "sub": "Comment your pick 👇",
+      "next": [
+        {
+          "when": "UP NEXT",
+          "what": "Top Picks: Hollywood",
+          "note": "Pizzeria Mozza, Luv2Eat, Gwen"
+        }
+      ]
+    },
+    "story": {
+      "sub": "You're at Yangji Gamjatang in Koreatown. What are you ordering?"
+    },
+    "caption": "Yangji Gamjatang in Koreatown: best Korean stew in Los Angeles? A or B? 🍲\n\nA: army stew. Spam, sausage, kimchi, tofu and ramen in one bubbling pot. Its Korean name, budae jjigae, means \"army base stew.\"\n\nB: pork neck stew. That's gamjatang, the dish the place is named after: pork neck bones, potato and cabbage under perilla leaves and wild sesame seed.\n\nGood to know: it's No. 103 on Opinionated About Dining's 2026 list of Cheap Eats in North America.\nSave it: 3470 W 6th St #6, Los Angeles 90020\n\nComment A or B 👇\n\nFollow @howlocal.la for a new LA spot every day.\n\nSwipe 55,000+ independent California spots on the free HowLocal app: oyom.ai/howlocal",
+    "hashtags": [
+      "#koreatown",
+      "#koreanfood",
+      "#armystew",
+      "#lafood",
+      "#howlocal"
+    ],
+    "location": "Yangji Gamjatang, Los Angeles",
+    "sources": [
+      "https://www.yelp.com/biz/yangji-gamjatang-los-angeles-2",
+      "https://www.allmenus.com/ca/los-angeles/490022-yangji-gamjatang/menu/",
+      "https://menupages.com/yangji-gamjatang/3470-w-6th-st-6-los-angeles",
+      "https://postmates.com/store/yangji-gamjatang/MHtuWcO0QreFj1ypI0dVsA",
+      "https://joinpearl.co/lists/2026-oad-cheap-eats-in-north-america-ranked",
+      "https://joinpearl.co/restaurants/los-angeles/yangji-gamjatang",
+      "https://en.wikipedia.org/wiki/Budae-jjigae",
+      "https://commons.wikimedia.org/wiki/File:Budae_jjigae_(28049377433).jpg",
+      "https://commons.wikimedia.org/wiki/File:Gamjatang_(28381289350).jpg"
+    ]
+  },
+  {
+    "id": "hollywood-top-picks",
+    "format": "toppicks",
+    "seconds": 13.9,
+    "cuts": [
+      2.65,
+      5.65,
+      8.85,
+      11.55
+    ],
+    "places": [
+      {
+        "osm": "node/5038088922",
+        "name": "Pizzeria Mozza",
+        "group": "eat",
+        "street": "641 North Highland Avenue",
+        "city": "Los Angeles",
+        "zip": "90036",
+        "lat": 34.08309,
+        "lon": -118.33887,
+        "fact": "Order the Meat Lover's pizza",
+        "more": "Nancy Silverton's pizzeria just turned 20",
+        "where": "641 N Highland Ave",
+        "rating": {
+          "value": "4.4",
+          "by": "Google",
+          "count": "1,975",
+          "source": "https://wanderlog.com/place/details/388262/pizzeria-mozza",
+          "date": "2026-12-16"
+        },
+        "source": "https://www.pizzeriamozza.com/los-angeles-menu/ (Meat Lover's: mozzarella, bacon, pepperoni, guanciale and fennel sausage); https://www.foodjournalmagazine.com/post/pizzeria-mozza-is-serving-its-original-menu-at-original-prices-on-november-14 (turned 20 in November 2026)",
+        "photo": {
+          "name": "mozza-meat-pizza"
+        },
+        "views": {
+          "full": [
+            0.51,
+            0.52,
+            0.56
+          ],
+          "story": [
+            0.5,
+            0.5,
+            0.66
+          ]
+        },
+        "brand": {
+          "a": "#572A31",
+          "b": "#F2F0E6",
+          "source": "https://www.pizzeriamozza.com/ (wine #572A31, cream #F2F0E6)"
+        },
+        "story": {
+          "name": "Pizzeria Mozza",
+          "fact": "Meat Lover's pizza"
+        }
+      },
+      {
+        "osm": "node/4259746599",
+        "name": "Luv2Eat Thai Bistro",
+        "group": "eat",
+        "street": "6660 West Sunset Boulevard",
+        "city": "Los Angeles",
+        "zip": "90028",
+        "lat": 34.09772,
+        "lon": -118.33589,
+        "fact": "Order the Phuket-style crab curry",
+        "more": "A strip-mall spot with family recipes from Phuket",
+        "where": "6660 W Sunset Blvd",
+        "rating": {
+          "value": "4.5",
+          "by": "Google",
+          "count": "1,833",
+          "source": "https://wanderlog.com/place/details/396397/luv2eat-thai-bistro",
+          "date": "2026-12-16"
+        },
+        "source": "https://www.theinfatuation.com/los-angeles/reviews/luv2eat-thai-bistro (signature crab curry, strip mall, family recipes from Phuket); https://www.timeout.com/los-angeles/restaurants/luv2eat-thai-bistro",
+        "photo": {
+          "name": "luv2eat-crab-curry"
+        },
+        "views": {
+          "full": [
+            0.5,
+            0.56,
+            0.56
+          ],
+          "story": [
+            0.5,
+            0.56,
+            0.62
+          ]
+        },
+        "story": {
+          "name": "Luv2Eat Thai Bistro",
+          "fact": "Phuket-style crab curry"
+        }
+      },
+      {
+        "osm": "node/7590568085",
+        "name": "Gwen",
+        "group": "eat",
+        "street": "6600 West Sunset Boulevard",
+        "city": "Los Angeles",
+        "zip": "90028",
+        "lat": 34.0978,
+        "lon": -118.33339,
+        "fact": "Order the dry-aged porterhouse",
+        "more": "Butcher shop by day, steakhouse with a Michelin star by night",
+        "where": "6600 Sunset Blvd",
+        "rating": {
+          "value": "4.3",
+          "by": "Google",
+          "count": "711",
+          "source": "https://wanderlog.com/place/details/1159233/gwen",
+          "date": "2026-12-16"
+        },
+        "source": "https://www.timeout.com/los-angeles/restaurants/gwen-butcher-shop-restaurant (Oct. 5, 2026: butcher shop by day, Michelin-starred steakhouse by night); https://www.foodjournalmagazine.com/post/gwen-la-review (the dry-aged porterhouse)",
+        "photo": {
+          "name": "gwen-corner"
+        },
+        "views": {
+          "full": [
+            0.272,
+            0.5,
+            0.5
+          ],
+          "story": [
+            0.272,
+            0.42,
+            0.46
+          ]
+        },
+        "brand": {
+          "a": "#707A7B",
+          "b": "#363C48",
+          "source": "https://commons.wikimedia.org/wiki/File:Gwen_restaurant_in_Los_Angeles,_California,_US.jpg (gray-green awning #707A7B, window frames #363C48)"
+        },
+        "story": {
+          "name": "Gwen",
+          "fact": "Dry-aged porterhouse"
+        }
+      }
+    ],
+    "open": {
+      "photo": {
+        "name": "mozza-meat-pizza"
+      },
+      "view": [
+        0.515,
+        0.52,
+        0.42
+      ],
+      "at": "top",
+      "size": 98,
+      "big": [
+        "Hollywood eats:",
+        "3 spots, and",
+        "what to order"
+      ],
+      "white": 0
+    },
+    "lines": [
+      {
+        "text": "Three spots around Hollywood, and what to order.",
+        "at": 0,
+        "by": 2.7
+      },
+      {
+        "text": "One. Pizzeria Mozza: the Meat Lover's pizza.",
+        "at": 2.7,
+        "by": 5.7
+      },
+      {
+        "text": "Two. Love to Eat Thai: Phuket-style crab curry.",
+        "at": 5.7,
+        "by": 8.9
+      },
+      {
+        "text": "Three. Gwen: steak from its own butcher shop.",
+        "at": 8.9,
+        "by": 11.6
+      },
+      {
+        "text": "Which one first?",
+        "at": 11.65,
+        "by": 13.2
+      }
+    ],
+    "end": {
+      "q": [
+        "Which one",
+        "first?"
+      ],
+      "sub": "Comment 1, 2 or 3 👇",
+      "next": [
+        {
+          "when": "TOMORROW",
+          "what": "République or Gjusta?",
+          "note": "Pick One, LA brunch"
+        }
+      ]
+    },
+    "story": {
+      "sub": "Hollywood: 3 spots, and what to order"
+    },
+    "caption": "Pizzeria Mozza, Luv2Eat and Gwen: best food in and around Hollywood, Los Angeles 🍕🦀🥩\n\n1. Pizzeria Mozza: the Meat Lover's pizza. Nancy Silverton's pizzeria turned 20 in November.\n2. Luv2Eat Thai Bistro: the Phuket-style crab curry, from the chefs' family recipes. It's 9.3/10 on The Infatuation.\n3. Gwen: the dry-aged porterhouse. It's a butcher shop by day and a Michelin-starred steakhouse by night.\n\nSave this for your next dinner in Hollywood:\nPizzeria Mozza: 641 N Highland Ave, 90036\nLuv2Eat Thai Bistro: 6660 W Sunset Blvd, 90028\nGwen: 6600 Sunset Blvd, 90028\n\nWhich one first: 1, 2 or 3? And which neighborhood should we do next? 👇 @luv2eatthaibistro\n\nFollow @howlocal.la for a new LA spot every day.\n\nSwipe 55,000+ independent California spots on the free HowLocal app: oyom.ai/howlocal",
+    "hashtags": [
+      "#hollywood",
+      "#larestaurants",
+      "#thaifood",
+      "#lafood",
+      "#howlocal"
+    ],
+    "location": "Hollywood, Los Angeles",
+    "sources": [
+      "https://www.pizzeriamozza.com/los-angeles-menu/",
+      "https://www.foodjournalmagazine.com/post/pizzeria-mozza-is-serving-its-original-menu-at-original-prices-on-november-14",
+      "https://www.yelp.com/biz/pizzeria-mozza-los-angeles-4",
+      "https://wanderlog.com/place/details/388262/pizzeria-mozza",
+      "https://www.theinfatuation.com/los-angeles/reviews/luv2eat-thai-bistro",
+      "https://www.timeout.com/los-angeles/restaurants/luv2eat-thai-bistro",
+      "https://www.yelp.com/biz/luv2eat-thai-bistro-los-angeles",
+      "https://wanderlog.com/place/details/396397/luv2eat-thai-bistro",
+      "https://www.tiktok.com/@luv2eatthaibistro",
+      "https://www.timeout.com/los-angeles/restaurants/gwen-butcher-shop-restaurant",
+      "https://www.foodjournalmagazine.com/post/gwen-la-review",
+      "https://www.yelp.com/biz/gwen-los-angeles-5",
+      "https://wanderlog.com/place/details/1159233/gwen",
+      "https://commons.wikimedia.org/wiki/File:Bacon,_Salame,_Fennel_Sausage,_Guanciale,_Tomato_%26_Mozzarella_(27443709751).jpg",
+      "https://commons.wikimedia.org/wiki/File:Phuket_Style_Crab_Curry_Kanomjean_Vermicelli_rice_noodle_with_blue_crab,_crab_meat_curry,_served_with_hard_boiled_egg,_pickle_carrot_and_papaya_(25136801546).jpg",
+      "https://commons.wikimedia.org/wiki/File:Gwen_restaurant_in_Los_Angeles,_California,_US.jpg"
+    ]
   }
 ]

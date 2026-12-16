@@ -1,24 +1,33 @@
 {
   "about": "The spot that today's last end cards promise for tomorrow. The next batch opens with it (PICK ONE!), then replaces this file with the next day's.",
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "format": "pickone",
-  "say": "NoHo Diner or Tonga Hut?",
-  "area": "North Hollywood",
+  "say": "République or Gjusta?",
+  "note": "LA brunch, named on the Dec 16 end cards of YOU LOCAL? and TOP PICKS. Both are best-known spots and both are in the listings. The photos are in social/media at full size.",
+  "area": "Los Angeles (La Brea Avenue) and Venice",
   "places": [
     {
-      "name": "NoHo Diner",
-      "osm": "way/429687971",
-      "address": "11329 Magnolia Blvd, North Hollywood",
-      "photo": "noho-diner-sign",
-      "checked": "Yelp page updated June 2026 (read Dec 15). Still to find: one fact or best item with its source. The sign says open 24 hours; check that and its opening year before using them."
+      "name": "République",
+      "osm": "node/5036951925",
+      "address": "624 S La Brea Ave, Los Angeles 90036",
+      "photo": "republique-dining-room",
+      "checked": "Open: Yelp page updated December 2026 (read Dec 16). Fact: the building was once Charlie Chaplin's, later the restaurant Campanile. Known for: its James Beard award-winning pastry counter. No TikTok account found (@republiquela doesn't exist).",
+      "sources": [
+        "https://www.theinfatuation.com/los-angeles/reviews/republique",
+        "https://www.timeout.com/los-angeles/restaurants/republique"
+      ]
     },
     {
-      "name": "Tonga Hut",
-      "osm": "node/12207977998",
-      "address": "12808 Victory Blvd, North Hollywood",
-      "photo": "tonga-hut-front",
-      "tiktok": "@tongahut",
-      "checked": "tongahut.com calls it LA's oldest tiki bar, since 1958. Yelp page updated December 2026 (read Dec 15)."
+      "name": "Gjusta",
+      "osm": "node/4308663492",
+      "address": "320 Sunset Ave, Venice 90291",
+      "photo": "gjusta-brisket-banh-mi",
+      "tiktok": "@gjustabakery",
+      "checked": "Open: Yelp page updated November 2026, Time Out review June 2026 (read Dec 16). Fact: open since 2014. Best item: the brisket bánh mì (the photo shows it). The Infatuation, updated May 22, 2026: thick-cut brisket, 8.4/10.",
+      "sources": [
+        "https://www.theinfatuation.com/los-angeles/reviews/gjusta",
+        "https://www.timeout.com/los-angeles/restaurants/gjusta"
+      ]
     }
   ]
 }
