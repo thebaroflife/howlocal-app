@@ -483,3 +483,10 @@ test("the best-known list keeps only spots that are in the listings", () => {
   assert.deepEqual(rows, [["n1", 34, -118, 1], ["n2", 34.1, -118, 2], ["w3", 34.2, -118, 3]]);
   assert.deepEqual(missing, ["Gone"]);
 });
+
+test("a Wikidata entry doesn't make a theme-park stand lead, but featuring it still does", () => {
+  const places = new Map([["n1", [33.8121, -117.919]], ["n2", [33.8315, -117.9119]]]); // in Disneyland, and in downtown Anaheim
+  const lead = (posts) => pickHighlights({ places, known: ["n1", "n2"], posts }).rows.map((r) => [r[0], r[3]]);
+  assert.deepEqual(lead([]), [["n2", 2]]);
+  assert.deepEqual(lead([{ places: [{ osm: "node/1", name: "A" }] }]), [["n1", 3], ["n2", 2]]);
+});

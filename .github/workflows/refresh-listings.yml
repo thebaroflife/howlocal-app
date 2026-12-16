@@ -34,7 +34,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120 # the map download alone can take 45 minutes in the daytime
     steps:
       - uses: actions/checkout@v4
 

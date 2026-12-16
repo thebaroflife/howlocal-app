@@ -59,7 +59,8 @@ and whenever the build rules change. It can also be started by hand from the rep
 
 `data/highlights.json` lists them, written by `scripts/highlights.mjs`. A spot leads when it is on the best-known list with a
 source (`social/best-known.json`), has its own Wikidata entry in the map data, or was featured in a HowLocal post
-(`social/posts.json`). The map data has no ratings or popularity scores, so the app claims none. Nothing is removed: every
+(`social/posts.json`). Theme-park stands don't lead on a Wikidata entry alone. The map data has no ratings or popularity
+scores, so the app claims none. Nothing is removed: every
 listed small business is still dealt. After adding posts, run `node scripts/highlights.mjs` and commit the result.
 
 ### Spots added by hand

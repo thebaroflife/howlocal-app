@@ -24,6 +24,10 @@ export const shortId = (osm) => {
   return m ? m[1][0] + m[2] : "";
 };
 
+// Theme-park stands have Wikidata entries too, but they aren't local spots: they stay in the deck without leading it.
+const PARKS = [[33.8045, -117.927, 33.816, -117.915]]; // Disneyland Resort: south, west, north, east
+const inPark = ([lat, lon]) => PARKS.some(([s, w, n, e]) => lat > s && lat < n && lon > w && lon < e);
+
 /** places: Map of id -> [lat, lon]. Returns { rows, missing }. */
 export function pickHighlights({ places, best = [], known = [], posts = [] }) {
   const rank = new Map();
@@ -34,7 +38,7 @@ export function pickHighlights({ places, best = [], known = [], posts = [] }) {
     else if (!rank.has(id)) rank.set(id, r); // the first reason wins
   };
   for (const spot of best) if (spot.source) add(shortId(spot.osm), spot.name, 1);
-  for (const id of known) if (places.has(id)) add(id, id, 2);
+  for (const id of known) if (places.has(id) && !inPark(places.get(id))) add(id, id, 2);
   for (const post of posts) for (const spot of post.places || []) add(shortId(spot.osm), spot.name, 3);
   const rows = [...rank].map(([id, r]) => [id, ...places.get(id), r]).sort((a, b) => (a[0] < b[0] ? -1 : 1));
   return { rows, missing: [...new Set(missing)] };

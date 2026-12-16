@@ -364,6 +364,7 @@ const CHAIN_NAMES = [
   "Big 5 Sporting Goods", "REI", "Bass Pro Shops", "West Marine", "Pottery Barn", "West Elm", "Crate & Barrel",
   "Williams-Sonoma", "Sur La Table", "HomeGoods", "World Market", "Cost Plus World Market", "Party City",
   "Spirit Halloween", "Five Below", "Daiso", "Miniso", "Goodwill", "The Salvation Army", "Salvation Army",
+  "Camping World", "Camping World of Valencia", "Capital One 360 Cafe", "Capital One Cafe", "Juicy Couture",
 ];
 
 const CHAIN_KEYS = new Set(CHAIN_NAMES.map(nameKey));
