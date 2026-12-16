@@ -151,7 +151,8 @@ try {
   await page.waitForSelector(".sheet.is-open", { timeout: 3000 });
   await settle();
   const osm = await page.$eval(".details__source a", (a) => a.href).catch(() => "");
-  check("details credit the map listing", /^https:\/\/www\.openstreetmap\.org\/(node|way|relation)\/\d+$/.test(osm), osm);
+  const byHand = /added it by hand/.test((await text(".details__source")) || ""); // data/extra-places.json
+  check("details credit the map listing", byHand || /^https:\/\/www\.openstreetmap\.org\/(node|way|relation)\/\d+$/.test(osm), osm || "added by hand");
   await page.waitForSelector(".details__map canvas", { timeout: 15000 }).catch(() => {});
   await sleep(1500);
   check("details show a map with the place pinned", !!(await page.$(".details__map canvas")) && !!(await page.$(".details__map .maplibregl-marker")));

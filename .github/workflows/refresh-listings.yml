@@ -19,6 +19,7 @@ on:
       - "scripts/highlights.mjs"
       - "scripts/overture-closed.py"
       - "data/closed-overrides.json"
+      - "data/extra-places.json"
       - "js/categories.js"
       - "js/places.js"
 

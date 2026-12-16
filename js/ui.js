@@ -330,6 +330,8 @@ export function renderDetails(place, { mode, onSave, onPass, onRemove }) {
 
   const source = place.sample
     ? h("p", { class: "details__source", text: "This is a made-up sample listing for the preview, not a real business." })
+    : /^extra\//.test(place.osm || "") // data/extra-places.json
+    ? h("p", { class: "details__source", text: "HowLocal checked this spot and added it by hand. It isn't on OpenStreetMap yet." })
     : h(
         "p",
         { class: "details__source" },

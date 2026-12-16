@@ -8,5 +8,11 @@
   {"osm": "node/470872073", "name": "Philippe The Original", "why": "since 1908", "source": "https://www.timeout.com/los-angeles/restaurants/philippe-the-original"},
   {"osm": "node/4259783966", "name": "Langer's", "why": "James Beard America's Classics, 2001", "source": "https://www.langersdeli.com/?p=2390"},
   {"osm": "node/4580768557", "name": "Tiki-Ti", "why": "since 1961", "source": "https://www.laconservancy.org/locations/tiki-ti"},
-  {"osm": "node/1262174257", "name": "Chili John's", "why": "in Burbank since 1946", "source": "https://en.wikipedia.org/wiki/Chili_John%27s"}
+  {"osm": "node/1262174257", "name": "Chili John's", "why": "in Burbank since 1946", "source": "https://en.wikipedia.org/wiki/Chili_John%27s"},
+  {"osm": "extra/1", "name": "Ayara Thai", "why": "in the MICHELIN Guide", "source": "https://guide.michelin.com/en/california/us-los-angeles/restaurant/ayara-thai-cuisine"},
+  {"osm": "extra/2", "name": "Master Ha", "why": "The Infatuation's best Korean restaurants in LA, August 2026", "source": "https://www.theinfatuation.com/los-angeles/guides/the-best-korean-restaurants-in-la"},
+  {"osm": "extra/3", "name": "Chichen Itza Restaurant", "why": "over 24 years in Los Angeles", "source": "http://www.chichenitzarestaurant.com/"},
+  {"osm": "extra/4", "name": "Han Bat Sul Lung Tang", "why": "The Infatuation's best Korean restaurants in LA, August 2026", "source": "https://www.theinfatuation.com/los-angeles/guides/the-best-korean-restaurants-in-la"},
+  {"osm": "extra/5", "name": "Pizzeria Sei", "why": "in the MICHELIN Guide (there at its first address, on Pico)", "source": "https://guide.michelin.com/en/california/us-los-angeles/restaurant/pizzeria-sei"},
+  {"osm": "node/11521189167", "name": "Alta", "why": "Alta Adams, chef Keith Corbin's restaurant, reopened in June 2026", "source": "https://patch.com/california/los-angeles/chef-keith-corbin-reopens-acclaimed-alta-adams-restaurant-los-angeles"}
 ]

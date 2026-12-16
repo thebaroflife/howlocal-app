@@ -21,6 +21,14 @@ if (!src) {
   process.exit(1);
 }
 
+const readJson = (file, fallback) => {
+  try {
+    return JSON.parse(readFileSync(file, "utf8"));
+  } catch {
+    return fallback;
+  }
+};
+
 let read = 0;
 const kept = [];
 const lines = createInterface({ input: createReadStream(src, "utf8"), crlfDelay: Infinity });
@@ -37,17 +45,21 @@ for await (const line of lines) {
   if (place) kept.push(place);
 }
 
+// Spots checked by hand that the map doesn't have yet, each with its source (data/extra-places.json).
+// Once the map has one too, dedupe() leaves a single listing.
+let added = 0;
+for (const spot of readJson("data/extra-places.json", [])) {
+  const place = normalizeElement({ ...spot, type: "extra" });
+  if (place) {
+    kept.push(place);
+    added += 1;
+  } else console.warn(`build-places: skipped a hand-added spot the app can't show: ${spot.tags?.name || spot.id}`);
+}
+
 const unique = dedupe(kept);
 const chainless = dropLocalChains(unique);
 
 // Closed spots: the hand-checked list, plus Overture's closed places when CLOSED_FILE is given.
-const readJson = (file, fallback) => {
-  try {
-    return JSON.parse(readFileSync(file, "utf8"));
-  } catch {
-    return fallback;
-  }
-};
 const overture = process.env.CLOSED_FILE ? readJson(process.env.CLOSED_FILE, null) : null;
 if (process.env.CLOSED_FILE && !overture) console.warn("build-places: no Overture closed list; using the hand-checked list only");
 const shut = dropClosed(chainless, {
@@ -102,7 +114,7 @@ if (outDir === "data/places") writeHighlights({ dir: outDir, known: places.filte
 
 const kinds = { food: 0, shop: 0 };
 for (const p of places) kinds[p.kind] += 1;
-console.log(`build-places: ${read} candidates read`);
+console.log(`build-places: ${read} candidates read, ${added} spots added by hand`);
 console.log(`build-places: ${kept.length} passed the app's rules, ${unique.length} after removing duplicates`);
 console.log(`build-places: ${unique.length - places.length} more dropped as regional chains (${CHAIN_AT}+ locations), leaving ${places.length}`);
 console.log(`build-places: ${kinds.food} food and drink, ${kinds.shop} shops`);

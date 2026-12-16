@@ -18,9 +18,9 @@ const readJson = (file, fallback) => {
   }
 };
 
-/** "node/123" -> "n123", the short id used in the listing files. */
+/** "node/123" -> "n123", the short id used in the listing files. "extra/1" is a hand-added spot (data/extra-places.json). */
 export const shortId = (osm) => {
-  const m = /^(node|way|relation)\/(\d+)$/.exec(String(osm || ""));
+  const m = /^(node|way|relation|extra)\/(\d+)$/.exec(String(osm || ""));
   return m ? m[1][0] + m[2] : "";
 };
 

@@ -167,7 +167,9 @@ carry over to all four posts (weekly marketing push, Dec 13; Muse agreed Dec 14)
 4. **The app and the posts match.** Every spot in a post has to be in the app's listings (its `osm` id). After adding a
    batch to `posts.json`, run `node scripts/highlights.mjs` and commit `data/highlights.json` with it: those spots then
    get the "Local highlight" label and come up early in the app. If it prints "featured but not in the listings", pick
-   another spot for the next post.
+   another spot for the next post. A spot worth featuring that the map doesn't have can be checked and added by hand
+   first: see "Spots added by hand" in the main README. Look for it under a shorter name before adding it (Alta Adams
+   is listed as "Alta", Tacos y Birria La Unica as "La Unica").
 
 ### How to make them (built Dec 15)
 

@@ -50,8 +50,9 @@ and whenever the build rules change. It can also be started by hand from the rep
 
 1. Downloads the California map extract from Geofabrik.
 2. `scripts/extract-places.py` pulls out every named shop and food or drink spot.
-3. `scripts/build-places.mjs` applies the app's own rules, drops chains and duplicates, and writes
-   the listing files: one small file per map square about 1.4 miles tall, plus `index.json`.
+3. `scripts/build-places.mjs` adds the spots in `data/extra-places.json`, applies the app's own rules,
+   drops chains and duplicates, and writes the listing files: one small file per map square about
+   1.4 miles tall, plus `index.json`.
 4. Commits `data/places/` and republishes the site.
 
 ### Which spots lead
@@ -60,6 +61,13 @@ and whenever the build rules change. It can also be started by hand from the rep
 source (`social/best-known.json`), has its own Wikidata entry in the map data, or was featured in a HowLocal post
 (`social/posts.json`). The map data has no ratings or popularity scores, so the app claims none. Nothing is removed: every
 listed small business is still dealt. After adding posts, run `node scripts/highlights.mjs` and commit the result.
+
+### Spots added by hand
+
+Some well-known spots aren't on the map yet. `data/extra-places.json` adds them: each has the map's own tags, the day it
+was checked, and a source that shows it is open at that address. Leave out anything the source doesn't say (hours most of
+all), and never reuse an `id`. `social/best-known.json` and `social/posts.json` call the first one `extra/1`. Saving the file
+to `main` starts a listings refresh (about 30 minutes). If the map gets the spot later, the build keeps one listing.
 
 ### What counts as a chain
 
@@ -123,6 +131,7 @@ To run them against the live site: `SITE_URL=https://thebaroflife.github.io/howl
 | `js/ui.js` | Cards, details sheet, forms and messages |
 | `js/config.js` | Settings: where the listings are, default distance |
 | `data/places/` | The listings: `index.json` and one file per map square |
+| `data/extra-places.json`, `data/closed-overrides.json` | Spots added by hand, and spots dropped because they closed |
 | `data/zips/` | US ZIP code table, split by first digit |
 | `preview/config.js`, `data/sample-places.json` | Settings and made-up cards for the preview build |
 | `scripts/extract-places.py`, `scripts/build-places.mjs`, `scripts/tiles-lib.mjs` | The listings build |

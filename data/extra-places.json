@@ -1,0 +1,127 @@
+[
+  {
+    "id": 1,
+    "lat": 33.958673,
+    "lon": -118.394457,
+    "tags": {
+      "name": "Ayara Thai",
+      "amenity": "restaurant",
+      "cuisine": "thai",
+      "addr:housenumber": "6245",
+      "addr:street": "West 87th Street",
+      "addr:city": "Los Angeles",
+      "phone": "+1-310-410-8848",
+      "website": "https://ayarathai.com/",
+      "opening_hours": "Mo,We-Su 11:00-22:00; Tu off",
+      "outdoor_seating": "yes",
+      "takeaway": "yes"
+    },
+    "note": "takeout and patio all day, indoor dining from 5 pm",
+    "checked": "2026-12-16",
+    "source": "https://ayarathai.com/"
+  },
+  {
+    "id": 2,
+    "lat": 34.049744,
+    "lon": -118.30935,
+    "tags": {
+      "name": "Master Ha",
+      "amenity": "restaurant",
+      "cuisine": "korean",
+      "addr:housenumber": "1147",
+      "addr:street": "South Western Avenue",
+      "addr:city": "Los Angeles",
+      "phone": "+1-323-998-0427"
+    },
+    "note": "no hours listed: its own site could not be opened to confirm them",
+    "checked": "2026-12-16",
+    "source": "https://www.theinfatuation.com/los-angeles/guides/the-best-korean-restaurants-in-la"
+  },
+  {
+    "id": 3,
+    "lat": 34.017354,
+    "lon": -118.278387,
+    "tags": {
+      "name": "Chichen Itza Restaurant",
+      "amenity": "restaurant",
+      "cuisine": "yucatecan;mexican",
+      "addr:housenumber": "3655",
+      "addr:street": "South Grand Avenue",
+      "addr:city": "Los Angeles",
+      "phone": "+1-213-741-1075",
+      "website": "http://www.chichenitzarestaurant.com/"
+    },
+    "note": "inside Mercado La Paloma, stall C6; the name is spelled the way its own site spells it",
+    "checked": "2026-12-16",
+    "source": "http://www.chichenitzarestaurant.com/"
+  },
+  {
+    "id": 4,
+    "lat": 34.065408,
+    "lon": -118.309849,
+    "tags": {
+      "name": "Han Bat Sul Lung Tang",
+      "amenity": "restaurant",
+      "cuisine": "korean",
+      "addr:housenumber": "4163",
+      "addr:street": "West 5th Street",
+      "addr:city": "Los Angeles",
+      "phone": "+1-213-383-9499"
+    },
+    "note": "no hours listed: it has no site of its own to confirm them",
+    "checked": "2026-12-16",
+    "source": "https://www.theinfatuation.com/los-angeles/guides/the-best-korean-restaurants-in-la"
+  },
+  {
+    "id": 5,
+    "lat": 34.023105,
+    "lon": -118.41053,
+    "tags": {
+      "name": "Pizzeria Sei",
+      "amenity": "restaurant",
+      "cuisine": "pizza",
+      "addr:housenumber": "10700",
+      "addr:street": "Tabor Street",
+      "addr:city": "Los Angeles",
+      "website": "https://www.pizzeriasei.com/",
+      "opening_hours": "We-Su 16:00-22:00"
+    },
+    "note": "in Palms since June 24, 2026; the first address, on Pico, is now Sei Pizza Bar (id 6)",
+    "checked": "2026-12-16",
+    "source": "https://www.pizzeriasei.com/"
+  },
+  {
+    "id": 6,
+    "lat": 34.054784,
+    "lon": -118.383352,
+    "tags": {
+      "name": "Sei Pizza Bar",
+      "amenity": "restaurant",
+      "cuisine": "pizza",
+      "addr:housenumber": "8781",
+      "addr:street": "West Pico Boulevard",
+      "addr:city": "Los Angeles",
+      "website": "https://www.pizzeriasei.com/",
+      "opening_hours": "We-Su 16:00-22:00"
+    },
+    "checked": "2026-12-16",
+    "source": "https://www.pizzeriasei.com/"
+  },
+  {
+    "id": 7,
+    "lat": 33.996981,
+    "lon": -118.42669,
+    "tags": {
+      "name": "Kogi at Alibi Room (21+)",
+      "amenity": "restaurant",
+      "cuisine": "taco;korean",
+      "addr:housenumber": "12236",
+      "addr:street": "West Washington Boulevard",
+      "addr:city": "Los Angeles",
+      "website": "https://kogibbq.com/"
+    },
+    "note": "Kogi's kitchen inside the bar, Tuesday to Saturday evenings; no hours listed because Kogi posts them week by week. Its trucks move, so they are not listed",
+    "checked": "2026-12-16",
+    "source": "https://kogibbq.com/"
+  }
+]

@@ -135,7 +135,8 @@ export function dedupe(places) {
    [id, name, lat, lon, kind, group, label, address, hours, phone, website, perks, photo]
    photo is [picture URL, photographer, license] for an openly licensed photo of the place. */
 
-const OSM_TYPES = { n: "node", w: "way", r: "relation" };
+// "extra" is a spot added by hand (data/extra-places.json): it has no page on OpenStreetMap.
+const OSM_TYPES = { n: "node", w: "way", r: "relation", e: "extra" };
 
 export function encodePlace(p) {
   const row = [
