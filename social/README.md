@@ -185,7 +185,10 @@ They are posts in `posts.json` like any other, drawn by `highlight.html`. Copy t
   `source` and `date`. In a PICK ONE!, show stars on both spots or on neither.
 - **`views`** frames each photo as `[x, y, w]`: the point to center (0 to 1) and how much of the photo's
   width to show. `split` is the two-photo opening, `full` the spot's own scene, `story` the story card;
-  `lift` moves the photo up (px) when the spot card covers what matters.
+  `lift` moves the photo up (px) when the spot card covers what matters, `tall` sets the height of the
+  photo (px, 1440 if left out; less of it shows more of a wide photo), and `fade: [from, to]` (px) sets
+  where the photo fades out, to hide something low in it. On the YOU LOCAL? story card, `story.photo` is
+  the photo's height (px, 440 if left out).
 - **Time:** `seconds` (under 15), `cuts` (when each spot comes in, then the end card) and `lines` (what
   the voice says, and when; the first one at 0). Write "A, or B?" so the voice reads the letter A.
 - **End card:** `end.next` names the next spot. The YOU LOCAL? and the day's last post also name
@@ -209,7 +212,11 @@ job picks them up at 10:17 AM. In Drive the videos are named `1 - pickone - <id>
 `2 - youlocal - <id>.mp4`, `3 - ab - <id>.mp4` and `4 - toppicks - <id>.mp4`, each with its `-fb` copy.
 
 Photos fill the whole screen here, so fetch them big: about 1800 px wide for a tall photo and 2700 px
-for a wide one (the Fetch photos job saves 1280 px). Blur any license plate that can be read.
+for a wide one (the Fetch photos job saves 1280 px). Blur any license plate that can be read, and soften
+faces. Say what was changed in `media/credits.json` (`"changes"`) and in the captions doc.
+
+Where to look first (Dec 16): `Category:Food in Los Angeles` on Wikimedia Commons, and T.Tseng's photos
+there (CC BY 2.0). Their descriptions name the restaurant and the dish, which the file names often don't.
 
 ## The voice (Jeremy, Nov 23)
 
