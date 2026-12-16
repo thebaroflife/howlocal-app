@@ -13,6 +13,7 @@ import { normalizeElement, dedupe } from "../js/places.js";
 import { buildTiles, dropLocalChains, CHAIN_AT, TILE_DEG } from "./tiles-lib.mjs";
 import { addPhotos } from "./photos.mjs";
 import { dropClosed } from "./closed.mjs";
+import { writeHighlights } from "./highlights.mjs";
 
 const [src, outDir = "data/places", region = "California"] = process.argv.slice(2);
 if (!src) {
@@ -96,6 +97,8 @@ for (const [key, list] of files) {
   bytes += body.length;
 }
 writeFileSync(join(outDir, "index.json"), JSON.stringify(index));
+// The best-known spots, dealt first in the app (scripts/highlights.mjs).
+if (outDir === "data/places") writeHighlights({ dir: outDir, known: places.filter((p) => p.wikidata).map((p) => p.id) });
 
 const kinds = { food: 0, shop: 0 };
 for (const p of places) kinds[p.kind] += 1;

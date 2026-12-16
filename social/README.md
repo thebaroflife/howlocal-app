@@ -160,6 +160,15 @@ carry over to all four posts (weekly marketing push, Dec 13; Muse agreed Dec 14)
    independent California spots on the free HowLocal app: oyom.ai/howlocal". It is HowLocal's own app
    link, so the "no oyom.ai pitch in HowLocal content" rule doesn't remove it.
 
+3. **Trendy and best-known spots lead** (Muse's list, Dec 15; the app does the same). Each day at least one of the four
+   posts opens on a place people already search for: start with `best-known.json`, and check it is still open. The rest of
+   the batch keeps going to small businesses in every part of the city and every ZIP, so nobody is left out. A spot is only
+   called famous or award-winning when a source says so.
+4. **The app and the posts match.** Every spot in a post has to be in the app's listings (its `osm` id). After adding a
+   batch to `posts.json`, run `node scripts/highlights.mjs` and commit `data/highlights.json` with it: those spots then
+   get the "Local highlight" label and come up early in the app. If it prints "featured but not in the listings", pick
+   another spot for the next post.
+
 ### How to make them (built Dec 15)
 
 They are posts in `posts.json` like any other, drawn by `highlight.html`. Copy the Dec 15 ones:
@@ -310,6 +319,7 @@ node social/suggest.mjs Burbank      # ideas in one city
 |---|---|
 | `template.html` | The look and motion of the older formats |
 | `highlight.html` | The look and motion of the four daily highlight posts, and their story cards |
+| `best-known.json` | Best-known spots that lead the app's deck and the posts, each with a source |
 | `next.json` | Tomorrow's first spot, as named on today's end cards |
 | `render.mjs` | Steps the template frame by frame and encodes the video |
 | `voice.py`, `voice.json` | The free voice: makes each post's spoken track; name fixes in `say_like` |

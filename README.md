@@ -14,6 +14,7 @@ Built by OYO, on his own ([oyom.ai](https://oyom.ai/)).
 - A passed place never comes back, even after you change ZIP or distance or reopen the app.
 - One-step **Undo** for the last swipe.
 - **Saved** list with address, hours, phone, website and directions.
+- **Best-known spots first.** The deck opens with well-known places nearby (marked "Local highlight"), then mixes them with every other small business until all of them have been shown. See "Which spots lead".
 - Independents only: chains are filtered out.
 - Installs to the home screen: "Get the app" walks through it on iPhone and Android, and the
   installed app opens without a connection.
@@ -52,6 +53,13 @@ and whenever the build rules change. It can also be started by hand from the rep
 3. `scripts/build-places.mjs` applies the app's own rules, drops chains and duplicates, and writes
    the listing files: one small file per map square about 1.4 miles tall, plus `index.json`.
 4. Commits `data/places/` and republishes the site.
+
+### Which spots lead
+
+`data/highlights.json` lists them, written by `scripts/highlights.mjs`. A spot leads when it is on the best-known list with a
+source (`social/best-known.json`), has its own Wikidata entry in the map data, or was featured in a HowLocal post
+(`social/posts.json`). The map data has no ratings or popularity scores, so the app claims none. Nothing is removed: every
+listed small business is still dealt. After adding posts, run `node scripts/highlights.mjs` and commit the result.
 
 ### What counts as a chain
 

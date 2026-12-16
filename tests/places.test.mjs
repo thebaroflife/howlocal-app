@@ -17,6 +17,7 @@ import { Store, safeStorage } from "../js/store.js";
 import { haversineMi, M_PER_MI } from "../js/geo.js";
 import { FOOD_AMENITIES } from "../js/categories.js";
 import { buildTiles, dropLocalChains } from "../scripts/tiles-lib.mjs";
+import { pickHighlights } from "../scripts/highlights.mjs";
 import { seeded, fakeStorage, makeWorld, drain, CENTER } from "./helpers.mjs";
 
 const newStore = (disk = fakeStorage()) => new Store(safeStorage(disk));
@@ -193,7 +194,7 @@ test("empty stretches of the map are stepped over without stalling", async () =>
   const got = await drain(feed, () => {}, { resume: false });
   assert.deepEqual(ids(got), ids(world.within(12, CENTER)), "found the far neighborhood without being asked to keep looking");
   assert.equal(feed.done, true);
-  const files = new Set(tiles.loads.filter((p) => !p.endsWith("index.json")));
+  const files = new Set(tiles.loads.filter((p) => !/(index|highlights)\.json$/.test(p)));
   assert.ok(files.size <= tiles.files.size, "only squares with listings were read");
 });
 
@@ -437,4 +438,48 @@ test("sample cards are marked, in range, and nearest first", async () => {
   const moved = await drain(new PlaceFeed({ source: new SampleSource(), store, center: { lat: 40.7, lon: -74, city: "New York" }, radiusMi: 5, kinds: ["food", "shop"] }));
   assert.ok(!moved.some((p) => p.id === got[0].id), "a passed sample stays passed after changing ZIP");
   delete globalThis.__HL_DATA__;
+});
+
+/* ---- the best-known spots lead, and nothing is lost ---- */
+
+test("best-known spots are dealt first, and every other place still follows exactly once", async () => {
+  const world = makeWorld({ count: 500, spreadMi: 5 });
+  const near = world.within(3);
+  const best = [near[10], near[40], near[70], near[100]];
+  const tiles = tileWorld(world);
+  const load = async (path) =>
+    path.endsWith("highlights.json") ? { v: 1, places: best.map((p, i) => [p.id, p.lat, p.lon, i < 2 ? 1 : 3]).concat([["n999999", 34.05, -118.25, 1]]) } : tiles.load(path);
+  const feed = new PlaceFeed({ source: new TileSource({ load }), store: newStore(), center: CENTER, radiusMi: 3, kinds: ["food", "shop"], rng: seeded(6) });
+  const got = await drain(feed);
+  const lead = new Set(best.map((p) => p.id));
+  assert.ok(got.slice(0, 3).every((p) => lead.has(p.id) && p.highlight), "the first three cards are best-known spots");
+  assert.equal(new Set(got.map((p) => p.id)).size, got.length, "no place twice");
+  assert.deepEqual(ids(got), ids(near), "every other place is still dealt");
+});
+
+test("a passed best-known spot never comes back, and a missing list changes nothing", async () => {
+  const world = makeWorld({ count: 200, spreadMi: 2 });
+  const star = world.within(2)[10];
+  const tiles = tileWorld(world);
+  const load = async (path) => (path.endsWith("highlights.json") ? { places: [[star.id, star.lat, star.lon, 1]] } : tiles.load(path));
+  const store = newStore();
+  const make = (l) => new PlaceFeed({ source: new TileSource({ load: l }), store, center: CENTER, radiusMi: 2, kinds: ["food", "shop"], rng: seeded(8) });
+  const first = (await make(load).take(1)).places[0];
+  assert.equal(first.id, star.id);
+  store.hide(first);
+  assert.ok(!(await drain(make(load))).some((p) => p.id === star.id));
+  const plain = await drain(new PlaceFeed({ source: new TileSource({ load: tiles.load }), store: newStore(), center: CENTER, radiusMi: 2, kinds: ["food", "shop"], rng: seeded(8) }));
+  assert.deepEqual(ids(plain), ids(world.within(2)));
+});
+
+test("the best-known list keeps only spots that are in the listings", () => {
+  const places = new Map([["n1", [34, -118]], ["n2", [34.1, -118]], ["w3", [34.2, -118]]]);
+  const { rows, missing } = pickHighlights({
+    places,
+    best: [{ osm: "node/1", name: "A", source: "x" }, { osm: "node/9", name: "Gone", source: "x" }, { osm: "node/2", name: "No source" }],
+    known: ["n1", "n2"],
+    posts: [{ places: [{ osm: "way/3", name: "C" }, { osm: "node/1", name: "A" }] }],
+  });
+  assert.deepEqual(rows, [["n1", 34, -118, 1], ["n2", 34.1, -118, 2], ["w3", 34.2, -118, 3]]);
+  assert.deepEqual(missing, ["Gone"]);
 });

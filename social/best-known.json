@@ -1,0 +1,12 @@
+[
+  {"osm": "node/6655857589", "name": "Holbox", "why": "One MICHELIN Star", "source": "https://www.holboxla.com/"},
+  {"osm": "node/12981784001", "name": "Kuya Lord", "why": "chef-owned Filipino spot, featured with its source on Dec 15, 2026", "source": "https://kuyalord.com/"},
+  {"osm": "node/5953394925", "name": "Bavel", "why": "The Infatuation's Arts District guide", "source": "https://www.theinfatuation.com/los-angeles/guides/where-to-eat-drink-in-the-arts-district"},
+  {"osm": "node/6478721824", "name": "Bestia", "why": "The Infatuation's Arts District guide", "source": "https://www.theinfatuation.com/los-angeles/guides/where-to-eat-drink-in-the-arts-district"},
+  {"osm": "node/4679278390", "name": "Canter's Deli", "why": "since 1931", "source": "https://www.cantersdeli.com/story"},
+  {"osm": "way/423889767", "name": "Pink's Hot Dogs", "why": "since 1939", "source": "https://www.laconservancy.org/locations/pinks-hot-dogs"},
+  {"osm": "node/470872073", "name": "Philippe The Original", "why": "since 1908", "source": "https://www.timeout.com/los-angeles/restaurants/philippe-the-original"},
+  {"osm": "node/4259783966", "name": "Langer's", "why": "James Beard America's Classics, 2001", "source": "https://www.langersdeli.com/?p=2390"},
+  {"osm": "node/4580768557", "name": "Tiki-Ti", "why": "since 1961", "source": "https://www.laconservancy.org/locations/tiki-ti"},
+  {"osm": "node/1262174257", "name": "Chili John's", "why": "in Burbank since 1946", "source": "https://en.wikipedia.org/wiki/Chili_John%27s"}
+]

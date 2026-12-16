@@ -20,6 +20,7 @@ const SHELL = [
   "js/street.js",
   "js/ui.js",
   "data/places/index.json",
+  "data/highlights.json",
   "assets/favicon.png",
   "assets/icon-192.png",
   "assets/apple-touch-icon.png",

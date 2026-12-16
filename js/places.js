@@ -253,6 +253,18 @@ export class TileSource {
     return out;
   }
 
+  // The best-known spots: [[id, lat, lon, rank]], rank 1 = best known, 2 = has a Wikidata entry,
+  // 3 = featured in a HowLocal post (scripts/highlights.mjs). Optional: without the file the deck simply has no leading spots.
+  async highlights() {
+    this.best ||= this.load(this.base.replace(/places$/, "highlights.json"))
+      .then((file) => (file && Array.isArray(file.places) ? file.places : []))
+      .catch(() => {
+        this.best = null; // try again with the next search
+        return [];
+      });
+    return this.best;
+  }
+
   // Quick check, with nothing to load: could any listing be within radiusM of the point?
   // Call ready() first. The feed uses this to step over empty stretches (ocean, desert) for free.
   has(lat, lon, radiusM) {
@@ -326,6 +338,9 @@ export class PlaceFeed {
 
     this.near = [];
     this.far = [];
+    this.best = []; // best-known spots in range, dealt first (see #fillBest)
+    this.bestRefs = null; // the ones not loaded yet
+    this.drawn = 0;
     this.issued = new Set(); // ids handed out in this session
     this.issuedNames = new Map(); // nameKey -> [[lat, lon]]
     this.visited = new Set(); // "q,r" cells already searched
@@ -346,7 +361,7 @@ export class PlaceFeed {
   }
 
   get buffered() {
-    return this.near.length + this.far.length;
+    return this.near.length + this.far.length + this.best.length;
   }
 
   // Many searches in a row found nothing new, so the outward search waits until something turns up
@@ -359,6 +374,7 @@ export class PlaceFeed {
   // `stalled` means several searches in a row found nothing new (call resume() to keep going).
   async take(n, maxSearches = 3) {
     let searches = 0;
+    await this.#fillBest();
     while (this.buffered < n && !this.done && !this.stalled && searches < maxSearches) {
       await this.#searchNext();
       searches += 1;
@@ -372,7 +388,10 @@ export class PlaceFeed {
       }
     }
     const places = [];
-    while (places.length < n && this.buffered) places.push(this.#draw());
+    while (places.length < n && this.buffered) {
+      places.push(this.#draw());
+      if (!this.best.length) await this.#fillBest();
+    }
     this.dealt += places.length;
     return { places, done: this.done && !this.buffered, stalled: this.stalled && !this.buffered };
   }
@@ -408,7 +427,35 @@ export class PlaceFeed {
     }
   }
 
+  // The best-known spots in range lead the deck, closest first, a few loaded at a time, with a head
+  // start for the better-known ones. They are ordinary listings: the same "seen" rules apply.
+  async #fillBest() {
+    if (typeof this.source.highlights !== "function") return;
+    if (!this.bestRefs) {
+      const rows = await this.source.highlights();
+      const { lat, lon } = this.center;
+      const head = (r) => r.dist + (r.rank - 1) * 0.15 * this.radiusMi;
+      this.bestRefs = rows
+        .map(([id, la, lo, rank]) => ({ id, lat: la, lon: lo, dist: haversineMi(lat, lon, la, lo), rank }))
+        .filter((r) => r.dist <= this.radiusMi)
+        .sort((a, b) => head(a) - head(b));
+    }
+    while (this.best.length < 3 && this.bestRefs.length) {
+      const ref = this.bestRefs.shift();
+      try {
+        const found = (await this.source.fetchCell(ref.lat, ref.lon, 30, this.kinds, this.center)).find((p) => p.id === ref.id);
+        if (found) this.#accept([{ ...found, highlight: true }], this.best);
+      } catch {
+        return; // optional extra: the spot is still reached when the search works its way out
+      }
+    }
+  }
+
+  // The first three cards are best-known spots, then every other card, until they run out.
   #draw() {
+    this.drawn += 1;
+    const rest = this.near.length + this.far.length;
+    if (this.best.length && (!rest || this.drawn <= 3 || this.drawn % 2 === 0)) return this.best.shift();
     if (this.near.length && this.far.length) return (this.rng() < 0.7 ? this.near : this.far).shift();
     return (this.near.length ? this.near : this.far).shift();
   }

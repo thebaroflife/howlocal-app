@@ -104,10 +104,11 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .end__app { margin-top: 30px; font: 600 35px/1.35 "Poppins"; color: var(--white); }
 .end__app b { font-weight: 800; color: var(--yellow); }
 
-/* ---- story cards (1080x1920 stills; words in the top 70%, the bottom 250 px stay clear) ---- */
+/* ---- story cards (1080x1920 stills; words in the top 70%, except the small byline; the bottom 250 px stay clear) ---- */
 .story { background: radial-gradient(1100px 900px at 50% 34%, #1A2849 0%, var(--navy-deep) 72%); }
 .story .mark { position: absolute; left: 0; right: 0; top: 190px; text-align: center; font: 800 46px/1 "Poppins"; letter-spacing: 0.01em; }
 .story .mark b { color: var(--yellow); font-weight: 800; }
+.story .byline { position: absolute; left: 0; right: 0; top: 1636px; text-align: center; font: 600 30px/1 "Poppins"; letter-spacing: 0.02em; color: rgba(255,255,255,0.78); }
 .story__title { position: absolute; left: 40px; right: 40px; top: 254px; text-align: center; font: 800 150px/0.96 "Poppins"; letter-spacing: -0.035em; color: var(--yellow); }
 .story__title span { display: block; }
 .story__title .w { color: var(--white); }
@@ -484,10 +485,11 @@ window.story = async (post) => {
   const title = el("h1", "story__title", s.title.map((x, i) => `<span${s.white === i ? ' class="w"' : ""}>${text(x)}</span>`).join(""));
   if (s.size) title.style.fontSize = `${s.size}px`;
   frame.append(title);
+  frame.append(el("p", "byline", "Posted by: MASTER."));
   if (s.sub) frame.append(Object.assign(el("p", "story__sub", text(s.sub)), { style: `top:${s.subTop}px` }));
   await settle();
   // Big words stay in the top 70% (1344 px), and nothing runs out of its card.
-  const bottom = Math.max(...[...frame.querySelectorAll("h1, h2, p:not(.credit)")].map((n) => n.getBoundingClientRect().bottom));
+  const bottom = Math.max(...[...frame.querySelectorAll("h1, h2, p:not(.credit):not(.byline)")].map((n) => n.getBoundingClientRect().bottom));
   const cards = [...frame.querySelectorAll(".scard, .srow")];
   const overflow = cards.filter((c) => [...c.querySelectorAll("h2, p:not(.credit)")].some((n) => { const a = n.getBoundingClientRect(), b = c.getBoundingClientRect(); return a.right > b.right + 1 || a.bottom > b.bottom - 8 || n.scrollWidth > n.clientWidth + 2; })).map((c) => c.textContent.slice(0, 40));
   return { bottom: Math.round(bottom), overflow };

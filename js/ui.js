@@ -141,6 +141,7 @@ function kindRow(place) {
     { class: "card__kind" },
     tile(place.group),
     h("span", { class: "card__label", text: place.label }),
+    place.highlight ? h("span", { class: "highlight-tag", text: "Local highlight" }) : null,
     place.sample ? h("span", { class: "sample-tag", text: "Sample" }) : null,
   );
 }
