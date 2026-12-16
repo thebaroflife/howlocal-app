@@ -5,5 +5,54 @@
     "why": "the backyard restaurant closed; the chef now runs Checos Seafood elsewhere",
     "checked": "2026-11-13",
     "source": "https://www.lataco.com/underground-106-seafood-closed"
+  },
+  {
+    "osm": "w414607489",
+    "name": "Reel Inn",
+    "why": "burned down in the January 2025 Palisades Fire and not rebuilt there",
+    "checked": "2026-12-15",
+    "source": "https://abc7.com/post/iconic-reel-inn-restaurant-malibu-among-businesses-were-told-cant-rebuild-palisades-fire/17752016/"
+  },
+  {
+    "osm": "w414607413",
+    "name": "Cholada Thai Beach Cuisine",
+    "why": "this building burned down in the January 2025 Palisades Fire",
+    "checked": "2026-12-15",
+    "source": "https://www.hollywoodreporter.com/news/local-news/malibu-restaurants-destroyed-palisades-fire-reel-inn-1236104249"
+  },
+  {
+    "osm": "n5853191765",
+    "name": "Circus of Books",
+    "why": "closed in February 2019",
+    "checked": "2026-12-15",
+    "source": "https://wehoonline.com/?p=75311"
+  },
+  {
+    "osm": "n1219353016",
+    "name": "Manresa",
+    "why": "closed at the end of 2022",
+    "checked": "2026-12-15",
+    "source": "https://en.wikipedia.org/wiki/Manresa_(restaurant)"
+  },
+  {
+    "osm": "n470881976",
+    "name": "Cole's French Dip",
+    "why": "closed on March 29, 2026",
+    "checked": "2026-12-15",
+    "source": "https://abc7.com/post/coles-french-dip-closing-good-more-100-years-los-angeles/18802709/"
+  },
+  {
+    "osm": "n1738802895",
+    "name": "Nickel Diner",
+    "why": "closed in 2023",
+    "checked": "2026-12-15",
+    "source": "https://ktla.com/news/local-news/iconic-nickel-diner-in-skid-row-closes-doors-after-15-years/amp/"
+  },
+  {
+    "osm": "n557241369",
+    "name": "Clifton's Republic",
+    "why": "closed for good in April 2026",
+    "checked": "2026-12-15",
+    "source": "https://therealdeal.com/la/2026/04/20/historic-cliftons-closes-for-good-in-downtown-los-angeles/"
   }
 ]
