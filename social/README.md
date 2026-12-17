@@ -179,7 +179,7 @@ They are posts in `posts.json` like any other, drawn by `highlight.html`. Copy t
 |---|---|---|---|
 | `pickone` | PICK ONE! | `giant-donuts-kindles-dales` | 2 `places`, `title` (2 lines for the band) |
 | `youlocal` | YOU LOCAL? | `legacy-burrito-express` | 1 place, `legacy` (its number), `open` (first frame), `best` (its best item) |
-| `ab` | A/B | `kuya-lord-a-or-b` | 2 `options` (two dishes at one place), or 2 `places`; `title` |
+| `ab` | A/B | `kuya-lord-a-or-b`, or `kogi-or-mariscos-jalisco` for two places | 2 `options` (two dishes at one place), or 2 `places`; `title` |
 | `toppicks` | TOP PICKS | `arts-district-top-picks` | about 3 `places` in one neighborhood, `open` (first frame) |
 
 - **Every spot** has a `fact` (yellow), `more` (white), `where`, and `source`: the page the fact comes
@@ -189,8 +189,8 @@ They are posts in `posts.json` like any other, drawn by `highlight.html`. Copy t
   width to show. `split` is the two-photo opening, `full` the spot's own scene, `story` the story card;
   `lift` moves the photo up (px) when the spot card covers what matters, `tall` sets the height of the
   photo (px, 1440 if left out; less of it shows more of a wide photo), and `fade: [from, to]` (px) sets
-  where the photo fades out, to hide something low in it. On the YOU LOCAL? story card, `story.photo` is
-  the photo's height (px, 440 if left out).
+  where the photo fades out, to hide something low in it. `story.photo` is the photo's height on the
+  YOU LOCAL? story card (px, 440 if left out) and on the A/B one (530; long place names need about 490).
 - **Time:** `seconds` (under 15), `cuts` (when each spot comes in, then the end card) and `lines` (what
   the voice says, and when; the first one at 0). Write "A, or B?" so the voice reads the letter A.
 - **End card:** `end.next` names the next spot. The YOU LOCAL? and the day's last post also name
@@ -210,15 +210,30 @@ than a higher crf: `-b:v 1500k -preset slow -pass 1`, then `-pass 2` (about 2.85
 
 The story cards come out as `social/out/<date>-story-pickone.png`, `-story-youlocal.png`, `-story-ab.png`
 and `-story-toppicks.png` (under 1 MB, words in the top 70%). **Put them in Drive first**: the story pack
-job picks them up at 10:17 AM. In Drive the videos are named `1 - pickone - <id>.mp4`,
+job picks them up at 10:17 AM. Upload the PNGs with `disableConversionToGoogleType`, or Drive turns them
+into Google Docs. In Drive the videos are named `1 - pickone - <id>.mp4`,
 `2 - youlocal - <id>.mp4`, `3 - ab - <id>.mp4` and `4 - toppicks - <id>.mp4`, each with its `-fb` copy.
 
-Photos fill the whole screen here, so fetch them big: about 1800 px wide for a tall photo and 2700 px
-for a wide one (the Fetch photos job saves 1280 px). Blur any license plate that can be read, and soften
-faces. Say what was changed in `media/credits.json` (`"changes"`) and in the captions doc.
+Photos fill the whole screen here, so fetch them big: give the photo `"width": 3840` in `photos.json`
+(`"width": 1920` for a tall one) and the Fetch photos job saves it at that size. Then make it smaller
+before the batch is committed: about 1800 px wide for a tall photo and 2700 px for a wide one. Blur any
+license plate that can be read, and soften faces. Say what was changed in `media/credits.json`
+(`"changes"`) and in the captions doc.
 
 Where to look first (Dec 16): `Category:Food in Los Angeles` on Wikimedia Commons, and T.Tseng's photos
 there (CC BY 2.0). Their descriptions name the restaurant and the dish, which the file names often don't.
+A restaurant with its own category is best of all: `Category:El Cholo Spanish Cafe` had 22 photos (Dec 17).
+
+Asking Commons from a cloud session (Dec 17): its API answers there, but slowly, because the address is
+shared. Send the bot name that `find-photos.mjs` uses, wait as long as `Retry-After` says, and ask for 50
+files at once. Text search is often too busy and then answers with an `error` (`cirrussearch-too-busy-error`):
+that isn't "no results", so ask again later. Categories (`generator=categorymembers`) and file names
+(`generator=allimages&gaiprefix=...`) keep working. Download the photos themselves with the Fetch photos job.
+
+**Check the photo against today's menu, and the place against the news (Dec 17).** A dish in an old photo
+can be gone or changed, so look it up on the current menu before building a post on it. Read a place's
+Wikipedia page and recent news before calling it a legacy. `next.json` keeps tomorrow's opener, spare
+spots that are already checked (`spares`) and places to leave out (`held`).
 
 ## The voice (Jeremy, Nov 23)
 
@@ -329,7 +344,7 @@ node social/suggest.mjs Burbank      # ideas in one city
 | `template.html` | The look and motion of the older formats |
 | `highlight.html` | The look and motion of the four daily highlight posts, and their story cards |
 | `best-known.json` | Best-known spots that lead the app's deck and the posts, each with a source |
-| `next.json` | Tomorrow's first spot, as named on today's end cards |
+| `next.json` | Tomorrow's first spot, as named on today's end cards, plus checked spares and held places |
 | `render.mjs` | Steps the template frame by frame and encodes the video |
 | `voice.py`, `voice.json` | The free voice: makes each post's spoken track; name fixes in `say_like` |
 | `suggest.mjs` | Finds matchup ideas in the listings |

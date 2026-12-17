@@ -450,8 +450,10 @@ const STORIES = {
   },
   // Everything below y 1330 stays empty for the poll sticker.
   ab(post) {
-    const cards = post.options.map((p, i) => storyCard(p, { x: i ? 552 : 46, y: 566, w: 482, h: 754 }, 530));
-    frame.append(...cards, ...["A", "B"].map((l, i) => Object.assign(el("div", "sletter", l), { style: `left:${i ? 572 : 66}px;top:950px` })));
+    // Two dishes at one place, or two places. story.photo: the photos' height (px), less for long names.
+    const ph = post.story.photo || 530;
+    const cards = (post.options || post.places).map((p, i) => storyCard(p, { x: i ? 552 : 46, y: 566, w: 482, h: 754 }, ph));
+    frame.append(...cards, ...["A", "B"].map((l, i) => Object.assign(el("div", "sletter", l), { style: `left:${i ? 572 : 66}px;top:${420 + ph}px` })));
     return { title: ["A or B?"], sub: post.story.sub, subTop: 420 };
   },
   youlocal(post) {

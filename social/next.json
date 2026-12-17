@@ -1,33 +1,70 @@
 {
   "about": "The spot that today's last end cards promise for tomorrow. The next batch opens with it (PICK ONE!), then replaces this file with the next day's.",
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "format": "pickone",
-  "say": "République or Gjusta?",
-  "note": "LA brunch, named on the Dec 16 end cards of YOU LOCAL? and TOP PICKS. Both are best-known spots and both are in the listings. The photos are in social/media at full size.",
-  "area": "Los Angeles (La Brea Avenue) and Venice",
+  "say": "Pizzeria Sei or Sushi Gen?",
+  "note": "Pizza or sushi, named on the Dec 17 end cards of YOU LOCAL? and TOP PICKS. Both are in the listings, and both are open on Fridays. The photos are in social/media at full size.",
+  "area": "Palms and Little Tokyo, Los Angeles",
   "places": [
     {
-      "name": "République",
-      "osm": "node/5036951925",
-      "address": "624 S La Brea Ave, Los Angeles 90036",
-      "photo": "republique-dining-room",
-      "checked": "Open: Yelp page updated December 2026 (read Dec 16). Fact: the building was once Charlie Chaplin's, later the restaurant Campanile. Known for: its James Beard award-winning pastry counter. No TikTok account found (@republiquela doesn't exist).",
+      "name": "Pizzeria Sei",
+      "osm": "extra/5",
+      "address": "10700 Tabor St, Los Angeles 90034",
+      "photo": "pizzeria-sei-margherita",
+      "checked": "Open: Yelp page for Tabor St updated November 2026, Time Out review Oct 14, 2026 (Wed to Sun, 4 to 10 PM). Best item: the Sei Margherita, with buffalo mozzarella (the photo shows it; it is only 1469 px wide, so don't zoom in far). Fact: run by husband and wife William Joo and Jennifer So, Tokyo-style Neapolitan pizza. The Infatuation, Aug 18, 2026: 9.1/10. The photo was taken at the first address on Pico, now Sei Pizza Bar. Don't use a photo of the Diavola: the one in Palms is a different, thin-crust pizza. No TikTok account confirmed.",
       "sources": [
-        "https://www.theinfatuation.com/los-angeles/reviews/republique",
-        "https://www.timeout.com/los-angeles/restaurants/republique"
+        "https://www.timeout.com/los-angeles/restaurants/pizzeria-sei-palms",
+        "https://www.theinfatuation.com/los-angeles/reviews/pizzeria-sei-palms",
+        "https://www.timeout.com/los-angeles/news/uber-popular-tokyo-style-neapolitan-pizzeria-sei-is-opening-a-second-location-in-west-l-a-062326",
+        "https://www.yelp.com/biz/pizzeria-sei-los-angeles-4"
       ]
     },
     {
-      "name": "Gjusta",
-      "osm": "node/4308663492",
-      "address": "320 Sunset Ave, Venice 90291",
-      "photo": "gjusta-brisket-banh-mi",
-      "tiktok": "@gjustabakery",
-      "checked": "Open: Yelp page updated November 2026, Time Out review June 2026 (read Dec 16). Fact: open since 2014. Best item: the brisket bánh mì (the photo shows it). The Infatuation, updated May 22, 2026: thick-cut brisket, 8.4/10.",
+      "name": "Sushi Gen",
+      "osm": "node/6488887072",
+      "address": "422 E 2nd St, Los Angeles 90012",
+      "photo": "sushi-gen-deluxe",
+      "checked": "Open: Yelp page updated December 2026 (read Dec 17). Fact: open since 1980, with long lines and no reservations. Best item: the sashimi lunch special ($26 in the Time Out review of Feb 28, 2025). The photo shows the Sushi Deluxe, which is on its Yelp menu. Hours there: Tue to Fri 11 AM to 2 PM and 5 to 8:30 PM, Sat 4 to 8:30 PM. TikTok account not checked yet.",
       "sources": [
-        "https://www.theinfatuation.com/los-angeles/reviews/gjusta",
-        "https://www.timeout.com/los-angeles/restaurants/gjusta"
+        "https://www.timeout.com/los-angeles/restaurants/sushi-gen",
+        "https://www.yelp.com/menu/sushi-gen-los-angeles/item/sushi-deluxe",
+        "https://www.yelp.com/biz/sushi-gen-los-angeles"
       ]
     }
+  ],
+  "spares": [
+    {
+      "name": "Bob's Big Boy",
+      "osm": "way/431605811",
+      "address": "4211 W Riverside Dr, Burbank 91505",
+      "idea": "YOU LOCAL?, a Legacy Spot",
+      "photos": [
+        "bobs-big-boy-neon",
+        "bobs-big-boy-statue"
+      ],
+      "checked": "Built in 1949, the oldest Bob's Big Boy still open, by architect Wayne McAllister. The plaque says \"The Beatles dined in this booth in the summer of 1965\": quote the plaque, because The Takeout found no other proof. David Lynch came every day at 2:30 PM for seven years for a chocolate milkshake. More photos: Category:Bob's Big Boy Restaurant (Burbank) on Commons. Check that it's still open on the day.",
+      "sources": [
+        "https://www.discoverlosangeles.com/blog/bobs-big-boy-story-la-icon",
+        "https://www.thetakeout.com/2120255/burbank-bobs-big-boy-location-beatles-visit/",
+        "https://timeout.com/los-angeles/restaurants/bobs-big-boy"
+      ]
+    },
+    {
+      "name": "Ayara Thai",
+      "osm": "extra/1",
+      "address": "6245 W 87th St, Los Angeles 90045",
+      "idea": "one spot in a TOP PICKS or PICK ONE!",
+      "commons": "File:Red curry- Coconut curry made of roasted chili curry paste, Thai eggplants, bamboo and basil, with chicken.jpg",
+      "checked": "The red curry is on its Toast menu. Its free photo of a Cornish hen isn't usable: that dish isn't on the menu anymore.",
+      "sources": [
+        "https://order.toasttab.com/online/ayara-thai-6245-west-87th-street",
+        "https://theinfatuation.com/los-angeles/reviews/ayara-thai-cuisine"
+      ]
+    }
+  ],
+  "held": [
+    "Rainbow Bar & Grill, West Hollywood: left out on purpose. The reason is in the Drive doc \"Captions 2026-12-17\", under Held and skipped.",
+    "Loquí, Culver City: temporarily closed, says The Infatuation (read Dec 17).",
+    "Sun Nong Dan, Koreatown: good free photos, but that address isn't in the app's listings."
   ]
 }

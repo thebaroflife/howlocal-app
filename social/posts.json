@@ -11710,5 +11710,696 @@
       "https://commons.wikimedia.org/wiki/File:Phuket_Style_Crab_Curry_Kanomjean_Vermicelli_rice_noodle_with_blue_crab,_crab_meat_curry,_served_with_hard_boiled_egg,_pickle_carrot_and_papaya_(25136801546).jpg",
       "https://commons.wikimedia.org/wiki/File:Gwen_restaurant_in_Los_Angeles,_California,_US.jpg"
     ]
+  },
+  {
+    "id": "republique-or-gjusta",
+    "format": "pickone",
+    "seconds": 14.4,
+    "cuts": [
+      2.65,
+      7.6,
+      11.2
+    ],
+    "title": [
+      "République or Gjusta:",
+      "Which one first?"
+    ],
+    "split": {
+      "top": 944,
+      "band": 208
+    },
+    "places": [
+      {
+        "osm": "node/5036951925",
+        "name": "République",
+        "group": "eat",
+        "street": "624 South La Brea Avenue",
+        "city": "Los Angeles",
+        "zip": "90036",
+        "lat": 34.064158,
+        "lon": -118.343766,
+        "fact": "Charlie Chaplin built it in the 1920s",
+        "more": "Go for the pastry counter, a James Beard Award winner",
+        "where": "624 S La Brea Ave",
+        "source": "https://laist.com/news/food/republique-the-powerhouse-restaurant-that-almost-wasnt (\"Charlie Chaplin built it as an office space while developing his studio chops in the 1920s\"; opened as République in 2013); https://www.timeout.com/los-angeles/restaurants/republique (James Beard award-winning pastry counter)",
+        "photo": {
+          "name": "republique-dining-room"
+        },
+        "views": {
+          "split": [
+            0.42,
+            0.47,
+            0.6
+          ],
+          "full": [
+            0.4,
+            0.5,
+            0.42
+          ],
+          "story": [
+            0.4,
+            0.47,
+            0.46
+          ]
+        },
+        "story": {
+          "name": "République",
+          "fact": "Charlie Chaplin built it in the 1920s. Go for the pastries."
+        }
+      },
+      {
+        "osm": "node/4308663492",
+        "name": "Gjusta",
+        "group": "bakery",
+        "street": "320 Sunset Avenue",
+        "city": "Venice",
+        "zip": "90291",
+        "lat": 33.995274,
+        "lon": -118.474578,
+        "fact": "Order the smoked brisket bánh mì",
+        "more": "With pickled daikon, carrot and chili dressing on a baguette",
+        "where": "320 Sunset Ave, Venice",
+        "source": "https://gjusta.com/menus (Smoked Brisket Banh Mi: baguette, smoked brisket, pickled daikon, carrot, cucumber, cilantro, mayo, chili dressing, $22)",
+        "photo": {
+          "name": "gjusta-brisket-banh-mi"
+        },
+        "views": {
+          "split": [
+            0.58,
+            0.655,
+            0.66
+          ],
+          "full": [
+            0.585,
+            0.665,
+            0.64
+          ],
+          "lift": 175,
+          "story": [
+            0.585,
+            0.66,
+            0.56
+          ]
+        },
+        "story": {
+          "name": "Gjusta",
+          "fact": "In Venice. Order the smoked brisket bánh mì."
+        }
+      }
+    ],
+    "lines": [
+      {
+        "text": "République, or Gjusta? Which one first?",
+        "at": 0,
+        "by": 2.7
+      },
+      {
+        "text": "République. Charlie Chaplin built it in the nineteen twenties. Go for the pastries.",
+        "at": 2.65,
+        "by": 7.65
+      },
+      {
+        "text": "Gjusta, in Venice. Order the smoked brisket banh mi.",
+        "at": 7.65,
+        "by": 11.25
+      },
+      {
+        "text": "Pastries, or brisket? Drop your zip.",
+        "at": 11.3,
+        "by": 13.75
+      }
+    ],
+    "end": {
+      "q": [
+        "Which one",
+        "first?"
+      ],
+      "sub": "Pastries or brisket? Drop your zip 👇",
+      "next": [
+        {
+          "when": "UP NEXT",
+          "what": "El Cholo, since 1923",
+          "note": "Western Ave, Legacy Spot #3"
+        }
+      ]
+    },
+    "story": {
+      "sub": "LA brunch: which one first?"
+    },
+    "caption": "République or Gjusta: best brunch in Los Angeles? 🥐🥪\n\nRépublique: Charlie Chaplin built the place in the 1920s as office space. Today it's known for a pastry counter that won a James Beard Award.\n\nGjusta: order the smoked brisket bánh mì, with pickled daikon, carrot, cucumber, cilantro and chili dressing on a baguette.\n\nSave these for your next brunch:\nRépublique: 624 S La Brea Ave, Los Angeles 90036 (opens at 8 AM)\nGjusta: 320 Sunset Ave, Venice 90291\n\nPastries or brisket: which one first? Drop your zip 👇 @gjustabakery\n\nFollow @howlocal.la for a new LA spot every day.\n\nSwipe 55,000+ independent California spots on the free HowLocal app: oyom.ai/howlocal",
+    "hashtags": [
+      "#labrunch",
+      "#labakery",
+      "#venicebeach",
+      "#lafood",
+      "#howlocal"
+    ],
+    "location": "Los Angeles, California",
+    "sources": [
+      "https://laist.com/news/food/republique-the-powerhouse-restaurant-that-almost-wasnt",
+      "https://www.timeout.com/los-angeles/restaurants/republique",
+      "https://www.theinfatuation.com/los-angeles/reviews/republique",
+      "https://gjusta.com/menus",
+      "https://www.timeout.com/los-angeles/restaurants/gjusta",
+      "https://wanderlog.com/place/details/112845/gjusta",
+      "https://www.tiktok.com/@gjustabakery",
+      "https://commons.wikimedia.org/wiki/File:R%C3%A9publique_Restaurant.jpg",
+      "https://commons.wikimedia.org/wiki/File:Wild_mushroom_and_barley_soup_-_Smoked_brisket_bahn_mi-_baguette,_smoked_brisket,_pickled_daikon-carrot-cucumber,_cilantro,_chili_dressing,_garlic_aioli.jpg"
+    ]
+  },
+  {
+    "id": "legacy-el-cholo",
+    "format": "youlocal",
+    "legacy": 3,
+    "seconds": 14.7,
+    "cuts": [
+      3.55,
+      7.5,
+      11.75
+    ],
+    "places": [
+      {
+        "osm": "node/5844712915",
+        "name": "El Cholo",
+        "group": "eat",
+        "street": "1121 South Western Avenue",
+        "city": "Los Angeles",
+        "zip": "90006",
+        "lat": 34.050262,
+        "lon": -118.309349,
+        "fact": "LA's oldest Mexican restaurant",
+        "more": "In the same family since 1923",
+        "where": "1121 S Western Ave, 90006",
+        "rating": {
+          "value": "4.3",
+          "by": "Google",
+          "count": "3,887",
+          "source": "https://wanderlog.com/place/details/731272/el-cholo-the-original",
+          "date": "2026-12-17"
+        },
+        "source": "https://www.chowhound.com/2116418/los-angeles-oldest-mexican-restaurant-el-cholo (March 20, 2026: the city's oldest Mexican restaurant, \"continuously in business since 1923 all within the same family\"); https://www.elcholo.com/our-history.html",
+        "photo": {
+          "name": "el-cholo-western-avenue"
+        },
+        "views": {
+          "full": [
+            0.5,
+            0.4,
+            0.92
+          ]
+        },
+        "brand": {
+          "a": "#7C2F2B",
+          "b": "#F2EEE6",
+          "source": "https://commons.wikimedia.org/wiki/File:El_Cholo_Spanish_Cafe_-_February_2024_-_Sarah_Stierch_02.jpg (its sign: dark red letters and border on cream)"
+        }
+      }
+    ],
+    "best": {
+      "name": "Sonora enchiladas",
+      "fact": "El Cholo's first enchilada, in 1923",
+      "more": "It comes with a fried egg on top",
+      "where": "El Cholo, Western Ave",
+      "source": "https://www.elcholo.com/our-history.html (\"1923, Sonora Enchilada: First enchilada served at El Cholo\"); https://theinfatuation.com/los-angeles/reviews/el-cholo (the Sonoran enchiladas are \"a must\", with a fried egg on top)",
+      "photo": {
+        "name": "el-cholo-sonora-enchiladas"
+      },
+      "views": {
+        "full": [
+          0.46,
+          0.46,
+          0.66
+        ],
+        "lift": 40
+      },
+      "brand": {
+        "a": "#7C2F2B",
+        "b": "#F2EEE6",
+        "source": "https://commons.wikimedia.org/wiki/File:El_Cholo_Spanish_Cafe_-_February_2024_-_Sarah_Stierch_02.jpg (its sign: dark red letters and border on cream)"
+      }
+    },
+    "open": {
+      "photo": {
+        "name": "el-cholo-neon-sign"
+      },
+      "view": [
+        0.355,
+        0.6,
+        0.66
+      ],
+      "at": "bottom",
+      "size": 80,
+      "ribbon": "LEGACY SPOT #3",
+      "series": "How Local Are You To This?!",
+      "big": [
+        "The waitress who",
+        "brought nachos to",
+        "LA worked here"
+      ],
+      "where": "Western Ave, LA 90006"
+    },
+    "lines": [
+      {
+        "text": "The waitress who brought nachos to L.A. worked right here.",
+        "at": 0,
+        "by": 3.6
+      },
+      {
+        "text": "Order the Sonora enchiladas. They go back to nineteen twenty-three.",
+        "at": 3.6,
+        "by": 7.55
+      },
+      {
+        "text": "El Cholo, on Western. Same family for a hundred and three years.",
+        "at": 7.55,
+        "by": 11.8
+      },
+      {
+        "text": "How local are you to this? Drop your zip.",
+        "at": 11.85,
+        "by": 14.1
+      }
+    ],
+    "end": {
+      "q": [
+        "How local are",
+        "you to this?!"
+      ],
+      "sub": "Drop your zip 👇",
+      "next": [
+        {
+          "when": "UP NEXT",
+          "what": "Kogi or Mariscos Jalisco?",
+          "note": "LA taco trucks: A or B"
+        },
+        {
+          "when": "TOMORROW",
+          "what": "Pizzeria Sei or Sushi Gen?",
+          "note": "Pick One: pizza or sushi"
+        }
+      ]
+    },
+    "story": {
+      "view": [
+        0.5,
+        0.465,
+        1.0
+      ],
+      "photo": 438,
+      "where": "Western Ave, LA 90006",
+      "fact": "The waitress who brought nachos to LA worked here. Same family since 1923."
+    },
+    "caption": "El Cholo: best enchiladas in Los Angeles? How local are you to this?! 🧀\n\nLegacy Spot #3. El Cholo is LA's oldest Mexican restaurant, in the same family since 1923.\n\nIn 1959, a waitress here named Carmen Rocha started serving a snack from her hometown, San Antonio. She's credited with introducing nachos to Los Angeles.\n\nWhat to order: the Sonora enchiladas, with a fried egg on top. They were El Cholo's first enchiladas, back in 1923.\n\nSave it for dinner on Western:\n1121 S Western Ave, Los Angeles 90006\nOpen every day. Inside, look for the \"20 Year Club\" board of staff who have been there for decades.\n\nHow local are YOU to this? Drop your zip, and tell us who should be Legacy Spot #4 👇\n\nFollow @howlocal.la for a new LA spot every day.\n\nSwipe 55,000+ independent California spots on the free HowLocal app: oyom.ai/howlocal",
+    "hashtags": [
+      "#howlocalareyoutothis",
+      "#elcholo",
+      "#mexicanfood",
+      "#lafood",
+      "#howlocal"
+    ],
+    "location": "El Cholo, Los Angeles",
+    "sources": [
+      "https://www.chowhound.com/2116418/los-angeles-oldest-mexican-restaurant-el-cholo",
+      "https://www.elcholo.com/our-history.html",
+      "https://www.elcholo.com/our-history/1959-nachos.html",
+      "https://www.nbclosangeles.com/news/rip_carmen_rocha__the_nachos_lady_la/1841324/",
+      "https://theinfatuation.com/los-angeles/reviews/el-cholo",
+      "https://www.timeout.com/los-angeles/restaurants/el-cholo",
+      "https://wanderlog.com/place/details/731272/el-cholo-the-original",
+      "https://www.yelp.com/biz/el-cholo-los-angeles",
+      "https://commons.wikimedia.org/wiki/File:El_Cholo_Spanish_Cafe_-_February_2024_-_Sarah_Stierch_01.jpg",
+      "https://commons.wikimedia.org/wiki/File:El_Cholo_Spanish_Cafe_-_February_2024_-_Sarah_Stierch_02.jpg",
+      "https://commons.wikimedia.org/wiki/File:El_Cholo_Spanish_Cafe_-_February_2024_-_Sarah_Stierch_16.jpg",
+      "https://commons.wikimedia.org/wiki/File:El_Cholo_Spanish_Cafe_-_February_2024_-_Sarah_Stierch_21.jpg"
+    ]
+  },
+  {
+    "id": "kogi-or-mariscos-jalisco",
+    "format": "ab",
+    "seconds": 14.0,
+    "cuts": [
+      3.05,
+      6.95,
+      10.95
+    ],
+    "title": [
+      "LA taco truck legends:",
+      "A or B?"
+    ],
+    "split": {
+      "top": 944,
+      "band": 196
+    },
+    "places": [
+      {
+        "osm": "extra/7",
+        "name": "Kogi",
+        "group": "eat",
+        "street": "12236 West Washington Boulevard",
+        "city": "Los Angeles",
+        "zip": "90066",
+        "lat": 33.996981,
+        "lon": -118.42669,
+        "tag": "Korean short rib tacos",
+        "fact": "The short rib taco that put Kogi on the map",
+        "more": "Roy Choi's Korean taco truck, since 2008",
+        "where": "Alibi Room (21+) and its trucks",
+        "source": "https://www.theinfatuation.com/los-angeles/reviews/kogi-bbq (\"the taco that originally put Kogi BBQ on the map\"; the truck launched in 2008; nightly residency at Alibi Room); https://kogibbq.com/menu/ (World-Famous Short Rib Taco, $4: \"This is our signature taco\"); https://en.wikipedia.org/wiki/Kogi_Korean_BBQ",
+        "photo": {
+          "name": "kogi-short-rib-tacos"
+        },
+        "views": {
+          "split": [
+            0.565,
+            0.7,
+            0.66
+          ],
+          "full": [
+            0.565,
+            0.7,
+            0.6
+          ],
+          "lift": 200,
+          "story": [
+            0.565,
+            0.7,
+            0.5
+          ]
+        },
+        "story": {
+          "name": "Kogi",
+          "fact": "Korean short rib tacos, since 2008"
+        }
+      },
+      {
+        "osm": "node/5287806626",
+        "name": "Mariscos Jalisco",
+        "group": "eat",
+        "street": "3040 East Olympic Boulevard",
+        "city": "Los Angeles",
+        "zip": "90023",
+        "lat": 34.021107,
+        "lon": -118.212827,
+        "tag": "Shrimp tacos and tostadas",
+        "fact": "Famous for its fried shrimp tacos",
+        "more": "Plus tostadas piled with ceviche, like this one",
+        "where": "3040 E Olympic Blvd, Boyle Heights",
+        "source": "https://uk.style.yahoo.com/mariscos-jalisco-raul-ortega-times-131536801.html (Los Angeles Times: 2024 Gold Award winner; on Olympic Boulevard since 2002; \"famed for tacos dorados de camarones\"; tostadas \"stacked high with shrimp ceviche\"); https://www.theinfatuation.com/los-angeles/reviews/mariscos-jalisco",
+        "photo": {
+          "name": "mariscos-jalisco-shrimp-tostada"
+        },
+        "views": {
+          "split": [
+            0.46,
+            0.47,
+            0.72
+          ],
+          "full": [
+            0.46,
+            0.47,
+            0.6
+          ],
+          "lift": 90,
+          "story": [
+            0.46,
+            0.47,
+            0.62
+          ]
+        },
+        "story": {
+          "name": "Mariscos Jalisco",
+          "fact": "Fried shrimp tacos and ceviche tostadas"
+        }
+      }
+    ],
+    "lines": [
+      {
+        "text": "Two L.A. taco truck legends. A, or B?",
+        "at": 0,
+        "by": 3.1
+      },
+      {
+        "text": "A: Kogi. The Korean short rib taco that put it on the map.",
+        "at": 3.1,
+        "by": 7.0
+      },
+      {
+        "text": "B: Mariscos Jalisco. Famous for fried shrimp tacos.",
+        "at": 7.0,
+        "by": 11.0
+      },
+      {
+        "text": "A, or B? Tell us in the comments.",
+        "at": 11.05,
+        "by": 13.4
+      }
+    ],
+    "end": {
+      "q": [
+        "A or B?"
+      ],
+      "sub": "Comment your pick 👇",
+      "next": [
+        {
+          "when": "UP NEXT",
+          "what": "Top Picks: Koreatown",
+          "note": "Han Bat, Master Ha, Cassell's"
+        }
+      ]
+    },
+    "story": {
+      "sub": "LA taco truck legends. Which line are you standing in?",
+      "photo": 490
+    },
+    "caption": "Kogi or Mariscos Jalisco: best taco truck in Los Angeles? A or B? 🌮🦐\n\nA: Kogi. Roy Choi's Korean taco truck launched in 2008, and the short rib taco put it on the map. It's still the signature.\n\nB: Mariscos Jalisco. Raul Ortega's truck has been on Olympic Boulevard since 2002, and it's famous for fried shrimp tacos. It won the L.A. Times Gold Award in 2024. The photo shows a shrimp ceviche tostada.\n\nSave both for your next taco run:\nKogi: at Alibi Room, 12236 W Washington Blvd, 90066 (21 and over). Its trucks post their stops at kogibbq.com.\nMariscos Jalisco: 3040 E Olympic Blvd, 90023\n\nComment A or B 👇 @mariscosjalisco\n\nFollow @howlocal.la for a new LA spot every day.\n\nSwipe 55,000+ independent California spots on the free HowLocal app: oyom.ai/howlocal",
+    "hashtags": [
+      "#latacos",
+      "#tacotruck",
+      "#boyleheights",
+      "#lafood",
+      "#howlocal"
+    ],
+    "location": "Los Angeles, California",
+    "sources": [
+      "https://www.theinfatuation.com/los-angeles/reviews/kogi-bbq",
+      "https://kogibbq.com/menu/",
+      "https://en.wikipedia.org/wiki/Kogi_Korean_BBQ",
+      "https://www.yelp.com/biz/kogi-bbq-truck-los-angeles-2",
+      "https://www.yelp.com/biz/alibi-room-los-angeles-2",
+      "https://uk.style.yahoo.com/mariscos-jalisco-raul-ortega-times-131536801.html",
+      "https://www.theinfatuation.com/los-angeles/reviews/mariscos-jalisco",
+      "https://www.yelp.com/biz/mariscos-jalisco-los-angeles-3",
+      "https://www.tiktok.com/@mariscosjalisco",
+      "https://commons.wikimedia.org/wiki/File:Short_rib_tacos_and_calamari_taco_(31613067632).jpg",
+      "https://commons.wikimedia.org/wiki/File:Ceviche_tostada_de_camarones.jpg"
+    ]
+  },
+  {
+    "id": "koreatown-top-picks",
+    "format": "toppicks",
+    "seconds": 14.4,
+    "cuts": [
+      2.85,
+      5.75,
+      8.6,
+      11.75
+    ],
+    "places": [
+      {
+        "osm": "extra/4",
+        "name": "Han Bat Sul Lung Tang",
+        "group": "eat",
+        "street": "4163 West 5th Street",
+        "city": "Los Angeles",
+        "zip": "90020",
+        "lat": 34.065408,
+        "lon": -118.309849,
+        "fact": "Order the beef bone soup",
+        "more": "Sul lung tang: you season it with salt, pepper and green onion",
+        "where": "4163 W 5th St",
+        "source": "https://www.timeout.com/los-angeles/restaurants/han-bat-sul-lung-tang (\"the finest sullungtang in town\", a clean-tasting broth seasoned to taste with salt, pepper, spring onions and red pepper paste); https://en.koreadaily.com/?p=62782",
+        "photo": {
+          "name": "han-bat-sul-lung-tang"
+        },
+        "views": {
+          "full": [
+            0.555,
+            0.6,
+            0.56
+          ],
+          "lift": 70,
+          "story": [
+            0.555,
+            0.6,
+            0.6
+          ]
+        },
+        "story": {
+          "name": "Han Bat",
+          "fact": "Sul lung tang, beef bone soup"
+        }
+      },
+      {
+        "osm": "extra/2",
+        "name": "Master Ha",
+        "group": "eat",
+        "street": "1147 South Western Avenue",
+        "city": "Los Angeles",
+        "zip": "90006",
+        "lat": 34.049744,
+        "lon": -118.30935,
+        "fact": "Order the marinated raw crab",
+        "more": "Ganjang gejang, in soy sauce: sweet, briny, on every table",
+        "where": "1147 S Western Ave",
+        "source": "https://www.theinfatuation.com/los-angeles/reviews/master-ha (\"the best dish here (and the one on every table) is their sweet, briny ganjang gaejang, or soy-marinated raw crab\"); https://timeout.com/los-angeles/restaurants/master-ha",
+        "photo": {
+          "name": "master-ha-marinated-crab"
+        },
+        "views": {
+          "full": [
+            0.665,
+            0.69,
+            0.56
+          ],
+          "lift": 160,
+          "story": [
+            0.68,
+            0.7,
+            0.42
+          ]
+        },
+        "brand": {
+          "a": "#64292E",
+          "b": "#FFFFFF",
+          "source": "https://commons.wikimedia.org/wiki/File:T.Tseng_-_48428630627.jpg (the red seal and white paper of its placemat)"
+        },
+        "story": {
+          "name": "Master Ha",
+          "fact": "Raw crab, marinated in soy"
+        }
+      },
+      {
+        "osm": "node/7431749585",
+        "name": "Cassell's",
+        "group": "eat",
+        "street": "3600 West 6th Street",
+        "city": "Los Angeles",
+        "zip": "90020",
+        "lat": 34.063447,
+        "lon": -118.300525,
+        "fact": "Order the breakfast burger",
+        "more": "Hash brown bun, fried egg, and the original 1940s broiler",
+        "where": "3600 W 6th St",
+        "source": "https://www.cassellshamburgers.com/menu (B'fast Burger: \"Burger patty on a crisp hash brown bun w/ avocado, fried egg, spicy mayo & choice of cheese\"; breakfast served all day); https://abc7.com/post/cassells-hamburgers-still-sizzling-at-70/5745324/ (opened in 1948; cooked on \"Cassell's original 1940s crossfire broiler\")",
+        "photo": {
+          "name": "cassells-breakfast-burger"
+        },
+        "views": {
+          "full": [
+            0.655,
+            0.56,
+            0.56
+          ],
+          "lift": 40,
+          "story": [
+            0.62,
+            0.6,
+            0.6
+          ]
+        },
+        "story": {
+          "name": "Cassell's",
+          "fact": "Breakfast burger on a hash brown bun"
+        }
+      }
+    ],
+    "open": {
+      "photo": {
+        "name": "han-bat-sul-lung-tang"
+      },
+      "view": [
+        0.555,
+        0.58,
+        0.4
+      ],
+      "at": "top",
+      "size": 96,
+      "big": [
+        "Koreatown",
+        "beyond the BBQ:",
+        "3 spots to try"
+      ],
+      "white": 0
+    },
+    "lines": [
+      {
+        "text": "Koreatown, beyond the barbecue. Three spots.",
+        "at": 0,
+        "by": 2.9
+      },
+      {
+        "text": "One. Han Bat: beef bone soup.",
+        "at": 2.9,
+        "by": 5.8
+      },
+      {
+        "text": "Two. Master Ha: raw crab in soy sauce.",
+        "at": 5.8,
+        "by": 8.65
+      },
+      {
+        "text": "Three. Cassell's: a burger on a hash brown bun.",
+        "at": 8.65,
+        "by": 11.8
+      },
+      {
+        "text": "Which one first?",
+        "at": 11.85,
+        "by": 13.6
+      }
+    ],
+    "end": {
+      "q": [
+        "Which one",
+        "first?"
+      ],
+      "sub": "Comment 1, 2 or 3 👇",
+      "next": [
+        {
+          "when": "TOMORROW",
+          "what": "Pizzeria Sei or Sushi Gen?",
+          "note": "Pick One: pizza or sushi"
+        }
+      ]
+    },
+    "story": {
+      "sub": "Koreatown, beyond the BBQ: 3 spots"
+    },
+    "caption": "Han Bat, Master Ha and Cassell's: best food in Koreatown, Los Angeles, beyond the BBQ 🍲🦀🍔\n\n1. Han Bat Sul Lung Tang: the beef bone soup it's named after. It comes plain, and you season it with salt, pepper and green onion.\n\n2. Master Ha: ganjang gejang, crab marinated in soy sauce. It's served raw, and it's sweet and briny.\n\n3. Cassell's Hamburgers: the breakfast burger, on a hash brown bun with a fried egg and avocado. It's served all day, from a burger spot that opened in 1948.\n\nSave this for your next night in Ktown:\nHan Bat: 4163 W 5th St, 90020 (closed Sundays)\nMaster Ha: 1147 S Western Ave, 90006\nCassell's: 3600 W 6th St, 90020\n\nWhich one first: 1, 2 or 3? And which neighborhood should we do next? 👇\n\nFollow @howlocal.la for a new LA spot every day.\n\nSwipe 55,000+ independent California spots on the free HowLocal app: oyom.ai/howlocal",
+    "hashtags": [
+      "#koreatown",
+      "#ktown",
+      "#koreanfood",
+      "#lafood",
+      "#howlocal"
+    ],
+    "location": "Koreatown, Los Angeles",
+    "sources": [
+      "https://www.timeout.com/los-angeles/restaurants/han-bat-sul-lung-tang",
+      "https://en.koreadaily.com/?p=62782",
+      "https://wanderlog.com/place/details/380715/hanbat-shul-lung-tang",
+      "https://www.yelp.com/biz/han-bat-sul-lung-tang-los-angeles-2",
+      "https://www.theinfatuation.com/los-angeles/reviews/master-ha",
+      "https://timeout.com/los-angeles/restaurants/master-ha",
+      "https://wanderlog.com/place/details/439719/master-ha-korean-restaurant",
+      "https://www.yelp.com/biz/ha-sun-saeng-master-ha-los-angeles-2",
+      "https://www.cassellshamburgers.com/menu",
+      "https://abc7.com/post/cassells-hamburgers-still-sizzling-at-70/5745324/",
+      "https://en.wikipedia.org/wiki/Cassell%27s_Hamburgers",
+      "https://www.yelp.com/biz/cassells-hamburgers-los-angeles-2",
+      "https://commons.wikimedia.org/wiki/File:Sul_lung_tang_%2B_kimchi_(25690979030).jpg",
+      "https://commons.wikimedia.org/wiki/File:T.Tseng_-_48428633622.jpg",
+      "https://commons.wikimedia.org/wiki/File:Breakfast_burger_at_Cassell%27s_Hamburgers.jpg"
+    ]
   }
 ]

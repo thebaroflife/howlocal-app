@@ -1752,5 +1752,54 @@
     "name": "Gwen",
     "post": "hollywood-top-picks",
     "date": "2026-12-16"
+  },
+  {
+    "osm": "node/5036951925",
+    "name": "République",
+    "post": "republique-or-gjusta",
+    "date": "2026-12-17"
+  },
+  {
+    "osm": "node/4308663492",
+    "name": "Gjusta",
+    "post": "republique-or-gjusta",
+    "date": "2026-12-17"
+  },
+  {
+    "osm": "node/5844712915",
+    "name": "El Cholo",
+    "post": "legacy-el-cholo",
+    "date": "2026-12-17",
+    "legacy": 3
+  },
+  {
+    "osm": "extra/7",
+    "name": "Kogi",
+    "post": "kogi-or-mariscos-jalisco",
+    "date": "2026-12-17"
+  },
+  {
+    "osm": "node/5287806626",
+    "name": "Mariscos Jalisco",
+    "post": "kogi-or-mariscos-jalisco",
+    "date": "2026-12-17"
+  },
+  {
+    "osm": "extra/4",
+    "name": "Han Bat Sul Lung Tang",
+    "post": "koreatown-top-picks",
+    "date": "2026-12-17"
+  },
+  {
+    "osm": "extra/2",
+    "name": "Master Ha",
+    "post": "koreatown-top-picks",
+    "date": "2026-12-17"
+  },
+  {
+    "osm": "node/7431749585",
+    "name": "Cassell's",
+    "post": "koreatown-top-picks",
+    "date": "2026-12-17"
   }
 ]
