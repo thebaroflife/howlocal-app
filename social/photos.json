@@ -464,81 +464,6 @@
     "commons": "File:Wild mushroom and barley soup - Smoked brisket bahn mi- baguette, smoked brisket, pickled daikon-carrot-cucumber, cilantro, chili dressing, garlic aioli.jpg"
   },
   {
-    "name": "tmp-el-cholo-01",
-    "commons": "File:El Cholo Spanish Cafe - February 2024 - Sarah Stierch 01.jpg",
-    "width": 500
-  },
-  {
-    "name": "tmp-el-cholo-02",
-    "commons": "File:El Cholo Spanish Cafe - February 2024 - Sarah Stierch 02.jpg",
-    "width": 500
-  },
-  {
-    "name": "tmp-el-cholo-03",
-    "commons": "File:El Cholo Spanish Cafe - February 2024 - Sarah Stierch 03.jpg",
-    "width": 500
-  },
-  {
-    "name": "tmp-el-cholo-04",
-    "commons": "File:El Cholo Spanish Cafe - February 2024 - Sarah Stierch 04.jpg",
-    "width": 500
-  },
-  {
-    "name": "tmp-el-cholo-05",
-    "commons": "File:El Cholo Spanish Cafe - February 2024 - Sarah Stierch 05.jpg",
-    "width": 500
-  },
-  {
-    "name": "tmp-el-cholo-06",
-    "commons": "File:El Cholo Spanish Cafe - February 2024 - Sarah Stierch 06.jpg",
-    "width": 500
-  },
-  {
-    "name": "tmp-el-cholo-07",
-    "commons": "File:El Cholo Spanish Cafe - February 2024 - Sarah Stierch 07.jpg",
-    "width": 500
-  },
-  {
-    "name": "tmp-el-cholo-08",
-    "commons": "File:El Cholo Spanish Cafe - February 2024 - Sarah Stierch 08.jpg",
-    "width": 500
-  },
-  {
-    "name": "tmp-el-cholo-12",
-    "commons": "File:El Cholo Spanish Cafe - February 2024 - Sarah Stierch 12.jpg",
-    "width": 500
-  },
-  {
-    "name": "tmp-el-cholo-13",
-    "commons": "File:El Cholo Spanish Cafe - February 2024 - Sarah Stierch 13.jpg",
-    "width": 500
-  },
-  {
-    "name": "tmp-el-cholo-15",
-    "commons": "File:El Cholo Spanish Cafe - February 2024 - Sarah Stierch 15.jpg",
-    "width": 500
-  },
-  {
-    "name": "tmp-el-cholo-16",
-    "commons": "File:El Cholo Spanish Cafe - February 2024 - Sarah Stierch 16.jpg",
-    "width": 500
-  },
-  {
-    "name": "tmp-el-cholo-17",
-    "commons": "File:El Cholo Spanish Cafe - February 2024 - Sarah Stierch 17.jpg",
-    "width": 500
-  },
-  {
-    "name": "tmp-el-cholo-20",
-    "commons": "File:El Cholo Spanish Cafe - February 2024 - Sarah Stierch 20.jpg",
-    "width": 500
-  },
-  {
-    "name": "tmp-el-cholo-21",
-    "commons": "File:El Cholo Spanish Cafe - February 2024 - Sarah Stierch 21.jpg",
-    "width": 500
-  },
-  {
     "name": "cassells-breakfast-burger",
     "commons": "File:Breakfast burger at Cassell's Hamburgers.jpg",
     "width": 3840
@@ -572,5 +497,20 @@
     "name": "mariscos-jalisco-shrimp-tostada",
     "commons": "File:Ceviche tostada de camarones.jpg",
     "width": 3840
+  },
+  {
+    "name": "el-cholo-neon-sign",
+    "commons": "File:El Cholo Spanish Cafe - February 2024 - Sarah Stierch 02.jpg",
+    "width": 1920
+  },
+  {
+    "name": "el-cholo-sonora-enchiladas",
+    "commons": "File:El Cholo Spanish Cafe - February 2024 - Sarah Stierch 21.jpg",
+    "width": 3840
+  },
+  {
+    "name": "el-cholo-western-avenue",
+    "commons": "File:El Cholo Spanish Cafe - February 2024 - Sarah Stierch 01.jpg",
+    "width": 1920
   }
 ]
