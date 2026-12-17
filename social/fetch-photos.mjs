@@ -3,6 +3,8 @@
 // social/media/, and records who took each one and under which license in social/media/credits.json.
 // Runs in GitHub Actions (.github/workflows/fetch-photos.yml). Only licenses that allow reuse in a
 // video with a credit line are accepted.
+// A Commons entry can set "width" (px, 1280 if left out). The daily highlight posts fill the whole screen,
+// so they ask for 1920 to 3840: Commons keeps ready-made copies at 500, 960, 1280, 1920 and 3840.
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,7 +21,18 @@ const credits = existsSync(creditsFile) ? JSON.parse(readFileSync(creditsFile, "
 const strip = (html) => String(html || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-for (const { name, commons, mapillary } of wanted) {
+// Commons answers 429 (or 503) when it's busy and says how long to wait. Wait that long, a few times.
+async function get(url) {
+  let res;
+  for (let i = 0; i < 6; i++) {
+    res = await fetch(url, { headers: { "User-Agent": UA } });
+    if (res.status !== 429 && res.status !== 503) return res;
+    await sleep(1000 * Math.min(60, Number(res.headers.get("retry-after")) || 10 * (i + 1)));
+  }
+  return res;
+}
+
+for (const { name, commons, mapillary, width = 1280 } of wanted) {
   const target = join(media, `${name}.jpg`);
   if (existsSync(target) && credits[name]) continue;
   if (mapillary) {
@@ -43,8 +56,8 @@ for (const { name, commons, mapillary } of wanted) {
     continue;
   }
   const api = new URL("https://commons.wikimedia.org/w/api.php");
-  for (const [k, v] of Object.entries({ action: "query", titles: commons, prop: "imageinfo", iiprop: "url|extmetadata", iiurlwidth: "1280", format: "json" })) api.searchParams.set(k, v);
-  const info = await (await fetch(api, { headers: { "User-Agent": UA } })).json();
+  for (const [k, v] of Object.entries({ action: "query", titles: commons, prop: "imageinfo", iiprop: "url|size|extmetadata", iiurlwidth: String(width), format: "json" })) api.searchParams.set(k, v);
+  const info = await (await get(api)).json();
   const page = Object.values(info.query.pages)[0];
   const ii = page.imageinfo && page.imageinfo[0];
   if (!ii) {
@@ -56,7 +69,8 @@ for (const { name, commons, mapillary } of wanted) {
     console.log(`skip ${name}: license "${license}" isn't one we reuse`);
     continue;
   }
-  const res = await fetch(ii.thumburl, { headers: { "User-Agent": UA } });
+  // A picture smaller than the width we ask for comes as it is.
+  const res = await get(ii.width <= width ? ii.url : ii.thumburl);
   if (!res.ok) throw new Error(`${name}: download answered ${res.status}`);
   writeFileSync(target, Buffer.from(await res.arrayBuffer()));
   credits[name] = {
