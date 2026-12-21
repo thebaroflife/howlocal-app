@@ -784,7 +784,7 @@
   },
   "valley-inn-sign": {
     "commons": "File:Valley Inn, Encino, California.JPG",
-    "credit": "Cbl62 (talk)",
+    "credit": "Cbl62",
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Valley_Inn,_Encino,_California.JPG"
   },
@@ -792,48 +792,42 @@
     "commons": "File:Peking Duck Duck House, Monterey Park CA.jpg",
     "credit": "T.Tseng",
     "license": "CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Peking_Duck_Duck_House,_Monterey_Park_CA.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Peking_Duck_Duck_House,_Monterey_Park_CA.jpg",
+    "changes": "resized to 2700 px wide"
   },
   "seafood-palace-garlic-crab": {
     "commons": "File:House special garlic crab (25145444483).jpg",
     "credit": "T.Tseng",
     "license": "CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:House_special_garlic_crab_(25145444483).jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:House_special_garlic_crab_(25145444483).jpg",
+    "changes": "resized to 2700 px wide"
   },
   "nanbankan-ayu": {
     "commons": "File:Grilled ayu (28381314160).jpg",
     "credit": "T.Tseng",
     "license": "CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Grilled_ayu_(28381314160).jpg"
-  },
-  "nanbankan-chicken-skin": {
-    "commons": "File:Grilled chicken skin.jpg",
-    "credit": "T.Tseng",
-    "license": "CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Grilled_chicken_skin.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Grilled_ayu_(28381314160).jpg",
+    "changes": "resized to 2700 px wide"
   },
   "ayara-red-curry": {
     "commons": "File:Red curry- Coconut curry made of roasted chili curry paste, Thai eggplants, bamboo and basil, with chicken.jpg",
     "credit": "T.Tseng",
     "license": "CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Red_curry-_Coconut_curry_made_of_roasted_chili_curry_paste,_Thai_eggplants,_bamboo_and_basil,_with_chicken.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Red_curry-_Coconut_curry_made_of_roasted_chili_curry_paste,_Thai_eggplants,_bamboo_and_basil,_with_chicken.jpg",
+    "changes": "resized to 2700 px wide"
   },
   "ramen-joint-miso": {
     "commons": "File:Vegetable miso ramen- kombu based broth with miso, buttered corn, crimini & woodear mushroom, seasonal vegetable.jpg",
     "credit": "T.Tseng",
     "license": "CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Vegetable_miso_ramen-_kombu_based_broth_with_miso,_buttered_corn,_crimini_%26_woodear_mushroom,_seasonal_vegetable.jpg"
-  },
-  "b-sweet-halo-halo": {
-    "commons": "File:Halo halo (28587400861).jpg",
-    "credit": "T.Tseng",
-    "license": "CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Halo_halo_(28587400861).jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Vegetable_miso_ramen-_kombu_based_broth_with_miso,_buttered_corn,_crimini_%26_woodear_mushroom,_seasonal_vegetable.jpg",
+    "changes": "resized to 2700 px wide"
   },
   "fathers-office-burger": {
     "commons": "File:Office Burger.jpg",
     "credit": "Omaroncinder",
     "license": "CC0",
-    "source": "https://commons.wikimedia.org/wiki/File:Office_Burger.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Office_Burger.jpg",
+    "changes": "resized to 2700 px wide"
   }
 }

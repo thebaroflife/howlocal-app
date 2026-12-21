@@ -1,70 +1,78 @@
 {
   "about": "The spot that today's last end cards promise for tomorrow. The next batch opens with it (PICK ONE!), then replaces this file with the next day's.",
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "format": "pickone",
-  "say": "Pizzeria Sei or Sushi Gen?",
-  "note": "Pizza or sushi, named on the Dec 17 end cards of YOU LOCAL? and TOP PICKS. Both are in the listings, and both are open on Fridays. The photos are in social/media at full size.",
-  "area": "Palms and Little Tokyo, Los Angeles",
+  "say": "Ayara Thai or The Ramen Joint?",
+  "note": "Thai or ramen, named on the Dec 21 end cards of YOU LOCAL? and A/B. Both are on West 87th Street in Westchester, steps apart, and both are in the listings. Their photos are in social/media (T.Tseng, CC BY 2.0, June and March 2019). Ayara Thai is closed on Tuesdays.",
+  "area": "Westchester, Los Angeles",
   "places": [
     {
-      "name": "Pizzeria Sei",
-      "osm": "extra/5",
-      "address": "10700 Tabor St, Los Angeles 90034",
-      "photo": "pizzeria-sei-margherita",
-      "checked": "Open: Yelp page for Tabor St updated November 2026, Time Out review Oct 14, 2026 (Wed to Sun, 4 to 10 PM). Best item: the Sei Margherita, with buffalo mozzarella (the photo shows it; it is only 1469 px wide, so don't zoom in far). Fact: run by husband and wife William Joo and Jennifer So, Tokyo-style Neapolitan pizza. The Infatuation, Aug 18, 2026: 9.1/10. The photo was taken at the first address on Pico, now Sei Pizza Bar. Don't use a photo of the Diavola: the one in Palms is a different, thin-crust pizza. No TikTok account confirmed.",
+      "name": "Ayara Thai",
+      "osm": "extra/1",
+      "address": "6245 W 87th St, Los Angeles 90045",
+      "photo": "ayara-red-curry",
+      "checked": "In the MICHELIN Guide (best-known.json). The red curry in the photo is on its Toast menu (checked Dec 16 and Dec 17). Its listing hours: Mon and Wed to Sun 11 AM to 10 PM, closed Tuesday. Check it is still open on the day, and don't use its Cornish hen photo: that dish is off the menu.",
       "sources": [
-        "https://www.timeout.com/los-angeles/restaurants/pizzeria-sei-palms",
-        "https://www.theinfatuation.com/los-angeles/reviews/pizzeria-sei-palms",
-        "https://www.timeout.com/los-angeles/news/uber-popular-tokyo-style-neapolitan-pizzeria-sei-is-opening-a-second-location-in-west-l-a-062326",
-        "https://www.yelp.com/biz/pizzeria-sei-los-angeles-4"
+        "https://guide.michelin.com/en/california/us-los-angeles/restaurant/ayara-thai-cuisine",
+        "https://order.toasttab.com/online/ayara-thai-6245-west-87th-street",
+        "https://theinfatuation.com/los-angeles/reviews/ayara-thai-cuisine"
       ]
     },
     {
-      "name": "Sushi Gen",
-      "osm": "node/6488887072",
-      "address": "422 E 2nd St, Los Angeles 90012",
-      "photo": "sushi-gen-deluxe",
-      "checked": "Open: Yelp page updated December 2026 (read Dec 17). Fact: open since 1980, with long lines and no reservations. Best item: the sashimi lunch special ($26 in the Time Out review of Feb 28, 2025). The photo shows the Sushi Deluxe, which is on its Yelp menu. Hours there: Tue to Fri 11 AM to 2 PM and 5 to 8:30 PM, Sat 4 to 8:30 PM. TikTok account not checked yet.",
+      "name": "The Ramen Joint",
+      "osm": "node/12591353708",
+      "address": "6220 W 87th St, Los Angeles 90045",
+      "photo": "ramen-joint-miso",
+      "checked": "Open: Yelp page updated December 2026 (read Dec 21). The photo is its vegetable miso ramen (kombu broth with miso, buttered corn, crimini and wood ear mushrooms). Before building: check that dish is on its current Toast menu and take a fact from The Infatuation's review. TikTok account not checked.",
       "sources": [
-        "https://www.timeout.com/los-angeles/restaurants/sushi-gen",
-        "https://www.yelp.com/menu/sushi-gen-los-angeles/item/sushi-deluxe",
-        "https://www.yelp.com/biz/sushi-gen-los-angeles"
+        "https://www.yelp.com/biz/the-ramen-joint-los-angeles-2",
+        "https://www.theinfatuation.com/los-angeles/reviews/the-ramen-joint",
+        "https://order.toasttab.com/online/the-ramen-joint-6220-west-87th-street"
       ]
     }
   ],
   "spares": [
     {
-      "name": "Bob's Big Boy",
-      "osm": "way/431605811",
-      "address": "4211 W Riverside Dr, Burbank 91505",
-      "idea": "YOU LOCAL?, a Legacy Spot",
-      "photos": [
-        "bobs-big-boy-neon",
-        "bobs-big-boy-statue"
-      ],
-      "checked": "Built in 1949, the oldest Bob's Big Boy still open, by architect Wayne McAllister. The plaque says \"The Beatles dined in this booth in the summer of 1965\": quote the plaque, because The Takeout found no other proof. David Lynch came every day at 2:30 PM for seven years for a chocolate milkshake. More photos: Category:Bob's Big Boy Restaurant (Burbank) on Commons. Check that it's still open on the day.",
+      "name": "Father's Office",
+      "osm": "node/8487325158",
+      "address": "3229 Helms Ave, Culver City 90034",
+      "idea": "one spot in an A/B or PICK ONE! (two locations: Santa Monica and Culver City)",
+      "photo": "fathers-office-burger",
+      "checked": "Its site: \"Home of the much touted 'Office Burger'\", a no-substitutions, no-ketchup policy, restaurants in Santa Monica and Culver City. The photo is the Office Burger (Commons, CC0, 2025). Check the burger is on the Culver City menu on the day.",
       "sources": [
-        "https://www.discoverlosangeles.com/blog/bobs-big-boy-story-la-icon",
-        "https://www.thetakeout.com/2120255/burbank-bobs-big-boy-location-beatles-visit/",
-        "https://timeout.com/los-angeles/restaurants/bobs-big-boy"
+        "https://fathersoffice.com/",
+        "https://commons.wikimedia.org/wiki/File:Office_Burger.jpg"
       ]
     },
     {
-      "name": "Ayara Thai",
-      "osm": "extra/1",
-      "address": "6245 W 87th St, Los Angeles 90045",
-      "idea": "one spot in a TOP PICKS or PICK ONE!",
-      "commons": "File:Red curry- Coconut curry made of roasted chili curry paste, Thai eggplants, bamboo and basil, with chicken.jpg",
-      "checked": "The red curry is on its Toast menu. Its free photo of a Cornish hen isn't usable: that dish isn't on the menu anymore.",
+      "name": "Metro Cafe",
+      "osm": "node/8301099719",
+      "address": "11188 Washington Pl, Culver City 90230",
+      "idea": "pair with Father's Office (Culver City), or one spot in a TOP PICKS",
+      "checked": "Open: Yelp updated December 2026. Its menu lists the fried chicken sandwich ($22); T.Tseng's photo of it is File:Fried chicken sandwich (25471346390).jpg (2016, CC BY 2.0; add it to photos.json first).",
       "sources": [
-        "https://order.toasttab.com/online/ayara-thai-6245-west-87th-street",
-        "https://theinfatuation.com/los-angeles/reviews/ayara-thai-cuisine"
+        "https://metrocafela.com/menu/",
+        "https://www.yelp.com/biz/metro-cafe-culver-city"
+      ]
+    },
+    {
+      "name": "Nanbankan",
+      "osm": "node/9559516375",
+      "address": "11330 Santa Monica Blvd, Los Angeles 90025",
+      "idea": "A/B with two dishes",
+      "checked": "Open: Yelp updated December 2026. Photo nanbankan-ayu is in social/media (grilled ayu, T.Tseng 2016); Commons also has its grilled abalone. Check both are on the current menu and find its opening year in a source before calling it a legacy.",
+      "sources": [
+        "https://www.yelp.com/biz/nanbankan-los-angeles-2",
+        "https://nanbankanyakitori.com/",
+        "https://www.timeout.com/los-angeles/restaurants/nanbankan"
       ]
     }
   ],
   "held": [
-    "Rainbow Bar & Grill, West Hollywood: left out on purpose. The reason is in the Drive doc \"Captions 2026-12-17\", under Held and skipped.",
-    "Loquí, Culver City: temporarily closed, says The Infatuation (read Dec 17).",
-    "Sun Nong Dan, Koreatown: good free photos, but that address isn't in the app's listings."
+    "Elite Restaurant, Monterey Park: Yelp lists it as closed (Dec 2026).",
+    "Night + Market Song: three Night + Market locations; Lodge Bread: four cafés.",
+    "Let's Be Frank and Zafran Pot, Culver City: Yelp lists both as closed.",
+    "Guerrilla Tacos: its website has expired; check before using.",
+    "Mexicali Taco & Co.: the free photo shows the old cachetada; today's cachetada is loaded fries."
   ]
 }

@@ -12403,139 +12403,464 @@
     ]
   },
   {
+    "id": "pizzeria-sei-or-sushi-gen",
+    "format": "pickone",
+    "seconds": 14.2,
+    "cuts": [
+      3.05,
+      6.85,
+      10.95
+    ],
+    "title": [
+      "Pizzeria Sei or Sushi Gen:",
+      "Which one first?"
+    ],
+    "split": {
+      "top": 944,
+      "band": 208
+    },
+    "places": [
+      {
+        "osm": "extra/5",
+        "name": "Pizzeria Sei",
+        "group": "eat",
+        "street": "10700 Tabor Street",
+        "city": "Los Angeles",
+        "zip": "90034",
+        "lat": 34.023105,
+        "lon": -118.41053,
+        "fact": "Order the Sei Margherita",
+        "more": "Buffalo mozzarella on a Tokyo-style Neapolitan pie",
+        "where": "10700 Tabor St, Palms",
+        "source": "https://www.timeout.com/los-angeles/restaurants/pizzeria-sei-palms (Oct 14, 2026: husband-and-wife William Joo and Jennifer So; \"the Tokyo-style Neapolitan pizzeria that took L.A. by storm\"; \"The Sei Margherita adds buffalo mozzarella\"; Wed–Sun 4–10pm)",
+        "photo": {
+          "name": "pizzeria-sei-margherita"
+        },
+        "views": {
+          "split": [
+            0.47,
+            0.5,
+            0.75
+          ],
+          "full": [
+            0.47,
+            0.45,
+            0.85
+          ],
+          "story": [
+            0.47,
+            0.5,
+            0.8
+          ]
+        },
+        "story": {
+          "name": "Pizzeria Sei",
+          "fact": "In Palms. Order the Sei Margherita."
+        }
+      },
+      {
+        "osm": "node/6488887072",
+        "name": "Sushi Gen",
+        "group": "eat",
+        "street": "422 East 2nd Street",
+        "city": "Los Angeles",
+        "zip": "90012",
+        "lat": 34.046779,
+        "lon": -118.238686,
+        "fact": "In Little Tokyo since 1980",
+        "more": "No reservations, so go early for the sashimi lunch special",
+        "where": "422 E 2nd St, Little Tokyo",
+        "source": "https://www.timeout.com/los-angeles/restaurants/sushi-gen (in Little Tokyo since 1980; \"The main draw: a $26 sashimi lunch special\"; the lines are massive and it doesn't take reservations); https://www.yelp.com/menu/sushi-gen-los-angeles/item/sushi-deluxe (the Sushi Deluxe in the photo is on its menu)",
+        "photo": {
+          "name": "sushi-gen-deluxe"
+        },
+        "views": {
+          "split": [
+            0.55,
+            0.5,
+            0.85
+          ],
+          "full": [
+            0.55,
+            0.5,
+            0.75
+          ],
+          "story": [
+            0.55,
+            0.5,
+            0.75
+          ]
+        },
+        "story": {
+          "name": "Sushi Gen",
+          "fact": "Little Tokyo, since 1980. Go early: no reservations."
+        }
+      }
+    ],
+    "lines": [
+      {
+        "text": "Pizzeria Sei, or Sushi Gen? Which one first?",
+        "at": 0,
+        "by": 3.1
+      },
+      {
+        "text": "Pizzeria Sei, in Palms. Get the Sei Margherita.",
+        "at": 3.1,
+        "by": 6.9
+      },
+      {
+        "text": "Sushi Gen, in Little Tokyo since nineteen eighty. Go early.",
+        "at": 6.9,
+        "by": 11.0
+      },
+      {
+        "text": "Pizza, or sushi? Drop your zip.",
+        "at": 11.0,
+        "by": 13.6
+      }
+    ],
+    "end": {
+      "q": [
+        "Which one",
+        "first?"
+      ],
+      "sub": "Pizza or sushi? Drop your zip 👇",
+      "next": [
+        {
+          "when": "UP NEXT",
+          "what": "Valley Inn, since 1947",
+          "note": "Sherman Oaks, Legacy Spot #4"
+        }
+      ]
+    },
+    "story": {
+      "sub": "Pizza or sushi: which one first?"
+    },
+    "caption": "Pizzeria Sei or Sushi Gen: best pizza in Palms or best sushi in Little Tokyo? 🍕🍣\n\nPizzeria Sei: husband and wife William Joo and Jennifer So make Tokyo-style Neapolitan pizza, now at a bigger spot in Palms. Order the Sei Margherita, with buffalo mozzarella.\n\nSushi Gen: in Little Tokyo since 1980. The lines are long and it doesn't take reservations, so go early for the sashimi lunch special. The photo shows the Sushi Deluxe.\n\nSave these for your next night out:\nPizzeria Sei: 10700 Tabor St, Los Angeles 90034 (Wednesday to Sunday, 4 to 10 PM)\nSushi Gen: 422 E 2nd St, Los Angeles 90012\n\nPizza or sushi: which one first? Drop your zip 👇\n\nFollow @howlocal.la for a new LA spot every day.\n\nSwipe 55,000+ independent California spots on the free HowLocal app: oyom.ai/howlocal",
+    "hashtags": [
+      "#lapizza",
+      "#lasushi",
+      "#littletokyo",
+      "#lafood",
+      "#howlocal"
+    ],
+    "location": "Los Angeles, California",
+    "sources": [
+      "https://www.timeout.com/los-angeles/restaurants/pizzeria-sei-palms",
+      "https://www.theinfatuation.com/los-angeles/reviews/pizzeria-sei-palms",
+      "https://www.yelp.com/biz/pizzeria-sei-los-angeles-4",
+      "https://www.timeout.com/los-angeles/restaurants/sushi-gen",
+      "https://www.yelp.com/menu/sushi-gen-los-angeles/item/sushi-deluxe",
+      "https://www.yelp.com/biz/sushi-gen-los-angeles",
+      "https://commons.wikimedia.org/wiki/File:Pizzeria_Sei_margherita_pizza.jpg",
+      "https://commons.wikimedia.org/wiki/File:Sushi_Deluxe_Special,_Sushi_Gen.jpg"
+    ]
+  },
+  {
     "id": "legacy-valley-inn",
     "format": "youlocal",
-    "draft": true,
+    "legacy": 4,
+    "seconds": 14.7,
+    "cuts": [
+      3.55,
+      7.7,
+      11.9
+    ],
     "places": [
       {
         "osm": "way/431383561",
         "name": "Valley Inn",
+        "group": "eat",
+        "street": "4557 Sherman Oaks Avenue",
+        "city": "Sherman Oaks",
+        "zip": "91403",
         "lat": 34.153657,
-        "lon": -118.469455
+        "lon": -118.469455,
+        "fact": "A Sherman Oaks steakhouse since 1947",
+        "more": "Steaks, seafood and a martini bar",
+        "where": "4557 Sherman Oaks Ave, 91403",
+        "source": "https://valleyinnrestaurantandbar.com/ (\"Since opening our doors in 1947\"; \"our historic Martini Bar, home to a beautifully handcrafted bar dating back to the 1800s\"); https://www.yelp.com/biz/valley-inn-restaurant-and-bar-sherman-oaks (updated December 2026)",
+        "photo": {
+          "name": "valley-inn-sign"
+        },
+        "views": {
+          "full": [
+            0.448,
+            0.5,
+            0.6
+          ]
+        },
+        "brand": {
+          "a": "#B74451",
+          "b": "#F9E2B2",
+          "source": "https://commons.wikimedia.org/wiki/File:Valley_Inn,_Encino,_California.JPG (its awning red and cream walls)"
+        }
       }
+    ],
+    "best": {
+      "name": "Country fried chicken",
+      "fact": "The signature dish since 1947",
+      "more": "It takes 35 to 40 minutes. Start with the garlic cheese bread",
+      "where": "Valley Inn, Sherman Oaks",
+      "source": "https://valleyinnrestaurantandbar.com/sherman-oaks-valley-inn-restaurant-and-bar-dinner-menu (\"The Signature Entrée from 1947: The Best Country Fried Chicken\", \"Please allow 35-40 minutes for preparation\"; \"Valley Inn's Famous Garlic Cheese Bread\"); https://signalscv.com/2019/09/historic-restaurants-in-the-san-fernando-valley (the Valley Inn's famous garlic cheese bread)",
+      "photo": {
+        "name": "valley-inn-sign"
+      },
+      "views": {
+        "full": [
+          0.5,
+          0.7,
+          0.42
+        ]
+      },
+      "brand": {
+        "a": "#B74451",
+        "b": "#F9E2B2",
+        "source": "https://commons.wikimedia.org/wiki/File:Valley_Inn,_Encino,_California.JPG (its awning red and cream walls)"
+      }
+    },
+    "open": {
+      "photo": {
+        "name": "valley-inn-sign"
+      },
+      "view": [
+        0.52,
+        0.42,
+        0.44
+      ],
+      "at": "bottom",
+      "size": 80,
+      "ribbon": "LEGACY SPOT #4",
+      "series": "How Local Are You To This?!",
+      "big": [
+        "Its martini bar",
+        "dates back to",
+        "the 1800s"
+      ],
+      "where": "Sherman Oaks, 91403"
+    },
+    "lines": [
+      {
+        "text": "This martini bar dates back to the eighteen hundreds.",
+        "at": 0,
+        "by": 3.6
+      },
+      {
+        "text": "Order the fried chicken, the signature since nineteen forty-seven.",
+        "at": 3.6,
+        "by": 7.75
+      },
+      {
+        "text": "Valley Inn, in Sherman Oaks. Start with the garlic cheese bread.",
+        "at": 7.75,
+        "by": 11.95
+      },
+      {
+        "text": "How local are you to this? Drop your zip.",
+        "at": 11.95,
+        "by": 14.3
+      }
+    ],
+    "end": {
+      "q": [
+        "How local are",
+        "you to this?!"
+      ],
+      "sub": "Drop your zip 👇",
+      "next": [
+        {
+          "when": "UP NEXT",
+          "what": "Duck House or Seafood Palace?",
+          "note": "Monterey Park dinner: A or B"
+        },
+        {
+          "when": "TOMORROW",
+          "what": "Ayara Thai or The Ramen Joint?",
+          "note": "Pick One: Thai or ramen"
+        }
+      ]
+    },
+    "story": {
+      "view": [
+        0.52,
+        0.4,
+        1.0
+      ],
+      "photo": 438,
+      "where": "Sherman Oaks, 91403",
+      "fact": "Its martini bar dates back to the 1800s. A steakhouse since 1947."
+    },
+    "caption": "Valley Inn: best steakhouse in Sherman Oaks? How local are you to this?! 🍸🍗\n\nLegacy Spot #4. Valley Inn has been a Sherman Oaks gathering place since 1947, and its martini bar is a handcrafted bar that dates back to the 1800s.\n\nWhat to order: the country fried chicken, its signature entrée since 1947. It takes 35 to 40 minutes, so start with the famous garlic cheese bread.\n\nSave it for dinner in the Valley:\n4557 Sherman Oaks Ave, Sherman Oaks 91403\n\nHow local are YOU to this? Drop your zip, and tell us who should be Legacy Spot #5 👇\n\nFollow @howlocal.la for a new LA spot every day.\n\nSwipe 55,000+ independent California spots on the free HowLocal app: oyom.ai/howlocal",
+    "hashtags": [
+      "#howlocalareyoutothis",
+      "#shermanoaks",
+      "#steakhouse",
+      "#lafood",
+      "#howlocal"
+    ],
+    "location": "Valley Inn, Sherman Oaks",
+    "sources": [
+      "https://valleyinnrestaurantandbar.com/",
+      "https://valleyinnrestaurantandbar.com/sherman-oaks-valley-inn-restaurant-and-bar-dinner-menu",
+      "https://signalscv.com/2019/09/historic-restaurants-in-the-san-fernando-valley",
+      "https://www.yelp.com/biz/valley-inn-restaurant-and-bar-sherman-oaks",
+      "https://commons.wikimedia.org/wiki/File:Valley_Inn,_Encino,_California.JPG"
     ]
   },
   {
     "id": "duck-house-or-seafood-palace",
     "format": "ab",
-    "draft": true,
+    "seconds": 14.0,
+    "cuts": [
+      3.05,
+      6.95,
+      10.95
+    ],
+    "title": [
+      "Monterey Park dinner:",
+      "A or B?"
+    ],
+    "split": {
+      "top": 944,
+      "band": 196
+    },
     "places": [
       {
         "osm": "node/859543763",
         "name": "Duck House",
+        "group": "eat",
+        "street": "501 South Atlantic Boulevard",
+        "city": "Monterey Park",
+        "zip": "91754",
         "lat": 34.056172,
-        "lon": -118.135351
+        "lon": -118.135351,
+        "tag": "Peking duck",
+        "fact": "Peking duck with 10 pancakes",
+        "more": "Get it two ways: bean sprouts with the duck",
+        "where": "501 S Atlantic Blvd, Monterey Park",
+        "source": "https://www.duckshouse.com/ (Duck House, \"SINCE 2003\"; Peking duck menu: whole roasted Peking duck with 10 pancakes, shredded scallion and cucumber, or \"in Two Ways\" with stir-fried bean sprouts with the duck's meat); https://theinfatuation.com/los-angeles/reviews/duck-house-monterey-park (Feb 2, 2024: get the duck two ways and order the bean sprouts as the extra dish)",
+        "photo": {
+          "name": "duck-house-peking-duck"
+        },
+        "views": {
+          "split": [
+            0.42,
+            0.48,
+            0.62
+          ],
+          "full": [
+            0.42,
+            0.48,
+            0.55
+          ],
+          "story": [
+            0.42,
+            0.48,
+            0.5
+          ]
+        },
+        "story": {
+          "name": "Duck House",
+          "fact": "Peking duck, since 2003"
+        }
       },
       {
         "osm": "node/8300188893",
         "name": "Seafood Palace",
+        "group": "eat",
+        "street": "684 West Garvey Avenue",
+        "city": "Monterey Park",
+        "zip": "91754",
         "lat": 34.062111,
-        "lon": -118.131786
+        "lon": -118.131786,
+        "tag": "Chiu Chow-style crab",
+        "fact": "Order the house special crab",
+        "more": "Dungeness, fried with chilies and lots of garlic",
+        "where": "684 W Garvey Ave, Monterey Park",
+        "source": "https://all-things-andy-gavin.com/2022/06/28/seafood-palace-redux/ (684 W Garvey Ave, formerly Seafood Village; \"This is what most people come here for, the house special Chiu Chow Style Crab (Dungeness)\": \"battered crab, fried with chilies and lots of garlic\"); https://theminty.com/2017/09/12/sgv-crab-dinner-at-seafood-palace (the house special crab, wok-fried with garlic); https://www.yelp.com/biz/seafood-palace-monterey-park-10 (updated June 2026)",
+        "photo": {
+          "name": "seafood-palace-garlic-crab"
+        },
+        "views": {
+          "split": [
+            0.55,
+            0.45,
+            0.62
+          ],
+          "full": [
+            0.55,
+            0.45,
+            0.55
+          ],
+          "story": [
+            0.55,
+            0.45,
+            0.5
+          ]
+        },
+        "story": {
+          "name": "Seafood Palace",
+          "fact": "Crab fried with chilies and garlic"
+        }
       }
-    ]
-  },
-  {
-    "id": "toppicks-candidates",
-    "format": "toppicks",
-    "draft": true,
-    "places": [
+    ],
+    "lines": [
       {
-        "osm": "way/424953468",
-        "name": "Hide Sushi",
-        "lat": 34.040158,
-        "lon": -118.442725
+        "text": "Monterey Park dinner. A, or B?",
+        "at": 0,
+        "by": 3.1
       },
       {
-        "osm": "node/8569870516",
-        "name": "B Sweet",
-        "lat": 34.040657,
-        "lon": -118.44361
+        "text": "A: Duck House. Peking duck with ten pancakes.",
+        "at": 3.1,
+        "by": 7.0
       },
       {
-        "osm": "node/8756620426",
-        "name": "FuRaiBo",
-        "lat": 34.039729,
-        "lon": -118.442408
+        "text": "B: Seafood Palace. Crab fried with chilies and garlic.",
+        "at": 7.0,
+        "by": 11.0
       },
       {
-        "osm": "node/9559516375",
-        "name": "Nanbankan",
-        "lat": 34.046091,
-        "lon": -118.449262
-      },
-      {
-        "osm": "node/12591353710",
-        "name": "Westchester Bakery",
-        "lat": 33.958465,
-        "lon": -118.394148
-      },
-      {
-        "osm": "node/12591273389",
-        "name": "Olive It",
-        "lat": 33.958671,
-        "lon": -118.394163
-      },
-      {
-        "osm": "node/12591353708",
-        "name": "The Ramen Joint",
-        "lat": 33.958465,
-        "lon": -118.394225
-      },
-      {
-        "osm": "node/13453340788",
-        "name": "NBC Seafood Restaurant",
-        "lat": 34.058571,
-        "lon": -118.133055
-      },
-      {
-        "osm": "node/803014308",
-        "name": "Sham Tseng BBQ Shop",
-        "lat": 34.06228,
-        "lon": -118.131374
-      },
-      {
-        "osm": "node/3446384239",
-        "name": "Capital Dim Sum & BBQ 金都點心燒臘",
-        "lat": 34.063291,
-        "lon": -118.133028
-      },
-      {
-        "osm": "node/6478733115",
-        "name": "Manuela",
-        "lat": 34.04638,
-        "lon": -118.235047
-      },
-      {
-        "osm": "node/5029780922",
-        "name": "The Factory Kitchen",
-        "lat": 34.039037,
-        "lon": -118.23595
+        "text": "A, or B? Tell us in the comments.",
+        "at": 11.05,
+        "by": 13.4
       }
-    ]
-  },
-  {
-    "id": "culver-city-candidates",
-    "format": "toppicks",
-    "draft": true,
-    "places": [
-      {
-        "osm": "node/4075193942",
-        "name": "Johnnie's Pastrami",
-        "lat": 34.008194,
-        "lon": -118.413817
-      },
-      {
-        "osm": "node/8301099719",
-        "name": "Metro Cafe",
-        "lat": 34.008937,
-        "lon": -118.413238
-      },
-      {
-        "osm": "node/8487325158",
-        "name": "Father's Office",
-        "lat": 34.030451,
-        "lon": -118.384738
-      }
+    ],
+    "end": {
+      "q": [
+        "A or B?"
+      ],
+      "sub": "Comment your pick 👇",
+      "next": [
+        {
+          "when": "TOMORROW",
+          "what": "Ayara Thai or The Ramen Joint?",
+          "note": "Pick One: Thai or ramen"
+        }
+      ]
+    },
+    "story": {
+      "sub": "Monterey Park dinner: duck or crab?",
+      "photo": 490
+    },
+    "caption": "Duck House or Seafood Palace: best Chinese food in Monterey Park? A or B? 🦆🦀\n\nA: Duck House. Peking duck since 2003, served with 10 pancakes, scallions and cucumber. Order it two ways and make the second dish the bean sprouts stir-fried with the duck.\n\nB: Seafood Palace. Most people come for the house special Chiu Chow-style crab: Dungeness, battered and fried with chilies and lots of garlic.\n\nSave both for your next big dinner:\nDuck House: 501 S Atlantic Blvd, Monterey Park 91754\nSeafood Palace: 684 W Garvey Ave, Monterey Park 91754\n\nComment A or B 👇\n\nFollow @howlocal.la for a new LA spot every day.\n\nSwipe 55,000+ independent California spots on the free HowLocal app: oyom.ai/howlocal",
+    "hashtags": [
+      "#montereypark",
+      "#pekingduck",
+      "#sgvfood",
+      "#lafood",
+      "#howlocal"
+    ],
+    "location": "Monterey Park, California",
+    "sources": [
+      "https://www.duckshouse.com/",
+      "https://theinfatuation.com/los-angeles/reviews/duck-house-monterey-park",
+      "https://www.yelp.com/biz/duck-house-monterey-park-6",
+      "https://all-things-andy-gavin.com/2022/06/28/seafood-palace-redux/",
+      "https://theminty.com/2017/09/12/sgv-crab-dinner-at-seafood-palace",
+      "https://www.yelp.com/biz/seafood-palace-monterey-park-10",
+      "https://commons.wikimedia.org/wiki/File:Peking_Duck_Duck_House,_Monterey_Park_CA.jpg",
+      "https://commons.wikimedia.org/wiki/File:House_special_garlic_crab_(25145444483).jpg"
     ]
   }
 ]
