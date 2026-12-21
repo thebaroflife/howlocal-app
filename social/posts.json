@@ -12401,5 +12401,116 @@
       "https://commons.wikimedia.org/wiki/File:T.Tseng_-_48428633622.jpg",
       "https://commons.wikimedia.org/wiki/File:Breakfast_burger_at_Cassell%27s_Hamburgers.jpg"
     ]
+  },
+  {
+    "id": "legacy-valley-inn",
+    "format": "youlocal",
+    "draft": true,
+    "places": [
+      {
+        "osm": "way/431383561",
+        "name": "Valley Inn",
+        "lat": 34.153657,
+        "lon": -118.469455
+      }
+    ]
+  },
+  {
+    "id": "duck-house-or-seafood-palace",
+    "format": "ab",
+    "draft": true,
+    "places": [
+      {
+        "osm": "node/859543763",
+        "name": "Duck House",
+        "lat": 34.056172,
+        "lon": -118.135351
+      },
+      {
+        "osm": "node/8300188893",
+        "name": "Seafood Palace",
+        "lat": 34.062111,
+        "lon": -118.131786
+      }
+    ]
+  },
+  {
+    "id": "toppicks-candidates",
+    "format": "toppicks",
+    "draft": true,
+    "places": [
+      {
+        "osm": "way/424953468",
+        "name": "Hide Sushi",
+        "lat": 34.040158,
+        "lon": -118.442725
+      },
+      {
+        "osm": "node/8569870516",
+        "name": "B Sweet",
+        "lat": 34.040657,
+        "lon": -118.44361
+      },
+      {
+        "osm": "node/8756620426",
+        "name": "FuRaiBo",
+        "lat": 34.039729,
+        "lon": -118.442408
+      },
+      {
+        "osm": "node/9559516375",
+        "name": "Nanbankan",
+        "lat": 34.046091,
+        "lon": -118.449262
+      },
+      {
+        "osm": "node/12591353710",
+        "name": "Westchester Bakery",
+        "lat": 33.958465,
+        "lon": -118.394148
+      },
+      {
+        "osm": "node/12591273389",
+        "name": "Olive It",
+        "lat": 33.958671,
+        "lon": -118.394163
+      },
+      {
+        "osm": "node/12591353708",
+        "name": "The Ramen Joint",
+        "lat": 33.958465,
+        "lon": -118.394225
+      },
+      {
+        "osm": "node/13453340788",
+        "name": "NBC Seafood Restaurant",
+        "lat": 34.058571,
+        "lon": -118.133055
+      },
+      {
+        "osm": "node/803014308",
+        "name": "Sham Tseng BBQ Shop",
+        "lat": 34.06228,
+        "lon": -118.131374
+      },
+      {
+        "osm": "node/3446384239",
+        "name": "Capital Dim Sum & BBQ 金都點心燒臘",
+        "lat": 34.063291,
+        "lon": -118.133028
+      },
+      {
+        "osm": "node/6478733115",
+        "name": "Manuela",
+        "lat": 34.04638,
+        "lon": -118.235047
+      },
+      {
+        "osm": "node/5029780922",
+        "name": "The Factory Kitchen",
+        "lat": 34.039037,
+        "lon": -118.23595
+      }
+    ]
   }
 ]
