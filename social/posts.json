@@ -12512,5 +12512,30 @@
         "lon": -118.23595
       }
     ]
+  },
+  {
+    "id": "culver-city-candidates",
+    "format": "toppicks",
+    "draft": true,
+    "places": [
+      {
+        "osm": "node/4075193942",
+        "name": "Johnnie's Pastrami",
+        "lat": 34.008194,
+        "lon": -118.413817
+      },
+      {
+        "osm": "node/8301099719",
+        "name": "Metro Cafe",
+        "lat": 34.008937,
+        "lon": -118.413238
+      },
+      {
+        "osm": "node/8487325158",
+        "name": "Father's Office",
+        "lat": 34.030451,
+        "lon": -118.384738
+      }
+    ]
   }
 ]
