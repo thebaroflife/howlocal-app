@@ -1,0 +1,120 @@
+[
+  {
+    "place": "Duck House",
+    "file": "duck-house-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Peking Duck Duck House, Monterey Park CA.jpg",
+    "credit": "T.Tseng",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Peking_Duck_Duck_House,_Monterey_Park_CA.jpg",
+    "meters": 23,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Duck House",
+    "file": "duck-house-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Duck House menu.jpg",
+    "credit": "Another Believer",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Duck_House_menu.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Duck House",
+    "file": "duck-house-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Duck House Chinese Restaurant (2020) - 3.jpg",
+    "credit": "Another Believer",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Duck_House_Chinese_Restaurant_(2020)_-_3.jpg",
+    "meters": 1330877,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Duck House",
+    "file": "duck-house-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Duck House Chinese Restaurant (2020) - 4.jpg",
+    "credit": "Another Believer",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Duck_House_Chinese_Restaurant_(2020)_-_4.jpg",
+    "meters": 1330877,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Duck House",
+    "file": "duck-house-mapillary-5.jpg",
+    "source": "mapillary",
+    "id": "1893100754849660",
+    "credit": "marker_geo on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=1893100754849660",
+    "meters": 29,
+    "year": 2025
+  },
+  {
+    "place": "Seafood Palace",
+    "file": "seafood-palace-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:San Gabriel Valley CA 20221010 (3).jpg",
+    "credit": "Sony 1992",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Gabriel_Valley_CA_20221010_(3).jpg",
+    "meters": 68,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Seafood Palace",
+    "file": "seafood-palace-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:Monterey Park, CA, USA - panoramio (66).jpg",
+    "credit": "peter boy12qq12",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Monterey_Park,_CA,_USA_-_panoramio_(66).jpg",
+    "meters": 72,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Seafood Palace",
+    "file": "seafood-palace-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Monterey Park, CA, USA - panoramio (67).jpg",
+    "credit": "peter boy12qq12",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Monterey_Park,_CA,_USA_-_panoramio_(67).jpg",
+    "meters": 72,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Seafood Palace",
+    "file": "seafood-palace-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:Monterey Park, CA, USA - panoramio (68).jpg",
+    "credit": "peter boy12qq12",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Monterey_Park,_CA,_USA_-_panoramio_(68).jpg",
+    "meters": 72,
+    "nameMatch": false,
+    "ok": true
+  },
+  {
+    "place": "Seafood Palace",
+    "file": "seafood-palace-mapillary-5.jpg",
+    "source": "mapillary",
+    "id": "1834531957336911",
+    "credit": "marker_geo on Mapillary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.mapillary.com/app/?pKey=1834531957336911",
+    "meters": 24,
+    "year": 2025
+  }
+]

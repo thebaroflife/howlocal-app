@@ -1,0 +1,50 @@
+[
+  {
+    "place": "Valley Inn",
+    "file": "valley-inn-commons-1.jpg",
+    "source": "commons",
+    "commons": "File:Beaverkill Valley Inn.jpg",
+    "credit": "Peter Bond from Philadelphia, USA. Cropped and color-corrected by Daniel Case on date of upload",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Beaverkill_Valley_Inn.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Valley Inn",
+    "file": "valley-inn-commons-2.jpg",
+    "source": "commons",
+    "commons": "File:The Valley Inn, Tecumseh Rd, Waterville Valley (493917) (11692413834).jpg",
+    "credit": "Robert Linsdell from St. Andrews, Canada",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Valley_Inn,_Tecumseh_Rd,_Waterville_Valley_(493917)_(11692413834).jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Valley Inn",
+    "file": "valley-inn-commons-3.jpg",
+    "source": "commons",
+    "commons": "File:Valley Inn, Cockersdale (4824209791).jpg",
+    "credit": "Tim Green from Bradford, UK",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Valley_Inn,_Cockersdale_(4824209791).jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  },
+  {
+    "place": "Valley Inn",
+    "file": "valley-inn-commons-4.jpg",
+    "source": "commons",
+    "commons": "File:1959 - Park Valley Inn - Matchbook - Allentown PA.jpg",
+    "credit": "Self Scanned",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:1959_-_Park_Valley_Inn_-_Matchbook_-_Allentown_PA.jpg",
+    "meters": null,
+    "nameMatch": true,
+    "ok": true
+  }
+]
