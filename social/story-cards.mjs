@@ -22,7 +22,7 @@
 // "key" is the color for words on white (dark enough to read); "focus": "50% 40%" on any photo moves its crop.
 // A card left out of the spec is not made. "credit" on a card prints a small photo credit.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync, statSync, renameSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync, statSync, renameSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -105,7 +105,7 @@ function board(b, tag) {
 }
 const photo = (p, style) => `<div class="photo" style="${style};background-image:url('${p.src}');background-position:${p.focus || "50% 50%"}"></div>`;
 const master = (bg) => `<p class="master" style="color:${on(bg)}">Posted by: MASTER.</p>`;
-const credit = (c) => (c ? `<p class="credit">${esc(c)}</p>` : "");
+const credit = (c, style = "") => (c ? `<p class="credit"${style ? ` style="${style}"` : ""}>${esc(c)}</p>` : "");
 
 function youlocal(c, B) {
   const b = B[c.biz];
@@ -149,9 +149,10 @@ function toppicks(c, B) {
       <div class="txt"><h3 class="fit" data-max="56" data-min="30" style="color:${b.key}">${esc(b.name)}</h3>
       <p class="shrink" data-max="40" data-min="28" data-h="104">${esc(s.line)}</p><p class="small">${esc(s.where || b.info)}</p></div></div>`;
   };
+  // The credit sits just under the third row: at the card's foot it would fall in the bottom 250 px that must stay empty.
   return `<div class="card" style="background:${CREAM}">${board({ ...home, name: "Top picks", info: c.sub || "3 spots this week" }, "TOP PICKS")}
     ${c.rows.slice(0, 3).map(row).join("")}
-    <p class="ask" style="top:1470px;color:${NAVY}">${esc(c.question || "Which one first?")}</p>${credit(c.credit)}${master(CREAM)}</div>`;
+    <p class="ask" style="top:1470px;color:${NAVY}">${esc(c.question || "Which one first?")}</p>${credit(c.credit, "top:1448px;bottom:auto;left:48px;right:auto")}${master(CREAM)}</div>`;
 }
 
 const css = (f6, f8) => `
@@ -224,6 +225,25 @@ async function browser() {
   }
 }
 
+// Jeremy's limit is 1 MB a card. First the same pixels packed tighter; if that is not enough, fewer colors.
+// sharp's palette (libimagequant) keeps photos clean; ffmpeg's palettegen posterized them, so it is only the fallback.
+async function shrink(file) {
+  const tmp = file.replace(/\.png$/, "-small.png");
+  const keep = (why) => { renameSync(tmp, file); return why; };
+  let sharp = null;
+  try { sharp = createRequire(import.meta.url)("sharp"); } catch {}
+  if (sharp) {
+    await sharp(file).png({ compressionLevel: 9, adaptiveFiltering: true }).toFile(tmp);
+    if (statSync(tmp).size <= 1_000_000) return keep(" (packed tighter to fit under 1 MB, colors kept)");
+    await sharp(file).png({ palette: true, quality: 100, colors: 256, dither: 1, effort: 10, compressionLevel: 9 }).toFile(tmp);
+  } else {
+    ff(["-i", file, "-vf", "split[a][b];[a]palettegen=max_colors=256:stats_mode=diff[p];[b][p]paletteuse=dither=sierra2_4a", tmp]);
+  }
+  if (statSync(tmp).size < statSync(file).size) return keep(" (colors reduced to fit under 1 MB)");
+  rmSync(tmp, { force: true });
+  return "";
+}
+
 async function render(specFile) {
   const spec = JSON.parse(readFileSync(specFile, "utf8"));
   const base = dirname(resolve(specFile));
@@ -254,11 +274,7 @@ async function render(specFile) {
     const file = join(out, `${spec.date}-story-${kind}.png`);
     await br.shot(file);
     let size = statSync(file).size, note = "";
-    if (size > 1_000_000) { // Jeremy's limit is 1 MB a card: fewer colors, same picture
-      const tmp = file.replace(/\.png$/, "-small.png");
-      ff(["-i", file, "-vf", "split[a][b];[a]palettegen=max_colors=256:stats_mode=diff[p];[b][p]paletteuse=dither=sierra2_4a", tmp]);
-      if (statSync(tmp).size < size) { renameSync(tmp, file); size = statSync(file).size; note = " (colors reduced to fit under 1 MB)"; }
-    }
+    if (size > 1_000_000) { note = await shrink(file); size = statSync(file).size; }
     made.push(file);
     console.log(`${file}  ${Math.round(size / 1024)} KB${note}${size > 1_000_000 ? "  STILL OVER 1 MB: use a smaller or plainer photo" : ""}${tight ? `  TOO LONG, SHORTEN: ${tight}` : ""}`);
   }
