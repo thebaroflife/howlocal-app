@@ -168,7 +168,7 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:P,sans-serif;font-we
 .pill b{color:#fff}.pill i{color:${YELLOW};font-style:normal}
 .tag{background:${YELLOW};color:${NAVY};border-radius:14px;padding:6px 16px;font-size:30px;font-weight:800}
 h1{font-weight:800;line-height:1.08;letter-spacing:-.02em;white-space:nowrap;height:118px;display:flex;align-items:center;margin-top:8px}
-.info{font-size:38px;line-height:1.2;margin-top:2px;white-space:nowrap}
+.info{font-size:38px;line-height:1.2;margin-top:14px;white-space:nowrap}
 .bar{position:absolute;left:0;bottom:0;width:100%;height:8px}
 .aw{position:absolute;left:0;line-height:0}
 .panel{position:absolute;left:44px;width:992px;background:#fff;border-radius:36px;padding:34px 44px 40px;box-shadow:0 14px 34px rgba(0,0,0,.25);color:${INK}}
