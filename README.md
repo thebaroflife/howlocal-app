@@ -266,6 +266,7 @@ To run them against the live site: `SITE_URL=https://thebaroflife.github.io/howl
 | `js/storefront.js`, `js/moments.js`, `js/people.js`, `js/draw.js` | The drawings: storefronts, what it is like there, the people, the shared shapes |
 | `js/scene.js`, `assets/town-day.svg`, `assets/town-night.svg` | The town behind the app, day or night, and the van |
 | `assets/share.jpg`, `scripts/share-picture.mjs` | The picture people see when somebody shares a HowLocal link, drawn from the app's own town, logo and scenes |
+| `wrangler.jsonc`, `cloudflare/`, `.assetsignore`, `_headers` | howlocal.oyom.ai: see "Hosting" |
 | `assets/email/`, `scripts/email-art.mjs` | The sign and the street with the driving van in the sign-in email (`supabase/templates/code.html`). The app itself doesn't use them |
 | `js/town.js` | The levels of "How local are you?" |
 | `js/ui.js` | Cards, details sheet, forms and messages |
@@ -289,8 +290,16 @@ To run them against the live site: `SITE_URL=https://thebaroflife.github.io/howl
 
 ## Hosting
 
-The app is static, so any static host works. This repo is set up for GitHub Pages:
-serve the `main` branch from the repository root. Every push updates the site.
+The app is static, so any static host works. It has two addresses, and every push to `main` goes to both, for $0:
+
+- **howlocal.oyom.ai**, the app's own address (Jeremy, December 30, 2026: HowLocal stays connected to oyom.ai, because OYO
+  created it). Cloudflare's free plan serves it from this repo. `wrangler.jsonc` holds the settings, `cloudflare/worker.js`
+  answers the front door, `.assetsignore` lists what is public there (a new folder or file at the top that the app needs has
+  to be added), `_headers` says how long things may be kept. The name in `routes` decides which address gets this app: it
+  must never be anything but `howlocal.oyom.ai`. `tests/address.test.mjs` checks all of it.
+- **thebaroflife.github.io/howlocal-app**, GitHub Pages: Settings, Pages, "Deploy from a branch", `main`, `/ (root)`. It
+  stays on for good: people have the app on their home screen from there, and saved spots and sign-ins belong to the
+  address where they were made.
 
 `npm run build:preview` makes `dist/preview.html`, a single self-contained file with sample
 cards, for places that can't load outside data.

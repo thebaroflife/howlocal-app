@@ -1,0 +1,18 @@
+// Puts this repository on Cloudflare at howlocal.oyom.ai (Workers static assets, free plan). GitHub Pages keeps working next to it.
+// What becomes public there is listed in .assetsignore.
+{
+  "name": "howlocal-app",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Only this one address, ever: a deploy takes over the DNS record of any name written here without asking.
+  "routes": [{ "pattern": "howlocal.oyom.ai", "custom_domain": true }],
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    // "none" = file names exactly as they are: /privacy.html answers itself, no redirect to /privacy (sw.js saves pages by name).
+    "html_handling": "none",
+    "not_found_handling": "none"
+  }
+}

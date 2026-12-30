@@ -101,12 +101,13 @@ the same answer there and in the test copy.
 2. SQL editor: paste and run the files in `supabase/migrations/`, the oldest first. Then run `supabase/fingerprint.sql` there
    and in the test copy: the two answers have to be the same.
 3. Authentication, Emails: put `supabase/templates/code.html` in both "Magic link or OTP" and "Confirm sign up", with the
-   subject `{{ .Token }} is your HowLocal code`. The email's pictures come from the live site, so push `assets/email/` before
-   the template goes in. A change can take 10 minutes to show up in the next email. Then SMTP, the mailbox the codes come from. Without it Supabase only sends to
-   the project's own team. Gmail works: host `smtp.gmail.com`, port 465, the address, and an app password (it needs 2-Step
-   Verification). Whoever owns the mailbox types that password in; it is never written down here. A Gmail account sends 500
-   emails a day at most, everything else it sends included. Past that nobody new gets in until the next day, so more people
-   than that need a mail service with an address of our own.
+   subject `{{ .Token }} is your HowLocal code`. The email's pictures and fonts come from howlocal.oyom.ai, so that
+   address has to open, with `assets/email/` pushed, before the template goes in. A change can take 10 minutes to show up
+   in the next email. Then SMTP, the mailbox the codes come from. Without it Supabase only sends to the project's own team.
+   Gmail works: host `smtp.gmail.com`, port 465, the address, and an app password (it needs 2-Step Verification). Whoever
+   owns the mailbox types that password in; it is never written down here. A Gmail account sends 500 emails a day at most,
+   everything else it sends included. Past that nobody new gets in until the next day, so more people than that need a mail
+   service with an address of our own.
 4. Authentication, Rate limits: 100 emails an hour. Sign-ups by email on, everything else off. Audit logs: writing them to
    the database off (the backend also cleans them, but then there is nothing to clean).
 5. Project settings, API keys: the project's address and its **publishable** key go into `community` in `js/config.js`, with

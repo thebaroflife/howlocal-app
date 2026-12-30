@@ -1,0 +1,12 @@
+# What howlocal.oyom.ai may serve. Everything else in the repository stays off that address.
+# A new top-level folder or file the app needs must be added here.
+/*
+!/*.html
+!/manifest.webmanifest
+!/sw.js
+!/assets/
+!/css/
+!/data/
+!/js/
+!/vendor/
+.DS_Store

@@ -1,0 +1,10 @@
+# For howlocal.oyom.ai only (GitHub Pages doesn't read this file).
+# Pictures, fonts and listings may be kept for ten minutes, as on GitHub Pages. Pages and code are asked for every time.
+# The fonts and pictures are also used by the sign-in email, which is another "site" to a mail app.
+/assets/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=600
+/data/*
+  Cache-Control: public, max-age=600
+/vendor/*
+  Cache-Control: public, max-age=600

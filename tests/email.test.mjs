@@ -9,7 +9,7 @@ import { CONFIG } from "../js/config.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const html = readFileSync(join(root, "supabase/templates/code.html"), "utf8");
-const SITE = "https://thebaroflife.github.io/howlocal-app/";
+const SITE = "https://howlocal.oyom.ai/";
 
 test("the code is in the email once, as one run of digits in two groups", () => {
   assert.deepEqual(html.match(/{{.*?}}/g), ["{{ slice .Token 0 4 }}", "{{ slice .Token 4 }}"]);
@@ -18,7 +18,8 @@ test("the code is in the email once, as one run of digits in two groups", () => 
 });
 
 test("every picture and font in the email is a file of the live site", () => {
-  const files = [...html.matchAll(/https:\/\/thebaroflife\.github\.io\/howlocal-app\/([^")\s]+)/g)].map((m) => m[1]);
+  const files = [...html.matchAll(/https:\/\/howlocal\.oyom\.ai\/([^")\s]+)/g)].map((m) => m[1]);
+  assert.doesNotMatch(html, /github\.io/);
   assert.ok(files.length >= 6);
   for (const file of files) assert.ok(existsSync(join(root, file)), file);
   assert.ok(files.filter((f) => f.startsWith("assets/email/")).reduce((sum, f) => sum + statSync(join(root, f)).size, 0) < 400e3, "small enough for a phone on the road");

@@ -66,21 +66,21 @@ const Y = "#F4C63F", RD = "#E9553F", B = "#4AA3DF", O = "#F28C38", T = "#F7DDB9"
 const VAN = '<g stroke="#001849" stroke-width="3" stroke-linejoin="round"><rect x="15" y="4" width="52" height="6" rx="3" fill="#E5482D"/><path d="M26 10v5M56 10v5" fill="none"/><path d="M5 45V26c0-7 5-12 12-12h47c7 0 11 3 14 9l5 10c7 1 12 3 12 9v3c0 2-1 3-3 3H8c-2 0-3-1-3-3z" fill="#FEC300"/><path d="M5 31h78c7 1 12 3 12 8v2H5z" fill="#fff"/><rect x="13" y="19" width="16" height="12" rx="2.5" fill="#BDE6FA"/><rect x="34" y="19" width="16" height="12" rx="2.5" fill="#BDE6FA"/><path d="M56 19h8c5 0 7 2 9 6l3 6H56z" fill="#BDE6FA"/></g><circle cx="90" cy="40" r="2.6" fill="#FEC300"/>';
 const wheel = (cx, turn) => `<g transform="rotate(${turn} ${cx} 49)"><circle cx="${cx}" cy="49" r="8.5" fill="#001849"/><circle cx="${cx}" cy="49" r="4" fill="#fff"/><path d="M${cx} 45v8M${cx - 4} 49h8" stroke="#001849" stroke-width="1.6"/></g>`;
 
-const H = 118;
+const H = 122;
 const LAWN = 62; // where the grass starts
 const ROAD = 80;
 const K = 1.36; // how much bigger than in the app's town
 const g = LAWN / K + 5;
 const town = `<g transform="scale(${K})">
 ${tree(8, g, 0.95)}${house(20, g, 34, Y, 0)}${tree(64, g + 1, 1.05)}${shop(76, g, 48, T, RD)}${tree(133, g + 1, 0.9)}${block(144, g, 32, 40, B)}${tree(186, g + 1, 1)}
-${house(198, g, 34, "#BFE2F8", 1)}${tree(243, g + 1, 0.9)}${shop(254, g, 46, "#FFE3A0", G)}${tree(310, g + 1, 1.05)}${house(320, g, 30, O, 2)}</g>`;
+${house(198, g, 34, "#BFE2F8", 1)}${tree(243, g + 1, 0.9)}${shop(254, g, 46, "#FFE3A0", G)}${tree(310, g + 1, 1.05)}${house(330, g, 30, O, 2)}</g>`;
 const street = (x, turn = 0, up = 0) => {
   let dashes = "";
-  for (let i = 0; i < W; i += 34) dashes += R(i + 7, 105, 20, 3.4, "#fff", 1);
+  for (let i = 0; i < W; i += 34) dashes += R(i + 7, 112, 20, 3.4, "#fff", 1);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block">
 <rect y="${LAWN}" width="${W}" height="${H - LAWN}" fill="#6CC03C"/>${town}
 <rect y="${ROAD - 5}" width="${W}" height="5" fill="#C9D0DE"/><rect y="${ROAD}" width="${W}" height="${H - ROAD}" fill="#3C3F4A"/><rect y="${ROAD}" width="${W}" height="2.6" fill="#2E313A"/>${dashes}
-<g transform="translate(${x} ${70 - up}) scale(.66)">${VAN}${wheel(26, turn)}${wheel(72, turn)}</g></svg>`;
+<g transform="translate(${x} ${71 - up}) scale(.66)">${VAN}${wheel(26, turn)}${wheel(72, turn)}</g></svg>`;
 };
 
 /* ---- to files ---- */
@@ -97,8 +97,9 @@ const shoot = async (html, height, path, scale = SCALE) => {
 await shoot(sign, SIGN + EAVE, join(out, "sign.png"));
 await shoot(street(REST), H, join(out, "street.png"));
 
-// The van waits, drives off to the right, comes back in from the left and waits again. The first picture is the
-// waiting one: programs that don't play it (Outlook) show that.
+// The van waits, drives off to the right, comes back in from the left and waits again. It does that twice and then
+// stays parked, so nothing moves while somebody copies the code. The first picture is the waiting one: programs that
+// don't play it (Outlook) show that.
 const FPS = 20;
 const frames = [];
 const span = W - REST + 20, back = REST + 80;
@@ -115,6 +116,6 @@ for (const [i, [x, up]] of frames.entries()) {
   before = { x, up };
 }
 await browser.close();
-execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", join(tmp, "f%03d.png"), "-filter_complex", "split[a][b];[a]palettegen=max_colors=64:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle", "-loop", "0", join(out, "street.gif")]);
+execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", join(tmp, "f%03d.png"), "-filter_complex", "split[a][b];[a]palettegen=max_colors=64:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle", "-loop", "1", join(out, "street.gif")]);
 rmSync(tmp, { recursive: true, force: true });
 for (const f of ["sign.png", "street.png", "street.gif"]) console.log(`assets/email/${f}`, statSync(join(out, f)).size);
