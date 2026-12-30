@@ -1,10 +1,43 @@
-<div style="background:#EEF2FA;padding:28px 14px;font-family:Arial,Helvetica,sans-serif;color:#001849">
-  <div style="max-width:440px;margin:0 auto;background:#ffffff;border:3px solid #001849;border-radius:22px;overflow:hidden">
-    <div style="background:#001849;color:#ffffff;padding:16px 22px;font-size:22px;font-weight:bold">HOW<span style="color:#FEC300">LOCAL</span></div>
-    <div style="padding:24px 22px 26px">
-      <p style="margin:0 0 14px;font-size:16px;line-height:24px">Here is your code. Type it in the app to sign in.</p>
-      <p style="margin:0;background:#FEC300;border-radius:14px;padding:16px;text-align:center;font-size:34px;line-height:40px;font-weight:bold;letter-spacing:8px">{{ .Token }}</p>
-      <p style="margin:16px 0 0;font-size:14px;line-height:21px;color:#4C5876">It works for one hour, one time. HowLocal never asks for it by phone, text or email. If you didn't ask for a code, do nothing: nobody can get in without it.</p>
-    </div>
-  </div>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Your HowLocal code</title>
+<style>
+:root{color-scheme:light;supported-color-schemes:light}
+a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;font:inherit!important;letter-spacing:inherit!important}
+u+.b a{color:inherit!important;text-decoration:none!important}
+#MessageViewBody a{color:inherit;text-decoration:none}
+@media (max-width:400px){.c{font-size:40px!important;line-height:48px!important}.p{padding-left:20px!important;padding-right:20px!important}}
+@media (max-width:340px){.c{font-size:34px!important;line-height:42px!important}}
+</style>
+<style>
+@font-face{font-family:"Lilita One";font-weight:400 800;src:url(https://thebaroflife.github.io/howlocal-app/assets/fonts/lilita-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;src:url(https://thebaroflife.github.io/howlocal-app/assets/fonts/poppins-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;src:url(https://thebaroflife.github.io/howlocal-app/assets/fonts/poppins-latin-600-normal.woff2) format("woff2")}
+</style>
+</head>
+<body class="b" style="margin:0;padding:0;background:#ffffff;-webkit-text-size-adjust:100%">
+<div style="display:none;max-height:0;overflow:hidden;font-size:1px;line-height:1px;color:#ffffff">Type it in the app to sign in. It's good for one hour and works once. We never ask you for it.</div>
+<div style="padding:14px 10px 24px">
+<table role="presentation" align="center" width="486" cellpadding="0" cellspacing="0" border="0" style="width:486px;max-width:100%;margin:0 auto;table-layout:fixed;border-collapse:separate"><tr><td style="padding:0">
+<div style="border:3px solid #001849;border-radius:28px;overflow:hidden;background:#ffffff linear-gradient(#001849 60px,#ffffff 60px,#ffffff calc(100% - 40px),#001849 calc(100% - 40px));text-align:center">
+<img src="https://thebaroflife.github.io/howlocal-app/assets/email/sign.png" width="480" alt="HowLocal" style="display:block;width:100%;height:auto;border:0;border-radius:24px 24px 0 0;color:#001849;font:bold 30px/70px Arial,sans-serif;text-align:center">
+<div class="p" style="padding:20px 28px 26px;background:#ffffff">
+<h1 style="margin:0;font:700 31px/38px 'Lilita One','Arial Rounded MT Bold','Arial Black',Arial,sans-serif;color:#001849">Your sign-in code</h1>
+<p style="margin:5px 0 18px;font:500 16px/25px Poppins,Arial,sans-serif;color:#4C5876">Type it in the app and you're in.</p>
+<div class="c" style="padding:14px 4px 13px 8px;background:#FEC300;border:3px solid #001849;border-bottom-width:9px;border-radius:22px;font:700 44px/52px 'Lilita One','Arial Rounded MT Bold','Arial Black',Arial,sans-serif;letter-spacing:4px;color:#001849;white-space:nowrap">{{ slice .Token 0 4 }}<span style="padding-left:14px">{{ slice .Token 4 }}</span></div>
+<p style="margin:14px 0 0;font:600 14px/21px Poppins,Arial,sans-serif;color:#001849">Good for one hour. Works once.</p>
+<p style="margin:18px 0 0;padding:16px 0 0;border-top:1px solid #D3DBEB;font:500 13px/21px Poppins,Arial,sans-serif;color:#4C5876;text-wrap:balance">We never call, text or email to ask for it.<br>Didn't ask for one? Ignore this email.</p>
 </div>
+<picture><source media="(prefers-reduced-motion:reduce)" srcset="https://thebaroflife.github.io/howlocal-app/assets/email/street.png"><img src="https://thebaroflife.github.io/howlocal-app/assets/email/street.gif" width="480" alt="" style="display:block;width:100%;height:auto;border:0"></picture>
+<div style="padding:16px 20px 18px;background:#001849;border-radius:0 0 24px 24px;font:500 13px/21px Poppins,Arial,sans-serif;color:#B9C5E0;text-wrap:balance"><b style="font-weight:600;color:#ffffff">The independent shops and restaurants near you</b><br>HowLocal is made by OYO at <a href="https://oyom.ai/howlocal" style="color:#FEC300;text-decoration:none">oyom.ai</a></div>
+</div>
+</td></tr></table>
+</div>
+</body>
+</html>

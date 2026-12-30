@@ -21,7 +21,7 @@ Everything else in HowLocal still works without an account and without a connect
 | `js/community/when.js`, `words.js`, `photos.js`, `faces.js`, `parts.js` | Days and times (always Los Angeles), the words, making photos smaller, the drawn faces, small pieces |
 | `supabase/migrations/` | The whole backend: tables, rules and functions |
 | `supabase/fingerprint.sql` | One line for each kind of thing in the backend, to compare two copies of it |
-| `supabase/templates/code.html` | The email with the sign-in code |
+| `supabase/templates/code.html` | The email with the sign-in code. Its pictures are in `assets/email/`, drawn by `scripts/email-art.mjs` |
 | `privacy.html`, `rules.html`, `terms.html`, `write.html` | The pages people can read, and the form to write to the desk |
 | `.github/workflows/meetups-awake.yml` | Keeps the free backend awake and cleaned up |
 
@@ -101,7 +101,8 @@ the same answer there and in the test copy.
 2. SQL editor: paste and run the files in `supabase/migrations/`, the oldest first. Then run `supabase/fingerprint.sql` there
    and in the test copy: the two answers have to be the same.
 3. Authentication, Emails: put `supabase/templates/code.html` in both "Magic link or OTP" and "Confirm sign up", with the
-   subject `{{ .Token }} is your HowLocal code`. Then SMTP, the mailbox the codes come from. Without it Supabase only sends to
+   subject `{{ .Token }} is your HowLocal code`. The email's pictures come from the live site, so push `assets/email/` before
+   the template goes in. A change can take 10 minutes to show up in the next email. Then SMTP, the mailbox the codes come from. Without it Supabase only sends to
    the project's own team. Gmail works: host `smtp.gmail.com`, port 465, the address, and an app password (it needs 2-Step
    Verification). Whoever owns the mailbox types that password in; it is never written down here. A Gmail account sends 500
    emails a day at most, everything else it sends included. Past that nobody new gets in until the next day, so more people
@@ -112,8 +113,8 @@ the same answer there and in the test copy.
    `open: false`. Both are public by design. The secret key and the database password never go into this repo. The "Meetups
    awake" job starts by itself.
 6. An early look: open the app once with `?early=1` at the end of its address, in Safari or Chrome. Only that phone gets the
-   two tabs and the letter box (`?early=0` ends it). Make a profile there. If the code in the email doesn't have 6 digits,
-   write how many it has into `digits`. Put the person at the desk with the line above.
+   two tabs and the letter box (`?early=0` ends it). Make a profile there. `digits` says how many digits the code has (8 since
+   December 30, 2026): change it when that is changed at Supabase. Put the person at the desk with the line above.
 7. Try everything with two phones, one of them an iPhone: a review with a photo and a video, the desk looks at them, a plan,
    joining it, the talk, a report, a block, a letter, deleting an account.
 8. For everybody: take `open: false` out of `js/config.js`, raise `version` there and the cache name in `sw.js`, run the

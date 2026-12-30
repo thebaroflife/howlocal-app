@@ -1,7 +1,7 @@
 // Lets HowLocal open without a connection once it's on the home screen.
 // It always asks the network first, so updates show up right away. The saved copy is used only
 // when the network fails. Listing files are saved as they are viewed.
-const CACHE = "howlocal-v8";
+const CACHE = "howlocal-v9";
 
 const SHELL = [
   "./",

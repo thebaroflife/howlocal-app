@@ -43,8 +43,9 @@ export const CONFIG = {
   // The Feed and Meetups: the address and the public key of HowLocal's backend (a Supabase project, see docs/community.md).
   // The key is made to be public: what anybody may do is decided in the database. Without them the two tabs are hidden.
   // `open: false` also hides them, except on a phone that opened the app once with ?early=1 (?early=0 ends that).
-  // `digits`: how long the code in the sign-in email is (6 to 10, set at Supabase). 0 when that isn't known.
-  community: { url: "https://skiqcpeycofjjwwdskfo.supabase.co", key: "sb_publishable_2FbndSkgAwKB8i02qmBUog_MI0KJAPG", digits: 0, open: false },
+  // `digits`: how long the code in the sign-in email is (6 to 10, set at Supabase). The app goes on by
+  // itself when that many are typed. 0 when that isn't known.
+  community: { url: "https://skiqcpeycofjjwwdskfo.supabase.co", key: "sb_publishable_2FbndSkgAwKB8i02qmBUog_MI0KJAPG", digits: 8, open: false },
 
-  version: "2.2.1",
+  version: "2.2.2",
 };

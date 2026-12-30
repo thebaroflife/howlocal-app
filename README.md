@@ -266,6 +266,7 @@ To run them against the live site: `SITE_URL=https://thebaroflife.github.io/howl
 | `js/storefront.js`, `js/moments.js`, `js/people.js`, `js/draw.js` | The drawings: storefronts, what it is like there, the people, the shared shapes |
 | `js/scene.js`, `assets/town-day.svg`, `assets/town-night.svg` | The town behind the app, day or night, and the van |
 | `assets/share.jpg`, `scripts/share-picture.mjs` | The picture people see when somebody shares a HowLocal link, drawn from the app's own town, logo and scenes |
+| `assets/email/`, `scripts/email-art.mjs` | The sign and the street with the driving van in the sign-in email (`supabase/templates/code.html`). The app itself doesn't use them |
 | `js/town.js` | The levels of "How local are you?" |
 | `js/ui.js` | Cards, details sheet, forms and messages |
 | `js/profiles.js`, `data/profiles.json`, `assets/places/` | Hand-checked profiles and their photos (see "Profiles") |
