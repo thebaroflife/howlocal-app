@@ -147,7 +147,7 @@ function kindRow(place) {
 }
 
 const PIN_SVG =
-  '<svg viewBox="0 0 40 52" aria-hidden="true"><path d="M20 51s17-17.6 17-30.5A17 17 0 0 0 3 20.5C3 33.4 20 51 20 51z" fill="#FEC300" stroke="#101A2E" stroke-width="3"/><circle cx="20" cy="20.5" r="6.5" fill="#101A2E"/></svg>';
+  '<svg viewBox="0 0 40 52" aria-hidden="true"><path d="M20 51s17-17.6 17-30.5A17 17 0 0 0 3 20.5C3 33.4 20 51 20 51z" fill="#FEC300" stroke="#001849" stroke-width="3"/><circle cx="20" cy="20.5" r="6.5" fill="#001849"/></svg>';
 
 // Puts the street map around the place into a card's picture area, when the map service answers.
 function fillMap(media, place) {

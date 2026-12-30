@@ -3,14 +3,14 @@
 :root {
   /* HowLocal: a navy street at night, white storefront cards under striped awnings, one yellow accent.
      Layout: one-screen app. Quiet header, a single card stage, thumb-reach actions, two tabs. */
-  --navy-deep: #101A2E; /* page ground, from the logo's edge */
-  --navy: #14203A; /* raised ground, from the logo's center */
-  --navy-rise: #1D2C4F; /* controls and panels */
-  --navy-line: #2B3B62; /* hairlines and quiet borders */
+  --navy-deep: #001849; /* page ground, from the logo's edge */
+  --navy: #04205A; /* raised ground, from the logo's center */
+  --navy-rise: #0D2C6E; /* controls and panels */
+  --navy-line: #24448A; /* hairlines and quiet borders */
   --yellow: #FEC300; /* the one accent: save, active, brand */
   --paper: #F4F6FB; /* storefront wall: white with a navy bias */
   --white: #FFFFFF;
-  --ink: #101A2E; /* text on paper */
+  --ink: #001849; /* text on paper */
   --ink-soft: #515C78; /* secondary text on paper */
   --mist: #AAB5CE; /* secondary text on navy */
   --pass: #FF6B5E; /* pass and errors */
@@ -193,8 +193,9 @@ a {
 }
 
 .brand__mark {
-  width: 30px;
-  height: auto;
+  width: auto;
+  height: 40px;
+  margin: -5px -2px -5px -4px;
 }
 
 .brand__word {
@@ -324,6 +325,12 @@ a {
   flex-direction: column;
   gap: 18px;
   padding: 24px var(--gutter) 32px;
+}
+
+.start__logo {
+  width: min(42vw, 176px);
+  height: auto;
+  margin: 0 0 -4px -6px;
 }
 
 .wordmark {
