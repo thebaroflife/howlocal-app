@@ -156,5 +156,68 @@
     "note": "opened December 11, 2026. No hours listed: its own pages did not state them when checked. The point is the address point for 11028 in Overture Maps' open address data",
     "checked": "2026-12-29",
     "source": "https://heiseiculvercity.com/about/"
+  },
+  {
+    "id": 10,
+    "lat": 37.78661,
+    "lon": -122.400002,
+    "tags": {
+      "name": "Sutro Hall",
+      "amenity": "restaurant",
+      "cuisine": "mediterranean",
+      "addr:housenumber": "140",
+      "addr:street": "New Montgomery Street",
+      "addr:city": "San Francisco"
+    },
+    "note": "opened December 7, 2026, in the space Mourad left in 2024. No hours listed: its own pages were not read. The point is the address point for 140 in Overture Maps' open address data",
+    "checked": "2026-12-30",
+    "source": "https://www.afar.com/magazine/review-of-the-new-san-francisco-restaurant-sutro-hall"
+  },
+  {
+    "id": 11,
+    "lat": 34.179289,
+    "lon": -118.160065,
+    "tags": {
+      "name": "Lodge Bread",
+      "shop": "bakery",
+      "addr:housenumber": "1951",
+      "addr:street": "Lincoln Avenue",
+      "addr:city": "Pasadena"
+    },
+    "note": "a bakery cafe, opened November 12, 2026; the fourth of a small local group. No hours listed: its own pages were not read. The point is the address point for 1951 in Overture Maps' open address data",
+    "checked": "2026-12-30",
+    "source": "https://www.pasadenaweekly.com/dining/just-dough-it-lodge-bread-co-opens-its-doors-on-lincoln-avenue/article_0026ff0b-047f-46a9-a37d-ee7e07b42c3d.html"
+  },
+  {
+    "id": 12,
+    "lat": 34.0407,
+    "lon": -118.232826,
+    "tags": {
+      "name": "La Morocha",
+      "amenity": "restaurant",
+      "cuisine": "mexican;seafood",
+      "addr:housenumber": "532",
+      "addr:street": "Mateo Street",
+      "addr:city": "Los Angeles"
+    },
+    "note": "opened November 19, 2026. No hours listed: its own pages were not read. The point is where Overture Maps' open place data puts 532 Mateo Street",
+    "checked": "2026-12-30",
+    "source": "https://www.nrn.com/independent-restaurants/chef-david-castro-hussong-s-ensenada-restaurant-la-morocha-is-now-open-in-los-angeles"
+  },
+  {
+    "id": 13,
+    "lat": 34.044874,
+    "lon": -118.249626,
+    "tags": {
+      "name": "Cole's French Dip",
+      "amenity": "restaurant",
+      "cuisine": "sandwich",
+      "addr:housenumber": "118",
+      "addr:street": "East 6th Street",
+      "addr:city": "Los Angeles"
+    },
+    "note": "closed in March 2026 and reopened November 18, 2026, under new owners. Added in case the map has not brought it back. The point is the address point for 118 in Overture Maps' open address data",
+    "checked": "2026-12-30",
+    "source": "https://laist.com/news/food/coles-gets-its-glow-up-will-downtown-come-back-for-it"
   }
 ]

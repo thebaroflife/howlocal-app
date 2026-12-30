@@ -37,9 +37,10 @@
   {
     "osm": "n470881976",
     "name": "Cole's French Dip",
-    "why": "closed on March 29, 2026",
-    "checked": "2026-12-15",
-    "source": "https://abc7.com/post/coles-french-dip-closing-good-more-100-years-los-angeles/18802709/"
+    "open": true,
+    "why": "closed on March 29, 2026, and reopened on November 18, 2026, under new owners",
+    "checked": "2026-12-30",
+    "source": "https://laist.com/news/food/coles-gets-its-glow-up-will-downtown-come-back-for-it"
   },
   {
     "osm": "n1738802895",
@@ -54,5 +55,19 @@
     "why": "closed for good in April 2026",
     "checked": "2026-12-15",
     "source": "https://therealdeal.com/la/2026/04/20/historic-cliftons-closes-for-good-in-downtown-los-angeles/"
+  },
+  {
+    "osm": "n3641760241",
+    "name": "Mourad",
+    "why": "closed on October 26, 2024; Sutro Hall opened in the space in December 2026",
+    "checked": "2026-12-30",
+    "source": "https://sfstandard.com/2024/10/26/mourad-restaurant-closes-after-10-years-in-san-francisco/"
+  },
+  {
+    "osm": "w548259470",
+    "name": "Cold Spring Tavern",
+    "why": "closed in early December 2026 with no reopening date; the owners hope to reopen, so check again",
+    "checked": "2026-12-30",
+    "source": "https://keyt.com/news/money-and-business/2026/12/04/iconic-cold-spring-tavern-announces-sudden-closure-ending-85-year-era/"
   }
 ]

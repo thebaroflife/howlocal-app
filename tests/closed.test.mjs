@@ -38,3 +38,16 @@ test("an implausible number of Overture matches is ignored", () => {
   assert.deepEqual(dropped.map((d) => d.place.id), ["n9"]);
   assert.equal(kept.length, 9);
 });
+
+test("a spot checked by hand as open stays, whatever Overture still says", () => {
+  const places = [
+    spot("n1", "Lucky Corner Cafe", 34.1, -118.1), // closed, then reopened
+    spot("e5", "Moonlight Bakery", 34.4, -118.4), // added by hand
+    spot("n2", "Golden Spoon Diner", 34.3, -118.3),
+    ...Array.from({ length: 20 }, (_, i) => spot(`n${10 + i}`, `Filler ${i}`, 35 + i, -119)),
+  ];
+  const closed = places.slice(0, 3).map((p) => ({ name: p.name, lat: p.lat, lon: p.lon, status: "permanently_closed" }));
+  const { kept, dropped } = dropClosed(places, { closed, overrides: [{ osm: "n1", open: true, why: "reopened" }] });
+  assert.deepEqual(dropped.map((d) => d.place.id), ["n2"]);
+  assert.ok(kept.some((p) => p.id === "n1") && kept.some((p) => p.id === "e5"));
+});

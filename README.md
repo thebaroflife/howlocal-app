@@ -77,6 +77,12 @@ was checked, and a source that shows it is open at that address. Leave out anyth
 all), and never reuse an `id`. `social/best-known.json` and `social/posts.json` call the first one `extra/1`. Saving the file
 to `main` starts a listings refresh (about 30 minutes). If the map gets the spot later, the build keeps one listing.
 
+### Spots that closed or reopened
+
+The build drops places that Overture Maps' open data marks closed, plus the ones in `data/closed-overrides.json`, each
+checked by hand with a source. When one opens again, give its entry `"open": true` (with the new source and date): a
+person's check beats Overture's list, which can lag by months. Spots added by hand are never dropped by that list.
+
 ### Profiles
 
 `data/profiles.json` adds hand-checked details to a listing, by its id: what the spot is **known for**, what to order (in a

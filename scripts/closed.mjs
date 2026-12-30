@@ -33,6 +33,12 @@ export function dropClosed(places, { overrides = [], closed = [] } = {}) {
   const kept = [];
   for (const p of places) {
     const o = byId.get(p.id) || byId.get(p.osm);
+    // A person's check beats Overture's list, which can lag by months: a spot that reopened
+    // ("open": true) stays, and so does every spot added by hand (data/extra-places.json).
+    if ((o && o.open) || /^e\d+$/.test(p.id)) {
+      kept.push(p);
+      continue;
+    }
     if (o) {
       dropped.push({ place: p, why: `checked by hand: ${o.why}` });
       continue;
