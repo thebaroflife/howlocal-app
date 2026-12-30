@@ -7,6 +7,8 @@ import { normalizeElement } from "../places.js";
 import { C, G, L, P, R, dice, shade, sky } from "../draw.js";
 import { faceSvg } from "./faces.js";
 import { CloudError } from "./errors.js";
+import { momentOf } from "../moments.js";
+import { reviewPart, seedReviews } from "./practice-reviews.js";
 
 export const PRACTICE_CODE = "123456";
 const RULES = "2026-12-30";
@@ -17,6 +19,7 @@ const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 const MAX_FILE = 1500000;
 const MAX_FILES = 12;
+const MAX_REVIEW_FILE = 9000000;
 
 // The backend keeps a longer list, as fingerprints, so that nobody has to read it. For practice a few plain
 // words are enough: the first ones are refused, the second ones only bring a warning.
@@ -26,6 +29,7 @@ const empty = () => ({
   open: true, tidied: 0, last: 0,
   users: [], people: [], photos: [], places: [], meetups: [], seats: [], talk: [], came: [], news: [], blocks: [],
   reports: [], letters: [], badFiles: [], moderators: [], barred: [], acts: [], files: {}, examples: [],
+  reviews: [], media: [], hearts: [], answers: [], shut: [], owners: {}, // `owners`: whose a file in a review is
 });
 
 /* ---------- small helpers ---------- */
@@ -47,7 +51,7 @@ const text = (value) => (value == null ? null : typeof value === "object" ? JSON
 const number = (value) => (value == null || value === "" || !Number.isFinite(Number(value)) ? null : Number(value));
 // Times are kept as numbers and answered the way the database writes them.
 const iso = (t) => (t == null ? null : new Date(t).toISOString().replace("Z", "+00:00"));
-const TIMES = ["at", "made_at", "seen_at", "off_at", "checked_at"];
+const TIMES = ["at", "made_at", "seen_at", "off_at", "checked_at", "changed_at"];
 const record = (row) => Object.fromEntries(Object.entries(row).map(([key, value]) => [key, TIMES.includes(key) ? iso(value) : value]));
 
 // crypto.randomUUID is missing on pages without https, so the number is put together here.
@@ -162,7 +166,8 @@ function need(x) {
 
 function countAct(x, what, perMinute, perDay) {
   const mine = x.db.acts.filter((a) => a.person === x.me && a.what === what);
-  if (mine.filter((a) => a.at > x.now - MINUTE).length >= perMinute || mine.filter((a) => a.at > x.now - DAY).length >= perDay) fail("slow_down");
+  if (mine.filter((a) => a.at > x.now - DAY).length >= perDay) fail("tomorrow");
+  if (mine.filter((a) => a.at > x.now - MINUTE).length >= perMinute) fail("slow_down");
   x.db.acts.push({ person: x.me, what, at: x.now });
 }
 
@@ -175,8 +180,8 @@ const faceOf = (x, id) => {
   return p ? face(x, p) : null;
 };
 
-const tell = (x, person, kind, { meetup = null, title = "", who = null, why = "" } = {}) =>
-  x.db.news.push({ id: nextId(x), person, kind, meetup, title, who, why, read: false, at: x.now });
+const tell = (x, person, kind, { meetup = null, review = null, title = "", who = null, why = "" } = {}) =>
+  x.db.news.push({ id: nextId(x), person, kind, meetup, review, title, who, why, read: false, at: x.now });
 const tellOf = (x, person, kind, m, who = null, why = "") => tell(x, person, kind, { meetup: m.id, title: m.title, who, why });
 
 // A meetup as the list shows it. Names and faces are only for people with a profile (`member`).
@@ -237,6 +242,7 @@ function dropUser(x, id) {
   db.users = db.users.filter((u) => u.id !== id);
   if (!personOf(x, id)) return;
   dropMeetups(x, (m) => m.planner === id);
+  part.dropUser(x, id);
   db.people = db.people.filter((p) => p.id !== id);
   for (const list of ["photos", "seats", "news"]) db[list] = db[list].filter((row) => row.person !== id);
   db.came = db.came.filter((c) => c.about !== id && c.by !== id);
@@ -263,32 +269,49 @@ function tidy(x) {
   for (const u of db.users.filter((u) => u.made_at < now - 7 * DAY && !personOf(x, u.id))) dropUser(x, u.id);
 }
 
-// Takes a photo away, and every exact copy of it when it must not come back.
+// Takes a photo down, and every exact copy of it when it must not come back.
 function dropFile(x, path, why, forGood) {
-  const tag = x.db.files[path];
-  if (forGood && tag && !x.db.badFiles.includes(tag)) x.db.badFiles.push(tag);
-  for (const f of x.db.photos) {
-    if (f.state === "no" || !(f.path === path || (forGood && tag && x.db.files[f.path] === tag))) continue;
-    Object.assign(f, { state: "no", why, checked_at: x.now, checked_by: x.me });
-    tell(x, f.person, "photo_no", { why });
-  }
+  const f = x.db.photos.find((f) => f.path === path) || {};
+  part.takeOff(x, [path], forGood ? part.neverAgain(x, [x.db.files[path], f.tag]) : [], why);
+}
+
+const BROKE = "It broke the house rules.";
+// The worst reports put something out of sight at once, until somebody at the desk has looked.
+const hides = (why) => ["child", "private", "sexual", "minor"].includes(why);
+// True while an open report, other than this one, keeps something out of sight.
+const held = (x, kind, ref, but = 0) => x.db.reports.some((r) => r.state === "open" && r.id !== but && r.kind === kind && r.ref === String(ref) && hides(r.why));
+// The desk has looked at this very thing and found nothing wrong. Then the next report still reaches the desk, but it hides
+// nothing and pauses nobody by itself. Only somebody else who says that they are in it, or that a child is in danger, may
+// know more than the last one did.
+const answered = (x, kind, ref, why) => x.db.reports.some((r) => r.outcome === "nothing" && r.kind === kind && r.ref === String(ref) && (r.by === x.me || (r.why === why && !["private", "child"].includes(why))));
+// New photos for the desk. One that a report has put out of sight waits with that report.
+const newPhotos = (x) => x.db.photos.filter((f) => f.state === "waiting" && !held(x, "photo", f.path));
+
+// Closes reports, and answers the people who sent them.
+function closeReports(x, which, what) {
+  const list = x.db.reports.filter((r) => r.state === "open" && which.includes(r.id));
+  for (const id of new Set(list.map((r) => r.by))) if (id !== x.me && personOf(x, id)) tell(x, id, "report_done", { why: what === "nothing" ? "no_rule" : "action" });
+  for (const r of list) Object.assign(r, { state: "done", outcome: what, done_at: x.now, done_by: x.me });
 }
 
 function maySee(x, path) {
   if (!x.me) return false;
   if (path.split("/")[0] === x.me || isMod(x)) return true;
   const photo = x.db.photos.find((f) => f.path === path && f.state === "ok");
-  return !!photo && isMember(x) && !personOf(x, photo.person).paused && !apart(x, photo.person, x.me);
+  return !!photo && x.db.open && isMember(x) && !personOf(x, photo.person).paused && !apart(x, photo.person, x.me);
 }
 
+// A photo of somebody lies in their own folder, and a file in a review in the folder of that review.
+const ownerOf = (x, path) => x.db.owners[path] || path.split("/")[0];
 // A file that belongs to a child safety report has to be kept.
-const mayDrop = (x, path) => !!x.me && (path.split("/")[0] === x.me || isMod(x))
-  && !x.db.reports.some((r) => r.why === "child" && (r.ref === path || JSON.stringify(r.copy).includes(path)));
+const kept = (x, path) => x.db.reports.some((r) => r.why === "child" && (r.ref === path || JSON.stringify(r.copy).includes(path)));
+const mayDrop = (x, path) => !!x.me && (ownerOf(x, path) === x.me || isMod(x)) && !kept(x, path);
 
 /* ---------- what the app can call: the same names as in the backend ---------- */
 
-const OPEN_TO_ALL = ["meetups", "meetup", "write_to_desk"];
-const DESK_FIRST = ["child", "young", "private", "unsafe"];
+const part = reviewPart({ BROKE, TEST_WORDS, apart, by, clean, closeReports, countAct, cut, face, faceOf, fail, hasWord, held, hides, inLA, isMember, isMod, iso, kept, need, needMod, nextId, number, ownerOf, personOf, record, signedIn, tell, text, uuid });
+const OPEN_TO_ALL = ["meetups", "meetup", "write_to_desk", ...part.openToAll];
+const DESK_FIRST = ["child", "young", "minor", "private", "unsafe"];
 
 const calls = {
   // Everything about me: my profile, my meetups, my news.
@@ -303,17 +326,18 @@ const calls = {
     return {
       open: db.open,
       person: { id: me.id, name: me.name, town: me.town, line: me.line, face: me.face, step: me.step, came: me.came, paused: me.paused, photos: myPhotos(x, me.id) },
-      news: db.news.filter((n) => n.person === me.id).sort(by((n) => -n.id)).slice(0, 30).map((n) => ({
-        id: n.id, kind: n.kind, at: iso(n.at), read: n.read, meetup: n.meetup, title: n.title, why: n.why,
+      news: db.news.filter((n) => n.person === me.id).sort(by((n) => -n.at, (n) => -n.id)).slice(0, 30).map((n) => ({
+        id: n.id, kind: n.kind, at: iso(n.at), read: n.read, meetup: n.meetup, review: n.review || null, title: n.title, why: n.why,
         who: n.who && !apart(x, n.who, me.id) ? faceOf(x, n.who) : null,
       })),
       mine: db.meetups
         .filter((m) => ["in", "asked"].includes((seatOf(x, m, me.id) || {}).state) && m.at > now - 7 * DAY && (m.state === "on" || m.off_at > now - 2 * DAY))
         .sort(by((m) => m.at))
         .map((m) => card(x, m, !me.paused)),
+      reviewed: Object.fromEntries(db.reviews.filter((r) => r.person === me.id).map((r) => [r.place, r.id])),
       desk: isMod(x)
         ? {
-            photos: db.photos.filter((f) => f.state === "waiting").length,
+            photos: newPhotos(x).length + part.newMedia(x).length,
             reports: [...db.reports, ...db.letters].filter((r) => r.state === "open").length,
           }
         : null,
@@ -360,13 +384,13 @@ const calls = {
   add_photo(x, { path } = {}) {
     const me = need(x);
     countAct(x, "photo", 8, 20);
-    if (typeof path !== "string" || path.split("/")[0] !== me.id || !x.db.files[path]) fail("no_file");
+    if (typeof path !== "string" || path.split("/")[0] !== me.id || !x.db.files[path] || x.db.owners[path]) fail("no_file");
     if (x.db.badFiles.includes(x.db.files[path])) fail("not_this_photo");
     const mine = photosOf(x, me.id);
     if (mine.length >= 3) fail("three");
     if (!mine.some((f) => f.path === path)) {
       x.db.photos.push({
-        id: uuid(), person: me.id, path, tag: "", pos: Math.max(0, ...mine.map((f) => f.pos)) + 1, state: "waiting", why: "",
+        id: uuid(), person: me.id, path, tag: x.db.files[path], pos: Math.max(0, ...mine.map((f) => f.pos)) + 1, state: "waiting", why: "",
         made_at: x.now, checked_at: null, checked_by: null,
       });
     }
@@ -397,6 +421,8 @@ const calls = {
       since: inLA(p.made_at).day.slice(0, 7),
       photos: photosOf(x, p.id).filter((f) => f.state === "ok").map((f) => f.path),
       planned: x.db.meetups.filter((m) => m.planner === p.id && m.state === "on" && m.at > x.now).sort(by((m) => m.at)).map((m) => card(x, m, true)),
+      reviews: x.db.reviews.filter((r) => r.person === p.id && !r.gone).sort(by((r) => -r.made_at)).slice(0, 5).map((r) => part.card(x, r, true)),
+      reviewed: x.db.reviews.filter((r) => r.person === p.id && !r.gone).length,
       me: p.id === me.id,
       blocked: x.db.blocks.some((b) => b.by === me.id && b.who === p.id),
     };
@@ -565,7 +591,7 @@ const calls = {
     const twin = x.db.talk.filter((t) => t.meetup === m.id && t.person === me.id && t.words === said && t.at > x.now - MINUTE).pop();
     if (twin) return calls.talk(x, { meetup: m.id, after: twin.id - 1 });
     const id = nextId(x);
-    x.db.talk.push({ id, meetup: m.id, person: me.id, words: said, careful: hasWord(said, TEST_WORDS.careful), gone: false, at: x.now });
+    x.db.talk.push({ id, meetup: m.id, person: me.id, words: said, careful: hasWord(said, TEST_WORDS.careful), gone: false, down: false, at: x.now });
     return calls.talk(x, { meetup: m.id, after: id - 1 });
   },
 
@@ -587,9 +613,9 @@ const calls = {
     return calls.hello(x);
   },
 
-  news_read(x) {
+  news_read(x, { ids } = {}) {
     signedIn(x);
-    for (const n of x.db.news) if (n.person === x.me) n.read = true;
+    for (const n of x.db.news) if (n.person === x.me && (!Array.isArray(ids) || ids.includes(n.id))) n.read = true;
     return null;
   },
 
@@ -598,6 +624,7 @@ const calls = {
     if (!personOf(x, x.me)) fail("no_profile");
     if (who === x.me || !personOf(x, who)) fail("gone");
     if (!x.db.blocks.some((b) => b.by === x.me && b.who === who)) x.db.blocks.push({ by: x.me, who, at: x.now });
+    part.partWays(x, x.me, who);
     const ahead = x.db.meetups.filter((m) => m.at > x.now);
     const step = (m, id, state) => {
       const seat = seatOf(x, m, id);
@@ -633,7 +660,7 @@ const calls = {
     const { kind, id, why, meetup, words } = about || {};
     const { db } = x;
     if (!personOf(x, x.me)) fail("no_profile");
-    if (![...DESK_FIRST, "rude", "sexual", "fake", "money", "no_show", "other"].includes(why)) fail("why");
+    if (![...DESK_FIRST, "rude", "sexual", "fake", "made_up", "money", "no_show", "other"].includes(why)) fail("why");
     const urgent = ["child", "young"].includes(why);
     if (!isMod(x)) {
       countAct(x, "report", 5, 20);
@@ -645,7 +672,7 @@ const calls = {
       const p = personOf(x, id);
       if (p) {
         const { rules, adult_at, ...rest } = p;
-        [whom, copy] = [p.id, { ...record(rest), photos: myPhotos(x, p.id) }];
+        [whom, copy] = [p.id, { ...record(rest), photos: myPhotos(x, p.id), ...(why === "child" ? { media: part.filesOf(x, p.id) } : {}) }];
       }
     } else if (kind === "photo") {
       const f = db.photos.find((f) => f.path === id && (f.state === "ok" || (f.state === "waiting" && isMod(x))));
@@ -660,7 +687,7 @@ const calls = {
         const around = db.talk.filter((a) => a.meetup === t.meetup && a.id >= t.id - 15 && a.id <= t.id + 5).sort(by((a) => a.id));
         [whom, copy, meet] = [t.person, { ...record(t), around: around.map((a) => ({ who: a.person, words: a.words, at: iso(a.at) })) }, t.meetup];
       }
-    }
+    } else [whom, copy] = part.reported(x, kind, id) || [null, {}];
     if (!whom || whom === x.me) fail("gone");
     if (!meet && meetup && seatOf(x, { id: meetup }, x.me)) meet = meetup;
     db.reports.push({
@@ -668,13 +695,15 @@ const calls = {
       state: "open", outcome: "", at: x.now, done_at: null, done_by: null,
     });
     // The worst things are out of sight at once, until somebody at the desk has looked.
-    if (["child", "private", "sexual"].includes(why)) {
+    const known = answered(x, kind, id, why); // asked for this report too, but its outcome is still open
+    if (hides(why) && !known) {
       if (kind === "photo") db.photos.find((f) => f.path === id).state = "waiting";
       if (kind === "talk") db.talk.find((t) => String(t.id) === String(id)).gone = true;
+      part.hide(x, kind, id, why);
     }
     // A child in danger, somebody who may be under 18, or three different people in a month: paused for now.
     const lately = db.reports.filter((r) => r.about === whom && r.at > x.now - 30 * DAY && r.outcome !== "nothing");
-    if (!db.moderators.includes(whom) && (urgent || new Set(lately.map((r) => r.by)).size >= 3)) pause(x, whom, "report");
+    if (!db.moderators.includes(whom) && ((urgent && !known) || new Set(lately.map((r) => r.by)).size >= 3)) pause(x, whom, "report");
     return { thanks: true };
   },
 
@@ -684,9 +713,9 @@ const calls = {
     const words = trim(plainWords(letter && letter.words, 2000));
     const reach = trim(cut(text(letter && letter.reach) || "", 120));
     const name = trim(cut(text(letter && letter.name) || "", 80));
-    if (!["private", "child", "copyright", "appeal", "question"].includes(kind)) fail("what");
+    if (!["private", "child", "copyright", "shop", "appeal", "question"].includes(kind)) fail("what");
     if (letters(words) < 5) fail("empty");
-    if (["private", "copyright"].includes(kind) && !name) fail("name");
+    if (["private", "copyright", "shop"].includes(kind) && !name) fail("name");
     if (kind !== "child" && !reach && !x.me) fail("reach");
     // Everybody in the practice copy writes from the same phone.
     if (x.db.letters.filter((l) => l.at > x.now - DAY).length >= 6) fail("slow_down");
@@ -716,7 +745,7 @@ const calls = {
     const { db } = x;
     const open = (list) => list.filter((r) => r.state === "open").sort(by((r) => r.at)).slice(0, 60);
     return {
-      photos: db.photos.filter((f) => f.state === "waiting").sort(by((f) => f.made_at)).slice(0, 60)
+      photos: newPhotos(x).sort(by((f) => f.made_at)).slice(0, 60)
         .map((f) => ({ id: f.id, path: f.path, at: iso(f.made_at), who: faceOf(x, f.person) })),
       reports: open(db.reports).sort(by((r) => (DESK_FIRST.includes(r.why) ? 0 : 1), (r) => r.at)).map((r) => {
         const p = personOf(x, r.about);
@@ -729,9 +758,25 @@ const calls = {
         .map((l) => ({ id: l.id, kind: l.kind, name: l.name, reach: l.reach, words: l.words, at: iso(l.at), who: faceOf(x, l.person) })),
       paused: db.people.filter((p) => p.paused).sort((a, b) => a.name.localeCompare(b.name)).map((p) => face(x, p)),
       // Photo files that can go: taken down, or left behind by somebody who is gone.
-      files: Object.keys(db.files).filter((path) => mayDrop(x, path) && (db.photos.some((f) => f.path === path && f.state === "no") || !personOf(x, path.split("/")[0]))).slice(0, 100),
+      files: Object.keys(db.files).filter((path) => !db.owners[path] && !kept(x, path) && (db.photos.some((f) => f.path === path && f.state === "no") || !personOf(x, path.split("/")[0]))).slice(0, 100),
+      ...part.desk(x),
       open: db.open,
     };
+  },
+
+  desk_media(x, args) {
+    part.deskMedia(x, args);
+    return calls.desk(x);
+  },
+
+  desk_take_down(x, args) {
+    part.deskTakeDown(x, args);
+    return calls.desk(x);
+  },
+
+  desk_put_back(x, args) {
+    part.deskPutBack(x, args);
+    return calls.desk(x);
   },
 
   // People by their first name or by the email address they sign in with, with all their photos.
@@ -773,7 +818,7 @@ const calls = {
   desk_photo(x, { photo, ok, why, for_good } = {}) {
     needMod(x);
     const f = x.db.photos.find((f) => f.id === photo) || fail("gone");
-    if (ok) Object.assign(f, { state: "ok", why: "", checked_at: x.now, checked_by: x.me });
+    if (ok) Object.assign(f, { state: held(x, "photo", f.path) ? "waiting" : "ok", why: "", checked_at: x.now, checked_by: x.me });
     else dropFile(x, f.path, cut(text(why) || "", 120), !!for_good);
     return calls.desk(x);
   },
@@ -796,32 +841,43 @@ const calls = {
     return calls.desk(x);
   },
 
-  // Closes a report. what: "nothing", "take_down" (the photo, the plan or the words), or "warn", "pause", "remove".
+  // Closes a report. what: "nothing", "take_down" (what was reported), "pictures" (only those of a review), "warn" and
+  // "pause" (what was reported goes, and the person hears about it or is paused), or "remove" (the person). Everybody who
+  // reported the same thing is answered, but a child in danger is always looked at by itself.
   desk_report(x, { report, what } = {}) {
     needMod(x);
     const { db } = x;
     const r = db.reports.find((r) => r.id === number(report) && r.state === "open") || fail("gone");
-    const photo = db.photos.find((f) => f.path === r.ref);
-    const said = r.kind === "talk" && db.talk.find((t) => String(t.id) === r.ref);
-    if (what === "take_down") {
-      if (r.kind === "photo") dropFile(x, r.ref, "It broke the house rules.", ["child", "private", "sexual"].includes(r.why));
+    if (!["nothing", "take_down", "pictures", "warn", "pause", "remove"].includes(what) || (what === "take_down" && r.kind === "person") || (what === "pictures" && r.kind !== "review")) fail("what");
+    const bad = hides(r.why);
+    const same = (o) => o.kind === r.kind && o.ref === r.ref;
+    const picture = (o) => r.kind === "review" && part.isPictureOf(x, o, r.ref);
+    let also = () => false;
+    if (["take_down", "warn", "pause"].includes(what)) {
+      if (r.kind === "photo") dropFile(x, r.ref, BROKE, bad);
       else if (r.kind === "meetup") {
         const m = meetupOf(x, r.ref);
         if (m) callOff(x, m, "desk");
       } else if (r.kind === "talk") {
-        if (said) said.gone = true;
-      } else fail("what");
-    } else if (["warn", "pause", "remove"].includes(what)) calls.desk_person(x, { who: r.about, what });
-    else if (what === "nothing") {
-      // It was fine after all: what was hidden at once comes back.
-      if (r.kind === "photo" && photo && photo.state === "waiting" && photo.checked_at != null) photo.state = "ok";
-      if (said) said.gone = false;
+        for (const t of db.talk) if (String(t.id) === r.ref) Object.assign(t, { gone: true, down: true });
+      } else part.takeDown(x, r, bad);
+      // Its owner may have deleted it by now. The fingerprints in the report still find every copy.
+      if (bad && ["photo", "media"].includes(r.kind)) part.takeOff(x, [], part.neverAgain(x, [r.copy.tag, r.copy.poster_tag]), BROKE);
+      if (r.kind !== "person") also = (o) => (o.why !== "child" || r.why === "child") && (same(o) || picture(o));
+    } else if (what === "pictures") {
+      part.dropPictures(x, r, bad);
+      also = (o) => o.why !== "child" && ((same(o) && hides(o.why)) || picture(o));
+    } else if (what === "remove") also = (o) => o.about === r.about;
+    else {
+      // It was fine after all: what was hidden at once comes back, unless another report still hides it or it was taken down.
+      if (r.kind === "photo") for (const f of db.photos) if (f.path === r.ref && f.state === "waiting" && f.checked_at != null && !held(x, "photo", r.ref, r.id)) f.state = "ok";
+      if (r.kind === "talk") for (const t of db.talk) if (String(t.id) === r.ref && !t.down && !held(x, "talk", r.ref, r.id)) t.gone = false;
+      part.putBack(x, r);
       endPause(x, r);
-    } else fail("what");
-    if (personOf(x, r.by)) tell(x, r.by, "report_done", { why: what === "nothing" ? "no_rule" : "action" });
-    for (const o of db.reports) {
-      if (o.state === "open" && (o.id === r.id || (what === "remove" && o.about === r.about))) Object.assign(o, { state: "done", outcome: what, done_at: x.now, done_by: x.me });
     }
+    const closed = [r.id, ...db.reports.filter((o) => o.state === "open" && also(o)).map((o) => o.id)];
+    if (["warn", "pause", "remove"].includes(what)) calls.desk_person(x, { who: r.about, what });
+    closeReports(x, closed, what);
     return calls.desk(x);
   },
 };
@@ -844,6 +900,7 @@ function endPause(x, r) {
 // This address can't be used: somebody was removed, or left while they were paused.
 const shutOut = (x, mail) => x.db.barred.some((b) => b.mail === mailMark(mail) && (!b.until || b.until > x.now));
 
+Object.assign(calls, part.calls);
 export const CALLS = Object.keys(calls);
 
 /* ---------- the class the screens talk to ---------- */
@@ -853,6 +910,7 @@ export class Practice {
   #who = null;
   #main = true;
   #listeners = new Set();
+  digits = PRACTICE_CODE.length;
 
   constructor({ storage = null, now = Date.now, places = null, lively = false } = {}, view = null) {
     this.practice = true;
@@ -868,7 +926,9 @@ export class Practice {
     const session = storage && storage.get(KEEP.who);
     if (session && this.db.users.some((u) => u.id === session.id)) this.#who = session.id;
     // Photos that were still waiting when the page was closed.
-    if (lively) for (const f of this.db.photos) if (f.state === "waiting" && !f.checked_at) this.#approveSoon(f.path);
+    if (lively) for (const f of [...this.db.photos, ...this.db.media]) if (f.state === "waiting" && !f.checked_at) this.#approveSoon(f.path);
+    // A video is too big to keep on the phone: after the page was closed its still stands in, as a photo.
+    for (const m of this.db.media) if (m.kind === "video" && !this.#room.pictures.has(m.path)) Object.assign(m, { kind: "photo", path: m.poster, poster: "", secs: 0 });
   }
 
   // The data itself, for the tests and for seed(). The screens never touch it.
@@ -897,6 +957,11 @@ export class Practice {
   onNews(fn) {
     this.#room.news.add(fn);
     return () => this.#room.news.delete(fn);
+  }
+
+  // For the tests: whoever wants to hear about news.
+  newsFns() {
+    return [...this.#room.news];
   }
 
   async sendCode(email) {
@@ -940,8 +1005,8 @@ export class Practice {
     if (!this.#who && !OPEN_TO_ALL.includes(name)) fail("sign_in");
     const given = args || {};
     let spot = (want) => this.#knownSpot(want) || fail("not_in_app");
-    if (name === "plan_meetup") {
-      // Looking a spot up takes a moment. Everything else about the plan is checked first, without keeping anything.
+    if (name === "plan_meetup" || name === "save_review") {
+      // Looking a spot up takes a moment. Everything else is checked first, without keeping anything.
       let want = null;
       this.#call(name, given, (place) => this.#knownSpot(place) || ((want = place), fail("look")), "look");
       if (want) {
@@ -1013,13 +1078,23 @@ export class Practice {
 
   /* ---- photos ---- */
 
-  async upload(blob) {
+  async upload(blob, where = "people", review = "") {
     const me = this.#who || fail("sign_in");
-    if (!blob || blob.type !== "image/jpeg" || !blob.size || blob.size > MAX_FILE) fail("photo");
-    const url = await asDataUrl(blob);
+    const video = where === "reviews" && !!blob && blob.type === "video/mp4";
+    if (!blob || (blob.type !== "image/jpeg" && !video) || !blob.size || blob.size > (where === "reviews" ? MAX_REVIEW_FILE : MAX_FILE)) fail("photo");
     // The real file store gives no reason for these: no profile, paused, or a folder that is full.
-    if (!isMember(this.#look()) || (await this.myFiles()).length >= MAX_FILES) fail("server");
-    return this.putPicture(me, url);
+    const x = this.#look();
+    const loose = where === "reviews" ? Object.keys(x.db.owners).filter((path) => x.db.owners[path] === me && !x.db.media.some((m) => m.path === path || m.poster === path)) : await this.myFiles();
+    if (!isMember(x) || loose.length >= MAX_FILES) fail("server");
+    if (where !== "reviews") return this.putPicture(me, await asDataUrl(blob));
+    if (!x.db.reviews.some((r) => r.id === review && r.person === me && !r.gone)) fail("server");
+    const path = `${review}/${uuid()}.${video ? "mp4" : "jpg"}`;
+    x.db.owners[path] = me;
+    if (!video) return this.putPicture(me, await asDataUrl(blob), path);
+    this.#room.pictures.set(path, URL.createObjectURL(blob));
+    x.db.files[path] = mark(`${blob.size} ${path}`);
+    this.save();
+    return path;
   }
 
   // Keeps a picture and answers with its path. The path is all the rest of the data knows about it.
@@ -1038,21 +1113,22 @@ export class Practice {
     for (const path of paths || []) {
       if (!x.db.files[path] || !mayDrop(x, path)) continue;
       delete x.db.files[path];
+      delete x.db.owners[path];
       pictures.delete(path);
       if (storage) storage.remove(KEEP.file + path);
     }
     this.save();
   }
 
-  // Every file in this person's folder, for deleting an account completely.
+  // Every photo in this person's folder, for deleting an account completely. my_review_files() has the ones in reviews.
   async myFiles() {
-    return Object.keys(this.db.files).filter((path) => this.#who && path.startsWith(`${this.#who}/`));
+    return Object.keys(this.db.files).filter((path) => this.#who && path.startsWith(`${this.#who}/`) && !this.db.owners[path]);
   }
 
-  async photo(path) {
+  async photo(path, where = "people") {
     const { storage, pictures } = this.#room;
     const x = this.#look();
-    if (!path || !x.db.files[path] || !maySee(x, path)) return "";
+    if (!path || !x.db.files[path] || !(where === "reviews" ? part.maySee(x, path) : maySee(x, path))) return "";
     return pictures.get(path) || (storage && storage.get(KEEP.file + path)) || "";
   }
 
@@ -1091,7 +1167,7 @@ export class Practice {
 
   #approveSoon(path) {
     this.#later(5 * SECOND, async () => {
-      const f = this.db.photos.find((f) => f.path === path && f.state === "waiting" && !f.checked_at);
+      const f = [...this.db.photos, ...this.db.media].find((f) => f.path === path && f.state === "waiting" && !f.checked_at);
       if (f) Object.assign(f, { state: "ok", checked_at: this.now() });
       this.save();
       return f;
@@ -1112,6 +1188,8 @@ export class Practice {
     const { lively } = this.#room;
     if (!lively) return;
     if (name === "add_photo") return this.#approveSoon(args.path);
+    if (name === "add_media") return this.#approveSoon(args.what.path);
+    if (name === "save_review" || name === "answer") return this.#reactReview(name, answer);
     const id = name === "plan_meetup" ? answer.id : args.meetup;
     const examples = this.db.examples;
     const say = (view, list) => view.rpc("say", { meetup: id, words: list[Math.floor(Math.random() * list.length)] });
@@ -1131,6 +1209,20 @@ export class Practice {
     }
   }
 
+  #reactReview(name, r) {
+    const me = this.#who;
+    const free = this.db.examples.slice().sort(() => Math.random() - 0.5);
+    if (name === "save_review") {
+      if (r.changed) return;
+      this.#later(3 * SECOND, () => this.#someone(free, (view) => view.rpc("heart", { review: r.id, yes: true })));
+      this.#later(6 * SECOND, () => this.#someone(free.slice().reverse(), (view) => view.rpc("answer", { review: r.id, words: any(ABOUT_YOURS) })));
+    } else {
+      // The writer of the review answers, or somebody else when it is my own.
+      const writer = this.db.reviews.find((o) => o.id === r.id).person;
+      this.#later(3 * SECOND, () => this.#someone(writer === me ? free : [writer], (view) => view.rpc("answer", { review: r.id, words: any(ABOUT_THEIRS) })));
+    }
+  }
+
   #seated(id) {
     return this.db.seats.filter((s) => s.meetup === id && s.state === "in").map((s) => s.person);
   }
@@ -1140,6 +1232,9 @@ export class Practice {
   }
 }
 
+const any = (list) => list[Math.floor(Math.random() * list.length)];
+const ABOUT_YOURS = ["Good to know, thanks. It has been on my list.", "What would you get next time?", "Was it easy to find a seat?"];
+const ABOUT_THEIRS = ["Early in the week is best, it is quiet then.", "Yes, worth the drive.", "I would start with what the people next to you are having."];
 const HELLOS = ["Hi, thanks for planning this.", "Count me in. I have been meaning to try this spot.", "Looking forward to it. I will be there a few minutes early."];
 const ANSWERS = ["Sounds good to me.", "Works for me. See you there.", "Good idea. I will look out for you.", "Yes, let's do that."];
 const WELCOMES = ["Glad you are coming. See you there.", "Welcome. We will be near the front.", "Good to have you. Say hi when you walk in."];
@@ -1180,7 +1275,7 @@ function atHour(day, hour) {
 }
 
 /**
- * Puts the example people and their plans into a practice copy. Can be called every time the page opens: people
+ * Puts the example people, their reviews and their plans into a practice copy. Can be called every time the page opens: people
  * are made once, and plans are added again when the old ones are over.
  * `places`: the list in data/sample-places.json. `center`: where those cards are laid out around.
  */
@@ -1202,14 +1297,20 @@ export function seed(practice, places = [], center = LA) {
     });
   });
 
+  const keepSpot = (plan) => {
+    const place = sampleSpot(plan, places, center);
+    const { group, ...rest } = place;
+    if (!db.places.some((s) => s.id === place.id)) db.places.push({ ...rest, grp: group, checked_at: now });
+    return place;
+  };
+  seedReviews(practice, { person: (n) => (personOf(x, exampleId(n + 1)) ? exampleId(n + 1) : null), spot: keepSpot, picture: visit, uuid });
+
   for (const plan of PLANS) {
     const who = (n) => exampleId(n + 1);
     const people = [...plan.who, ...(plan.asked || [])].map(who);
     if (!people.every((id) => personOf(x, id))) continue; // somebody was removed at the desk
     if (db.meetups.some((m) => m.planner === people[0] && m.title === plan.title && m.at > now - 7 * DAY)) continue;
-    const place = sampleSpot(plan, places, center);
-    const { group, ...rest } = place;
-    if (!db.places.some((s) => s.id === place.id)) db.places.push({ ...rest, grp: group, checked_at: now });
+    const place = keepSpot(plan);
     const at = atHour(inLA(now + plan.days * DAY).day, plan.hour);
     const m = { id: uuid(), planner: people[0], place: place.id, at, title: plan.title, note: plan.note, size: plan.size, ask: plan.size === 2 || !!plan.ask, state: "on", made_at: now - 5 * HOUR, off_at: null };
     db.meetups.push(m);
@@ -1220,7 +1321,7 @@ export function seed(practice, places = [], center = LA) {
       db.seats.push({ meetup: m.id, person, state: seated ? "in" : "asked", made_at: t, in_at: seated ? t : null, read_to: 0, told_at: null });
     });
     (plan.talk || []).forEach(([n, words], i) =>
-      db.talk.push({ id: nextId(x), meetup: m.id, person: who(n), words, careful: false, gone: false, at: now - (90 - i * 7) * MINUTE }));
+      db.talk.push({ id: nextId(x), meetup: m.id, person: who(n), words, careful: false, gone: false, down: false, at: now - (90 - i * 7) * MINUTE }));
   }
   practice.save();
   return practice;
@@ -1236,7 +1337,7 @@ function sampleSpot(plan, places, center) {
     if (p) return { id: `sample-${i}`, name: p.name, lat: p.lat, lon: p.lon, group: p.group, label: p.label, addr: p.addr || "", hours: p.hours || "" };
   }
   const [lat, lon] = destination(center.lat, center.lon, plan.days * 40, plan.days / 3);
-  return { id: `sample-x${PLANS.indexOf(plan)}`, name: plan.spot, lat, lon, group: plan.group, label: plan.label, addr: "", hours: "" };
+  return { id: `sample-x-${plan.spot.toLowerCase().replace(/[^a-z]+/g, "-")}`, name: plan.spot, lat, lon, group: plan.group, label: plan.label, addr: "", hours: "" };
 }
 
 /* ---- their photos: drawings, so nobody real is ever shown ---- */
@@ -1262,6 +1363,12 @@ const BEHIND = {
     return R(0, 0, 240, 300, "#A9744F") + shelf;
   },
 };
+
+// What somebody saw on their visit: the drawn moment of that kind of place, with other people in it than on the card.
+function visit(place, n) {
+  const { svg } = momentOf({ id: `${place.id} ${n}`, group: place.group, label: place.label, name: place.name });
+  return `data:image/svg+xml,${encodeURIComponent(svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" '))}`;
+}
 
 // The person from their drawn face (faces.js), so a photo and a face are always the same somebody.
 function portrait({ name, face }, place) {

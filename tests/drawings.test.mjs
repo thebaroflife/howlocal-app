@@ -6,7 +6,7 @@ import { storefrontSvg } from "../js/storefront.js";
 import { momentOf, platesFor, SCENE_NAMES } from "../js/moments.js";
 import { cast, kid } from "../js/people.js";
 import { dice, sky } from "../js/draw.js";
-import { photosOf, picturesOf, MAX_PHOTOS } from "../js/pictures.js";
+import { orDrawing, photosOf, picturesOf, stepAside, MAX_PHOTOS } from "../js/pictures.js";
 import { lineProblem } from "../scripts/profiles.mjs";
 import { LEVELS, levelOf, reached } from "../js/town.js";
 import { setProfiles } from "../js/profiles.js";
@@ -173,4 +173,18 @@ test("the levels of How local are you?", () => {
   assert.equal(reached(2, 3), "Getting around");
   assert.equal(reached(3, 4), "", "nothing new between levels");
   assert.equal(reached(3, 2), "", "taking a visit back is no level up");
+});
+
+test("drawings step aside for photos from people's reviews, and come back when none can be shown", () => {
+  const list = (kinds) => kinds.split(" ").map((kind) => ({ kind }));
+  const kinds = (pics) => pics.map((p) => p.kind).join(" ");
+  assert.equal(kinds(stepAside(list("drawing moment board map"))), "drawing moment board map");
+  assert.equal(kinds(stepAside(list("visit drawing moment board map"))), "visit moment board map");
+  assert.equal(kinds(stepAside(list("visit visit visit drawing moment map"))), "visit visit visit map");
+  assert.equal(kinds(stepAside(list("visit visit photo moment"))), "visit visit photo");
+  // The picture somebody is looking at doesn't vanish.
+  const now = list("drawing visit moment");
+  assert.equal(kinds(stepAside(now, now[0])), "drawing visit moment");
+  assert.equal(kinds(orDrawing(list("board map"))), "drawing board map");
+  assert.equal(kinds(orDrawing(list("visit board"))), "visit board");
 });

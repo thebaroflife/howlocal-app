@@ -216,6 +216,7 @@
 }
 
 .meet-list {
+  position: relative; /* the words for screen readers in it belong to it, not to the whole app */
   flex: 1;
   min-height: 0;
   display: flex;
@@ -224,6 +225,7 @@
   padding: 38px var(--gutter) 104px;
   overflow-y: auto;
   overscroll-behavior: contain;
+  overflow-anchor: none; /* js/community/parts.js keeps the place, also where the browser can't */
 }
 
 .preview-note:not([hidden]) + .stage .meet-list {

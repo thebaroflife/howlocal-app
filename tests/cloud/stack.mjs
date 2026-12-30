@@ -48,8 +48,9 @@ export class Someone {
     if (data && data.refused) return { error: data.refused, status }; // a no that stays counted
     return status < 300 ? data : { error: (data && data.message) || `http ${status}`, status };
   }
-  upload(path, bytes, type = "image/jpeg") {
-    return call(`/storage/v1/object/people/${path}`, { token: this.token, raw: bytes, headers: { "Content-Type": type } });
+  // The way the app does it: a file without these headers isn't taken on.
+  upload(path, bytes, type = "image/jpeg", where = "people") {
+    return call(`/storage/v1/object/${where}/${path}`, { token: this.token, raw: bytes, headers: { "Content-Type": type, "cache-control": "private, max-age=86400", "x-upsert": "false" } });
   }
   // Whether this person can open a file right now.
   async sees(path, where = "people") {
@@ -96,8 +97,10 @@ export async function serveListings(port = 15480) {
 export const wipe = () => sql("delete from auth.users; truncate hl.places cascade; delete from hl.reports; delete from hl.acts; delete from hl.barred; delete from hl.letters; delete from hl.bad_files; update hl.settings set value='yes' where key='open';");
 // The files of earlier runs. Only the file storage itself may delete them, so this asks it to.
 export async function wipeFiles() {
-  const names = sql("select name from storage.objects where bucket_id = 'people'").split("\n").filter(Boolean);
-  for (let i = 0; i < names.length; i += 100) await call("/storage/v1/object/people", { method: "DELETE", key: SECRET, token: SECRET, body: { prefixes: names.slice(i, i + 100) } });
+  for (const bucket of ["people", "reviews"]) {
+    const names = sql(`select name from storage.objects where bucket_id = '${bucket}'`).split("\n").filter(Boolean);
+    for (let i = 0; i < names.length; i += 100) await call(`/storage/v1/object/${bucket}`, { method: "DELETE", key: SECRET, token: SECRET, body: { prefixes: names.slice(i, i + 100) } });
+  }
 }
 export const mod = (who) => sql(`insert into hl.moderators values ('${who.id}') on conflict do nothing;`);
 // Some hours from now, at a time of day when people meet.

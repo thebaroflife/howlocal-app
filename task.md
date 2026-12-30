@@ -57,7 +57,7 @@ Plan: section 12 of `implementation_plan.md`. One step at a time, each tested an
 - [x] 32. Reviews, Feed and Meetups: the plan with pictures, costs and safety was shown, and Jeremy said yes (2026-12-30: "yes do it build the Meetups", three photos of yourself at most)
 - [x] 33. Meetups: a code by email instead of a password, small profiles, plan or join 1 on 1 or as a group, the talk, block and report, the desk, and pages for privacy, house rules and terms (`docs/community.md`). Five independent reviews before it went out. The tab stays hidden until `CONFIG.community` has the address and the public key of the backend
 - [ ] 34. Switching Meetups on: Jeremy's free Supabase account, the email with the code, the first person at the desk
-- [ ] 35. Reviews with people's own photos and videos, a button on the card to read them, and the Feed
+- [x] 35. Reviews with people's own photos and videos, a button on the card to read them, and the Feed: "Would you go back?", up to four pictures, likes and answers, finding a spot by its name, and the desk that looks at every picture. Three independent reviews; what they found has its own tests (`npm run test:care`). Hidden until the backend is connected, like Meetups
 - [ ] 36. Businesses: the $5 profile upgrade email and the $3 a month, plan and email shown first. Nothing is sent or built before Jeremy's yes
 
 Small changes from the plan, made during the build:

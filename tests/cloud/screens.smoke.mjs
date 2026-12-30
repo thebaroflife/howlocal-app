@@ -51,7 +51,9 @@ async function phone(name) {
   await page.setRequestInterception(true);
   page.on("request", (req) => {
     const url = req.url();
-    if (url.endsWith("/js/config.js")) return req.respond({ contentType: "text/javascript", body: readFileSync(join(root, "js", "config.js"), "utf8").replace(/community: \{ url: "[^"]*", key: "[^"]*" \}/, `community: { url: "${URL_}", key: "${KEY}" }`) });
+    // This browser can't make H.264, the format phones send. The test copy also takes the free one it can make.
+    if (url.endsWith("/js/community/review.js")) return req.respond({ contentType: "text/javascript", body: readFileSync(join(root, "js", "community", "review.js"), "utf8").replace(': ["avc"] })', ': ["avc", "vp9"] })') });
+    if (url.endsWith("/js/config.js")) return req.respond({ contentType: "text/javascript", body: readFileSync(join(root, "js", "config.js"), "utf8").replace(/community: \{ url: "[^"]*", key: "[^"]*"[^}]*\}/, `community: { url: "${URL_}", key: "${KEY}" }`) });
     if (/^(data|blob):/.test(url) || url.startsWith("http://127.0.0.1:")) return req.continue();
     return req.abort();
   });
@@ -115,6 +117,7 @@ async function phone(name) {
       const { code, subject } = await mailedCode(email);
       go.subject = subject;
       await page.type(".code-input", code);
+      await go.press("Let me in"); // how long a code is isn't in the settings here, so nothing goes off by itself
       await go.see(".facepick");
       if (photo) {
         await (await page.$("input[type=file]")).uploadFile(photo);
@@ -187,7 +190,7 @@ try {
   await sleep(500);
   mod({ id: sql("select id from hl.people where name='Dee'") });
   await desk.tab();
-  await desk.tap(".meet-in--desk");
+  await desk.tap("#view-meetups .meet-in--desk");
   await desk.see(".desk__photo .desk__pic img");
   await desk.shot("04-desk");
   await desk.press("OK", ".desk__photo");
@@ -201,13 +204,60 @@ try {
   await ben.see(".who__photo img");
   await ben.shot("05-person");
 
+  console.log("Ana writes about it, with a photo and a video");
+  await ana.tap("#tab-discover");
+  await ana.tap("#btn-been");
+  await ana.tap(".toast__btn");
+  await ana.see(".goback");
+  await ana.press("Yes", ".goback");
+  await ana.page.type("#sheet textarea", "The window table is the one to get.");
+  await (await ana.page.$("#sheet input[type=file]")).uploadFile(join(root, "assets", "share.jpg"), join(root, "tests", "fixtures", "clip.webm"));
+  await ana.page.waitForFunction(() => document.querySelectorAll("#sheet .photo__state--fresh").length === 2, { timeout: 40000 });
+  await ana.press("Post my review", "#sheet");
+  check("the review is up", await ana.until("The window table", ".said__list"));
+  await ana.shot("06-review");
+  check("with its photo and its video, waiting for the desk", sql("select string_agg(kind || ' ' || state || ' ' || w || 'x' || h || ' ' || secs, ', ' order by kind) from hl.media") === "photo waiting 1080x567 0, video waiting 960x540 20", sql("select string_agg(kind || ' ' || state || ' ' || w || 'x' || h || ' ' || secs, ', ' order by kind) from hl.media"));
+  check("three files, none of them big", sql("select count(*) || ' ' || (max((metadata->>'size')::int) < 5000000) from storage.objects where bucket_id='reviews'") === "3 true");
+  await ana.shut();
+
+  console.log("The desk, then somebody without an account");
+  await desk.shut();
+  await desk.tab();
+  await desk.tap("#view-meetups .meet-in--desk");
+  await desk.see(".desk__photo");
+  await desk.shot("07-desk-reviews");
+  await desk.press("OK", ".desk__photo");
+  await desk.page.waitForFunction(() => document.querySelectorAll(".desk__photo").length === 1);
+  await desk.press("OK", ".desk__photo");
+  check("both are looked at", await desk.until("Nothing is waiting", ".desk"));
+  const guest = await phone("Guest");
+  await guest.tap("#tab-feed");
+  await guest.see(".feed .post .reel__one img");
+  check("a stranger sees the review and its photo", (await guest.text(".feed .post")).includes("Ana went to") && (await guest.page.$eval(".feed .post .reel__one img", (el) => el.naturalWidth)) > 100);
+  await guest.shot("08-feed");
+  await guest.tap(".feed .post .reel__play");
+  check("and can play the video", await guest.page.waitForFunction(() => document.querySelector(".feed .post video")?.currentTime > 0.3, { timeout: 12000 }).then(() => true, () => false));
+  await ben.shut();
+  await ben.tap("#tab-feed");
+  await ben.tap(".feed .post__act--heart");
+  await ben.page.waitForFunction(() => document.querySelector(".feed .post__act--heart").getAttribute("aria-pressed") === "true");
+  await ben.tap(".feed .post__act[data-keep^=talk]");
+  await ben.see(".read .talk__input");
+  await ben.page.type(".talk__input", "Is it loud on Fridays?");
+  await ben.tap(".talk__send");
+  check("Ben likes it and asks something", await ben.until("loud on Fridays", ".read .say--mine"));
+  await ana.tap("#tab-discover");
+  await ana.tap("#tab-feed");
+  check("Ana hears about it", (await ana.until("Ben", "#view-feed .news")) && (await ana.until("loud on Fridays", ".feed .post__last")));
+  await ana.shot("09-feed-news");
+
   console.log("Ben leaves for good");
   await ben.shut();
   await ben.tab();
-  await ben.tap(".meet-me");
+  await ben.tap("#view-meetups .meet-me");
   await ben.press("Delete my account");
   await ben.sure("Delete it");
-  check("he is signed out", await ben.until("Sign in", ".meet-head"));
+  check("he is signed out", await ben.until("Sign in", "#view-meetups .meet-head"));
   check("and nothing of his is left", sql("select (select count(*) from auth.users where email='ben@example.test') + (select count(*) from hl.people where name='Ben') + (select count(*) from hl.talk where words like '%good mood%')") === "0");
 
   console.log("Ana calls it off and leaves too");
@@ -218,12 +268,13 @@ try {
   await sleep(600);
   check("nobody sees the plan any more", (await call("/rest/v1/rpc/meetups", { body: {} })).data.meetups.length === 0);
   await ana.tab();
-  await ana.tap(".meet-me");
+  await ana.tap("#view-meetups .meet-me");
   await ana.see(".photo__pic img");
   await ana.press("Delete my account");
   await ana.sure("Delete it");
-  check("Ana is signed out", await ana.until("Sign in", ".meet-head"));
+  check("Ana is signed out", await ana.until("Sign in", "#view-meetups .meet-head"));
   check("her photo file is gone", sql("select count(*) from storage.objects where bucket_id='people'") === "0");
+  check("and so is what she wrote, with its files", sql("select (select count(*) from hl.reviews) + (select count(*) from hl.media) + (select count(*) from hl.answers) + (select count(*) from storage.objects where bucket_id='reviews')") === "0", sql("select (select count(*) from hl.reviews) || ' ' || (select count(*) from hl.media) || ' ' || (select count(*) from storage.objects where bucket_id='reviews')"));
 } catch (err) {
   bad += 1;
   console.log(` FAIL  stopped: ${err.stack.split("\n").slice(0, 6).join("\n")}`);

@@ -5,11 +5,12 @@ import { formatMiles } from "./geo.js";
 import { mapsOn, mapPicture, liveMap, MAP_CREDIT } from "./maps.js";
 import { streetOn, streetPhotoFor } from "./street.js";
 import { profileFor, nameOf, photoCredit, orderLabel, addressOf, hoursOf, hoursOnDay, hoursNote, sourceName, checkedDate } from "./profiles.js";
-import { photosOf, picturesOf } from "./pictures.js";
+import { orDrawing, photosOf, picturesOf, stepAside } from "./pictures.js";
 import { storefrontSvg } from "./storefront.js";
 import { momentOf } from "./moments.js";
 import { levelOf } from "./town.js";
 import { tagsFor, repeatsTag, knownBeside } from "./tags.js";
+import { faceBack, faceSvg } from "./community/faces.js";
 import { CONFIG } from "./config.js";
 
 const $ = (id) => document.getElementById(id);
@@ -55,6 +56,8 @@ const ICONS = {
   // meetups
   calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4",
   shield: "M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6zM9 12l2 2 4-4",
+  talk: "M4 5h16v11H11l-4 4v-4H4zM8.5 9.5h7M8.5 12.5h4",
+  play: "M7 4.5v15l12.5-7.5z",
   camera: "M4 8h3l2-3h6l2 3h3v11H4zM15.5 13a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z",
   send: "M4 12L20 4l-5 16-3.5-6.5zM11.5 13.5L20 4",
   check: "M5 12.5l4.5 4.5L19 7.5",
@@ -229,6 +232,17 @@ function picture(pic, place, profile, onFail) {
       h("span", { class: "card__credit card__credit--photo", text: photoCredit(photo) }),
     );
   }
+  if (pic.kind === "visit") {
+    // From somebody's review. `link` gets the file, which only the app can open, and answers with an address for it.
+    const img = h("img", { class: "card__photo", alt: "", draggable: "false" });
+    img.addEventListener("error", onFail);
+    pic.link(pic.path).then((url) => {
+      if (!url) return onFail();
+      img.alt = `${nameOf(place, profile)}, photo by ${pic.by}`; // not earlier: it would stand in the empty box
+      img.src = url;
+    });
+    return h("div", { class: "pic pic--photo" }, img, h("span", { class: "card__credit card__credit--photo", text: `Photo by ${pic.by}` }));
+  }
   if (pic.kind === "board") {
     return h(
       "div",
@@ -263,9 +277,7 @@ function gallery(place, profile) {
   const drop = (pic) => {
     if (!list.includes(pic)) return;
     const showing = list[at];
-    list = list.filter((p) => p !== pic);
-    // Without a connection there may be nothing left that can be shown: the drawing always can.
-    if (!list.some((p) => p.kind === "photo" || p.kind === "drawing")) list.unshift({ kind: "drawing" });
+    list = orDrawing(list.filter((p) => p !== pic));
     // The picture somebody is looking at stays; only when that is the one that failed does the next one come up.
     at = list.includes(showing) ? list.indexOf(showing) : Math.min(at, list.length - 1);
     show();
@@ -294,6 +306,17 @@ function gallery(place, profile) {
     warm() {
       if (list.length > 1 && list[1].kind === "photo") element(list[1]);
     },
+    // Photos from reviews come before all others. When the card is already up they come next, so that nothing
+    // changes under somebody's eyes.
+    visits(photos, link, { first = false } = {}) {
+      const fresh = photos.filter((p) => !list.some((x) => x.kind === "visit" && x.path === p.path)).map((p) => ({ kind: "visit", path: p.path, by: p.by, link }));
+      if (!fresh.length) return;
+      const showing = first ? null : list[at];
+      list.splice(first ? 0 : at + 1, 0, ...fresh);
+      list = stepAside(list, showing);
+      at = Math.max(0, list.indexOf(showing));
+      show();
+    },
   };
 }
 
@@ -309,9 +332,34 @@ function reasonFor(tags, open) {
   return tags.find((tag) => tag.id === "trending" || tag.id === "new") || null;
 }
 
+const drawnFace = (id) => {
+  const el = h("span", { class: "av av--s" });
+  el.style.background = faceBack(id);
+  el.innerHTML = faceSvg(id);
+  return el;
+};
+
+// What people say about a spot, in one line: "9 reviews" and "8 of 9 would go back", with a few of their faces.
+export function reviewsLine(said) {
+  if (said.n === null) return ["Reviews", "See what people say"];
+  return said.n ? [`${said.n} ${said.n === 1 ? "review" : "reviews"}`, `${said.again} of ${said.n} would go back`] : ["Reviews", "Be the first to say how it was"];
+}
+
+function saidBar(said) {
+  const [title, line] = reviewsLine(said);
+  return h(
+    "div",
+    { class: `card__said${said.n ? "" : " card__said--none"}` },
+    said.n ? h("span", { class: "faces", "aria-hidden": "true" }, said.faces.map((face) => drawnFace(face))) : icon("talk"),
+    h("span", {}, h("b", { text: title }), h("small", { text: line })),
+    icon("right"),
+  );
+}
+
 // `tag` is the list that is open, "" for the main deck.
 // `hint` shows, once, that a tap on the picture brings the next one.
-export function renderCard(place, { tag = "", hint = false } = {}) {
+// `said` is what people wrote about it, null in an app without reviews.
+export function renderCard(place, { tag = "", hint = false, said = null } = {}) {
   const profile = profileFor(place);
   const name = nameOf(place, profile);
   const addr = addressOf(place, profile);
@@ -322,6 +370,7 @@ export function renderCard(place, { tag = "", hint = false } = {}) {
   // The other lists it is on, two at most. Known For needs no mark: its line says it.
   const marks = tags.filter((t) => t.id !== "known" && t !== reason).slice(0, 2);
   const pictures = gallery(place, profile);
+  const saidBox = h("div", { class: "card__saidbox" });
   const card = h(
     "article",
     {
@@ -361,6 +410,7 @@ export function renderCard(place, { tag = "", hint = false } = {}) {
         ? h("ul", { class: "perks" }, place.perks.map((perk) => h("li", { text: perk })))
         : null,
     ),
+    saidBox,
     h(
       "div",
       { class: "card__base" },
@@ -373,6 +423,11 @@ export function renderCard(place, { tag = "", hint = false } = {}) {
   card.flip = pictures.flip;
   card.warm = pictures.warm;
   card.pictureCount = pictures.count;
+  card.said = (now, first = false) => {
+    saidBox.replaceChildren(...(now ? [saidBar(now)] : []));
+    if (now && now.photos.length) pictures.visits(now.photos, now.link, { first });
+  };
+  card.said(said, true);
   return card;
 }
 
@@ -446,7 +501,7 @@ function detailsPhoto(place, photo, onGone) {
 }
 
 // The pictures of the sheet, side by side: swipe through them. A spot without a photo has its drawing.
-function detailsPictures(place, profile) {
+function detailsPictures(place, profile, said) {
   const row = h("div", { class: "shots", tabindex: "0", role: "group", "aria-label": `Pictures of ${nameOf(place, profile)}` });
   const drawn = () => h("figure", { class: "shot details__drawing" }, drawing(place), h("figcaption", { text: "A drawing, until there is a photo of this spot we may show." }));
   const count = () => row.classList.toggle("shots--one", [...row.children].filter((el) => !el.hidden).length < 2);
@@ -455,8 +510,23 @@ function detailsPictures(place, profile) {
     if (!row.querySelector(".details__photo, .details__drawing")) row.prepend(drawn());
     count();
   };
-  row.append(...(photos.length ? photos.map((photo) => detailsPhoto(place, photo, gone)) : [drawn()]));
-  if (picturesOf(place, profile).some((pic) => pic.kind === "moment")) {
+  const visits = ((said && said.photos) || []).map((p) => {
+    const img = h("img", { alt: "" });
+    const box = h("figure", { class: "shot details__photo" }, img, h("figcaption", { text: `Photo by ${p.by}, from their review` }));
+    const off = () => {
+      box.remove();
+      gone();
+    };
+    img.addEventListener("error", off);
+    said.link(p.path).then((url) => {
+      if (!url) return off();
+      img.alt = `${nameOf(place, profile)}, photo by ${p.by}`;
+      img.src = url;
+    });
+    return box;
+  });
+  row.append(...visits, ...(photos.length ? photos.map((photo) => detailsPhoto(place, photo, gone)) : visits.length ? [] : [drawn()]));
+  if (stepAside([...visits.map(() => ({ kind: "visit" })), ...picturesOf(place, profile)]).some((pic) => pic.kind === "moment")) {
     const { box, say } = moment(place);
     row.append(h("figure", { class: "shot details__moment" }, box, h("figcaption", {}, h("strong", { text: `${say}. `.replace(/([?!])\. $/, "$1 ") }), h("span", { text: "A drawing of the kind of place this is." }))));
   }
@@ -525,9 +595,9 @@ function quickActions(place, onShare) {
 
 /**
  * The details sheet. mode "deck": Pass, Been here and Save. mode "saved": Been here and Remove.
- * `isBeen` says whether this person marked it as visited.
+ * `isBeen` says whether this person marked it as visited. `said` and `onReviews`: what people wrote about it.
  */
-export function renderDetails(place, { mode, isBeen = false, onSave, onPass, onBeen, onRemove, onShare, onMeet = null, meetups = null }) {
+export function renderDetails(place, { mode, isBeen = false, onSave, onPass, onBeen, onRemove, onShare, onMeet = null, meetups = null, said = null, onReviews = null }) {
   const profile = profileFor(place);
   const addr = addressOf(place, profile);
   const hours = formatHours(hoursOf(place, profile));
@@ -625,7 +695,7 @@ export function renderDetails(place, { mode, isBeen = false, onSave, onPass, onB
   const root = h(
     "div",
     { class: "details" },
-    detailsPictures(place, profile),
+    detailsPictures(place, profile, said),
     h(
       "div",
       { class: "details__body" },
@@ -633,6 +703,9 @@ export function renderDetails(place, { mode, isBeen = false, onSave, onPass, onB
       h("h2", { class: "details__name", id: "sheet-title", text: nameOf(place, profile) }),
       distanceText(place) ? h("p", { class: "details__dist" }, icon("pin"), h("span", { text: distanceText(place) })) : null,
       quickActions(place, onShare),
+      said && onReviews
+        ? h("button", { class: `card__said details__said${said.n ? "" : " card__said--none"}`, type: "button", onclick: onReviews }, ...saidBar(said).childNodes)
+        : null,
       // Meetups happen at spots in the app, so this is where one starts.
       onMeet ? h("button", { class: "btn btn--line details__meet", type: "button", onclick: onMeet }, icon("calendar"), h("span", { text: "Plan a meetup here" })) : null,
       meetups,
@@ -944,6 +1017,11 @@ function watchBack(onBack) {
   }
 }
 
+let openedAt = "";
+
+/** The tab that was open below the sheet when it came up. */
+export const sheetFrom = () => openedAt;
+
 // `onClose` is called when this sheet is closed or another one takes its place.
 export function openSheet(content, { onBack = closeSheet, tone = "navy", onClose = null } = {}) {
   const sheet = $("sheet");
@@ -953,6 +1031,7 @@ export function openSheet(content, { onBack = closeSheet, tone = "navy", onClose
   onGone = onClose;
   watchBack(() => onBack());
   if (sheet.hidden) lastFocus = document.activeElement;
+  openedAt = location.hash;
   const close = h("button", { class: "sheet__close", type: "button", "aria-label": "Close", onclick: () => closeSheet() }, icon("close"));
   sheet.className = `sheet sheet--${tone}`;
   sheet.replaceChildren(close, content);
@@ -1050,12 +1129,18 @@ export function bindSheetKeys() {
 
 let toastTimer = 0;
 
-export function toast(text) {
+// `action`: { label, onTap } puts a button behind the words, and gives a little longer to press it.
+export function toast(text, action = null) {
   const el = $("toast");
-  el.textContent = text;
+  const off = () => el.classList.remove("is-on", "toast--act");
+  el.replaceChildren(h("span", { text }));
+  if (action) {
+    el.append(h("button", { class: "toast__btn", type: "button", onclick: () => { off(); action.onTap(); }, text: action.label }));
+  }
+  el.classList.toggle("toast--act", !!action);
   el.classList.add("is-on");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("is-on"), Math.max(2200, 900 + text.length * 45)); // long enough to read
+  toastTimer = setTimeout(off, action ? 6000 : Math.max(2200, 900 + text.length * 45)); // long enough to read
 }
 
 export function announce(text) {

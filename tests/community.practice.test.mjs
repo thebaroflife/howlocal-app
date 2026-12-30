@@ -6,59 +6,19 @@ import { createHash, randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { Practice, seed, CALLS, TEST_WORDS } from "../js/community/practice.js";
 import { Cloud } from "../js/community/cloud.js";
-import { CloudError } from "../js/community/errors.js";
 import { safeStorage } from "../js/store.js";
+import { DAY, HERE, HOUR, LISTED, MINUTE, SPOT, jpg, put, refused, world } from "./practice-world.mjs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-const SQL = read("supabase/migrations/20261230110000_meetups.sql");
-const CODE = read("js/community/practice.js");
+// The backend as it is once both files ran: a function that the second one writes again counts as written there.
+const SECOND = read("supabase/migrations/20261230120000_reviews.sql").replaceAll("create or replace function", "create function");
+const SQL = [...SECOND.matchAll(/^create function ([\w.]+)\(/gm)].reduce((sql, [, name]) => {
+  const start = sql.indexOf(`create function ${name}(`);
+  if (start < 0) return sql;
+  return sql.slice(0, start) + sql.slice(sql.indexOf("\nend $$;", start) + 8);
+}, read("supabase/migrations/20261230110000_meetups.sql")) + SECOND;
+const CODE = read("js/community/practice.js") + read("js/community/practice-reviews.js");
 const SAMPLES = JSON.parse(read("data/sample-places.json"));
-const MINUTE = 60000;
-const HOUR = 60 * MINUTE;
-const DAY = 24 * HOUR;
-const SPOT = { id: "n10013747446", lat: 37.777593, lon: -122.423282 };
-const LISTED = { ...SPOT, name: "A Listed Spot", group: "eat", label: "Sandwich shop", addr: "1 Listed Street", hours: "Mo-Su 10:00-20:00" };
-const HERE = { lat: 37.77, lon: -122.42 };
-const places = async (id) => (id === SPOT.id ? LISTED : null);
-
-// A copy with a clock that the test can move.
-function world(more = {}) {
-  const clock = { t: Date.now() };
-  const app = new Practice({ now: () => clock.t, places, ...more });
-  let count = 0;
-  // rpc answers with the data, or with { error } when it was refused.
-  const wrap = (view, id) => ({
-    id, view,
-    rpc: (name, args) => view.rpc(name, args).catch((e) => { if (!(e instanceof CloudError)) throw e; return { error: e.code }; }),
-  });
-  const signUp = async (email = `someone${++count}@example.test`) => {
-    const { id } = await app.checkCode(email, "123456");
-    await app.signOut();
-    return wrap(app.as(id), id);
-  };
-  const member = async (name, { email, ...profile } = {}) => {
-    const who = await signUp(email);
-    const made = await who.rpc("save_profile", { profile: { name, town: "Los Angeles", face: "f02", born: "1990-05-05", rules: true, ...profile } });
-    assert.equal(made.error, undefined, name);
-    return who;
-  };
-  const soon = (days = 2, hour = 12) => {
-    const day = new Date(clock.t + days * DAY).toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
-    const off = new Date(`${day}T12:00:00Z`).toLocaleString("en-US", { timeZone: "America/Los_Angeles", timeZoneName: "longOffset" }).match(/GMT([+-]\d\d:\d\d)/)[1];
-    return `${day}T${String(hour).padStart(2, "0")}:00:00${off}`;
-  };
-  const plan = (more = {}) => ({ plan: { place: SPOT, at: soon(2), title: "Coffee, then shops", note: "Look for the yellow jacket", size: 4, ...more } });
-  return { app, clock, signUp, member, soon, plan, nobody: wrap(app, null), db: () => app.db };
-}
-const jpg = (words = "a photo") => new Blob([words], { type: "image/jpeg" });
-const put = async (who, words) => {
-  const path = await who.view.upload(jpg(words));
-  const answer = await who.rpc("add_photo", { path });
-  assert.equal(answer.error, undefined);
-  return path;
-};
-const refused = (promise, code) => assert.rejects(promise, (e) => e instanceof CloudError && e.code === code, code);
-
 /* ---------- the same as the SQL ---------- */
 
 // The body of one function in the migration.
@@ -87,8 +47,8 @@ function builds(sql) {
 const same = (answer, ...keys) => assert.deepEqual(Object.keys(answer).sort(), keys.flat().sort());
 
 test("every function, every refusal and every limit of the backend is here", () => {
-  const list = SQL.match(/p\.proname in \(([^)]+)\)/)[1].match(/\w+/g);
-  assert.deepEqual([...CALLS].sort(), list.sort());
+  const list = [...SQL.matchAll(/p\.proname in \(([^)]+)\) loop/g)].flatMap((m) => m[1].match(/\w+/g));
+  assert.deepEqual([...CALLS].sort(), [...new Set(list)].sort());
 
   const theirs = new Set([...SQL.matchAll(/hl\.fail\('(\w+)'\)|refused := '(\w+)'/g)].map((m) => m[1] || m[2]));
   const ours = new Set([...CODE.matchAll(/fail\("(\w+)"\)/g)].map((m) => m[1]));
@@ -147,10 +107,13 @@ test("the answers have the same fields as the backend's", async () => {
 
   await cy.rpc("report", { about: { kind: "person", id: ben.id, why: "rude" } });
   await cy.rpc("write_to_desk", { letter: { kind: "question", words: "Hello there" } });
-  const [tables, photo, report, about, letter] = builds(sqlOf("public.desk"));
+  const [tables, photo, media, report, about, letter] = builds(sqlOf("public.desk"));
+  const wrote = await ben.rpc("save_review", { what: { place: SPOT, again: true, words: "Good room." } });
+  await ben.rpc("add_media", { what: { review: wrote.id, path: await ben.view.upload(jpg("a plate"), "reviews", wrote.id), w: 4, h: 3 } });
   const seen = await desk.rpc("desk");
   same(seen, tables);
   same(seen.photos[0], photo);
+  same(seen.media[0], media);
   same(seen.reports[0], report);
   same(seen.reports[0].about, face, about);
   same(seen.letters[0], letter);
@@ -170,6 +133,36 @@ test("the answers have the same fields as the backend's", async () => {
   same(copy("meetup"), columns("meetups"), "spot");
   same(copy("talk"), columns("talk"), "around");
   same(copy("photo"), columns("photos"));
+});
+
+test("the answers about reviews have the same fields too", async () => {
+  const { app, member, nobody } = world();
+  const [ana, ben, desk] = [await member("Ana"), await member("Ben"), await member("Desk")];
+  app.putAtDesk(desk.id);
+  const [card, spot, ...more] = builds(sqlOf("hl.review_card"));
+  const wrote = await ana.rpc("save_review", { what: { place: SPOT, again: true, words: "Good room." } });
+  same(wrote, card, "room", "room_video");
+  same(wrote.place, spot);
+  const { media } = await ana.rpc("add_media", { what: { review: wrote.id, path: await ana.view.upload(jpg("a plate"), "reviews", wrote.id), w: 4, h: 3 } });
+  assert.ok(more.some((keys) => JSON.stringify([...keys].sort()) === JSON.stringify(Object.keys(media[0]).sort())), JSON.stringify(Object.keys(media[0])));
+  await desk.rpc("desk_media", { media: media[0].id, ok: true });
+  await ben.rpc("answer", { review: wrote.id, words: "What did you have?" });
+
+  const [closed, answer, about, picture] = builds(sqlOf("public.spots_reviewed"));
+  const cards = await nobody.rpc("spots_reviewed", { near: SPOT });
+  same(cards, answer);
+  assert.deepEqual(closed, answer);
+  same(cards.spots[SPOT.id], about);
+  same(cards.spots[SPOT.id].photos[0], picture);
+  const [none, page] = builds(sqlOf("public.reviews"));
+  assert.deepEqual([...none].sort(), [...page].sort());
+  same(await nobody.rpc("reviews", { place: SPOT.id }), page);
+  same(await nobody.rpc("feed", { want: {} }), builds(sqlOf("public.feed"))[0]);
+  const [row, place, file] = builds(sqlOf("public.desk_reviews")).filter((keys) => keys.length > 1);
+  const [found] = await desk.rpc("desk_reviews", { name: "ana" });
+  same(found, row);
+  same(found.place, place);
+  same(found.media[0], file);
 });
 
 test("the practice copy has the same methods as the real line to the backend", () => {
@@ -237,7 +230,7 @@ test("without signing in: the plans, no names, and nothing else", async () => {
   const one = await nobody.rpc("meetup", { id: made.id });
   assert.deepEqual([one.note, one.planner, one.people.length, one.talk], ["", null, 0, false]);
   assert.ok(!JSON.stringify([open, one]).includes("Maya"), "a name got out");
-  for (const name of CALLS.filter((n) => !["meetups", "meetup", "write_to_desk"].includes(n))) {
+  for (const name of CALLS.filter((n) => !["meetups", "meetup", "write_to_desk", "spots_reviewed", "reviews", "feed", "review"].includes(n))) {
     assert.equal((await nobody.rpc(name, {})).error, "sign_in", name);
   }
 });
@@ -681,6 +674,24 @@ test("floods are slowed down, and the switch closes everything", async () => {
   assert.deepEqual(answers.slice(-3), [undefined, "slow_down", "slow_down"]);
   clock.t += 2 * MINUTE;
   assert.equal((await ben.rpc("say", { meetup: m.id, words: "hello again" })).error, undefined);
+  // Eight plans are enough for one day, and that is said the way it is.
+  const plans = [];
+  for (let i = 0; i < 8; i++) {
+    clock.t += MINUTE + 1;
+    const made = await ana.rpc("plan_meetup", plan({ title: `Coffee number ${i}` }));
+    plans.push(made.error);
+    if (made.id) await ana.rpc("call_off", { meetup: made.id, reason: "Rain" });
+  }
+  assert.deepEqual(plans.slice(-2), [undefined, "tomorrow"]);
+  // Writing about new spots is counted apart from changing what is there.
+  const saves = [];
+  let id = null;
+  for (let i = 0; i < 12; i++) {
+    const saved = await ben.rpc("save_review", { what: { place: SPOT, again: true, words: `Try ${i}.`, id } });
+    id = saved.id || id;
+    saves.push(saved.error);
+  }
+  assert.deepEqual(saves.slice(-2), [undefined, "slow_down"]);
   app.db.open = false;
   assert.equal((await ben.rpc("plan_meetup", plan())).error, "closed");
   assert.deepEqual(await nobody.rpc("meetups", {}), { open: false, meetups: [] });

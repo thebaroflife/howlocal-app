@@ -33,7 +33,8 @@
         <h2>In short</h2>
         <ul>
           <li>Swiping, saving and "been here" stay on your phone. You don't need an account for them.</li>
-          <li>Meetups needs an account. We keep what it takes to run it, and this page lists all of it.</li>
+          <li>Writing a review or going to a meetup needs an account. We keep what it takes to run that, and this page lists all of it.</li>
+          <li>Reviews are public: anybody can read them, with your first name.</li>
           <li>Other people never see your email address. You never have to give a phone number or a home address.</li>
           <li>No ads, no selling your information, no following you around the web.</li>
           <li>You can delete your account in the app at any time.</li>
@@ -41,7 +42,7 @@
       </div>
 
       <h2 id="swiping">When you swipe</h2>
-      <p>The spots you save, pass or mark as "been here" are kept on your phone and nowhere else. So are your ZIP code and distance. If you tap "use my location", your phone works out the area and rounds it to about a city block.</p>
+      <p>The spots you save, pass or mark as "been here" are kept on your phone and nowhere else. So are your ZIP code and distance. If you tap "use my location", your phone works out the area and rounds it to about a city block. Looking for a spot by its name happens on your phone too. A review you started stays there until you post it, for two weeks at most.</p>
 
       <h2 id="services">Other services the app loads from</h2>
       <p>When an app or website loads something from a service, that service sees the internet address of your phone. These are the ones HowLocal uses:</p>
@@ -50,37 +51,40 @@
         <li><strong>OpenFreeMap</strong> sends the street maps, so it can tell which area is being looked at.</li>
         <li><strong>Wikimedia</strong> sends some of the photos of spots.</li>
         <li><strong>Mapillary, which belongs to Meta,</strong> took the street pictures in the details of a spot. They load from Meta's servers.</li>
-        <li><strong>Supabase</strong> runs Meetups: accounts, plans, messages and photos. It keeps technical logs too.</li>
+        <li><strong>Supabase</strong> runs reviews and Meetups: accounts, plans, messages, photos and videos. It keeps technical logs too.</li>
       </ul>
       <p>The listings come from OpenStreetMap, but the app reads its own copy, so OpenStreetMap doesn't hear from your phone.</p>
       <p>Some buttons open another website or app: directions in Apple Maps or Google Maps, a shop's own website, the form for shop owners (Google Forms), the tip page (Stripe), or the page a photo came from. Those only hear from you when you tap, and then their own privacy rules apply.</p>
 
-      <h2 id="kept">What we keep when you use Meetups</h2>
+      <h2 id="kept">What we keep when you have an account</h2>
       <ul>
         <li>Your email address, to sign you in with a code.</li>
         <li>Your first name, your town and one line about you.</li>
         <li>A drawn face, or up to 3 photos of you.</li>
         <li>Your "how local" level, and how many meetups you came to.</li>
+        <li>Your reviews: whether you would go back, your words, the photos and videos, and the day you went if you say so. Also what you like and what you write below other reviews.</li>
         <li>The meetups you plan or join, who said they were there, and what you write in the talk.</li>
         <li>Who you blocked, and the reports and letters you send.</li>
+        <li>If a review of yours was taken down: which spot it was about.</li>
         <li>That you passed the age check, which house rules you agreed to, and when.</li>
         <li>When you joined and when you were last here.</li>
         <li>The internet address and browser of each time you sign in. The sign-in service keeps that to protect accounts.</li>
       </ul>
-      <p>We use this to run Meetups and to keep people safe in it, and for nothing else.</p>
-      <p>When you look for meetups, the app sends the area you picked, rounded to about a mile, so that the nearest ones come first. We don't keep it.</p>
+      <p>We use this to run reviews and Meetups and to keep people safe in them, and for nothing else.</p>
+      <p>To show what people say about the spots on your cards, and the reviews and meetups near you, the app sends the area you picked, rounded to about a mile. We don't keep it. The app also asks for the reviews of the spots on "My town" when you tap that button.</p>
       <p><strong>Your birth date</strong> is checked and not kept. If you are under 18, no account or profile is kept, and your email address is deleted from our accounts.</p>
-      <p><strong>Your photos</strong> lose any location data on your phone, before they are sent. A person looks at each one before others can see it. Your phone fetches the photos of other people one by one, and each time we check that you may see them.</p>
+      <p><strong>Your photos and videos</strong> lose any location data on your phone, before they are sent. A person looks at each one before others can see it. Your phone fetches the photos of other people one by one, and each time we check that you may see them.</p>
       <p><strong>Codes by email</strong> are sent through a Gmail mailbox, so Google handles those emails. The mailbox can hold a copy of what it sent.</p>
       <p><strong>Letters</strong> sent from the <a href="write.html">write to us</a> page are kept with the name and contact you typed. We also keep a scrambled mark made from your internet address and the day, to stop floods of letters.</p>
 
       <h2 id="seen">Who can see what</h2>
       <ul>
+        <li><strong>Anybody, also without an account,</strong> can read reviews and the answers below them, and see the photos and videos in them. They see your first name, your "how local" level and a drawn face, not your profile or your photos of yourself. A photo from a review can also be the picture of that spot in the app, with your first name.</li>
         <li><strong>Anybody</strong> can see that a meetup is planned: its title, spot, day and time, and how many people are in.</li>
-        <li><strong>People signed in with a profile</strong> can also see names, faces, the note and who is in. They can open your profile: your name, town, line, photos, level, how many meetups you came to, the month you joined and the meetups you have planned.</li>
+        <li><strong>People signed in with a profile</strong> can also see names, faces, the note and who is in. They can open your profile: your name, town, line, photos, level, how many meetups you came to, the month you joined, your reviews and the meetups you have planned.</li>
         <li><strong>People who are in a meetup</strong> can read its talk. Nobody else in the app can.</li>
-        <li><strong>Someone you blocked</strong> can't open your profile or your photos.</li>
-        <li><strong>The people who look after HowLocal</strong> check photos, reports and letters. If somebody reports a message, they can read that message and the lines around it.</li>
+        <li><strong>Someone you blocked</strong> can't open your profile or your photos, and doesn't see your reviews while they are signed in. What you two wrote below each other's reviews is deleted.</li>
+        <li><strong>The people who look after HowLocal</strong> check photos, videos, reports and letters. If somebody reports a message, they can read that message and the lines around it.</li>
       </ul>
       <p>There is no list of people to browse. We don't sell or rent your information. We would hand something over only when the law requires it, or to report that a child is in danger.</p>
 
@@ -88,36 +92,37 @@
       <dl class="when">
         <div><dt>Email address without a finished profile</dt><dd>after 7 days</dd></div>
         <div><dt>The log of who signed in</dt><dd>after 30 days</dd></div>
+        <div><dt>Reviews</dt><dd>when you delete them, or your account</dd></div>
         <div><dt>Messages</dt><dd>30 days after the meetup</dd></div>
         <div><dt>Notices in the app</dt><dd>after 60 days</dd></div>
         <div><dt>Meetups</dt><dd>a year after the day</dd></div>
         <div><dt>Reports and letters</dt><dd>a year after they were closed</dd></div>
       </dl>
-      <p>The cleaning up runs about once a day while people use Meetups, so it can take a little longer when it is quiet.</p>
+      <p>The cleaning up runs about once a day while people use the Feed or Meetups, so it can take a little longer when it is quiet.</p>
 
       <h2 id="leaving">When you delete your account</h2>
-      <p>Tap "Delete my account" in the app. Your email address, profile, photos, messages, blocks and the meetups you planned are deleted at once.</p>
+      <p>Tap "Delete my account" in the app. Your email address, profile, photos, reviews with everything in them, messages, blocks and the meetups you planned are deleted at once.</p>
       <p>A few things stay:</p>
       <ul>
         <li>Reports about you or by you, and letters, until a year after they were closed. A report holds a copy of what was reported and the messages around it, and some of those may be yours.</li>
         <li>The title of a meetup you planned, in the notices of people who were in, until those are deleted after 60 days.</li>
         <li>If you were removed for breaking the rules: a scrambled fingerprint of your email address, so that you can't come straight back. If you leave while you are paused, we keep it for 60 days.</li>
-        <li>If a photo is part of a child safety report: that photo, for at least a year, because the law asks for it. Only the people who look after HowLocal can open it.</li>
-        <li>If a photo was taken down for good: a fingerprint of the file, so the same photo can't be put up again. It is not the photo itself.</li>
+        <li>If a photo or video is part of a child safety report: that file, for at least a year, because the law asks for it. Only the people who look after HowLocal can open it.</li>
+        <li>If a photo or video was taken down for good: a fingerprint of the file, so the same one can't be put up again. It is not the file itself.</li>
       </ul>
 
       <h2 id="choices">Your choices</h2>
-      <p>You can change your name, town, line and photos in the app. To get a copy of what we keep about you, to have something corrected, or to have something deleted that you can't delete yourself, <a href="write.html?kind=question">write to us</a>.</p>
+      <p>You can change your name, town, line, photos and reviews in the app. To get a copy of what we keep about you, to have something corrected, or to have something deleted that you can't delete yourself, <a href="write.html?kind=question">write to us</a>.</p>
       <p>To clear your swipes, delete the app's website data in your browser settings.</p>
 
       <h2 id="tracking">Tracking</h2>
       <p>HowLocal shows no ads and doesn't track you across other websites. Some browsers can send a "Do Not Track" signal. Because we don't track anybody, nothing changes when we get one.</p>
 
       <h2 id="young">Young people</h2>
-      <p>Meetups is only for people who are 18 or over. If you think somebody younger has a profile, report it in the app or <a href="write.html?kind=child">tell us here</a>.</p>
+      <p>An account is only for people who are 18 or over. If you think somebody younger has a profile, report it in the app or <a href="write.html?kind=child">tell us here</a>.</p>
 
-      <h2 id="outages">When Meetups is not there</h2>
-      <p>Meetups needs a connection, and its database can pause. When that happens you can't see or change your meetups until it is back. Swiping doesn't depend on it.</p>
+      <h2 id="outages">When the Feed or Meetups is not there</h2>
+      <p>The Feed and Meetups need a connection, and their database can pause. When that happens you can't see or change reviews and meetups until it is back. Swiping doesn't depend on it.</p>
 
       <h2 id="changes">When this page changes</h2>
       <p>We put the new text here with a new date. If it changes something that matters to you, we tell you in the app first.</p>

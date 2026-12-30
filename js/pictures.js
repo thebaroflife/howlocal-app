@@ -28,6 +28,16 @@ export function photosOf(place, profile = profileFor(place)) {
   return [hero, ...more].filter((p) => p && !seen.has(p.url) && seen.add(p.url)).slice(0, MAX_PHOTOS);
 }
 
+// Photos from people's reviews ("visit") are real photos too. Drawings step aside for them: the storefront for the
+// first one, the moment when there are plenty. `showing` stays, because somebody is looking at it.
+const isReal = (pic) => pic.kind === "photo" || pic.kind === "visit";
+export function stepAside(list, showing = null) {
+  const real = list.filter(isReal).length;
+  return list.filter((pic) => pic === showing || !((pic.kind === "drawing" && real > 0) || (pic.kind === "moment" && real >= PLENTY)));
+}
+// Without a connection there may be nothing left that can be shown: the drawing always can.
+export const orDrawing = (list) => (list.some((pic) => isReal(pic) || pic.kind === "drawing") ? list : [{ kind: "drawing" }, ...list]);
+
 /**
  * What there is to look at, in order: [{ kind: "photo" | "drawing" | "moment" | "board" | "map", ... }].
  */

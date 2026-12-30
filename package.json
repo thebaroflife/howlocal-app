@@ -1,6 +1,6 @@
 {
   "name": "howlocal-app",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "description": "HowLocal: swipe through independent shops and restaurants near a ZIP code.",
   "type": "module",
@@ -15,6 +15,10 @@
     "test:try": "node tests/try.smoke.mjs",
     "test:meet": "node tests/meetups.smoke.mjs",
     "test:trouble": "node tests/meetups.trouble.smoke.mjs",
+    "test:feed": "node tests/feed.smoke.mjs",
+    "test:feed:video": "node tests/feed.video.smoke.mjs",
+    "test:trouble:feed": "node tests/feed.trouble.smoke.mjs",
+    "test:care": "node tests/feed.care.smoke.mjs",
     "test:cloud": "node --test tests/cloud/*.cloud.mjs",
     "test:cloud:ui": "node tests/cloud/screens.smoke.mjs",
     "profiles": "node scripts/profiles.mjs"
@@ -24,6 +28,7 @@
     "@fontsource/poppins": "^5.1.0",
     "esbuild": "^0.24.0",
     "maplibre-gl": "^6.18.0",
+    "mediabunny": "^1.66.8",
     "puppeteer-core": "^23.0.0",
     "zipcodes": "^8.0.0"
   },

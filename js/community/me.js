@@ -5,7 +5,7 @@ import { avatar, button, field, fill, linkButton, loading, notice, onPress, page
 import { FACES, faceBack, faceSvg } from "./faces.js";
 import { MAX_PHOTOS, shrink } from "./photos.js";
 import { cameLine, LINES, sayError } from "./words.js";
-import { levelName } from "./person.js";
+import { levelName, reviewRow } from "./person.js";
 
 const STATE = { waiting: "Being checked", no: "Not shown", fresh: "Not saved yet" };
 
@@ -218,10 +218,17 @@ export function openMe(c) {
   });
   const out = button("Sign out", async () => {
     c.close();
+    c.forget();
     await c.cloud.signOut();
     c.filter = "all";
     c.load();
   }, { style: "ghost" });
+  const mine = h("div");
+  if (Object.keys(c.me.reviewed || {}).length) {
+    c.rpc("person", { who: me.id }).then((p) => {
+      if (p.reviews.length) fill(mine, h("div", { class: "panel__section" }, h("h3", { class: "panel__sub", text: p.reviewed === 1 ? "Your review" : p.reviewed > p.reviews.length ? `Your newest reviews, of ${p.reviewed}` : `Your ${p.reviewed} reviews` }), h("div", { class: "who__plans" }, p.reviews.map((r) => reviewRow(c, r)))));
+    }).catch(() => {});
+  }
   c.sheet(
     h(
       "div",
@@ -229,8 +236,9 @@ export function openMe(c) {
       h("h2", { class: "panel__title", id: "sheet-title", text: "Your profile" }),
       h("p", { class: "me__facts" }, h("span", { class: "chip", text: `${levelName(me.step)}` }), h("span", { class: "chip", text: cameLine(me.came) })),
       form,
+      mine,
       h("div", { class: "panel__section" }, h("h3", { class: "panel__sub", text: "Your account" }), h("p", { class: "panel__text", text: `Signed in as ${c.cloud.session ? c.cloud.session.email : ""}. Other people never see it.` }), h("div", { class: "me__more" }, out, button("People you blocked", () => openBlocked(c), { style: "ghost" }))),
-      h("div", { class: "panel__section" }, h("h3", { class: "panel__sub", text: "Leave HowLocal Meetups" }), h("p", { class: "panel__text", text: "This deletes your profile, photos, plans and messages for good. Your saved spots stay on this phone." }), button("Delete my account", () => dropAccount(c), { style: "danger" })),
+      h("div", { class: "panel__section" }, h("h3", { class: "panel__sub", text: "Delete your account" }), h("p", { class: "panel__text", text: "This deletes your profile, photos, reviews, plans and messages for good. Your saved spots stay on this phone." }), button("Delete my account", () => dropAccount(c), { style: "danger" })),
     ),
     { key: "me", again: () => openMe(c) },
   );
@@ -261,22 +269,29 @@ async function openBlocked(c) {
 }
 
 async function dropAccount(c) {
-  const yes = await confirmSheet({ title: "Delete your account?", body: "Your profile, photos, plans and messages are gone for good. People in your plans see that they're off the next time they open HowLocal.", confirmLabel: "Delete it", cancelLabel: "Keep it" });
+  const yes = await confirmSheet({ title: "Delete your account?", body: "Your profile, photos, reviews, plans and messages are gone for good. People in your plans see that they're off the next time they open HowLocal.", confirmLabel: "Delete it", cancelLabel: "Keep it" });
   if (!yes) {
     openMe(c);
     return;
   }
   try {
-    const files = c.cloud.myFiles ? await c.cloud.myFiles() : c.person.photos.map((p) => p.path);
-    await c.cloud.dropFiles(files);
+    // A folder is listed a hundred files at a time.
+    for (let i = 0; i < 20; i++) {
+      const files = await c.cloud.myFiles();
+      if (files.length) await c.cloud.dropFiles(files);
+      if (files.length < 100) break;
+    }
+    const files = await c.rpc("my_review_files");
+    for (let i = 0; i < files.length; i += 100) await c.cloud.dropFiles(files.slice(i, i + 100), "reviews");
     await c.rpc("delete_account");
     await c.cloud.signOut({ gone: true });
+    c.forget();
     c.me = null;
     c.filter = "all";
     toast("Your account is deleted");
     c.load();
   } catch (err) {
-    toast(sayError(err));
+    toast(`Your account is still here. ${sayError(err)}`);
   }
 }
 

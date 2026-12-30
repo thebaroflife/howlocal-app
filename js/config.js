@@ -5,6 +5,7 @@ export const CONFIG = {
   // "sample" = made-up cards for previews; never used on the hosted app
   dataSource: "tiles",
   placesPath: "data/places",
+  namesPath: "data/names",
 
   defaultRadiusMi: 5,
   maxRadiusMi: 100,
@@ -40,8 +41,9 @@ export const CONFIG = {
   },
 
   // Meetups: the address and the public key of HowLocal's backend (a Supabase project, see docs/community.md).
-  // The key is made to be public: what anybody may do is decided in the database. "" hides the tab.
-  community: { url: "", key: "" },
+  // The key is made to be public: what anybody may do is decided in the database. "" hides the Feed and Meetups.
+  // `digits`: how long the code in the sign-in email is (6 to 10, set at Supabase). 0 when that isn't known.
+  community: { url: "", key: "", digits: 0 },
 
-  version: "2.1.0",
+  version: "2.2.0",
 };

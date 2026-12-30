@@ -187,7 +187,7 @@ function showPicked(box) {
   if (line && on && line.clientWidth) line.scrollLeft = on.offsetLeft - line.offsetLeft - (line.clientWidth - on.clientWidth) / 2;
 }
 
-function spotButton(place, onclick) {
+export function spotButton(place, onclick) {
   return h("button", { class: "spot", type: "button", onclick }, small(place), h("span", {}, h("small", { text: "Where" }), h("b", { text: nameOf(place) }), h("small", { text: place.label })), h("span", { class: "spot__change", text: "Change" }));
 }
 
@@ -209,33 +209,55 @@ function small(place) {
 
 /* ---- where ---- */
 
-// The spots somebody saved or has been to. Anything else can be picked from its card.
-export function pickSpot(c) {
+/**
+ * Picks a spot: one from the town, or any other near here by its name. The words are those of a plan; a review brings
+ * its own, and wants the spots somebody has been to first (`been`).
+ */
+export function pickSpot(c, { title = "Where to?", been = false, then = (place) => openPlan(c, { place }) } = {}) {
   const area = c.host.area();
-  const spots = c.host.town().filter(usable).map((p) => ({ ...p, dist: area ? haversineMi(area.lat, area.lon, p.lat, p.lon) : NaN }));
+  const town = c.host.town().filter(usable).map((p) => ({ ...p, dist: area ? haversineMi(area.lat, area.lon, p.lat, p.lon) : NaN }));
+  if (been) town.sort((a, b) => Number(!!b.isBeen) - Number(!!a.isBeen));
   const list = h("div", { class: "spots" });
-  const draw = (find = "") => {
-    const want = find.trim().toLowerCase();
-    const hits = want ? spots.filter((p) => `${nameOf(p)} ${p.label}`.toLowerCase().includes(want)) : spots;
-    fill(list, 
-      ...hits.slice(0, 60).map((p) =>
-        h("button", { class: "spot", type: "button", onclick: () => openPlan(c, { place: p }) }, small(p), h("span", {}, h("b", { text: nameOf(p) }), h("small", { text: [p.label, Number.isFinite(p.dist) ? formatMiles(p.dist) : ""].filter(Boolean).join(" · ") })), icon("right")),
-      ),
-      ...(hits.length ? [] : [h("p", { class: "panel__text", text: "Nothing in your town has that name." })]),
-    );
+  const search = h("input", { class: "text-input", type: "search", placeholder: "Type its name", "aria-label": "Find a spot by its name", autocomplete: "off", spellcheck: "false", enterkeyhint: "search" });
+  const line = (text) => h("p", { class: "panel__text", role: "status", text });
+  const show = (spots, end = null) => fill(list, ...spots.map((p) =>
+    h("button", { class: "spot", type: "button", onclick: () => then(p) }, small(p), h("span", {}, h("b", { text: nameOf(p) }), h("small", { text: [p.label, Number.isFinite(p.dist) ? formatMiles(p.dist) : ""].filter(Boolean).join(" · ") })), icon("right")),
+  ), end);
+  let turn = 0; // only the newest word's answer is used
+  let soon = 0;
+  const look = async () => {
+    const words = search.value.trim();
+    const mine = ++turn;
+    if (words.length < 2) {
+      show(town.slice(0, 60));
+      return;
+    }
+    const { pickNamed } = await import("../find.js");
+    const own = area ? pickNamed(town, words, area, { miles: Infinity, nameOf }) : [];
+    if (mine !== turn) return;
+    show(own, line("Looking around"));
+    try {
+      const near = (await c.host.find(words)).filter((p) => usable(p) && !own.some((o) => o.id === p.id));
+      if (mine !== turn) return;
+      show([...own, ...near], own.length + near.length ? null : line(`Nothing within 25 miles of ${c.host.city() || "here"} has that name. Chains aren't in HowLocal. Was it farther away? Change your search area first.`));
+    } catch {
+      if (mine === turn) show(own, line("The other spots didn't load. Check your connection and type again."));
+    }
   };
-  draw();
-  const search = spots.length > 8 ? h("input", { class: "text-input", type: "search", placeholder: "Find a spot in your town", "aria-label": "Find a spot in your town" }) : null;
-  if (search) search.addEventListener("input", () => draw(search.value));
+  search.addEventListener("input", () => {
+    clearTimeout(soon);
+    soon = setTimeout(look, 200);
+  });
+  show(town.slice(0, 60));
   c.sheet(
     h(
       "div",
       { class: "panel plan" },
-      h("h2", { class: "panel__title", id: "sheet-title", text: spots.length ? "Where to?" : "Find a spot first" }),
-      h("p", { class: "panel__text", text: spots.length ? "These are the spots in your town. Want another one? Open its card and tap “Plan a meetup here”." : "Swipe a little. Save a spot you'd like to meet at, or open its card and tap “Plan a meetup here”." }),
+      h("h2", { class: "panel__title", id: "sheet-title", text: title }),
+      h("p", { class: "panel__text", text: town.length ? "Type its name, or pick one from your town." : "Type its name, or a part of it." }),
       search,
-      spots.length ? list : button("Start swiping", () => { c.close(); c.host.start(); }, { big: true }),
+      list,
     ),
-    { key: "where", again: () => pickSpot(c) },
+    { key: "where", again: () => pickSpot(c, { title, been, then }), onClose: () => clearTimeout(soon) },
   );
 }

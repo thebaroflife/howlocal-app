@@ -125,6 +125,71 @@ export async function start(go, url) {
   await go.see(".card[data-pos='0']");
 }
 
+export const onScreen = (page, sel) => page.$eval(sel, (el) => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1; }).catch(() => false);
+
+/**
+ * A phone on the practice version, with somebody who has a profile (without a `name`: nobody yet). `tab` is the
+ * button of the tab the test is about, `first` what has to be there. `broken([...])` lets those calls fail as they do
+ * without a connection.
+ */
+export async function person(name, email, { home, tab, first, ...more }) {
+  const go = await phone(more);
+  const { page } = go;
+  // The Back button of an Android phone, for this browser: it asks the newest watcher to close.
+  await page.evaluateOnNewDocument(() => {
+    window.watchers = [];
+    if (window.CloseWatcher) window.CloseWatcher = class extends window.CloseWatcher { constructor(...a) { super(...a); window.watchers.push(this); } };
+    navigator.share = async ({ text }) => { window.shared = text; };
+  });
+  await start(go, home);
+  await go.tap(tab);
+  await go.see(first);
+  const run = (fn, arg) => page.evaluate(fn, arg);
+  const me = name && await run(async ([name, email]) => {
+    const c = window.HL_PRACTICE;
+    const { id } = await c.checkCode(email, "123456");
+    await c.as(id).rpc("save_profile", { profile: { name, town: "Los Angeles", face: "f03", born: "1991-05-14", rules: true } });
+    return id;
+  }, [name, email]);
+  return {
+    go, page, run, me,
+    broken: (list) => run((list) => {
+      const c = window.HL_PRACTICE;
+      c.works ||= c.rpc;
+      c.asked = 0;
+      c.rpc = (call, args) => {
+        if (!list.includes(call)) return c.works(call, args);
+        c.asked += 1;
+        return Promise.reject(Object.assign(new Error("no line"), { code: "offline" }));
+      };
+    }, list),
+    // Looks at the tab again, as if a minute had passed.
+    async again() {
+      await go.tap("#tab-discover");
+      await go.tap(tab);
+      await go.see(`${first}, .meet-msg`);
+      await sleep(250);
+    },
+    close: async () => {
+      await page.keyboard.press("Escape");
+      await sleep(400);
+    },
+    // Done by somebody else, or by me on another phone.
+    as: (who, call, args) => run(([who, call, args]) => window.HL_PRACTICE.as(who).rpc(call, args), [who, call, args]),
+    plan: (who, more = {}) => run(async ([who, more]) => {
+      const c = window.HL_PRACTICE;
+      const { id, lat, lon } = c.db.places[0];
+      const at = new Date(Date.now() + 3 * 86400000);
+      at.setUTCHours(20, 0, 0, 0); // about noon in Los Angeles
+      return (await c.as(who).rpc("plan_meetup", { plan: { place: { id, lat, lon }, at: at.toISOString(), title: "Dumplings, then records", note: "Yellow jacket", size: 4, ...more } })).id;
+    }, [who, more]),
+    state: (id) => run(([id, me]) => {
+      const { db } = window.HL_PRACTICE;
+      return `${db.meetups.find((m) => m.id === id).state} ${(db.seats.find((s) => s.meetup === id && s.person === me) || {}).state}`;
+    }, [id, me]),
+  };
+}
+
 // The end of a test: what went wrong in the page, and the score.
 export async function finish(...servers) {
   check("nothing went wrong in the page", !problems.length, [...new Set(problems)].slice(0, 4).join(" | "));

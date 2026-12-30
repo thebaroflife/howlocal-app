@@ -55,11 +55,17 @@ export async function openPerson(c, id, { meetup = null } = {}) {
     p.town ? h("p", { class: "who__town" }, icon("pin"), h("span", { text: p.town })) : null,
     p.line ? h("p", { class: "who__line", text: p.line }) : null,
     h("p", { class: "me__facts" }, h("span", { class: "chip", text: levelName(p.step) }), h("span", { class: "chip", text: cameLine(p.came) }), h("span", { class: "chip", text: `Here since ${since.month} ${p.since.slice(0, 4)}` })),
+    p.reviews.length ? h("div", { class: "who__plans" }, h("h3", { class: "panel__sub", text: `${p.reviewed} ${p.reviewed === 1 ? "review" : "reviews"}` }), p.reviews.map((r) => reviewRow(c, r))) : null,
     others.length ? h("div", { class: "who__plans" }, h("h3", { class: "panel__sub", text: `${p.name}'s plans` }), others.map((m) => h("button", { class: "one__spot", type: "button", onclick: () => openMeetup(c, m.id, { first: m }) }, icon("calendar"), h("span", {}, h("b", { text: m.title }), h("small", { text: `${whenLine(m.at)}, ${m.place.name}` })), icon("right")))) : null,
     says,
     take,
     h("div", { class: "btn-row" }, button("Block", () => block(c, p), { style: "ghost" }), button("Report", () => openReport(c, { kind: "person", id: p.id, who: p, photos: p.photos, meetup: meetup ? meetup.id : null }), { style: "ghost" })),
   );
+}
+
+// One line for a review, on a profile.
+export function reviewRow(c, r) {
+  return h("button", { class: "one__spot", type: "button", onclick: () => c.openReview(r.id) }, icon(r.again ? "flag" : "close"), h("span", {}, h("b", { text: r.place.name }), h("small", { text: r.gone ? "Taken down" : r.words || (r.again ? "Would go back" : "Wouldn't go back") })), icon("right"));
 }
 
 // Their photos side by side, or their drawn face, large.
@@ -80,7 +86,7 @@ function pictures(c, p) {
 /* ---- block ---- */
 
 export async function block(c, who) {
-  const yes = await confirmSheet({ title: `Block ${who.name}?`, body: "You two no longer see each other's profile, plans or messages, and can't join the same meetup. They don't get told.", confirmLabel: "Block", cancelLabel: "No, go back" });
+  const yes = await confirmSheet({ title: `Block ${who.name}?`, body: "You two no longer see each other's profile, reviews, plans or messages, and can't join the same meetup. They don't get told.", confirmLabel: "Block", cancelLabel: "No, go back" });
   if (!yes) {
     openPerson(c, who.id);
     return;
@@ -88,7 +94,8 @@ export async function block(c, who) {
   try {
     const { shared, mine } = await c.rpc("block_person", { who: who.id });
     toast(`${who.name} is blocked`);
-    c.load({ quiet: true });
+    c.moved();
+    c.hello().catch(() => {});
     if (shared.length || mine.length) stillKnown(c, who, shared, mine);
     else c.close();
   } catch (err) {
@@ -131,7 +138,7 @@ function stillKnown(c, who, shared, mine) {
 
 /* ---- report ---- */
 
-/** about: { kind: "person" | "meetup" | "talk", id, meetup, who, photos } */
+/** about: { kind: "person" | "meetup" | "talk" | "review" | "answer", id, meetup, who, photos, media } */
 export function openReport(c, about) {
   let why = "";
   let what = about.kind;
@@ -140,9 +147,13 @@ export function openReport(c, about) {
   const words = textArea({ rows: "3", maxlength: "600", placeholder: "What happened? (optional)", "aria-label": "What happened? (optional)" });
   const urgent = h("p", { class: "sticker sticker--warn", hidden: true }, icon("shield"), h("span", { text: "If somebody is in danger right now, call 911 first. Then tell us." }));
   const list = h("div", { class: "reasons", role: "radiogroup", "aria-labelledby": "sheet-title" });
+  const shown = (about.media || []).filter((m) => m.state === "ok");
+  // A review without pictures can't show anybody.
+  const fits = ([key, , only]) => (!only || only.includes(what)) && !(what === "review" && !shown.length && ["minor", "private"].includes(key));
   const draw = () => {
-    fill(list, 
-      ...REASONS.filter(([, , only]) => !only || only.includes(what)).map(([key, label]) => {
+    if (!REASONS.some((r) => r[0] === why && fits(r))) why = "";
+    fill(list,
+      ...REASONS.filter(fits).map(([key, label]) => {
         const input = h("input", { type: "radio", name: "why", value: key, checked: why === key });
         input.addEventListener("change", () => {
           why = key;
@@ -162,7 +173,16 @@ export function openReport(c, about) {
     pick.addEventListener("change", () => {
       what = pick.value ? "photo" : "person";
       id = pick.value || about.id;
-      if (!REASONS.some(([key, , only]) => key === why && (!only || only.includes(what)))) why = "";
+      draw();
+    });
+    which = pick;
+  }
+  // A review with pictures: the same.
+  if (about.kind === "review" && shown.length) {
+    const pick = h("select", { class: "text-input", "aria-label": "What is it about?" }, h("option", { value: "", text: "What it says" }), shown.map((m, i) => h("option", { value: m.path, text: `${m.kind === "video" ? "The video" : `Photo ${i + 1}`}` })));
+    pick.addEventListener("change", () => {
+      what = pick.value ? "media" : "review";
+      id = pick.value || about.id;
       draw();
     });
     which = pick;
@@ -181,7 +201,7 @@ export function openReport(c, about) {
     says.textContent = text;
   });
 
-  const title = { person: `Report ${about.who ? about.who.name : "this profile"}`, meetup: "Report this meetup", talk: "Report this message" }[about.kind];
+  const title = { person: `Report ${about.who ? about.who.name : "this profile"}`, meetup: "Report this meetup", talk: "Report this message", review: "Report this review", answer: "Report this answer" }[about.kind];
   c.sheet(
     h("div", { class: "panel" }, h("h2", { class: "panel__title", id: "sheet-title", text: title }), h("p", { class: "panel__text", text: "A person reads every report. We never tell anybody who sent it." }), which, list, urgent, words, says, send),
     { key: "report", again: () => openReport(c, about) },
@@ -195,7 +215,7 @@ function thanks(c, who) {
       "div",
       { class: "panel" },
       h("h2", { class: "panel__title", id: "sheet-title", text: "Thanks for telling us" }),
-      h("p", { class: "panel__text", text: "We look at it as soon as we can, usually within a day. You'll see here when it's done." }),
+      h("p", { class: "panel__text", text: "We look at it as soon as we can, usually within a day. The answer shows up at the top of Meetups." }),
       h("p", { class: "panel__text" }, "Something urgent we should know? ", pageLink("Write to us", "write.html"), "."),
       who ? button(`Block ${who.name} too`, () => block(c, who), { style: "ghost" }) : null,
       button("Done", () => c.close(), {}),

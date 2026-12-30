@@ -16,6 +16,7 @@ insert into hl.settings (key, value) values
   ('listings', 'https://thebaroflife.github.io/howlocal-app/data/places'),     -- the app's own list of spots
   ('tile', '0.02'),                                                            -- how that list is cut up (index.json)
   ('rules', '2026-12-30'),                                                     -- the house rules people agree to
+  ('room', '1000000000'),                                                      -- bytes of photos and videos on the free plan
   ('tidied', '2000-01-01');
 
 -- One row per person who finished a profile. The birth date is checked once and never stored.
@@ -98,7 +99,8 @@ create table hl.talk (
   person uuid references hl.people (id) on delete set null,
   words text not null,
   careful boolean not null default false,              -- mentions money or moving to another app
-  gone boolean not null default false,                 -- taken down
+  gone boolean not null default false,                 -- out of sight: after a report, or taken down
+  down boolean not null default false,                 -- taken down by the desk
   at timestamptz not null default now()
 );
 create index on hl.talk (meetup, id);
@@ -154,10 +156,10 @@ create index on hl.reports (state, at);
 create index on hl.reports (about);
 
 -- Letters to the desk from anybody, with or without a profile: take down a private photo of me, a child is in danger,
--- something copied from me, or a question. The number is the case number they get.
+-- something copied from me, a review of my shop, or a question. The number is the case number they get.
 create table hl.letters (
   id bigint generated always as identity primary key,
-  kind text not null check (kind in ('private', 'child', 'copyright', 'appeal', 'question')),
+  kind text not null check (kind in ('private', 'child', 'copyright', 'shop', 'appeal', 'question')),
   name text not null default '',
   reach text not null default '',
   words text not null,
@@ -263,9 +265,8 @@ create function hl.apart(one uuid, other uuid) returns boolean language sql stab
 create function hl.count_act(deed text, per_minute int, per_day int) returns void language plpgsql set search_path = '' as $$
 begin
   perform pg_advisory_xact_lock(hashtextextended(auth.uid()::text || deed, 0)); -- one after the other, or many at once would slip through
-  if (select count(*) from hl.acts a where a.person = auth.uid() and a.what = deed and a.at > now() - interval '1 minute') >= per_minute
-     or (select count(*) from hl.acts a where a.person = auth.uid() and a.what = deed and a.at > now() - interval '1 day') >= per_day
-  then perform hl.fail('slow_down'); end if;
+  if (select count(*) from hl.acts a where a.person = auth.uid() and a.what = deed and a.at > now() - interval '1 day') >= per_day then perform hl.fail('tomorrow'); end if;
+  if (select count(*) from hl.acts a where a.person = auth.uid() and a.what = deed and a.at > now() - interval '1 minute') >= per_minute then perform hl.fail('slow_down'); end if;
   insert into hl.acts (person, what) values (auth.uid(), deed);
 end $$;
 
@@ -455,6 +456,25 @@ begin
   end;
 end $$;
 
+-- The worst reports put something out of sight at once, until somebody at the desk has looked.
+create function hl.hides(why text) returns boolean language sql immutable set search_path = '' as $$
+  select why in ('child', 'private', 'sexual', 'minor') $$;
+
+-- True while an open report, other than this one, keeps something out of sight.
+create function hl.held(kind_ text, ref_ text, but bigint default 0) returns boolean language sql stable set search_path = '' as $$
+  select exists (select 1 from hl.reports o where o.state = 'open' and o.id <> but and o.kind = kind_ and o.ref = ref_ and hl.hides(o.why)) $$;
+
+-- The desk has looked at this very thing and found nothing wrong. Then the next report still reaches the desk, but it hides
+-- nothing and pauses nobody by itself. Only somebody else who says that they are in it, or that a child is in danger, may
+-- know more than the last one did.
+create function hl.answered(kind_ text, ref_ text, why_ text) returns boolean language sql stable set search_path = '' as $$
+  select exists (select 1 from hl.reports o where o.outcome = 'nothing' and o.kind = kind_ and o.ref = ref_
+                 and (o."by" = auth.uid() or (o.why = why_ and why_ not in ('private', 'child')))) $$;
+
+-- New photos for the desk. One that a report has put out of sight waits with that report.
+create function hl.new_photos() returns setof hl.photos language sql stable set search_path = '' as $$
+  select f.* from hl.photos f where f.state = 'waiting' and not hl.held('photo', f.path) $$;
+
 create function hl.my_photos(whom uuid) returns jsonb language sql stable set search_path = '' as $$
   select coalesce(jsonb_agg(jsonb_build_object('id', f.id, 'path', f.path, 'state', f.state, 'why', f.why) order by f.pos, f.made_at), '[]')
   from hl.photos f where f.person = whom $$;
@@ -482,6 +502,16 @@ create function hl.doing(variadic what text[]) returns boolean language sql stab
 create function hl.file_tag(file text) returns text language sql stable set search_path = '' as $$
   select o.metadata ->> 'eTag' from storage.objects o where o.bucket_id = 'people' and o.name = file $$;
 
+-- How full the free gigabyte is, from 0 to 1.
+create function hl.full_up() returns double precision language sql stable security definer set search_path = '' as $$
+  select coalesce(sum((o.metadata ->> 'size')::bigint), 0)::double precision / hl.setting('room')::double precision from storage.objects o where o.bucket_id in ('people', 'reviews') $$;
+
+-- True for a file that was put up by this person the way the app does it: a photo made small, and nothing that asks a
+-- phone or a server on the way to keep it for longer than a day.
+create function hl.fits(bucket text, file text, whose uuid, mime text) returns boolean language sql stable set search_path = '' as $$
+  select exists (select 1 from storage.objects o where o.bucket_id = bucket and o.name = file and o.owner_id = whose::text and o.metadata ->> 'mimetype' = mime
+                 and o.metadata ->> 'cacheControl' = 'private, max-age=86400' and (mime = 'video/mp4' or (o.metadata ->> 'size')::bigint <= 1500000)) $$;
+
 -- Their own folder only, with a profile, and never more than a few files. A name is used once: a file that was put up
 -- can't be swapped for another one later.
 create function hl.may_add(file text) returns boolean language sql stable security definer set search_path = '' as $$
@@ -489,24 +519,27 @@ create function hl.may_add(file text) returns boolean language sql stable securi
      and file ~ ('^' || (select auth.uid())::text || '/[0-9a-f-]{36}\.jpg$')
      and exists (select 1 from hl.people p where p.id = (select auth.uid()) and not p.paused)
      and not exists (select 1 from hl.photos f where f.path = file)
-     and (select count(*) from storage.objects o where o.bucket_id = 'people' and o.name like (select auth.uid())::text || '/%') < 12 $$;
+     and (select count(*) from storage.objects o where o.bucket_id = 'people' and o.name like (select auth.uid())::text || '/%') < 12
+     and hl.full_up() < 0.98 $$;
 
 -- Your own folder (to add, list and delete), and other people's photos once they were checked: the very file that was
--- checked, not across a block, and not from somebody who is paused.
+-- checked, not across a block, not from somebody who is paused, and not while everything is closed.
 create function hl.may_see(file text) returns boolean language sql stable security definer set search_path = '' as $$
   select (select auth.uid()) is not null and (
     (hl.doing('object.get_authenticated', 'object.upload', 'object.list', 'object.delete', 'object.delete_many')
       and (split_part(file, '/', 1) = (select auth.uid())::text or hl.is_mod()))
-    or (hl.doing('object.get_authenticated')
+    or (hl.doing('object.get_authenticated') and hl.setting('open') = 'yes'
       and exists (select 1 from hl.photos f join hl.people p on p.id = f.person
                   where f.path = file and f.state = 'ok' and f.tag = hl.file_tag(file) and not p.paused
                     and exists (select 1 from hl.people me where me.id = (select auth.uid()) and not me.paused)
                     and not hl.apart(p.id, (select auth.uid()))))) $$;
 
 -- A file that belongs to a child safety report has to be kept for a year. It is out of sight: only the desk can open it.
+create function hl.kept(file text) returns boolean language sql stable set search_path = '' as $$
+  select exists (select 1 from hl.reports r where r.why = 'child' and (r.ref = file or r.copy::text like '%' || file || '%')) $$;
+
 create function hl.may_drop(file text) returns boolean language sql stable security definer set search_path = '' as $$
-  select (split_part(file, '/', 1) = (select auth.uid())::text or hl.is_mod())
-     and not exists (select 1 from hl.reports r where r.why = 'child' and (r.ref = file or r.copy::text like '%' || file || '%')) $$;
+  select (split_part(file, '/', 1) = (select auth.uid())::text or hl.is_mod()) and not hl.kept(file) $$;
 
 -- Takes a photo away, and every exact copy of it when it must not come back.
 create function hl.drop_file(file text, reason text, for_good boolean) returns void language plpgsql set search_path = '' as $$
@@ -553,7 +586,7 @@ begin
              from hl.meetups m join hl.seats s on s.meetup = m.id and s.person = me.id and s.state in ('in', 'asked')
              where m.at > now() - interval '7 days' and (m.state = 'on' or m.off_at > now() - interval '2 days')),
     'desk', case when hl.is_mod() then jsonb_build_object(
-        'photos', (select count(*) from hl.photos where state = 'waiting'),
+        'photos', (select count(*) from hl.new_photos()),
         'reports', (select count(*) from hl.reports where state = 'open') + (select count(*) from hl.letters where state = 'open')) end);
 end $$;
 
@@ -603,8 +636,7 @@ declare me hl.people := hl.need();
 begin
   perform 1 from hl.people p where p.id = me.id for update; -- one at a time, so that three stays three
   perform hl.count_act('photo', 8, 20);
-  if add_photo.path is null or split_part(add_photo.path, '/', 1) <> me.id::text
-     or not exists (select 1 from storage.objects o where o.bucket_id = 'people' and o.name = add_photo.path) then perform hl.fail('no_file'); end if;
+  if add_photo.path is null or not hl.fits('people', add_photo.path, me.id, 'image/jpeg') then perform hl.fail('no_file'); end if;
   if exists (select 1 from hl.bad_files b where b.tag = hl.file_tag(add_photo.path)) then perform hl.fail('not_this_photo'); end if;
   if (select count(*) from hl.photos f where f.person = me.id) >= 3 then perform hl.fail('three'); end if;
   insert into hl.photos (person, path, tag, pos)
@@ -901,9 +933,10 @@ declare
   whom uuid;
   copy_ jsonb;
   meet uuid;
+  known boolean;
 begin
   if auth.uid() is null or not exists (select 1 from hl.people p where p.id = auth.uid()) then perform hl.fail('no_profile'); end if;
-  if why_ is null or why_ not in ('child', 'young', 'private', 'unsafe', 'rude', 'sexual', 'fake', 'money', 'no_show', 'other') then perform hl.fail('why'); end if;
+  if why_ is null or why_ not in ('child', 'young', 'minor', 'private', 'unsafe', 'rude', 'sexual', 'fake', 'money', 'no_show', 'other') then perform hl.fail('why'); end if;
   if not hl.is_mod() then
     perform hl.count_act('report', 5, 20);
     if why_ in ('child', 'young') then perform hl.count_act('report_now', 2, 3); end if;
@@ -927,14 +960,15 @@ begin
   end if;
   insert into hl.reports (by, about, kind, ref, meetup, why, words, copy) values (auth.uid(), whom, kind_, id_, meet, why_, said, copy_);
   -- The worst things are out of sight at once, until somebody at the desk has looked.
-  if why_ in ('child', 'private', 'sexual') and kind_ = 'photo' then
-    update hl.photos f set state = 'waiting' where f.path = id_ and f.state = 'ok';
-  elsif why_ in ('child', 'private', 'sexual') and kind_ = 'talk' then
-    update hl.talk t set gone = true where t.id = id_::bigint;
+  known := hl.answered(kind_, id_, why_);
+  if hl.hides(why_) and not known then
+    if kind_ = 'photo' then update hl.photos f set state = 'waiting' where f.path = id_ and f.state = 'ok';
+    elsif kind_ = 'talk' then update hl.talk t set gone = true where t.id = id_::bigint;
+    end if;
   end if;
   -- A child in danger, somebody who may be under 18, or three different people in a month: paused until the desk has looked.
   if not exists (select 1 from hl.moderators d where d.person = whom)
-     and (why_ in ('child', 'young') or (select count(distinct r.by) from hl.reports r where r.about = whom and r.at > now() - interval '30 days' and r.outcome is distinct from 'nothing') >= 3) then
+     and ((why_ in ('child', 'young') and not known) or (select count(distinct r.by) from hl.reports r where r.about = whom and r.at > now() - interval '30 days' and r.outcome is distinct from 'nothing') >= 3) then
     update hl.people p set paused = true, pause_why = 'report' where p.id = whom and not p.paused;
     if found then perform hl.clear_plans(whom); end if;
   end if;
@@ -950,12 +984,12 @@ declare
   name_ text := btrim(left(coalesce(letter ->> 'name', ''), 80));
   from_ text := coalesce(current_setting('request.headers', true)::jsonb ->> 'cf-connecting-ip', split_part(current_setting('request.headers', true)::jsonb ->> 'x-forwarded-for', ',', 1), '');
   mark_ text;
-  rush_ text[] := case when letter ->> 'kind' in ('private', 'child') then array['private', 'child'] else array['copyright', 'appeal', 'question'] end;
+  rush_ text[] := case when letter ->> 'kind' in ('private', 'child') then array['private', 'child'] else array['copyright', 'shop', 'appeal', 'question'] end;
   new_ bigint;
 begin
-  if kind_ is null or kind_ not in ('private', 'child', 'copyright', 'appeal', 'question') then perform hl.fail('what'); end if;
+  if kind_ is null or kind_ not in ('private', 'child', 'copyright', 'shop', 'appeal', 'question') then perform hl.fail('what'); end if;
   if char_length(words_) < 5 then perform hl.fail('empty'); end if;
-  if kind_ in ('private', 'copyright') and name_ = '' then perform hl.fail('name'); end if;
+  if kind_ in ('private', 'copyright', 'shop') and name_ = '' then perform hl.fail('name'); end if;
   if kind_ <> 'child' and reach_ = '' and auth.uid() is null then perform hl.fail('reach'); end if;
   -- One connection has a whole block of the long kind of addresses: that counts as one sender.
   from_ := regexp_replace(from_, '^::ffff:', '', 'i');
@@ -991,18 +1025,26 @@ end $$;
 create function hl.need_mod() returns void language plpgsql stable set search_path = '' as $$
 begin if not hl.is_mod() then perform hl.fail('not_yours'); end if; end $$;
 
+-- Files of photos that can go: taken down, never used for a day, or left behind by somebody who is gone.
+create function hl.loose_photos() returns table (name text) language sql stable set search_path = '' as $$
+  with loose as materialized (
+    select s.name, s.created_at from storage.objects s left join hl.photos f on f.path = s.name
+    where s.bucket_id = 'people' and (f.state = 'no' or (f.id is null and s.created_at < now() - interval '1 day')
+          or not exists (select 1 from hl.people p where p.id::text = split_part(s.name, '/', 1))))
+  select l.name from loose l order by l.created_at $$;
+
 create function public.desk() returns jsonb language plpgsql stable security definer set search_path = '' as $$
 begin
   perform hl.need_mod();
   return jsonb_build_object(
     'photos', (select coalesce(jsonb_agg(jsonb_build_object('id', f.id, 'path', f.path, 'at', f.made_at, 'who', hl.face(p)) order by f.made_at), '[]')
-               from (select * from hl.photos where state = 'waiting' order by made_at limit 60) f join hl.people p on p.id = f.person),
+               from (select * from hl.new_photos() order by made_at limit 60) f join hl.people p on p.id = f.person),
     'reports', (select coalesce(jsonb_agg(jsonb_build_object('id', r.id, 'kind', r.kind, 'why', r.why, 'words', r.words, 'at', r.at, 'copy', r.copy,
                     'by', (select hl.face(p) from hl.people p where p.id = r.by),
                     'about', (select hl.face(p) || jsonb_build_object('paused', p.paused, 'since', p.made_at,
                                 'reports', (select count(*) from hl.reports o where o.about = p.id)) from hl.people p where p.id = r.about))
-                  order by (r.why in ('child', 'young', 'private', 'unsafe')) desc, r.at), '[]')
-                from (select * from hl.reports where state = 'open' order by (why in ('child', 'young', 'private', 'unsafe')) desc, at limit 60) r),
+                  order by (r.why in ('child', 'young', 'minor', 'private', 'unsafe')) desc, r.at), '[]')
+                from (select * from hl.reports where state = 'open' order by (why in ('child', 'young', 'minor', 'private', 'unsafe')) desc, at limit 60) r),
     'letters', (select coalesce(jsonb_agg(jsonb_build_object('id', l.id, 'kind', l.kind, 'name', l.name, 'reach', l.reach, 'words', l.words, 'at', l.at,
                     'who', (select hl.face(p) from hl.people p where p.id = l.person)) order by (l.kind in ('private', 'child')) desc, l.at), '[]')
                 from (select * from hl.letters where state = 'open' order by (kind in ('private', 'child')) desc, at limit 60) l),
@@ -1010,11 +1052,7 @@ begin
     -- Photo files that can go: taken down, or left behind by somebody who is gone. The desk's screen deletes them,
     -- because only the file storage itself may do that.
     'files', (select coalesce(jsonb_agg(o.name), '[]') from (
-        select s.name from storage.objects s where s.bucket_id = 'people' and hl.may_drop(s.name)
-          and (exists (select 1 from hl.photos f where f.path = s.name and f.state = 'no')
-               or not exists (select 1 from hl.people p where p.id::text = split_part(s.name, '/', 1))
-               or (s.created_at < now() - interval '1 day' and not exists (select 1 from hl.photos f where f.path = s.name)))
-        order by s.created_at limit 100) o),
+        select l.name from hl.loose_photos() l where not hl.kept(l.name) limit 100) o),
     'open', hl.setting('open') = 'yes');
 end $$;
 
@@ -1065,7 +1103,7 @@ begin
   perform hl.need_mod();
   select * into f from hl.photos x where x.id = desk_photo.photo;
   if f.id is null then perform hl.fail('gone'); end if;
-  if desk_photo.ok then update hl.photos x set state = 'ok', why = '', checked_at = now(), checked_by = auth.uid() where x.id = f.id;
+  if desk_photo.ok then update hl.photos x set state = case when hl.held('photo', x.path) then 'waiting' else 'ok' end, why = '', checked_at = now(), checked_by = auth.uid() where x.id = f.id;
   else perform hl.drop_file(f.path, left(coalesce(desk_photo.why, ''), 120), coalesce(desk_photo.for_good, false)); end if;
   return public.desk();
 end $$;
@@ -1095,36 +1133,51 @@ begin
   return public.desk();
 end $$;
 
--- Closes a report. what: 'nothing', 'take_down' (the photo, the plan or the words), or 'warn', 'pause', 'remove' (the person).
+-- Closes reports, and answers the people who sent them.
+create function hl.close_reports(which bigint[], what text) returns void language plpgsql set search_path = '' as $$
+begin
+  insert into hl.news (person, kind, why)
+  select distinct p.id, 'report_done', case what when 'nothing' then 'no_rule' else 'action' end
+  from hl.reports r join hl.people p on p.id = r."by" where r.id = any (which) and r.state = 'open' and p.id <> auth.uid();
+  update hl.reports r set state = 'done', outcome = what, done_at = now(), done_by = auth.uid() where r.id = any (which) and r.state = 'open';
+end $$;
+
+-- Closes a report. what: 'nothing', 'take_down' (the photo, the plan or the words), 'warn' and 'pause' (that too, and the
+-- person hears about it or is paused), or 'remove' (the person). Everybody who reported the same thing is answered, but a
+-- child in danger is always looked at by itself.
 create function public.desk_report(report bigint, what text) returns jsonb language plpgsql security definer set search_path = '' as $$
-declare r hl.reports; m hl.meetups;
+declare r hl.reports; m hl.meetups; closed bigint[];
 begin
   perform hl.need_mod();
   select * into r from hl.reports x where x.id = desk_report.report and x.state = 'open' for update;
   if r.id is null then perform hl.fail('gone'); end if;
-  if what = 'take_down' then
+  if what not in ('nothing', 'take_down', 'warn', 'pause', 'remove') or (what = 'take_down' and r.kind = 'person') then perform hl.fail('what'); end if;
+  closed := array[r.id];
+  if what in ('take_down', 'warn', 'pause') then
     if r.kind = 'photo' then
-      perform hl.drop_file(r.ref, 'It broke the house rules.', r.why in ('child', 'private', 'sexual'));
+      perform hl.drop_file(r.ref, 'It broke the house rules.', hl.hides(r.why));
     elsif r.kind = 'meetup' then
       select * into m from hl.meetups x where x.id = r.ref::uuid for update;
       if m.id is not null then perform hl.call_off_(m, 'desk'); end if;
     elsif r.kind = 'talk' then
-      update hl.talk t set gone = true where t.id = r.ref::bigint;
-    else perform hl.fail('what'); end if;
-  elsif what in ('warn', 'pause', 'remove') then
-    if r.about is not null then perform public.desk_person(r.about, what); end if;
-  elsif what = 'nothing' then
-    -- It was fine after all: what was hidden at once comes back.
-    if r.kind = 'photo' then update hl.photos f set state = 'ok' where f.path = r.ref and f.state = 'waiting' and f.checked_at is not null; end if;
-    if r.kind = 'talk' then update hl.talk t set gone = false where t.id = r.ref::bigint; end if;
+      update hl.talk t set gone = true, down = true where t.id = r.ref::bigint;
+    end if;
+    if r.kind <> 'person' then
+      closed := closed || array(select o.id from hl.reports o where o.state = 'open' and o.kind = r.kind and o.ref = r.ref and (o.why <> 'child' or r.why = 'child'));
+    end if;
+  elsif what = 'remove' then
+    closed := closed || array(select o.id from hl.reports o where o.state = 'open' and o.about = r.about);
+  else
+    -- It was fine after all: what was hidden at once comes back, unless another report still hides it or it was taken down.
+    if r.kind = 'photo' then update hl.photos f set state = 'ok' where f.path = r.ref and f.state = 'waiting' and f.checked_at is not null and not hl.held('photo', r.ref, r.id); end if;
+    if r.kind = 'talk' then update hl.talk t set gone = false where t.id = r.ref::bigint and not t.down and not hl.held('talk', r.ref, r.id); end if;
     if not exists (select 1 from hl.reports o where o.about = r.about and o.state = 'open' and o.id <> r.id) then
       update hl.people p set paused = false, pause_why = '' where p.id = r.about and p.paused and p.pause_why = 'report';
       delete from hl.barred b where b.who = r.about and b.until is not null; -- they had left already
     end if;
-  else perform hl.fail('what'); end if;
-  if r."by" is not null then insert into hl.news (person, kind, why) select p.id, 'report_done', case when what = 'nothing' then 'no_rule' else 'action' end from hl.people p where p.id = r."by"; end if;
-  update hl.reports x set state = 'done', outcome = what, done_at = now(), done_by = auth.uid()
-  where x.state = 'open' and (x.id = r.id or (what = 'remove' and x.about = r.about));
+  end if;
+  if what in ('warn', 'pause', 'remove') and r.about is not null then perform public.desk_person(r.about, what); end if;
+  perform hl.close_reports(closed, what);
   return public.desk();
 end $$;
 

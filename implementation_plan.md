@@ -343,6 +343,9 @@ What was decided:
 - Meetups first, then Reviews and the Feed. Each one is a tab of its own, hidden until the backend is connected.
 - 18 and over, only at spots in the app, no list of people and no messages outside a meetup. Every photo of a person is
   looked at before anybody else can see it. Nothing is sent to a phone; news waits in the tab.
+- Reviews are public and signed with a first name and a drawn face. "Would you go back?" yes or no, words, up to four
+  pictures; no stars and no ranking. The words are up at once, a picture once somebody has looked at it. The newest checked
+  photos of a spot take the place of the free ones on its card.
 - How it works, how it is switched on and what the desk does: `docs/community.md`.
 
 ### 12.5 Businesses: the $5 profile upgrade and the $3 a month (plan only)

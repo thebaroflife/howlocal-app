@@ -16,7 +16,7 @@ export const KINDS = {
       "We take private photos down within 48 hours, with exact copies of them in HowLocal.",
       "You can write for yourself or for somebody you speak for. Please don't send us the photo.",
     ],
-    where: ["Where did you see it?", "The first name on the profile, and which photo it is."],
+    where: ["Where did you see it?", "The first name on the profile, or the spot of the review, and which photo it is."],
     words: ["What does the photo show?", "A few words, so that we find the right one."],
     ticks: true,
     name: ["Your full name", "Typing it here counts as your signature."],
@@ -44,6 +44,19 @@ export const KINDS = {
     name: ["Your full name", "Typing it here counts as your signature, and says that what you wrote is true."],
     reach: ["How can we reach you?", "An email address or a phone number."],
     must: ["where", "words", "name", "reach"],
+    done: "A person looks at it and answers you.",
+  },
+  shop: {
+    note: [
+      "For shop owners. A review comes down when it breaks the house rules or isn't about a real visit. It doesn't come down because it is bad news.",
+      "You can also answer below the review yourself: make a profile, and say who you are.",
+    ],
+    where: ["Which review is it?", "Your shop, the first name on the review, and about when it was posted."],
+    words: ["What is wrong with it?", "What isn't true, or which rule it breaks."],
+    name: ["Your name", "And what you do at the shop."],
+    reach: ["How can we reach you?", "An email address or a phone number."],
+    must: ["where", "words", "name", "reach"],
+    asks: { where: "Please tell us which review it is.", name: "Please tell us your name and what you do at the shop." },
     done: "A person looks at it and answers you.",
   },
   appeal: {
@@ -75,11 +88,11 @@ export function kindFrom(search) {
 // The first thing that is missing: { field, say }, or null when the letter can go.
 export function missing(kind, values) {
   if (!Object.hasOwn(KINDS, kind)) return { field: "kind", say: SAY.what };
-  const { must } = KINDS[kind];
-  if (must.includes("where") && !trim(values.where)) return { field: "where", say: "Please tell us where you saw it." };
+  const { must, asks = {} } = KINDS[kind];
+  if (must.includes("where") && !trim(values.where)) return { field: "where", say: asks.where || "Please tell us where you saw it." };
   if (trim(values.words).length < 5) return { field: "words", say: SAY.empty };
   if (must.includes("ticks") && !(values.mine && values.no_yes)) return { field: "ticks", say: "Please tick both lines. We need them to take a private photo down." };
-  if (must.includes("name") && !trim(values.name)) return { field: "name", say: SAY.name };
+  if (must.includes("name") && !trim(values.name)) return { field: "name", say: asks.name || SAY.name };
   if (must.includes("reach") && !trim(values.reach)) return { field: "reach", say: SAY.reach };
   return null;
 }
@@ -142,7 +155,7 @@ function start() {
     // Another way in, for as long as there is no backend. A person reads that form too.
     const form = document.createElement("a");
     Object.assign(form, { href: CONFIG.ownerForm.url, target: "_blank", rel: "noopener noreferrer", textContent: "the form for shop owners" });
-    $("letter-off").replaceChildren("The letter box opens together with Meetups. Until then, use ", form, ". A person reads what comes in there too.");
+    $("letter-off").replaceChildren("The letter box opens together with the Feed and Meetups. Until then, use ", form, ". A person reads what comes in there too.");
     return;
   }
   $("letter-off").hidden = true;

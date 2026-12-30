@@ -28,7 +28,8 @@ export class Cloud {
   #photos = new Map(); // "people/<path>" -> a promise of its address on this phone, the last used one last
   #renewing = null;
 
-  constructor({ url = "", key = "", storage, fetcher = (...args) => fetch(...args), now = Date.now } = {}) {
+  constructor({ url = "", key = "", digits = 0, storage, fetcher = (...args) => fetch(...args), now = Date.now } = {}) {
+    this.digits = digits; // how long the code in the email is, 0 when that isn't known
     this.#url = url.replace(/\/+$/, "");
     this.#key = key;
     this.#storage = storage;
@@ -189,13 +190,14 @@ export class Cloud {
 
   /* ---- files: "people" has the photos on profiles, "reviews" the photos and videos in reviews ---- */
 
-  // Puts a file in this person's own folder and answers with its path. add_photo() or add_media() then says what it is.
-  async upload(blob, where = "people") {
+  // Puts a photo in this person's own folder, or a file of a review in the folder of that review, and answers with its
+  // path. add_photo() or add_media() then says what it is.
+  async upload(blob, where = "people", review = "") {
     const token = await this.#token();
     const kept = this.#account;
     if (!token || !kept) throw new CloudError("sign_in");
     const video = blob.type === "video/mp4";
-    const path = `${kept.id}/${newId()}.${video ? "mp4" : "jpg"}`;
+    const path = `${where === "reviews" ? review : kept.id}/${newId()}.${video ? "mp4" : "jpg"}`;
     await this.#ask(`/storage/v1/object/${where}/${path}`, { method: "POST", body: blob, type: video ? "video/mp4" : "image/jpeg", token, more: { "x-upsert": "false", "cache-control": "private, max-age=86400" } });
     return path;
   }
@@ -208,12 +210,12 @@ export class Cloud {
     await this.#ask(`/storage/v1/object/${where}`, { method: "DELETE", body: { prefixes: paths }, token });
   }
 
-  // Every file in this person's folder, for deleting an account completely.
-  async myFiles(where = "people") {
+  // Every photo in this person's folder, for deleting an account completely. my_review_files() has the ones in reviews.
+  async myFiles() {
     const token = await this.#token();
     const kept = this.#account;
     if (!token || !kept) return [];
-    const list = await this.#ask(`/storage/v1/object/list/${where}`, { method: "POST", body: { prefix: `${kept.id}/`, limit: 100, offset: 0 }, token });
+    const list = await this.#ask("/storage/v1/object/list/people", { method: "POST", body: { prefix: `${kept.id}/`, limit: 100, offset: 0 }, token });
     return (Array.isArray(list) ? list : []).filter((file) => file && file.name && file.id).map((file) => `${kept.id}/${file.name}`);
   }
 

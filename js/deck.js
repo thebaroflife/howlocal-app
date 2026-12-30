@@ -58,6 +58,11 @@ export class Deck {
     this.#sync();
   }
 
+  // Goes over the cards that are drawn right now: something about a spot changed.
+  each(fn) {
+    for (const place of this.items.slice(0, 3)) if (this.nodes.has(place.id)) fn(place, this.nodes.get(place.id));
+  }
+
   clear() {
     this.items = [];
     this.drag = null;

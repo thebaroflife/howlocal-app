@@ -8,14 +8,16 @@ import { profileForm } from "./me.js";
 const YOUNG = "hl.young"; // when somebody said they are under 18, on this phone
 const YOUNG_MS = 24 * 3600 * 1000;
 const AGAIN_S = 30; // before a new code can be asked for
+const LONGEST = 10; // digits a code can have
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 /**
- * Makes sure there is a person with a profile, then calls `then`. `why` is said at the top. `known` starts with
+ * Makes sure there is a person with a profile, then calls `then`. `why` is said at the top, with `instead`, a page
+ * for people who don't want one: [its name, its address]. `known` starts with
  * the email address, for somebody who says they have a profile already.
  */
-export function needPerson(c, then, { why = "", known = false } = {}) {
-  const way = { why, then, born: "", email: "" };
+export function needPerson(c, then, { why = "", instead = null, known = false } = {}) {
+  const way = { why, instead, then, born: "", email: "" };
   if (c.person) return then();
   if (c.cloud.session) return whoIsIt(c, way);
   return known ? askEmail(c, way, true) : askBorn(c, way);
@@ -87,7 +89,8 @@ function askBorn(c, way) {
   });
   const form = panel(
     title("When were you born?"),
-    text(way.why || "Meetups are for adults."),
+    text(way.why || "You need a profile for this, and you have to be 18 or older."),
+    way.instead ? h("p", { class: "panel__text" }, "No time for that? ", pageLink(...way.instead), " instead.") : null,
     h("fieldset", { class: "born" }, h("legend", { class: "sr-only", text: "Your birth date" }), month, day, years),
     h("p", { class: "one__small", text: "We check it once and don't keep it. Nobody sees it." }),
     says,
@@ -99,7 +102,7 @@ function askBorn(c, way) {
 }
 
 function tooYoung(c) {
-  c.sheet(h("div", { class: "panel join" }, title("Meetups are for adults"), text("You have to be 18 or older to meet people through HowLocal. Swiping, saving spots and your town are for everybody."), button("Back to swiping", () => { c.close(); c.host.start(); }, {})), { key: "young", again: () => tooYoung(c) });
+  c.sheet(h("div", { class: "panel join" }, title("A profile is for adults"), text("You have to be 18 or older to write a review or go to a meetup. Reading reviews, swiping and saving are for everybody."), button("Back to swiping", () => { c.close(); c.host.start(); }, {})), { key: "young", again: () => tooYoung(c) });
 }
 
 /* ---- the code ---- */
@@ -115,7 +118,7 @@ function askEmail(c, way, known = false) {
   }, (words) => mail.say(words));
   const form = panel(
     title(known ? "Welcome back" : "Where do we send your code?"),
-    text("There's no password. We email you a 6-digit code to let you in. Nobody else sees your address."),
+    text("There's no password. We email you a code to let you in. Nobody else sees your address."),
     mail.node,
     send,
     known ? h("p", { class: "join__other" }, "New here? ", linkButton("Make a profile", () => askBorn(c, way))) : null,
@@ -127,7 +130,8 @@ function askEmail(c, way, known = false) {
 }
 
 function askCode(c, way) {
-  const code = field("The 6 digits", h("input", { class: "text-input code-input", type: "text", autocomplete: "one-time-code", inputmode: "numeric", pattern: "[0-9]*", maxlength: "6", placeholder: "000000" }));
+  const long = c.cloud.digits; // 0 when that isn't known: then nothing is sent before somebody presses the button
+  const code = field("The code", h("input", { class: "text-input code-input", type: "text", autocomplete: "one-time-code", inputmode: "numeric", pattern: "[0-9]*", placeholder: "0".repeat(long || 6) }));
   const next = button("Let me in", () => {}, { big: true });
   onPress(next, async () => {
     await c.cloud.checkCode(way.email, code.input.value);
@@ -138,10 +142,10 @@ function askCode(c, way) {
     if (words) code.input.select();
   });
   code.input.addEventListener("input", () => {
-    const digits = code.input.value.replace(/\D/g, "").slice(0, 6);
+    const digits = code.input.value.replace(/\D/g, "").slice(0, LONGEST);
     if (digits !== code.input.value) code.input.value = digits;
     code.say("");
-    if (digits.length === 6) next.click();
+    if (long && digits.length === long) next.click();
   });
   const again = linkButton("Send a new one", () => {});
   let left = AGAIN_S;
@@ -215,7 +219,7 @@ function makeProfile(c, way) {
       tooYoung(c);
     },
   });
-  c.sheet(h("div", { class: "panel join" }, title("Your profile"), text("People see this when you plan or join a meetup. Nobody can browse profiles."), form), { key: "profile-new", again: () => makeProfile(c, way) });
+  c.sheet(h("div", { class: "panel join" }, title("Your profile"), text("Anybody can see your first name and drawn face next to a review. People with a profile can open the rest from your reviews and meetups. Nobody can browse profiles."), form), { key: "profile-new", again: () => makeProfile(c, way) });
 }
 
 export { icon };

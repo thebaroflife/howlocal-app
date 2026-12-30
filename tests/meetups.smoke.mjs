@@ -29,7 +29,7 @@ console.log("Without a backend");
 
 console.log("With a backend that doesn't answer");
 {
-  const go = await phone({ quiet: /ERR_FAILED|Failed to load/, config: (text) => text.replace('community: { url: "", key: "" }', 'community: { url: "https://nowhere.example", key: "sb_publishable_x" }') });
+  const go = await phone({ quiet: /ERR_FAILED|Failed to load/, config: (text) => text.replace('community: { url: "", key: "", digits: 0 }', 'community: { url: "https://nowhere.example", key: "sb_publishable_x" }') });
   await start(go, "http://127.0.0.1:8125/");
   await go.tap("#tab-meetups");
   await go.see(".meet-msg");

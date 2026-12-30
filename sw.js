@@ -1,13 +1,14 @@
 // Lets HowLocal open without a connection once it's on the home screen.
 // It always asks the network first, so updates show up right away. The saved copy is used only
 // when the network fails. Listing files are saved as they are viewed.
-const CACHE = "howlocal-v6";
+const CACHE = "howlocal-v7";
 
 const SHELL = [
   "./",
   "index.html",
   "manifest.webmanifest",
   "css/app.css",
+  "css/feed.css",
   "css/meetups.css",
   "css/pages.css",
   "privacy.html",
@@ -19,6 +20,7 @@ const SHELL = [
   "js/categories.js",
   "js/deck.js",
   "js/draw.js",
+  "js/find.js",
   "js/geo.js",
   "js/install.js",
   "js/maps.js",
@@ -38,6 +40,7 @@ const SHELL = [
   "js/community/desk.js",
   "js/community/errors.js",
   "js/community/faces.js",
+  "js/community/feed.js",
   "js/community/index.js",
   "js/community/join.js",
   "js/community/me.js",
@@ -47,11 +50,14 @@ const SHELL = [
   "js/community/person.js",
   "js/community/photos.js",
   "js/community/plan.js",
+  "js/community/review.js",
   "js/community/tab.js",
+  "js/community/video.js",
   "js/community/when.js",
   "js/community/words.js",
   "js/community/write.js",
   "data/places/index.json",
+  "data/names/index.json",
   "data/highlights.json",
   "data/profiles.json",
   "assets/favicon.png",
@@ -85,7 +91,7 @@ self.addEventListener("activate", (event) => {
         // The listings somebody has looked at come along: without them there are no spots offline after an update.
         const old = await caches.open(name);
         for (const request of await old.keys()) {
-          if (/\/data\/places\/\d/.test(request.url) && !(await now.match(request))) await now.put(request, await old.match(request));
+          if (/\/data\/(places|names)\/\d/.test(request.url) && !(await now.match(request))) await now.put(request, await old.match(request));
         }
         await caches.delete(name);
       }

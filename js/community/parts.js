@@ -119,6 +119,95 @@ export function onPress(btn, work, say = () => {}) {
   return btn;
 }
 
+// For something that is gone for good and has no question in between: the first tap asks, the second one does it.
+export function twice(label, sure, act) {
+  const btn = linkButton(label, () => {
+    if (btn.dataset.sure) {
+      act();
+      return;
+    }
+    btn.dataset.sure = "yes";
+    btn.textContent = sure;
+    setTimeout(() => {
+      delete btn.dataset.sure;
+      btn.textContent = label;
+    }, 4000);
+  });
+  return btn;
+}
+
+// Draws something again without losing the place of somebody who goes through it with a keyboard: the button with
+// the same name in `data-keep` gets the focus back.
+export function redraw(root, draw) {
+  const now = document.activeElement;
+  const held = now && root.contains(now) ? now.dataset.keep : "";
+  draw();
+  if (held) root.querySelector(`[data-keep="${CSS.escape(held)}"]`)?.focus({ preventScroll: true });
+}
+
+const rows = (el) => [el, ...el.querySelectorAll(".reel")]; // what somebody may have moved sideways
+const looks = (el) => el.outerHTML.replace(/(<time[^>]*>)[^<]*/g, "$1"); // "5 min ago" moves on without a new card
+const plays = (el) => [...el.querySelectorAll("video")].some((v) => !v.paused) || !!el.querySelector('[aria-busy="true"]');
+
+/**
+ * Brings a list up to date and touches only what changed. What stays is never taken out, so a video keeps playing, a
+ * row of pictures keeps its place and no photo blinks. `parts`: [[name, element], …] in order; without an element there
+ * is no such part.
+ */
+export function freshen(list, parts) {
+  const had = list.parts || new Map();
+  const now = new Map();
+  const moved = [];
+  for (const [name, el] of parts) {
+    if (!el) continue;
+    const old = had.get(name);
+    const key = looks(el);
+    if (old && old.key === key) {
+      const times = el.querySelectorAll("time");
+      old.el.querySelectorAll("time").forEach((t, i) => (t.textContent = times[i].textContent));
+      now.set(name, old);
+    } else if (old && plays(old.el)) now.set(name, old); // not while somebody watches it
+    else {
+      now.set(name, { key, el });
+      if (old) moved.push([el, rows(old.el).map((row) => row.scrollLeft)]);
+    }
+  }
+  // The first part somebody sees stays where it is, also when something comes in above it.
+  const top = list.getBoundingClientRect().top;
+  const seen = list.scrollTop > 0 ? [...had].find(([, part]) => part.el.getBoundingClientRect().bottom > top) : null;
+  const was = seen && seen[1].el.getBoundingClientRect().top;
+  const nodes = [...now.values()].map((part) => part.el);
+  for (const el of [...list.children]) if (!nodes.includes(el)) el.remove();
+  nodes.forEach((el, i) => {
+    if (list.children[i] !== el) list.insertBefore(el, list.children[i] || null);
+  });
+  for (const part of now.values()) if (![...had.values()].includes(part)) whole(part.el);
+  for (const [el, left] of moved) rows(el).forEach((row, i) => left[i] && (row.scrollLeft = left[i]));
+  if (seen && now.has(seen[0])) list.scrollTop += now.get(seen[0]).el.getBoundingClientRect().top - was;
+  list.parts = now;
+}
+
+// "Read all of it" stands only below words that were cut. How much fits depends on the screen and on how large somebody reads.
+export function whole(el) {
+  for (const p of el.querySelectorAll(".post__words--short")) p.nextElementSibling?.classList.toggle("is-off", p.scrollHeight <= p.clientHeight + 2);
+}
+
+// A tab: its list, and the one big button below it.
+export function drawList(root, kind, parts, bar) {
+  let list = root.querySelector(".meet-list");
+  if (!list || !list.parts) {
+    list = h("div", { class: `meet-list ${kind}`.trim() });
+    fill(root, list, h("div", { class: "meet-bar" }));
+  }
+  const below = root.querySelector(".meet-bar");
+  redraw(root, () => {
+    freshen(list, parts);
+    freshen(below, [["bar", bar]]);
+    below.hidden = !bar;
+  });
+  return list;
+}
+
 export function loading(text = "One moment") {
   return h("p", { class: "meet-wait", role: "status" }, h("span", { class: "meet-wait__dots", "aria-hidden": "true" }, h("i"), h("i"), h("i")), h("span", { class: "sr-only", text }));
 }
@@ -130,6 +219,7 @@ export function loading(text = "One moment") {
 export class Pictures {
   #cloud;
   #waiting = new WeakMap(); // element -> what to do when it comes near the screen
+  #later = new Map(); // element -> asks once more, for what didn't load
   #watch = null;
 
   constructor(cloud) {
@@ -139,13 +229,24 @@ export class Pictures {
   // Puts the photo into `el`, over whatever is there. When there is none, the drawn face simply stays.
   show(el, path, alt = "", where = "people") {
     if (!path) return;
+    el.dataset.pic = path; // another photo makes another card
     this.#near(el, async () => {
       const url = await this.link(path, where);
-      if (!url) return;
+      if (!url) {
+        this.#later.set(el, () => this.show(el, path, alt, where));
+        return;
+      }
       const img = h("img", { alt, src: url, decoding: "async", draggable: "false" });
       img.addEventListener("error", () => img.remove());
       el.append(img);
     });
+  }
+
+  /** Asks again for what didn't load, and is still on the screen: the connection may be back. */
+  again() {
+    const all = [...this.#later];
+    this.#later.clear();
+    for (const [el, ask] of all) if (el.isConnected) ask();
   }
 
   // The address of the file on this phone, for a video or a picture somewhere else. "" when there is none.

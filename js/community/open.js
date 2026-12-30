@@ -1,11 +1,12 @@
-// The door to js/community: loads it the first time it is needed. Without a backend in js/config.js the tab
-// stays hidden and nothing is loaded.
+// The door to js/community: loads it the first time it is needed. Without a backend in js/config.js its two tabs
+// stay hidden and nothing is loaded.
 const ACCOUNT = "hl.account"; // see cloud.js
 
-export function openCommunity({ config, storage, root, tab, badge, host }) {
+/** `meetups` and `feed` are the two tabs: { root, tab, badge } each. */
+export function openCommunity({ config, storage, meetups, feed, host }) {
   const practice = !!(config && config.practice);
   const on = practice || !!(config && config.url && config.key);
-  if (tab) tab.hidden = !on; // none on an older page, right after an update
+  for (const { tab } of [meetups, feed]) if (tab) tab.hidden = !on; // none on an older page, right after an update
   let pending = null;
 
   const door = {
@@ -19,17 +20,18 @@ export function openCommunity({ config, storage, root, tab, badge, host }) {
       });
       return pending;
     },
-    async show() {
+    async show(which) {
       if (!on) return;
-      door.wanted = true;
+      door.wanted = which;
       try {
         const c = await door.load();
-        if (door.wanted) c.show();
+        if (door.wanted === which) c.show(which);
       } catch {
+        const { root } = which === "feed" ? feed : meetups;
         const p = document.createElement("div");
         p.className = "sticker meet-msg";
         p.setAttribute("role", "alert");
-        p.textContent = "Meetups need a connection the first time. Check yours, then try again.";
+        p.textContent = `${which === "feed" ? "The Feed needs" : "Meetups need"} a connection the first time. Check yours, then try again.`;
         const again = document.createElement("button");
         again.type = "button";
         again.className = "btn btn--yellow";
@@ -43,8 +45,12 @@ export function openCommunity({ config, storage, root, tab, badge, host }) {
       }
     },
     hide() {
-      door.wanted = false;
+      door.wanted = "";
       if (door.current) door.current.hide();
+    },
+    // The search moved to another place: the cards there have other reviews.
+    moved() {
+      if (door.current) door.current.moved();
     },
   };
 
@@ -59,13 +65,14 @@ export function openCommunity({ config, storage, root, tab, badge, host }) {
       globalThis.HL_PRACTICE = cloud; // for the tests, and for whoever wants to look around
     } else {
       const { Cloud } = await import("./cloud.js");
-      cloud = new Cloud({ url: config.url, key: config.key, storage });
+      cloud = new Cloud({ url: config.url, key: config.key, digits: config.digits, storage });
     }
-    door.current = new Community({ cloud, host, root, badge });
+    door.current = new Community({ cloud, host, root: meetups.root, badge: meetups.badge, feed: { root: feed.root, badge: feed.badge } });
+    door.current.loadSpots();
     return door.current;
   }
 
-  // Somebody with a profile gets the number on the tab from the start, and "Plan a meetup here" is on every spot.
+  // Somebody with a profile gets the numbers on the tabs from the start, and the cards say what people think.
   if (on) {
     const early = () => door.load().then((c) => (practice || storage.get(ACCOUNT) ? c.hello() : null)).catch(() => {});
     if (globalThis.requestIdleCallback) requestIdleCallback(early, { timeout: 4000 });

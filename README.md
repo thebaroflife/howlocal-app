@@ -4,8 +4,9 @@ Swipe through the independent shops and restaurants near you. Right to save a sp
 
 **Live site:** https://thebaroflife.github.io/howlocal-app/
 
-A simple web app for phones. Swiping needs no account and nothing outside this repo. Meetups, where people plan to meet
-at a spot, has a small free backend: `docs/community.md` says how it works and how to switch it on.
+A simple web app for phones. Swiping needs no account and nothing outside this repo. Reviews with
+the Feed, and Meetups, where people plan to meet at a spot, have a small free backend: `docs/community.md` says how they
+work and how to switch them on.
 Built by OYO, on his own ([oyom.ai](https://oyom.ai/)).
 
 ## What it does
@@ -20,7 +21,10 @@ Built by OYO, on his own ([oyom.ai](https://oyom.ai/)).
   (New in town, Getting around, Regular, Local, True local, Local legend).
 - **My town:** every saved or visited spot is a storefront on your own street, or a plain list. Address, hours, phone,
   website and directions are one tap away.
-- **Meetups** (hidden until its backend is connected): make a small profile with up to three photos of yourself, plan a
+- **Reviews and the Feed** (hidden until the backend is connected): after "Been here" the app asks how it was. Would you go
+  back, a few words, photos and a short video. Reviews are on the card of the spot, and people like and answer them in the
+  Feed. No stars. See `docs/community.md`.
+- **Meetups** (hidden until the backend is connected): make a small profile with up to three photos of yourself, plan a
   meetup at a spot in the app, 1 on 1 or as a group, or join one. Adults only, public places only, not a dating app.
   See `docs/community.md`.
 - **Share a spot:** a link that opens that spot in the app (`?spot=<listing id>&at=<lat>,<lon>`).
@@ -70,14 +74,16 @@ outlying areas. The app credits "OpenStreetMap contributors" as the data license
 
 A card's pictures, in order (`js/pictures.js`):
 
-1. **Real photos,** up to four: the profile's `photo` (the one linked from the map data when it has none), then its
+1. **Visitors' photos,** up to three: the newest ones from reviews of the spot, each with a first name, once somebody at
+   the desk has looked at them (when the backend is connected).
+2. **Real photos,** up to four: the profile's `photo` (the one linked from the map data when it has none), then its
    `photos`.
-2. **A drawn storefront** when there is no real photo, with the spot's name on the sign (`js/storefront.js`).
-3. **A drawn moment:** people enjoying that kind of place: friends around a plate of tacos, a child with a cone, somebody
+3. **A drawn storefront** when there is no real photo, with the spot's name on the sign (`js/storefront.js`).
+4. **A drawn moment:** people enjoying that kind of place: friends around a plate of tacos, a child with a cone, somebody
    digging through the crates (`js/moments.js`, people in `js/people.js`). It is left out when a spot has three or more
    real photos.
-4. **What to order,** when the profile says.
-5. **The map.** (Street view is in the details only.)
+5. **What to order,** when the profile says.
+6. **The map.** (Street view is in the details only.)
 
 Nobody may be shown the wrong food. When the map says no more than "Restaurant", the name on the sign picks the plate
 ("Los Portales Taco Shop"), and a kitchen the drawings have no plate for gets a table of dishes to share. The table stands
@@ -96,8 +102,8 @@ and whenever the build rules change. It can also be started by hand from the rep
 2. `scripts/extract-places.py` pulls out every named shop and food or drink spot.
 3. `scripts/build-places.mjs` adds the spots in `data/extra-places.json`, applies the app's own rules,
    drops chains and duplicates, and writes the listing files: one small file per map square about
-   1.4 miles tall, plus `index.json`.
-4. Commits `data/places/` and republishes the site.
+   1.4 miles tall, plus `index.json`. `scripts/names.mjs` writes the names once more for finding a spot by typing it.
+4. Commits `data/places/` and `data/names/` and republishes the site.
 
 ### Which spots lead
 
@@ -229,10 +235,14 @@ npm run test:try     # try mode, the install steps, the app inside another site,
 npm run build:preview && npm run test:ui -- preview    # the same browser run on the one-file preview
 npm run build:preview && npm run test:meet             # Meetups, every screen, with made-up people
 npm run test:trouble                                    # Meetups with a bad connection, a no, a block, a form left halfway
+npm run test:feed                                      # Reviews and the Feed, the same way
+npm run test:feed:video                                # a video in a review, from picking it to watching it
+npm run test:trouble:feed                              # the Feed with a bad connection, another ZIP, somebody new
+npm run test:care                                      # reviews with ordinary fingers: an iPhone, Back, a second review
 npm run profiles     # checks data/profiles.json and its photos against the listings
 ```
 
-The backend of Meetups has its own tests: see `docs/community.md`.
+The backend has its own tests: see `docs/community.md`.
 
 `test:ui` serves a made-up neighborhood in place of the listing files, so its results never change
 with the data. Both browser tests need Chrome; set `CHROME_PATH` if it isn't at `/usr/bin/google-chrome`.
@@ -247,6 +257,7 @@ To run them against the live site: `SITE_URL=https://thebaroflife.github.io/howl
 | `js/app.js` | Startup and screen logic |
 | `js/deck.js` | The card stack and swipe gestures |
 | `js/places.js` | Reading, cleaning and ordering listings |
+| `js/find.js`, `scripts/names.mjs` | Finding a spot by its name |
 | `js/categories.js` | Which map tags count as a spot, with labels, colors and icons |
 | `js/geo.js` | Distance math, the search grid, ZIP lookup |
 | `js/tags.js` | The lists above the deck: what puts a spot on one, and the deck a list deals |
@@ -259,10 +270,11 @@ To run them against the live site: `SITE_URL=https://thebaroflife.github.io/howl
 | `js/ui.js` | Cards, details sheet, forms and messages |
 | `js/profiles.js`, `data/profiles.json`, `assets/places/` | Hand-checked profiles and their photos (see "Profiles") |
 | `scripts/profiles.mjs` | Checks the profiles file |
-| `js/config.js` | Settings: where the listings are, default distance, the address of the Meetups backend |
-| `js/community/`, `css/meetups.css`, `supabase/` | Meetups: the screens and the backend (see `docs/community.md`) |
+| `js/config.js` | Settings: where the listings are, default distance, the address of the backend for reviews and Meetups |
+| `js/community/`, `css/feed.css`, `css/meetups.css`, `supabase/` | Reviews, the Feed and Meetups: the screens and the backend (see `docs/community.md`) |
 | `privacy.html`, `rules.html`, `terms.html`, `write.html`, `css/pages.css` | Privacy, house rules, terms, and the form to write to us |
 | `data/places/` | The listings: `index.json` and one file per map square |
+| `data/names/` | The same spots with only their names, one file per big square, loaded when somebody searches |
 | `data/extra-places.json`, `data/closed-overrides.json` | Spots added by hand, and spots dropped because they closed |
 | `data/zips/` | US ZIP code table, split by first digit |
 | `preview/config.js`, `data/sample-places.json` | Settings and made-up cards for the preview build |
@@ -303,7 +315,6 @@ cards, for places that can't load outside data.
 - A second open data source to fill in thin areas.
 - Photos and ratings from a places service.
 - Featured spots and a way for owners to add photos and offers.
-- Reviews with photos at every spot, and a feed of them.
 - Lists that follow you across devices, for people with an account.
 - App Store and Play Store builds by wrapping this web app (Apple $99 a year, Google Play $25 once).
   Fill in `CONFIG.stores` and the "Get the app" screen shows store buttons.

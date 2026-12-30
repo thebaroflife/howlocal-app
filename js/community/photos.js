@@ -1,5 +1,5 @@
-// Photos somebody adds of themselves. Each one is drawn again on the phone as a smaller JPEG before it goes
-// anywhere: that leaves behind everything hidden in the file, like where and when it was taken.
+// Photos somebody adds, of themselves or to a review. Each one is drawn again on the phone as a smaller JPEG before it
+// goes anywhere: that leaves behind everything hidden in the file, like where and when it was taken.
 import { CloudError } from "./errors.js";
 
 export const MAX_PHOTOS = 3;

@@ -2,14 +2,14 @@
 import { CONFIG } from "./config.js";
 import { Store } from "./store.js";
 import { PlaceFeed, TileSource, SampleSource, FeedError } from "./places.js";
-import { lookupZip, haversineMi, formatMiles } from "./geo.js";
+import { lookupZip, haversineMi, formatMiles, loadData } from "./geo.js";
 import { Deck } from "./deck.js";
 import { loadProfiles, nameOf, profileFor } from "./profiles.js";
 import { TagFeed, tagInfo, tagsNear } from "./tags.js";
 import * as scene from "./scene.js";
 import * as ui from "./ui.js";
 import * as install from "./install.js";
-import { levelOf, reached } from "./town.js";
+import { LEVELS, levelOf, reached } from "./town.js";
 import { openCommunity } from "./community/open.js";
 
 const $ = (id) => document.getElementById(id);
@@ -32,7 +32,7 @@ const state = {
 
 const app = $("app");
 const deck = new Deck($("deck"), {
-  render: (place) => ui.renderCard(place, { tag: state.tag, hint: store.storage.get("hl.flipped") !== 1 }),
+  render: (place) => ui.renderCard(place, { tag: state.tag, hint: store.storage.get("hl.flipped") !== 1, said: saidAbout(place) }),
   onSwipe,
   onTap: tapCard,
   onLift: (place) => openDetails(place, "deck"),
@@ -44,7 +44,12 @@ const deck = new Deck($("deck"), {
 function tapCard(place, { event, node }) {
   // A mouse stays tied to the card while it is pressed, so its click names the card: look up what is under it.
   const point = document.elementFromPoint(event.clientX, event.clientY);
-  const media = (point && node.contains(point) ? point : event.target).closest(".card__media");
+  const under = point && node.contains(point) ? point : event.target;
+  if (under.closest(".card__said")) {
+    community.load().then((c) => c && c.openReviews(place));
+    return;
+  }
+  const media = under.closest(".card__media");
   if (media && node.contains(media) && node.flip) {
     const box = media.getBoundingClientRect();
     if (node.flip(event.clientX - box.left < box.width * 0.38 ? -1 : 1)) {
@@ -76,6 +81,7 @@ function setArea(area, { persist = true } = {}) {
   state.aside = null;
   state.feed = newFeed();
   deck.clear();
+  community.moved();
   showLists();
   route();
   fill();
@@ -253,7 +259,7 @@ function aboutText() {
     }
   }
   const region = info && info.region ? ` HowLocal covers ${info.region} for now.` : "";
-  return `Listings come from OpenStreetMap contributors${refreshed}.${region} Searches run on this device, and your saved and passed lists stay on it.`;
+  return `Listings come from OpenStreetMap contributors${refreshed}.${region} Searches run on this device, and your saved and passed lists stay on it.${community.on ? " Reviews and meetups are looked up with your area, rounded to about a mile." : ""}`;
 }
 
 function openSettings() {
@@ -491,7 +497,9 @@ function onSwipe(place, dir) {
   ui.announce(`${SAID[dir]} ${nameOf(place)}`);
   scene.drive();
   if (dir !== "pass") scene.fly(dir);
-  if (dir === "been") cheer(before);
+  if (dir === "been") {
+    if (!cheer(before)) askHow(place);
+  }
   try {
     if (navigator.vibrate) navigator.vibrate(dir === "pass" ? 8 : 14);
   } catch {
@@ -501,13 +509,21 @@ function onSwipe(place, dir) {
   if (deck.length < 4) fill();
 }
 
-// A new level on "How local are you?".
+// A new level on "How local are you?". Says whether there was one.
 function cheer(before) {
   const level = reached(before, store.beenCount);
-  if (!level) return;
+  if (!level) return false;
   scene.confetti();
   ui.toast(`How local are you? ${level}`);
   ui.announce(`New level: ${level}`);
+  return true;
+}
+
+// Somebody has been to a spot: a good moment to say how it was. Not when a new level was reached: then that is what the app says.
+function askHow(place) {
+  const c = community.current;
+  if (!c || !isListed(place) || (c.me && c.me.reviewed && c.me.reviewed[place.id])) return;
+  ui.toast(`You've been to ${nameOf(place)}`, { label: "Say how it was", onTap: () => c.openWrite(place) });
 }
 
 function undo() {
@@ -535,7 +551,7 @@ function forgetUndo(id) {
 
 function openDetails(place, mode) {
   const isTop = () => deck.top() && deck.top().id === place.id;
-  const canMeet = community.current && (place.sample || /^[nwre]\d+$/.test(place.id));
+  const canMeet = community.current && isListed(place);
   ui.openSheet(
     ui.renderDetails(place, {
       mode,
@@ -543,6 +559,8 @@ function openDetails(place, mode) {
       onShare: () => share(place),
       onMeet: canMeet ? () => community.current.planAt(place) : null,
       meetups: canMeet ? community.current.atSpot(place.id) : null,
+      said: saidAbout(place),
+      onReviews: canMeet ? () => community.current.openReviews(place) : null,
       onSave: () => {
         ui.closeSheet();
         if (isTop()) deck.swipe("save");
@@ -578,8 +596,18 @@ function openDetails(place, mode) {
   );
 }
 
+// Reviews and meetups are for spots that come from the listings: the backend looks each one up there.
+const isListed = (place) => !!place.sample || /^[nwre]\d+$/.test(place.id);
+
+// What people say about a spot: { n, again, faces, photos }. Null when there are no reviews in this app.
+function saidAbout(place) {
+  if (!community.on || !isListed(place)) return null;
+  const c = community.current;
+  return { n: null, again: 0, faces: [], photos: [], ...(c && c.said(place)), link: (path) => c.pictures.link(path, "reviews") };
+}
+
 // Saves a spot, or marks it as visited, from somewhere other than the top of the deck.
-function keep(place, how) {
+function keep(place, how, { quiet = false } = {}) {
   const before = store.beenCount;
   if (how === "been") store.markBeen(place);
   else store.save(place);
@@ -587,8 +615,9 @@ function keep(place, how) {
   if (state.feed) state.feed.swiped(place);
   deck.drop(place.id);
   updateCounts();
-  if (how === "been") cheer(before);
-  else ui.toast(`${nameOf(place)} is in your town`);
+  if (how === "been") {
+    if (!cheer(before)) askHow(place);
+  } else if (!quiet) ui.toast(`${nameOf(place)} is in your town`);
   if (app.dataset.view === "saved") {
     renderSaved();
     focusSpot(place.id);
@@ -718,7 +747,7 @@ function showTryCount() {
 /* ---- screens ---- */
 
 function route() {
-  const wants = { "#saved": "saved", "#meetups": community.on ? "meetups" : "discover" }[location.hash] || "discover";
+  const wants = { "#saved": "saved", "#meetups": community.on ? "meetups" : "discover", "#feed": community.on ? "feed" : "discover" }[location.hash] || "discover";
   const view = state.area ? wants : "start";
   app.dataset.view = view;
   $("view-start").hidden = view !== "start";
@@ -726,31 +755,35 @@ function route() {
   $("view-saved").hidden = view !== "saved";
   // An older page can still be in the phone's memory right after an update: it has no such parts yet.
   if ($("view-meetups")) $("view-meetups").hidden = view !== "meetups";
-  for (const [id, name] of [["tab-discover", "discover"], ["tab-meetups", "meetups"], ["tab-saved", "saved"]]) {
+  if ($("view-feed")) $("view-feed").hidden = view !== "feed";
+  for (const [id, name] of [["tab-discover", "discover"], ["tab-feed", "feed"], ["tab-meetups", "meetups"], ["tab-saved", "saved"]]) {
     if (!$(id)) continue;
     if (view === name) $(id).setAttribute("aria-current", "page");
     else $(id).removeAttribute("aria-current");
   }
   if (view === "saved") renderSaved();
-  if (view === "meetups") community.show();
+  if (view === "meetups" || view === "feed") community.show(view);
   else community.hide();
 }
 
-/* ---- meetups ---- */
+/* ---- the Feed and meetups ---- */
 
 // Everything about people lives in js/community. It is loaded the first time it is needed, so swiping starts as
 // fast as before, and an app without a backend never loads it.
 const community = openCommunity({
   config: tryLimit ? null : CONFIG.community,
   storage: store.storage,
-  root: $("view-meetups"),
-  tab: $("tab-meetups"),
-  badge: $("meetups-count"),
+  meetups: { root: $("view-meetups"), tab: $("tab-meetups"), badge: $("meetups-count") },
+  feed: { root: $("view-feed"), tab: $("tab-feed"), badge: $("feed-count") },
   host: {
     storage: store.storage,
     area: () => state.area,
     city: () => (state.area && state.area.city) || "",
     step: () => levelOf(store.beenCount).step,
+    level: (step) => (LEVELS[step] || LEVELS[0]).name,
+    has: (id) => (store.been.has(id) ? "been" : store.saved.has(id) ? "saved" : ""),
+    save: saveFrom,
+    spotsChanged: () => deck.each((place, card) => card.said(saidAbout(place))),
     town: () => store.townList(),
     link: (query) => appLink(new URLSearchParams(query).toString()),
     cheer: () => scene.confetti(),
@@ -758,6 +791,7 @@ const community = openCommunity({
       location.hash = "#discover";
     },
     findSpot,
+    find: findByName,
     openSpot,
   },
 });
@@ -766,6 +800,26 @@ const community = openCommunity({
 async function findSpot({ id, lat, lon }) {
   const near = await source.fetchCell(lat, lon, 300, ["food", "shop"], state.area || { lat, lon });
   return near.find((p) => p.id === id) || null;
+}
+
+// Spots with a name, for a review or a plan: the best fit first, then the nearest.
+async function findByName(words) {
+  const { area } = state;
+  if (!area) return [];
+  const [{ findNamed, pickNamed }] = await Promise.all([import("./find.js"), loadProfiles()]);
+  if (CONFIG.dataSource === "sample") return pickNamed(await source.fetchCell(area.lat, area.lon, 0, [], area), words, area, { miles: Infinity, nameOf });
+  return findNamed(words, area, { load: (file) => loadData(`${CONFIG.namesPath}/${file}`), nameOf });
+}
+
+// Saves a spot somebody read about on the Feed. True when it is in the town now.
+async function saveFrom({ id, lat, lon }) {
+  const place = await findSpot({ id, lat, lon }).catch(() => null);
+  if (!place) {
+    ui.toast("That spot didn't load. Check your connection.");
+    return false;
+  }
+  keep(place, "save", { quiet: true });
+  return true;
 }
 
 async function openSpot({ id, lat, lon }) {
@@ -800,7 +854,12 @@ function init() {
   for (const btn of $("town-view").children) btn.addEventListener("click", () => showTown(btn.dataset.town));
   $("btn-undo").addEventListener("click", undo);
   $("btn-info").addEventListener("click", () => deck.top() && openDetails(deck.top(), "deck"));
-  window.addEventListener("hashchange", route);
+  window.addEventListener("hashchange", () => {
+    // The phone's own way back leads to another tab: what was open above this one goes with it.
+    if (ui.sheetIsOpen() && ui.sheetFrom() !== location.hash) ui.closeSheet();
+    route();
+  });
+  for (const id of ["tab-feed", "tab-meetups"]) $(id)?.addEventListener("click", () => $(id).getAttribute("aria-current") && community.current?.top());
   document.addEventListener("keydown", (e) => {
     if (ui.sheetIsOpen() || app.dataset.view !== "discover") return;
     if (e.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;

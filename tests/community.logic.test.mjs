@@ -6,6 +6,7 @@ import { addDays, ago, calendarFile, clock, daysFor, dayParts, firstPick, friend
 import { ideasFor, newsLine, REASONS, sayError, seatsLine } from "../js/community/words.js";
 import { FACES, faceSvg } from "../js/community/faces.js";
 import { fit } from "../js/community/photos.js";
+import { joined } from "../js/community/feed.js";
 import { Cloud } from "../js/community/cloud.js";
 import { CloudError } from "../js/community/errors.js";
 import { openOnDay } from "../js/profiles.js";
@@ -13,7 +14,9 @@ import { safeStorage } from "../js/store.js";
 import { fakeStorage } from "./helpers.mjs";
 
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
-const SQL = read("supabase/migrations/20261230110000_meetups.sql");
+// What a later file writes again takes the place of what an earlier one had.
+const [FIRST, SECOND] = ["20261230110000_meetups", "20261230120000_reviews"].map((name) => read(`supabase/migrations/${name}.sql`));
+const SQL = SECOND + FIRST;
 // Wednesday, December 30, 2026, 3 pm in Los Angeles.
 const NOW = Date.UTC(2026, 11, 30, 23, 0);
 
@@ -102,6 +105,8 @@ test("every reason and every kind of news of the backend has words", () => {
   const reasons = SQL.match(/why_ not in \(([^)]+)\)/)[1].match(/\w+/g);
   assert.deepEqual(REASONS.map(([id]) => id).sort(), reasons.sort());
   const kinds = new Set([...SQL.matchAll(/hl\.tell\([^,]+, (?:case when m\.ask then '(\w+)' else '(\w+)' end|'(\w+)')/g)].flatMap((m) => m.slice(1)).filter(Boolean));
+  for (const [, one] of SECOND.matchAll(/(?:hl\.tell_review\([^']*|select [^;']*, )'(\w+)'/g)) if (/^(heart|answer|answer_too|media_no|review_no)$/.test(one)) kinds.add(one);
+  assert.ok(["heart", "answer", "answer_too", "media_no", "review_no"].every((kind) => kinds.has(kind)), [...kinds].join());
   for (const kind of [...kinds, "off", "photo_no", "warning", "report_done"]) assert.ok(newsLine({ kind, title: "Tacos", who: { name: "Ana" }, why: "" }), kind);
   assert.equal(newsLine({ kind: "something new" }), null);
 });
@@ -250,11 +255,22 @@ test("everything the app loads is saved for offline, and the saved list has no d
   const sw = read("sw.js");
   const shell = [...sw.slice(sw.indexOf("SHELL"), sw.indexOf("];")).matchAll(/"([^"]+)"/g)].map((m) => m[1]).filter((f) => f !== "./");
   for (const file of shell) assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), file);
-  const needed = [...readdirSync(new URL("../js", import.meta.url)).filter((f) => f.endsWith(".js")).map((f) => `js/${f}`), ...readdirSync(new URL("../js/community", import.meta.url)).filter((f) => f.endsWith(".js") && f !== "practice.js").map((f) => `js/community/${f}`)];
+  const needed = [...readdirSync(new URL("../js", import.meta.url)).filter((f) => f.endsWith(".js")).map((f) => `js/${f}`), ...readdirSync(new URL("../js/community", import.meta.url)).filter((f) => f.endsWith(".js") && !f.startsWith("practice")).map((f) => `js/community/${f}`)];
   for (const file of needed) assert.ok(shell.includes(file), `${file} is missing in sw.js`);
 });
 
 test("nothing secret is in the settings", () => {
   const config = read("js/config.js");
   assert.ok(!/sb_secret|service_role|eyJ[A-Za-z0-9_-]{20}/.test(config));
+});
+
+test("a quiet look at the Feed keeps what was loaded below, unless something would be missing in between", () => {
+  const at = (...days) => days.map((d) => ({ id: `r${d}`, at: `2026-12-${String(d).padStart(2, "0")}T12:00:00Z` }));
+  const ids = (list) => list.map((r) => r.id).join(" ");
+  assert.equal(ids(joined(at(30, 29, 28), at(29, 28, 27, 26), true)), "r30 r29 r28 r27 r26");
+  assert.equal(ids(joined(at(30, 29), at(28, 27), true)), "r30 r29", "there may be others between the two lists");
+  assert.equal(ids(joined(at(30, 28), at(29, 28, 27), true)), "r30 r28 r27", "one that was deleted is gone");
+  assert.equal(ids(joined(at(30, 29), at(29, 28), false)), "r30 r29", "the backend says that this is all");
+  assert.equal(ids(joined([], at(29), true)), "");
+  assert.equal(ids(joined(at(30), [], true)), "r30");
 });

@@ -1,0 +1,751 @@
+/* The Feed and reviews. Loaded after meetups.css, which has the pieces both use. */
+
+/* ---------- on the swipe card ---------- */
+
+.card__said {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 12px 9px;
+  padding: 8px 12px 8px 10px;
+  border: var(--edge) solid var(--ink);
+  border-radius: 16px;
+  background: var(--yellow);
+  box-shadow: 0 3px 0 var(--ink);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.card__said > span:not(.faces):not(.icon) {
+  flex: 1;
+  min-width: 0;
+}
+
+.card__said b,
+.card__said small {
+  display: block;
+  font-size: 13px;
+}
+
+.card__said b {
+  font-size: 14.5px;
+}
+
+.details__said {
+  width: 100%;
+  margin: 14px 0 0;
+  font-family: inherit;
+}
+
+.card__said > .icon:last-child {
+  width: 18px;
+  height: 18px;
+}
+
+.card__said--none {
+  background: var(--cloud);
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+/* On a short screen it is one line, so the name, what the spot is known for and the distance keep their room. */
+@container deck (max-height: 470px) {
+  .card .card__said {
+    gap: 7px;
+    min-height: 32px;
+    margin: 0 10px 5px;
+    padding: 2px 10px;
+  }
+
+  .card .card__said small {
+    display: none;
+  }
+
+  .card .card__said .av {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@container deck (max-height: 300px) and (max-width: 459px) {
+  .card .card__media {
+    min-height: 64px;
+  }
+
+  .card .card__said {
+    min-height: 26px;
+    margin-bottom: 3px;
+    padding-block: 0;
+  }
+
+  .card .card__said b {
+    font-size: 13px;
+  }
+}
+
+/* A phone held sideways: the picture on one side, and below the words the bar and the buttons. */
+@container deck (min-width: 460px) and (max-height: 330px) {
+  .card {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+  }
+
+  .card .card__media {
+    grid-area: 1 / 1 / 4 / 2;
+  }
+
+  .card__saidbox {
+    grid-area: 2 / 2;
+  }
+
+  .card__base {
+    grid-area: 3 / 2;
+  }
+
+  .card .card__said {
+    margin-inline: 0;
+  }
+}
+
+/* ---------- a review ---------- */
+
+.post {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 13px 14px 14px;
+}
+
+.post__top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.post__who {
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+
+button.post__who {
+  cursor: pointer;
+}
+
+.post__what {
+  flex: 1;
+  min-width: 0;
+}
+
+.post__title {
+  font-size: 15.5px;
+  line-height: 1.35;
+}
+
+.post__spot {
+  display: inline;
+  padding: 9px 0; /* easier to tap; the line stays where it is */
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--yellow);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.post__facts {
+  margin-top: 1px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.post__words {
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.post__words + .linkish.is-off {
+  display: none;
+}
+
+.desk__case .desk__copy + .reel {
+  margin-top: 11px;
+}
+
+.post__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 13px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.post__words--short {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+}
+
+.post__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 2px;
+}
+
+.post__act {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 42px;
+  min-height: 44px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.post__act .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.post__act--heart[aria-pressed="true"] {
+  color: #C2301E;
+}
+
+.post__act--heart[aria-pressed="true"] .icon {
+  fill: currentColor;
+  animation: bump 0.42s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.post__save {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  margin-left: auto;
+  padding: 0 14px 0 11px;
+  border: var(--edge) solid var(--ink);
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.post__save .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.post__save:disabled {
+  border-color: var(--line);
+  background: var(--cloud);
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.again {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 3px;
+  padding: 6px 10px 6px 7px;
+  border-radius: 999px;
+  background: #E3F3E8;
+  color: #0F6B34;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.again .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.again--no {
+  background: var(--cloud);
+  color: var(--ink-soft);
+}
+
+.again--big {
+  padding: 9px 16px 9px 12px;
+  background: var(--been);
+  color: var(--white);
+  font-size: 15px;
+}
+
+.again--big.again--no {
+  background: var(--navy-deep);
+}
+
+.post__last {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0 -14px -14px;
+  padding: 12px 14px 14px;
+  border: 0;
+  border-radius: 0 0 calc(var(--radius-card) - 12px) calc(var(--radius-card) - 12px);
+  background: var(--cloud);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.post__said {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.post__said > span:last-child {
+  display: -webkit-box;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding-top: 4px;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* The three dots. */
+.post__menubox {
+  position: relative;
+  flex: none;
+}
+
+.post__more {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.post__menu {
+  position: absolute;
+  z-index: 4;
+  top: 42px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 178px;
+  overflow: hidden;
+  border: var(--edge) solid var(--ink);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.post__menu[hidden] {
+  display: none;
+}
+
+.post__menu button {
+  min-height: 46px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.post__menu button + button {
+  border-top: 1.5px solid var(--line);
+}
+
+/* ---------- photos and videos ---------- */
+
+.reel {
+  display: flex;
+  gap: 8px;
+  margin: 0 -14px;
+  padding: 0 14px;
+  overflow-x: auto;
+  scroll-padding: 0 14px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.reel::-webkit-scrollbar {
+  display: none;
+}
+
+.reel__one {
+  position: relative;
+  flex: none;
+  width: 84%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--cloud);
+  scroll-snap-align: start;
+}
+
+.reel--one .reel__one {
+  width: 100%;
+  aspect-ratio: var(--shape, 1);
+}
+
+/* In an open review a picture shows whole, also a tall one. */
+.reel--whole {
+  --tall: min(62vh, 480px);
+  align-items: center;
+}
+
+.reel--whole .reel__one {
+  width: min(88%, calc(var(--shape, 1) * var(--tall)));
+  aspect-ratio: var(--shape, 1);
+}
+
+.reel--whole.reel--one {
+  justify-content: center;
+}
+
+.reel--whole:not(.reel--one) {
+  --tall: min(50vh, 380px); /* a wide one next to a tall one doesn't float in too much white */
+}
+
+.reel--whole.reel--one .reel__one {
+  width: min(100%, calc(var(--shape, 1) * var(--tall)));
+}
+
+.reel__one img,
+.reel__one video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reel__one video {
+  background: #000;
+  object-fit: contain;
+}
+
+.reel__one .photo__state {
+  z-index: 1;
+  right: auto;
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 12px;
+}
+
+.reel__play {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.reel__play .icon {
+  width: 62px;
+  height: 62px;
+  padding: 16px 14px 16px 18px;
+  border: var(--edge) solid var(--ink);
+  border-radius: 50%;
+  background: var(--yellow);
+  fill: currentColor;
+}
+
+.reel__play > span:not(.icon) {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--navy-deep);
+  color: var(--white);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* ---------- the reviews of a spot ---------- */
+
+.said {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.said__head {
+  padding-bottom: 16px;
+}
+
+.said__sum {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.said__spot {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.said__spot .post__save {
+  flex: none;
+}
+
+.said .meet-links {
+  padding: 0 var(--gutter) 14px;
+}
+
+.said__pics {
+  display: grid;
+  grid-auto-columns: 86px;
+  grid-auto-flow: column;
+  gap: 8px;
+  margin: 0 -20px;
+  padding: 0 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.said__pic {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 15px;
+  background: var(--cloud);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.said__pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.said__pic > .icon,
+.photo__pic > .icon {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  padding: 8px 7px 8px 10px;
+  border-radius: 50%;
+  background: var(--yellow);
+  fill: currentColor;
+  transform: translate(-50%, -50%);
+}
+
+/* A label at the bottom ("Not sent yet") would sit on the triangle. */
+.photo__pic:has(+ .photo__state) > .icon {
+  top: 31%;
+}
+
+.said__list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px var(--gutter) 18px;
+}
+
+.said__list .post {
+  border-width: 2px;
+  box-shadow: none;
+}
+
+.said__bar {
+  position: sticky;
+  z-index: 3;
+  bottom: 0;
+  padding: 10px var(--gutter) calc(14px + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--paper) 26px);
+}
+
+.said__bar .btn {
+  width: 100%;
+}
+
+/* ---------- one review ---------- */
+
+.read__post .post {
+  padding-top: 20px;
+  border: 0;
+  box-shadow: none;
+}
+
+.read__post .post__top {
+  padding-right: 48px;
+}
+
+.sheet__back + .read .post__top {
+  padding-left: 46px;
+}
+
+.read__talk {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 16px var(--gutter) calc(20px + env(safe-area-inset-bottom));
+  border-top: 2px solid var(--line);
+}
+
+.say__acts {
+  display: inline-flex;
+  gap: 12px;
+}
+
+/* ---------- writing one ---------- */
+
+.goback {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+
+.goback__one {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 62px;
+  padding: 0 12px;
+  border: var(--edge) solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.goback__one .icon {
+  width: 25px;
+  height: 25px;
+}
+
+.goback__one[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.goback__one--yes[aria-pressed="true"] {
+  background: var(--been);
+  color: var(--white);
+}
+
+.goback__one--no[aria-pressed="true"] {
+  background: var(--navy-deep);
+  color: var(--white);
+}
+
+.photos--four {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.photo--busy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 15px;
+  background: var(--cloud);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.photo__bar {
+  width: 80%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--white);
+}
+
+.photo__bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--yellow-deep);
+}
+
+.feed__more {
+  padding: 14px 0 26px;
+}
+
+/* Narrow phones: one row under a review, with the pin alone for "Save". */
+@media (max-width: 384px) {
+  .post__save {
+    justify-content: center;
+    min-width: 46px;
+    padding: 0 10px;
+  }
+
+  .post__save > span:last-child {
+    display: none;
+  }
+
+  .goback__one {
+    gap: 7px;
+    font-size: 15.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post__act--heart .icon {
+    animation: none;
+  }
+}

@@ -1,7 +1,7 @@
 // The Meetups tab: what is coming up near here, and a button to plan something.
 import { h, icon } from "../ui.js";
 import { formatMiles, haversineMi } from "../geo.js";
-import { avatar, button, dayTile, fill, linkButton, loading, pageLink, seatRow } from "./parts.js";
+import { avatar, button, dayTile, drawList, linkButton, loading, pageLink, seatRow } from "./parts.js";
 import { ago, timeOf, whenLine } from "./when.js";
 import { kindOf, newsLine, sayError, seatsLine } from "./words.js";
 import { openMeetup, whoCame } from "./one.js";
@@ -9,6 +9,7 @@ import { openPlan } from "./plan.js";
 import { needPerson } from "./join.js";
 import { openMe } from "./me.js";
 import { openDesk } from "./desk.js";
+import { openReview } from "./review.js";
 
 const WEEK_MS = 7 * 86400000;
 const HOUR_MS = 3600000;
@@ -24,20 +25,17 @@ const FILTERS = [
 const over = (m) => new Date(m.at).getTime() < Date.now();
 
 export function drawTab(c) {
-  const { root } = c;
-  const list = root.querySelector(".meet-list");
-  const scroll = list ? list.scrollTop : 0;
-  const held = document.activeElement && root.contains(document.activeElement) ? document.activeElement.dataset.keep : "";
-  fill(root, 
-    h("div", { class: "meet-list" }, header(c), filters(c), c.cloud.practice ? h("p", { class: "meet-practice", text: "Practice run. These people and plans are made up." }) : null, ...body(c), safety()),
-    c.open ? h("div", { class: "meet-bar" }, button("Plan a meetup", () => openPlan(c, {}), { big: true, pic: "calendar", keep: "plan" })) : null,
-  );
-  root.querySelector(".meet-list").scrollTop = scroll;
-  // The list is drawn again now and then. Whoever goes through it with a keyboard keeps their place.
-  if (held) root.querySelector(`[data-keep="${CSS.escape(held)}"]`)?.focus({ preventScroll: true });
+  drawList(c.root, "", [
+    ["head", tabHead(c, "Meetups", "meetups-title")],
+    ["filters", filters(c)],
+    ["practice", c.cloud.practice ? h("p", { class: "meet-practice", text: "Practice run. These people and plans are made up." }) : null],
+    ...body(c),
+    ["safety", safety()],
+  ], c.open ? button("Plan a meetup", () => openPlan(c, {}), { big: true, pic: "calendar", keep: "plan" }) : null);
 }
 
-function header(c) {
+// The title of a tab, and who is signed in.
+export function tabHead(c, title, id) {
   const me = c.person;
   let who;
   if (me) {
@@ -51,7 +49,7 @@ function header(c) {
   return h(
     "div",
     { class: "saved-head meet-head" },
-    h("h1", { id: "meetups-title", tabindex: "-1", text: "Meetups" }),
+    h("h1", { id, tabindex: "-1", text: title }),
     h(
       "div",
       { class: "meet-head__right" },
@@ -85,23 +83,25 @@ function filters(c) {
   );
 }
 
+// Everything between the filters and the foot: [[name, element], …].
 function body(c) {
   if (c.trouble && !c.plans) {
-    return [message("Meetups didn't load", sayError(c.trouble), [button("Try again", () => c.load(), {})])];
+    return [["say", message("Meetups didn't load", sayError(c.trouble), [button("Try again", () => c.load(), {})])]];
   }
-  if (!c.plans) return [loading("Looking for meetups")];
-  if (!c.open) return [message("Meetups are taking a break", "They'll be back. Swiping, saving and your town work as always.")];
+  if (!c.plans) return [["say", loading("Looking for meetups")]];
+  if (!c.open) return [["say", message("Meetups are taking a break", "They'll be back. Swiping, saving and your town work as always.")]];
   const out = [];
   if (c.person && c.person.paused) {
-    out.push(
+    out.push([
+      "paused",
       h("div", { class: "sticker sticker--warn" }, icon("shield"), h("p", {}, h("b", { text: "Your profile is paused " }), "while somebody looks at a report. Think that's a mistake? ", pageLink("Write to us", "write.html?kind=appeal"), ".")),
-    );
+    ]);
   }
-  out.push(news(c), ...asks(c));
+  out.push(["news", newsBox(c, "meetups")], ...asks(c));
   const [, , fits] = FILTERS.find(([id]) => id === c.filter);
   const list = c.filter === "mine" ? (c.me ? c.me.mine : []) : c.plans.filter(fits);
-  if (list.length) out.push(...list.map((m) => meetupCard(c, m)));
-  else out.push(nothing(c));
+  if (list.length) out.push(...list.map((m) => [m.id, meetupCard(c, m)]));
+  else out.push(["say", nothing(c)]);
   return out;
 }
 
@@ -121,15 +121,15 @@ function nothing(c) {
 
 /* ---- news and what needs an answer ---- */
 
-function news(c) {
-  const fresh = c.me ? c.me.news.filter((n) => !n.read).map((n) => ({ ...n, line: newsLine(n) })).filter((n) => n.line) : [];
+export function newsBox(c, tab) {
+  const fresh = c.me ? c.me.news.filter((n) => !n.read).map((n) => ({ ...n, line: newsLine(n) })).filter((n) => n.line && n.line.tab === tab) : [];
   if (!fresh.length) return null;
   const read = async () => {
-    for (const n of c.me.news) n.read = true;
+    for (const n of fresh) c.me.news.find((x) => x.id === n.id).read = true;
     c.count();
     c.draw();
     try {
-      await c.rpc("news_read");
+      await c.rpc("news_read", { ids: fresh.map((n) => n.id) });
     } catch {
       /* they show up again next time */
     }
@@ -138,9 +138,9 @@ function news(c) {
     "section",
     { class: "sticker news", "aria-label": "New for you" },
     h("ul", { class: "news__list" }, fresh.slice(0, 5).map((n) => {
-      const text = [n.who ? avatar(c, n.who, "s") : h("span", { class: "news__icon" }, icon(n.line.icon)), h("span", { class: "news__text" }, n.line.text, h("small", { text: ago(n.at) }))];
-      const leads = n.meetup && !["off", "removed"].includes(n.kind);
-      return h("li", {}, leads ? h("button", { class: "news__row", type: "button", onclick: () => openMeetup(c, n.meetup) }, text, icon("right")) : h("div", { class: "news__row" }, text));
+      const text = [n.who ? avatar(c, n.who, "s") : h("span", { class: "news__icon" }, icon(n.line.icon)), h("span", { class: "news__text" }, n.line.text, h("small", {}, h("time", { datetime: n.at, text: ago(n.at) })))];
+      const go = n.review ? () => openReview(c, n.review) : n.meetup && !["off", "removed"].includes(n.kind) ? () => openMeetup(c, n.meetup) : null;
+      return h("li", {}, go ? h("button", { class: "news__row", type: "button", onclick: go }, text, icon("right")) : h("div", { class: "news__row" }, text));
     })),
     h("button", { class: "linkish", type: "button", "data-keep": "news", onclick: read, text: fresh.length > 5 ? `Got it, clear all ${fresh.length}` : "Got it" }),
   );
@@ -151,7 +151,7 @@ function asks(c) {
   if (!c.me) return [];
   return c.me.mine
     .filter((m) => m.state === "on" && !m.told && (m.me === "in" || m.me === "planner") && m.in > 1 && new Date(m.at).getTime() + HOUR_MS < Date.now())
-    .map((m) => whoCame(c, m));
+    .map((m) => [`came ${m.id}`, whoCame(c, m)]);
 }
 
 /* ---- one meetup in the list ---- */

@@ -28,7 +28,7 @@ const bundle = await build({
 const js = bundle.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
 
 // 2. Inline the fonts and the town behind everything into the stylesheet.
-const css = `${read("css/app.css")}\n${read("css/meetups.css")}`
+const css = ["css/app.css", "css/meetups.css", "css/feed.css"].map(read).join("\n")
   .replace(/url\("\.\.\/assets\/fonts\/([^"]+)"\)/g, (_, file) => {
     const b64 = readFileSync(join(root, "assets", "fonts", file)).toString("base64");
     return `url("data:font/woff2;base64,${b64}")`;
@@ -58,7 +58,7 @@ swap('<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">\n', "");
 for (const file of ["assets/brand/howlocal-icon-132.png", "assets/brand/howlocal-icon.png"]) {
   swap(`src="${file}"`, `src="data:image/png;base64,${readFileSync(join(root, file)).toString("base64")}"`);
 }
-swap('<link rel="stylesheet" href="css/app.css">\n<link rel="stylesheet" href="css/meetups.css">', `<style>\n${css}</style>`);
+swap(["app", "meetups", "feed"].map((name) => `<link rel="stylesheet" href="css/${name}.css">`).join("\n"), `<style>\n${css}</style>`);
 swap(
   '<script type="module" src="js/app.js"></script>',
   `<script>window.__HL_DATA__ = ${dataJson};</script>\n<script>\n${js}</script>`,

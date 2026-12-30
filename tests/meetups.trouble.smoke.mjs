@@ -3,67 +3,14 @@
 //   npm run build:preview && npm run test:trouble
 import { join } from "node:path";
 import { startServer } from "../scripts/serve.mjs";
-import { check, finish, outside, phone, root, sleep, start } from "./phone.mjs";
+import { check, finish, onScreen, outside, person, phone, root, sleep, start } from "./phone.mjs";
 
 const port = Number(process.env.PORT) || 8128;
 const preview = await startServer({ port, dir: join(root, "dist") });
 const app = await startServer({ port: port + 1000, dir: root });
 const home = `http://127.0.0.1:${port}/preview.html?sky=day`;
 
-// A phone with somebody who has a profile. `broken([...])` lets those calls fail like without a connection.
-async function somebody(name, email) {
-  const go = await phone();
-  const { page } = go;
-  // The Back button of an Android phone, for this browser: it asks the newest watcher to close.
-  await page.evaluateOnNewDocument(() => {
-    window.watchers = [];
-    if (window.CloseWatcher) window.CloseWatcher = class extends window.CloseWatcher { constructor(...a) { super(...a); window.watchers.push(this); } };
-    navigator.share = async ({ text }) => { window.shared = text; };
-  });
-  await start(go, home);
-  await go.tap("#tab-meetups");
-  await go.see(".meetup");
-  const run = (fn, arg) => page.evaluate(fn, arg);
-  const me = name && await run(async ([name, email]) => {
-    const c = window.HL_PRACTICE;
-    const { id } = await c.checkCode(email, "123456");
-    await c.as(id).rpc("save_profile", { profile: { name, town: "Los Angeles", face: "f03", born: "1991-05-14", rules: true } });
-    return id;
-  }, [name, email]);
-  return {
-    go, page, run, me,
-    broken: (list) => run((list) => {
-      const c = window.HL_PRACTICE;
-      c.works ||= c.rpc;
-      c.rpc = (call, args) => (list.includes(call) ? Promise.reject(Object.assign(new Error("no line"), { code: "offline" })) : c.works(call, args));
-    }, list),
-    // Looks at the tab again, as if a minute had passed.
-    async again() {
-      await go.tap("#tab-discover");
-      await go.tap("#tab-meetups");
-      await go.see(".meetup, .meet-msg");
-      await sleep(250);
-    },
-    close: async () => {
-      await page.keyboard.press("Escape");
-      await sleep(400);
-    },
-    // Everything below is done by somebody else, or by me on another phone.
-    as: (who, call, args) => run(([who, call, args]) => window.HL_PRACTICE.as(who).rpc(call, args), [who, call, args]),
-    plan: (who, more = {}) => run(async ([who, more]) => {
-      const c = window.HL_PRACTICE;
-      const { id, lat, lon } = c.db.places[0];
-      const at = new Date(Date.now() + 3 * 86400000);
-      at.setUTCHours(20, 0, 0, 0); // about noon in Los Angeles
-      return (await c.as(who).rpc("plan_meetup", { plan: { place: { id, lat, lon }, at: at.toISOString(), title: "Dumplings, then records", note: "Yellow jacket", size: 4, ...more } })).id;
-    }, [who, more]),
-    state: (id) => run(([id, me]) => {
-      const { db } = window.HL_PRACTICE;
-      return `${db.meetups.find((m) => m.id === id).state} ${(db.seats.find((s) => s.meetup === id && s.person === me) || {}).state}`;
-    }, [id, me]),
-  };
-}
-const onScreen = (page, sel) => page.$eval(sel, (el) => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1; }).catch(() => false);
+const somebody = (name, email) => person(name, email, { home, tab: "#tab-meetups", first: ".meetup" });
 
 console.log("A bad connection");
 const jo = await somebody("Jo", "jo@example.com");
@@ -75,6 +22,13 @@ await jo.as(ben, "join_meetup", { meetup: own });
 const group = await jo.plan(ana, { title: "Noodles for everybody" });
 await jo.as(jo.me, "join_meetup", { meetup: group });
 await jo.again();
+{
+  // The app looks again every minute. What didn't change isn't drawn again, so no photo blinks.
+  const [card, head] = [await page.$(`[data-meetup="${group}"]`), await page.$("#view-meetups .meet-head")];
+  await run(() => { for (const fn of window.HL_PRACTICE.newsFns()) fn(); });
+  await sleep(700);
+  check("looking again leaves the list alone", (await card.evaluate((el) => el.isConnected)) && (await head.evaluate((el) => el.isConnected)));
+}
 {
   const wrong = "That didn't go through";
   await go.tap(`[data-meetup="${own}"]`);
@@ -315,7 +269,7 @@ console.log("Somebody new");
 
 console.log("The first visit, without a connection");
 {
-  const config = (text) => text.replace('community: { url: "", key: "" }', 'community: { url: "https://nowhere.example", key: "sb_publishable_x" }');
+  const config = (text) => text.replace('community: { url: "", key: "", digits: 0 }', 'community: { url: "https://nowhere.example", key: "sb_publishable_x" }');
   const lost = await phone({ config, quiet: /ERR_FAILED|Failed to (load|fetch)/ });
   lost.block = /community\/index\.js/;
   const there = `http://127.0.0.1:${port + 1000}/`;

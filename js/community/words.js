@@ -1,10 +1,11 @@
-// The words of the Meetups screens that are used in more than one place.
+// The words of the Meetups and Feed screens that are used in more than one place.
+import { addDays, dayParts, laClock } from "./when.js";
 
 // What each refusal from the backend means. The codes are listed in docs/community.md.
 const SAY = {
   offline: "This needs a connection. Check yours and try again.",
   server: "Something went wrong on our side. Try again in a minute.",
-  closed: "Meetups are taking a break right now. Swiping still works.",
+  closed: "Reviews and meetups are taking a break right now. Swiping still works.",
   sign_in: "You were signed out. Sign in again.",
   no_profile: "Make your profile first.",
   paused: "Your profile is paused while somebody looks at a report.",
@@ -18,6 +19,7 @@ const SAY = {
   not_yet: "It hasn't started yet.",
   talk_closed: "This talk closed a day after the meetup.",
   slow_down: "That was a lot at once. Wait a minute and try again.",
+  tomorrow: "That's enough for one day. Try again tomorrow.",
   empty: "Write something first.",
   too_long: "That's too long. Make it shorter.",
   link: "Links aren't allowed here. That keeps spam out.",
@@ -38,6 +40,8 @@ const SAY = {
   not_in_app: "That spot isn't in the app, so nobody can meet there.",
   listing_check: "We couldn't check that spot. Try again in a minute.",
   no_file: "The photo didn't arrive. Try again.",
+  no_room: "There's no room for new photos right now.",
+  no_room_video: "There's no room for new videos right now. A photo still works.",
   not_this_photo: "That photo was taken down, so it can't be used.",
   three: "Three photos is the most.",
   why: "Pick what's wrong first.",
@@ -48,6 +52,15 @@ const SAY = {
   no_mail: "HowLocal can't send codes right now. Try again later.",
   photo: "That photo can't be read. Try another one.",
   small: "That photo is too small. Pick a bigger one.",
+  again: "First: would you go back?",
+  taken_down: "Your review of this spot was taken down. Think that's a mistake? Write to us.",
+  looking: "Somebody reported this review. You can change it once we've looked.",
+  have_one: "You wrote about this spot before.",
+  four: "Four is the most.",
+  one_video: "One video is the most.",
+  video: "That video can't be read. Try another one.",
+  video_short: "That video is too short. A second is the least.",
+  video_phone: "This phone can't make the video small enough. Send a photo instead.",
 };
 
 export const sayError = (err) => SAY[err && err.code] || SAY.server;
@@ -58,11 +71,13 @@ export const REASONS = [
   ["unsafe", "Threats, or I felt unsafe"],
   ["sexual", "Nudity or sexual talk"],
   ["money", "Asks for money or sells something"],
-  ["fake", "Fake profile or somebody else's photo"],
+  ["fake", "Fake profile or somebody else's photo", ["person", "photo", "meetup", "talk", "media"]],
+  ["made_up", "Made up, or about their own business", ["review"]],
   ["no_show", "Didn't show up", ["person"]],
-  ["young", "Might be under 18", ["person", "photo"]],
+  ["young", "Might be under 18", ["person"]],
+  ["minor", "Somebody under 18 is in it", ["photo", "review", "media"]],
   ["child", "A child is in danger"],
-  ["private", "A private photo shared without a yes", ["photo", "person"]],
+  ["private", "Somebody is in it who didn't say yes", ["photo", "person", "review", "media"]],
   ["other", "Something else"],
 ];
 
@@ -111,13 +126,49 @@ export function newsLine(item) {
     no: `The seat in ${plan} went another way this time. There are others`,
     off: item.why === "desk" ? `HowLocal took down ${plan}` : `${who} called off ${plan}`,
     removed: `You're no longer in ${plan}`,
+    heart: Number(item.why) > 1 ? `${who} and others like your review of ${item.title} (${item.why} so far)` : `${who} likes your review of ${item.title}`,
+    answer: `${who} said something about your review of ${item.title}`,
+    answer_too: `${who} wrote below the review of ${item.title} too`,
+    media_no: `A picture in your review of ${item.title} can't be shown. ${item.why || "It broke the house rules."}`,
+    review_no: `Your review of ${item.title} was taken down. It broke the house rules.`,
+    review_back: item.review ? `We looked again: your review of ${item.title} is back.` : `We looked again: you can write about ${item.title} again.`,
     photo_no: `One of your photos can't be shown. ${item.why || "It broke the house rules."}`,
     warning: "Something you did broke the house rules. Please read them again. Next time your profile is paused.",
     report_done: item.why === "action" ? "Thanks for your report. We looked and took action." : "Thanks for your report. We looked, and it doesn't break the rules.",
   }[item.kind];
-  return text ? { text, meetup: item.meetup, icon: { photo_no: "camera", warning: "shield", report_done: "shield", off: "close" }[item.kind] || "calendar" } : null;
+  return text ? { text, tab: onFeed(item) ? "feed" : "meetups", icon: { photo_no: "camera", media_no: "camera", warning: "shield", review_no: "shield", review_back: "flag", report_done: "shield", off: "close", heart: "heart", answer: "talk", answer_too: "talk" }[item.kind] || "calendar" } : null;
 }
+
+// News about a review belongs on the Feed, everything else on Meetups.
+export const onFeed = (item) => ["heart", "answer", "answer_too", "media_no", "review_no", "review_back"].includes(item.kind);
 
 export const cameLine = (n) => (n > 0 ? `Came to ${n} ${n === 1 ? "meetup" : "meetups"}` : "New to meetups");
 
 export { people as peopleCount };
+
+/* ---- reviews ---- */
+
+// "Went Saturday", "Went Dec 12", "Went Dec 12, 2025"
+const LONG = { Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday", Thu: "Thursday", Fri: "Friday", Sat: "Saturday", Sun: "Sunday" };
+export function wentLine(day, now = Date.now()) {
+  const today = laClock(now).key;
+  if (day === today) return "Went today";
+  if (day === addDays(today, -1)) return "Went yesterday";
+  const p = dayParts(day, now);
+  if (day > addDays(today, -7) && day < today) return `Went ${LONG[p.weekday]}`;
+  return `Went ${p.month} ${p.num}${day.slice(0, 4) === today.slice(0, 4) ? "" : `, ${day.slice(0, 4)}`}`;
+}
+
+// What somebody could write about, by the kind of place: the grey words in the box.
+const STARTERS = {
+  eat: "What did you get? Where should people sit? When is it quiet?",
+  coffee: "What did you get? Good for work, or for a long talk?",
+  sweets: "Which flavor? Worth the line?",
+  bakery: "What was still warm? What time should people come?",
+  drinks: "What did you get? How loud is it? Who would like it?",
+  market: "What do they have that nobody else has?",
+  books: "What did you find? Do they let you sit and read?",
+  music: "What did you find? Can you listen before you buy?",
+  style: "What did you find? How are the prices and the sizes?",
+};
+export const starters = (group) => STARTERS[group] || "What did you find? What should people know before they go?";
