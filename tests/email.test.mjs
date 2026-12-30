@@ -31,6 +31,8 @@ test("the email works where styles and pictures don't", () => {
   assert.match(html, /alt="HowLocal"/);
   assert.match(html, /format-detection" content="telephone=no/, "an iPhone takes 8 digits for a phone number");
   assert.match(html, /a\[x-apple-data-detectors\]\{color:inherit!important;text-decoration:none!important/);
+  assert.equal(html.match(/content="light only"/g).length, 2, "Gmail's phone apps turn the code white on yellow in dark mode without \"only\"");
+  assert.doesNotMatch(html.match(/class="c" style="([^"]+)"/)[1], /nowrap/, "with big text on Android the code goes on two lines, or its end is cut off");
   assert.doesNotMatch(html, /<script|<!--|javascript:/i);
   assert.ok(html.length < 12e3);
 });
