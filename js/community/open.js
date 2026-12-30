@@ -1,11 +1,15 @@
 // The door to js/community: loads it the first time it is needed. Without a backend in js/config.js its two tabs
 // stay hidden and nothing is loaded.
 const ACCOUNT = "hl.account"; // see cloud.js
+export const EARLY = "hl.early"; // this phone sees the two tabs before everybody does
+
+/** Is there a backend to talk to? One that isn't open yet is there for a phone with an early look only. */
+export const isOn = (config, early = false) => !!(config && config.url && config.key && (config.open !== false || early));
 
 /** `meetups` and `feed` are the two tabs: { root, tab, badge } each. */
 export function openCommunity({ config, storage, meetups, feed, host }) {
   const practice = !!(config && config.practice);
-  const on = practice || !!(config && config.url && config.key);
+  const on = practice || isOn(config, !!storage.get(EARLY));
   for (const { tab } of [meetups, feed]) if (tab) tab.hidden = !on; // none on an older page, right after an update
   let pending = null;
 
@@ -68,6 +72,7 @@ export function openCommunity({ config, storage, meetups, feed, host }) {
       cloud = new Cloud({ url: config.url, key: config.key, digits: config.digits, storage });
     }
     door.current = new Community({ cloud, host, root: meetups.root, badge: meetups.badge, feed: { root: feed.root, badge: feed.badge } });
+    door.current.early = !practice && config.open === false;
     door.current.loadSpots();
     return door.current;
   }

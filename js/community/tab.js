@@ -28,7 +28,7 @@ export function drawTab(c) {
   drawList(c.root, "", [
     ["head", tabHead(c, "Meetups", "meetups-title")],
     ["filters", filters(c)],
-    ["practice", c.cloud.practice ? h("p", { class: "meet-practice", text: "Practice run. These people and plans are made up." }) : null],
+    ["practice", c.cloud.practice || c.early ? h("p", { class: "meet-practice", text: c.early ? "Early look. Others don't see this tab yet." : "Practice run. These people and plans are made up." }) : null],
     ...body(c),
     ["safety", safety()],
   ], c.open ? button("Plan a meetup", () => openPlan(c, {}), { big: true, pic: "calendar", keep: "plan" }) : null);

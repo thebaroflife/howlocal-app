@@ -95,7 +95,7 @@ export function drawFeed(c) {
   const list = drawList(root, "feed", [
     ["head", tabHead(c, "Feed", "feed-title")],
     ["chips", chips(c)],
-    ["practice", c.cloud.practice ? h("p", { class: "meet-practice", text: "Practice run. People and reviews are made up." }) : null],
+    ["practice", c.cloud.practice || c.early ? h("p", { class: "meet-practice", text: c.early ? "Early look. Others don't see this tab yet." : "Practice run. People and reviews are made up." }) : null],
     ...body(c),
   ], c.open ? button("Write a review", () => startWrite(c), { big: true, pic: "camera", keep: "write" }) : null);
   watchEnd(c, list);

@@ -1,6 +1,7 @@
 // The letter box on write.html: anybody can write to the people who look after HowLocal, with or without
 // an account. The fields change with what the letter is about.
 import { CONFIG } from "../config.js";
+import { EARLY, isOn } from "./open.js";
 import { patience } from "./cloud.js";
 
 export const TICKS = {
@@ -124,7 +125,16 @@ const SAY = {
 // A code from the server as a sentence.
 export const sentence = (code) => (Object.hasOwn(SAY, code) ? SAY[code] : SAY.other);
 
-export const isOpen = (community = CONFIG.community) => !!(community && community.url && community.key);
+// The letter box opens together with the Feed and Meetups. A phone with an early look can try it before.
+function isOpen() {
+  let early = false;
+  try {
+    early = localStorage.getItem(EARLY) === "true";
+  } catch {
+    // a browser that keeps nothing
+  }
+  return isOn(CONFIG.community, early);
+}
 
 // Sends the letter and answers with its case number. Throws an Error with a code for `sentence`.
 export async function send(letter, { community = CONFIG.community, post = globalThis.fetch } = {}) {

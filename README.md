@@ -21,7 +21,7 @@ Built by OYO, on his own ([oyom.ai](https://oyom.ai/)).
   (New in town, Getting around, Regular, Local, True local, Local legend).
 - **My town:** every saved or visited spot is a storefront on your own street, or a plain list. Address, hours, phone,
   website and directions are one tap away.
-- **Reviews and the Feed** (hidden until the backend is connected): after "Been here" the app asks how it was. Would you go
+- **Reviews and the Feed** (hidden until they open): after "Been here" the app asks how it was. Would you go
   back, a few words, photos and a short video. Reviews are on the card of the spot, and people like and answer them in the
   Feed. No stars. See `docs/community.md`.
 - **Meetups** (hidden until the backend is connected): make a small profile with up to three photos of yourself, plan a

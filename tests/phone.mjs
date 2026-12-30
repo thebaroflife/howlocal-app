@@ -20,6 +20,13 @@ export const problems = [];
 export const outside = [];
 
 /** `view`: the tab this test is about. `name`: how its pictures start. */
+// The app with another backend in its settings: '{ url: "…", key: "…" }'.
+export const backend = (to) => (text) => {
+  const was = /community: \{[^}]*\}/;
+  if (!was.test(text)) throw new Error("js/config.js looks different now");
+  return text.replace(was, `community: ${to}`);
+};
+
 export async function phone({ config = null, quiet = null, view = "#view-meetups", name: kind = "meet" } = {}) {
   const context = await browser.createBrowserContext();
   const page = await context.newPage();

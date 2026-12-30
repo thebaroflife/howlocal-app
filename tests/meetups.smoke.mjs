@@ -6,30 +6,51 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { startServer } from "../scripts/serve.mjs";
-import { check, finish, outside, phone, root, sleep, start } from "./phone.mjs";
+import { backend, check, finish, outside, phone, root, sleep, start } from "./phone.mjs";
 
 const live = await startServer({ port: 8125, dir: root });
 const preview = await startServer({ port: 8126, dir: join(root, "dist") });
 
 /* ---- without a backend ---- */
 
-console.log("Without a backend");
-{
-  const go = await phone({ quiet: /ERR_FAILED/ });
+for (const [when, to] of [["Without a backend", '{ url: "", key: "" }'], ["Before it opens", '{ url: "https://nowhere.example", key: "sb_publishable_x", open: false }']]) {
+  console.log(when);
+  const go = await phone({ quiet: /ERR_FAILED/, config: backend(to) });
   const loaded = [];
   go.page.on("request", (req) => loaded.push(new URL(req.url()).pathname));
   await start(go, "http://127.0.0.1:8125/?meetup=7c9e6679-7425-40de-944b-e07fc1f90ae7");
   await sleep(1800);
-  check("there is no Meetups tab", !(await go.page.$eval("#tab-meetups", (el) => el.getClientRects().length)));
+  check("there is no Meetups tab and no Feed", !(await go.page.$$eval("#tab-meetups, #tab-feed", (list) => list.some((el) => el.getClientRects().length))));
   check("nothing of Meetups is loaded", !loaded.some((p) => p.includes("/community/") && !/\/(open|faces)\.js$/.test(p)), loaded.filter((p) => p.includes("/community/")).join(", "));
   await go.page.click("#btn-info");
   await go.see(".details");
-  check("a spot offers no meetup", !(await go.count(".details__meet")));
+  check("a spot offers no meetup and no reviews", !(await go.count(".details__meet, .card__said")));
+}
+
+console.log("An early look");
+{
+  const go = await phone({ quiet: /ERR_FAILED|Failed to load/, config: backend('{ url: "https://nowhere.example", key: "sb_publishable_x", open: false }') });
+  const tabs = () => go.page.$$eval("#tab-meetups, #tab-feed", (list) => list.filter((el) => el.getClientRects().length).length);
+  await start(go, "http://127.0.0.1:8125/?early=1");
+  check("the link shows both tabs on this phone", (await tabs()) === 2);
+  check("and says so", await go.says("You're in early"));
+  check("the address doesn't let anybody else in", !go.page.url().includes("early"), go.page.url());
+  await go.page.goto("http://127.0.0.1:8125/");
+  await go.see(".card[data-pos='0']");
+  check("they are still there the next time", (await tabs()) === 2);
+  await go.page.goto("http://127.0.0.1:8125/write.html?kind=question");
+  check("the letter box can be tried too", await go.page.waitForFunction(() => !document.querySelector("#letter").hidden).then(() => true, () => false));
+  await go.page.goto("http://127.0.0.1:8125/?early=0");
+  await go.see(".card[data-pos='0']");
+  check("and it can be ended", (await tabs()) === 0);
+  await go.page.goto("http://127.0.0.1:8125/write.html?kind=question");
+  check("then the letter box points to the form", /form for shop owners/.test(await go.page.$eval("#letter-off", (el) => el.innerText)));
+  outside.splice(0, outside.length, ...outside.filter((u) => !u.startsWith("https://nowhere.example")));
 }
 
 console.log("With a backend that doesn't answer");
 {
-  const go = await phone({ quiet: /ERR_FAILED|Failed to load/, config: (text) => text.replace('community: { url: "", key: "", digits: 0 }', 'community: { url: "https://nowhere.example", key: "sb_publishable_x" }') });
+  const go = await phone({ quiet: /ERR_FAILED|Failed to load/, config: backend('{ url: "https://nowhere.example", key: "sb_publishable_x" }') });
   await start(go, "http://127.0.0.1:8125/");
   await go.tap("#tab-meetups");
   await go.see(".meet-msg");

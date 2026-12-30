@@ -3,7 +3,7 @@
 //   npm run build:preview && npm run test:trouble
 import { join } from "node:path";
 import { startServer } from "../scripts/serve.mjs";
-import { check, finish, onScreen, outside, person, phone, root, sleep, start } from "./phone.mjs";
+import { backend, check, finish, onScreen, outside, person, phone, root, sleep, start } from "./phone.mjs";
 
 const port = Number(process.env.PORT) || 8128;
 const preview = await startServer({ port, dir: join(root, "dist") });
@@ -269,7 +269,7 @@ console.log("Somebody new");
 
 console.log("The first visit, without a connection");
 {
-  const config = (text) => text.replace('community: { url: "", key: "", digits: 0 }', 'community: { url: "https://nowhere.example", key: "sb_publishable_x" }');
+  const config = backend('{ url: "https://nowhere.example", key: "sb_publishable_x" }');
   const lost = await phone({ config, quiet: /ERR_FAILED|Failed to (load|fetch)/ });
   lost.block = /community\/index\.js/;
   const there = `http://127.0.0.1:${port + 1000}/`;

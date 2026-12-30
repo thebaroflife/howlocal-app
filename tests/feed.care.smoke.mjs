@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { startServer } from "../scripts/serve.mjs";
-import { check, finish, person, phone, root, sleep, start } from "./phone.mjs";
+import { backend, check, finish, person, phone, root, sleep, start } from "./phone.mjs";
 
 const port = Number(process.env.PORT) || 8121;
 const preview = await startServer({ port, dir: join(root, "dist") });
@@ -333,7 +333,7 @@ async function numbers() {
 
 // The real listings: every spot can be found by its name, and the bar leaves room for the words on small phones.
 async function listings() {
-  const config = (text) => text.replace('community: { url: "", key: "", digits: 0 }', "community: { practice: true }");
+  const config = backend("{ practice: true }");
   const go = await phone({ view: "#view-feed", name: "care", config, quiet: /Failed to load|WebGL|ERR_/ });
   const { page } = go;
   await start(go, `http://127.0.0.1:${port + 1000}/?sky=day`);

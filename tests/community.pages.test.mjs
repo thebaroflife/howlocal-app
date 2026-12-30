@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { KINDS, TICKS, buildLetter, isOpen, kindFrom, missing, send, sentence } from "../js/community/write.js";
+import { isOn } from "../js/community/open.js";
+import { KINDS, TICKS, buildLetter, kindFrom, missing, send, sentence } from "../js/community/write.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PAGES = ["privacy.html", "rules.html", "terms.html", "write.html"];
@@ -117,8 +118,10 @@ test("the address can pick the kind, and nothing else", () => {
 });
 
 test("the letter box is closed until Meetups has an address", () => {
-  for (const none of [null, {}, { url: "", key: "" }, { url: "", key: "k" }]) assert.equal(isOpen(none), false);
-  assert.equal(isOpen({ url: "https://x.test", key: "k" }), true);
+  for (const none of [null, {}, { url: "", key: "" }, { url: "", key: "k" }]) for (const early of [false, true]) assert.equal(isOn(none, early), false);
+  assert.equal(isOn({ url: "https://x.test", key: "k" }), true);
+  assert.equal(isOn({ url: "https://x.test", key: "k", open: false }), false);
+  assert.equal(isOn({ url: "https://x.test", key: "k", open: false }, true), true, "a phone with an early look");
 });
 
 const community = { url: "https://x.test", key: "public-key" };

@@ -1,6 +1,6 @@
 {
   "name": "howlocal-app",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "private": true,
   "description": "HowLocal: swipe through independent shops and restaurants near a ZIP code.",
   "type": "module",

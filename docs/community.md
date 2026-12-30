@@ -10,7 +10,7 @@ Everything else in HowLocal still works without an account and without a connect
 
 | Path | What it is |
 |---|---|
-| `js/community/open.js` | The door: loads the rest when it is needed. Without an address in `js/config.js` the two tabs stay hidden and nothing is loaded |
+| `js/community/open.js` | The door: loads the rest when it is needed. Without an address in `js/config.js`, or before it opens (`open: false`), the two tabs stay hidden and nothing is loaded |
 | `js/community/index.js` | What is known about the person using the app, the plans near them, the sheet with its Back button, and looking again after a while or once the connection is back |
 | `js/community/feed.js`, `review.js` | The Feed tab, the reviews of one spot, one review with what people wrote below it, and writing one |
 | `js/community/video.js`, `vendor/mediabunny/` | Makes a video short and small on the phone, without where it was taken. Loaded only when somebody picks one |
@@ -20,6 +20,7 @@ Everything else in HowLocal still works without an account and without a connect
 | `js/community/practice.js`, `practice-reviews.js` | The same functions, on the phone alone, with made-up people. The preview build uses it, and so do the tests |
 | `js/community/when.js`, `words.js`, `photos.js`, `faces.js`, `parts.js` | Days and times (always Los Angeles), the words, making photos smaller, the drawn faces, small pieces |
 | `supabase/migrations/` | The whole backend: tables, rules and functions |
+| `supabase/fingerprint.sql` | One line for each kind of thing in the backend, to compare two copies of it |
 | `supabase/templates/code.html` | The email with the sign-in code |
 | `privacy.html`, `rules.html`, `terms.html`, `write.html` | The pages people can read, and the form to write to the desk |
 | `.github/workflows/meetups-awake.yml` | Keeps the free backend awake and cleaned up |
@@ -92,22 +93,31 @@ or 350 videos), and 5 GB of downloads a month. At 85% full the backend takes no 
 desk says so. One person can send 60 MB a day. Nothing here can stop a script from using up the downloads: Supabase then
 stops the project until the next month, and doesn't send a bill. Past the free plan it is $25 a month: ask Jeremy first.
 
+Where it stands on December 30, 2026: steps 1, 2 and 5 are done. The project is called `howlocal` (organization HowLocal.la).
+It got the two files from `supabase/migrations/` in eight parts and without their comments; `supabase/fingerprint.sql` gives
+the same answer there and in the test copy.
+
 1. A free account at supabase.com, and a new project: region "West US (North California)", with the Data API on.
-2. SQL editor: paste and run the files in `supabase/migrations/`, the oldest first.
+2. SQL editor: paste and run the files in `supabase/migrations/`, the oldest first. Then run `supabase/fingerprint.sql` there
+   and in the test copy: the two answers have to be the same.
 3. Authentication, Emails: put `supabase/templates/code.html` in both "Magic link or OTP" and "Confirm sign up", with the
-   subject `{{ .Token }} is your HowLocal code`.
-4. Authentication, Emails, SMTP: the mailbox the codes come from. Without it Supabase only sends to the project's own
-   team. Gmail works: host `smtp.gmail.com`, port 465, the address, and an app password (it needs 2-Step Verification).
-   Whoever owns the mailbox types that password in; it is never written down here. A Gmail account sends 500 emails a day
-   at most, everything else it sends included. Past that nobody new gets in until the next day, so more people than that
-   need a mail service with an address of our own.
-5. Authentication, Rate limits: 100 emails an hour. Sign-ups by email on, everything else off. Audit logs: writing them to
+   subject `{{ .Token }} is your HowLocal code`. Then SMTP, the mailbox the codes come from. Without it Supabase only sends to
+   the project's own team. Gmail works: host `smtp.gmail.com`, port 465, the address, and an app password (it needs 2-Step
+   Verification). Whoever owns the mailbox types that password in; it is never written down here. A Gmail account sends 500
+   emails a day at most, everything else it sends included. Past that nobody new gets in until the next day, so more people
+   than that need a mail service with an address of our own.
+4. Authentication, Rate limits: 100 emails an hour. Sign-ups by email on, everything else off. Audit logs: writing them to
    the database off (the backend also cleans them, but then there is nothing to clean).
-6. Project settings, API keys: copy the project's address and its **publishable** key into `community` in `js/config.js`.
-   Both are public by design. The secret key and the database password never go into this repo. Send yourself a code once: if
-   it doesn't have 6 digits, write how many it has into `digits` next to them.
-7. Raise `version` in `js/config.js` and the cache name in `sw.js`, run the tests, push.
-8. Make a profile in the app, then put it at the desk with the line above. The "Meetups awake" job starts by itself.
+5. Project settings, API keys: the project's address and its **publishable** key go into `community` in `js/config.js`, with
+   `open: false`. Both are public by design. The secret key and the database password never go into this repo. The "Meetups
+   awake" job starts by itself.
+6. An early look: open the app once with `?early=1` at the end of its address, in Safari or Chrome. Only that phone gets the
+   two tabs and the letter box (`?early=0` ends it). Make a profile there. If the code in the email doesn't have 6 digits,
+   write how many it has into `digits`. Put the person at the desk with the line above.
+7. Try everything with two phones, one of them an iPhone: a review with a photo and a video, the desk looks at them, a plan,
+   joining it, the talk, a report, a block, a letter, deleting an account.
+8. For everybody: take `open: false` out of `js/config.js`, raise `version` there and the cache name in `sw.js`, run the
+   tests, push.
 
 To switch it off again, press the switch at the desk: the tab stays and says that Meetups are taking a break, and people
 can still delete their account and write letters. Don't empty `url` and `key` while the backend holds anybody's data: that
@@ -169,5 +179,5 @@ npm run test:cloud:ui          # three phones and the desk, on the real screens:
 ```
 
 What has to hold for reviews is in `tests/review-rules.mjs`; the practice version and the backend both run it.
-`supabase db reset` loads a changed SQL file. Once the real backend runs, never change that file again: add a new one next
-to it.
+`supabase db reset` loads a changed SQL file. The two files that are there now run on the real backend: never change them
+again, add a new one next to them.

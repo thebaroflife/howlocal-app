@@ -10,7 +10,7 @@ import * as scene from "./scene.js";
 import * as ui from "./ui.js";
 import * as install from "./install.js";
 import { LEVELS, levelOf, reached } from "./town.js";
-import { openCommunity } from "./community/open.js";
+import { EARLY, openCommunity } from "./community/open.js";
 
 const $ = (id) => document.getElementById(id);
 const REMEMBER_MS = 24 * 3600 * 1000; // turns on the feed's memory of areas already swiped through
@@ -770,6 +770,13 @@ function route() {
 
 // Everything about people lives in js/community. It is loaded the first time it is needed, so swiping starts as
 // fast as before, and an app without a backend never loads it.
+// ?early=1 shows the Feed and Meetups on this phone before they open to everybody, ?early=0 hides them here again.
+if (params.has("early") && !CONFIG.preview) {
+  if (params.get("early") === "0") store.storage.remove(EARLY);
+  else store.storage.set(EARLY, true);
+  history.replaceState(null, "", appLink() + location.hash);
+}
+
 const community = openCommunity({
   config: tryLimit ? null : CONFIG.community,
   storage: store.storage,
@@ -874,6 +881,8 @@ function init() {
   } else {
     route();
   }
+
+  if (params.has("early") && !CONFIG.preview) ui.toast(params.get("early") === "0" ? "The Feed and Meetups are hidden on this phone again" : community.on ? "You're in early: the Feed and Meetups are at the bottom" : "The Feed and Meetups aren't connected yet");
 
   if (params.has("spot") && !CONFIG.preview) openShared();
 
