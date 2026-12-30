@@ -1,0 +1,30 @@
+# Fetches the chosen Commons photos at full size, on the photo-search branch only.
+name: Photo fetch
+on:
+  push:
+    branches: [photo-search]
+    paths: ["photo-search/fetch.mjs", "photo-search/picks.json"]
+permissions:
+  contents: write
+concurrency:
+  group: photo-fetch
+  cancel-in-progress: true
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock sharp@0.35
+      - run: node photo-search/fetch.mjs
+      - name: Save the photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add photo-search
+          git commit -m "Photo originals"
+          git pull --rebase origin photo-search
+          git push
