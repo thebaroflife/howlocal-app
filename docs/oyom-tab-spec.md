@@ -30,7 +30,7 @@ Use oyom.ai's own page layout, header and footer. From top to bottom:
 
    ```html
    <iframe
-     src="https://thebaroflife.github.io/howlocal-app/?try=1"
+     src="https://howlocal.oyom.ai/?try=1"
      title="HowLocal app"
      allow="geolocation"
      loading="lazy"
@@ -43,7 +43,7 @@ Use oyom.ai's own page layout, header and footer. From top to bottom:
    - On phones narrower than 420px, let the frame fill the width and keep the 760px height.
    - The frame's own screens use HowLocal's navy, yellow and white. Don't restyle them.
 4. **"Get the app" button** under the frame, linking to
-   `https://thebaroflife.github.io/howlocal-app/?get=1` (opens in a new tab). It shows the steps to
+   `https://howlocal.oyom.ai/?get=1` (opens in a new tab). It shows the steps to
    put HowLocal on a phone's home screen. When HowLocal is in the App Store and Google Play, this
    becomes two store buttons; the HowLocal side will say so in its notes.
 5. **Credit line** at the bottom of the section: "Built by OYO, on his own."
@@ -54,7 +54,7 @@ Description: "Swipe through independent shops and restaurants near your ZIP code
 ## Checks before shipping
 
 - If oyom.ai sends a Content-Security-Policy header with `frame-src` or `child-src`, add
-  `https://thebaroflife.github.io`.
+  `https://howlocal.oyom.ai`.
 - oyom.ai's own `X-Frame-Options: SAMEORIGIN` is fine: it controls who can frame oyom.ai, not what
   oyom.ai can frame.
 - Load `/howlocal` on a phone-size screen: the frame shows the HowLocal start screen, a ZIP like

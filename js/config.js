@@ -47,5 +47,5 @@ export const CONFIG = {
   // itself when that many are typed. 0 when that isn't known.
   community: { url: "https://skiqcpeycofjjwwdskfo.supabase.co", key: "sb_publishable_2FbndSkgAwKB8i02qmBUog_MI0KJAPG", digits: 8, open: false },
 
-  version: "2.2.2",
+  version: "2.2.3",
 };

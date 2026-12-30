@@ -51,3 +51,10 @@ test("a mail app may use the fonts and pictures", () => {
   assert.match(assets, /^ {2}Access-Control-Allow-Origin: \*$/m);
   assert.doesNotMatch(read("_headers"), /X-Frame-Options|frame-ancestors/i, "oyom.ai/howlocal shows the app in a frame");
 });
+
+test("Cloudflare sends the pages as they are, and links people share lead to this address", () => {
+  const pages = read("_headers").split(/^(?=\/)/m).find((b) => b.startsWith("/*.html"));
+  assert.match(pages, /^ {2}Cache-Control: public, max-age=0, must-revalidate, no-transform$/m, "without no-transform Cloudflare adds its own visitor counter, and the privacy page says there is none");
+  for (const line of ['<link rel="canonical" href="https://howlocal.oyom.ai/">', 'property="og:url" content="https://howlocal.oyom.ai/"', 'property="og:image" content="https://howlocal.oyom.ai/assets/share.jpg"']) assert.ok(read("index.html").includes(line), line);
+  assert.match(read("privacy.html"), /<strong>Cloudflare and GitHub<\/strong> host the app/);
+});

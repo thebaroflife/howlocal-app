@@ -1,6 +1,9 @@
 # For howlocal.oyom.ai only (GitHub Pages doesn't read this file).
 # Pictures, fonts and listings may be kept for ten minutes, as on GitHub Pages. Pages and code are asked for every time.
+# no-transform: Cloudflare sends the pages as they are. Without it, it adds its own visitor counter to every page.
 # The fonts and pictures are also used by the sign-in email, which is another "site" to a mail app.
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 /assets/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=600

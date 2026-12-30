@@ -2,7 +2,7 @@
 
 Swipe through the independent shops and restaurants near you. Right to save a spot, left to pass.
 
-**Live site:** https://thebaroflife.github.io/howlocal-app/
+**Live site:** https://howlocal.oyom.ai/ (since Dec 30, 2026; the address before it, https://thebaroflife.github.io/howlocal-app/, stays on)
 
 A simple web app for phones. Swiping needs no account and nothing outside this repo. Reviews with
 the Feed, and Meetups, where people plan to meet at a spot, have a small free backend: `docs/community.md` says how they
@@ -246,7 +246,7 @@ The backend has its own tests: see `docs/community.md`.
 
 `test:ui` serves a made-up neighborhood in place of the listing files, so its results never change
 with the data. Both browser tests need Chrome; set `CHROME_PATH` if it isn't at `/usr/bin/google-chrome`.
-To run them against the live site: `SITE_URL=https://thebaroflife.github.io/howlocal-app/ npm run test:ui`
+To run them against the live site: `SITE_URL=https://howlocal.oyom.ai/ npm run test:ui`
 (or `test:real`).
 
 ## Files
@@ -317,7 +317,7 @@ cards, for places that can't load outside data.
 - Listings are as fresh as the last monthly refresh, and as complete as the open map is for that area.
 - ZIP codes are placed at the middle of their area. For very large ZIPs that can be far from the
   shops; "Use my location" or a wider distance fixes it.
-- GitHub's free hosting is meant for prototypes, not for running a business. Launch on a regular host.
+- The address to share is howlocal.oyom.ai. The older one is on GitHub's free hosting, which is meant for prototypes.
 - Saved, visited and passed spots live in the browser on one device. Clearing browser data clears them.
 
 ## Next steps
