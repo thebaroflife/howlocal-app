@@ -123,5 +123,38 @@
     "note": "Kogi's kitchen inside the bar, Tuesday to Saturday evenings; no hours listed because Kogi posts them week by week. Its trucks move, so they are not listed",
     "checked": "2026-12-16",
     "source": "https://kogibbq.com/"
+  },
+  {
+    "id": 8,
+    "lat": 34.025692,
+    "lon": -118.343132,
+    "tags": {
+      "name": "Maydan Market",
+      "amenity": "restaurant",
+      "addr:housenumber": "4301",
+      "addr:street": "West Jefferson Boulevard",
+      "addr:city": "Los Angeles",
+      "website": "https://www.maydanmarket.com/"
+    },
+    "note": "a food hall: several kitchens around one hearth, listed as a restaurant because the app has no food hall type. Open since October 1, 2025. No hours listed: each kitchen keeps its own, and the market is closed on Mondays. The point is the address point for 4301 in Overture Maps' open address data",
+    "checked": "2026-12-29",
+    "source": "https://www.maydanmarket.com/"
+  },
+  {
+    "id": 9,
+    "lat": 34.010448,
+    "lon": -118.410851,
+    "tags": {
+      "name": "Heisei",
+      "amenity": "restaurant",
+      "cuisine": "japanese",
+      "addr:housenumber": "11028",
+      "addr:street": "Washington Boulevard",
+      "addr:city": "Culver City",
+      "website": "https://heiseiculvercity.com/"
+    },
+    "note": "opened December 11, 2026. No hours listed: its own pages did not state them when checked. The point is the address point for 11028 in Overture Maps' open address data",
+    "checked": "2026-12-29",
+    "source": "https://heiseiculvercity.com/about/"
   }
 ]
