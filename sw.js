@@ -1,7 +1,7 @@
 // Lets HowLocal open without a connection once it's on the home screen.
 // It always asks the network first, so updates show up right away. The saved copy is used only
 // when the network fails. Listing files are saved as they are viewed.
-const CACHE = "howlocal-v2";
+const CACHE = "howlocal-v3";
 
 const SHELL = [
   "./",
@@ -16,11 +16,13 @@ const SHELL = [
   "js/install.js",
   "js/maps.js",
   "js/places.js",
+  "js/profiles.js",
   "js/store.js",
   "js/street.js",
   "js/ui.js",
   "data/places/index.json",
   "data/highlights.json",
+  "data/profiles.json",
   "assets/favicon.png",
   "assets/icon-192.png",
   "assets/apple-touch-icon.png",

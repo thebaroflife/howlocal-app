@@ -46,6 +46,15 @@ Plan: section 11 of `implementation_plan.md`.
 - [x] 26. Mapillary street view in the details (Jeremy chose details only; cards keep the map). Job: Street photos
 - [x] 27. Videos with the real map and photos
 
+## Profiles, tags, meetups, business donation (Jeremy's brief, 2026-12-29)
+
+Plan: section 12 of `implementation_plan.md`. One step at a time, each tested and pushed before the next.
+
+- [x] 28. Richer business profiles: hero photo, a "Known for" line, what to order, checked address and hours, sources shown (`data/profiles.json`, 261 spots, 110 with a photo); the card's hours line shows today's hours
+- [ ] 29. Category tags on cards and as filters (Trending, New Spots, Hidden Gems, Known For, HowLocal Are You); add Maydan Market and Heisei, which are not listed yet
+- [ ] 30. Meetups: plan first, then Jeremy's yes. Nothing is built before that
+- [ ] 31. $3 a month donation from listed businesses: plan only
+
 Small changes from the plan, made during the build:
 - Added `preview/config.js` and `scripts/build-preview.mjs`: the Claude preview is built as one self-contained file.
 - Added `scripts/serve.mjs`, `scripts/setup-assets.mjs`, `scripts/build-icons.py` and `tests/helpers.mjs` as support files.

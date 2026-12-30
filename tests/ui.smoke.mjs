@@ -93,6 +93,64 @@ for (const rows of listing.files.values()) {
   }
 }
 street.index.tiles = [...street.files.keys()];
+
+// Stand-in profiles: every third made-up spot has hand-checked details, in three shapes
+// (everything, a Known for line only, a photo only). The photo is a real one from the repo.
+// A few more spots carry a profile written for an earlier business under the same map id: its
+// name no longer matches the listing, so none of it may show.
+const PROFILE_PHOTO = {
+  src: "assets/places/apple-pan-storefront.jpg",
+  credit: "Fixture Photographer",
+  license: "CC BY 4.0",
+  page: "https://commons.wikimedia.org/wiki/File:Fixture.jpg",
+  changes: "resized",
+};
+const PROFILE_SOURCES = ["https://www.fixture-news.example/story", "https://fixture-guide.example/list"];
+const profiles = { mode: "ok", served: 0, file: { v: 1, places: {} }, byName: new Map(), renamed: new Set() };
+for (const rows of listing.files.values()) {
+  for (const p of rows.map(decodePlace)) {
+    const n = Number((/^Fixture Spot (\d+)$/.exec(p.name) || [])[1]);
+    if (n && n % 3 === 0) {
+      profiles.file.places[p.id] = {
+        name: `Earlier Tenant ${n}`,
+        title: `Earlier Tenant ${n} Checked`,
+        at: [p.lat, p.lon],
+        known: "Facts about a business that moved out",
+        order: ["Something it no longer sells"],
+        hours: "Mo-Su 07:00-15:00",
+        hoursFrom: "fixture-news.example",
+        addr: `${n} Gone St, Fixture Town`,
+        photo: PROFILE_PHOTO,
+        sources: PROFILE_SOURCES,
+        checked: "2026-12-29",
+      };
+      profiles.renamed.add(p.name);
+      continue;
+    }
+    if (!n || n % 3 !== 2) continue;
+    const shape = ["full", "known", "photo"][((n - 2) / 3) % 3];
+    const base = { name: p.name, at: [p.lat, p.lon], sources: PROFILE_SOURCES, checked: "2026-12-29" };
+    const profile =
+      shape === "full"
+        ? {
+            ...base,
+            title: `${p.name} Checked`,
+            known: `Fixture noodles, bowl ${n}`,
+            order: ["Fixture dish one", "Fixture dish two"],
+            facts: ["Open since 1950", "Cash only"],
+            since: 1950,
+            hours: "Mo-Su 07:00-15:00",
+            hoursFrom: "fixture-news.example",
+            addr: `${n} Checked Ave, Fixture Town`,
+            photo: { ...PROFILE_PHOTO, pos: "50% 30%" },
+          }
+        : shape === "known"
+          ? { ...base, known: `Fixture pies, slice ${n}` }
+          : { ...base, addr: `${n} Photo Ln, Fixture Town`, photo: PROFILE_PHOTO };
+    profiles.file.places[p.id] = profile;
+    profiles.byName.set(profile.title || p.name, { shape, kind: p.kind, ...profile });
+  }
+}
 const STREET_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="40"><rect width="64" height="40" fill="#8aa"/></svg>';
 
 /* ---- page helpers ---- */
@@ -151,6 +209,12 @@ page.on("request", (req) => {
   if (url.startsWith("https://street.example/")) {
     street.served += 1;
     return req.respond({ status: 200, contentType: "image/svg+xml", body: STREET_SVG });
+  }
+  if (MODE === "live" && url.startsWith(ORIGIN) && /\/data\/profiles\.json$/.test(url)) {
+    profiles.served += 1;
+    if (profiles.mode === "down") return req.respond({ status: 500, contentType: "text/plain", body: "down" });
+    const send = () => req.respond({ status: 200, contentType: "application/json", body: JSON.stringify(profiles.file) });
+    return profiles.delay ? setTimeout(send, profiles.delay) : send();
   }
   if (url.startsWith(ORIGIN) || url.startsWith("data:") || url.startsWith("blob:")) return req.continue();
   // The street-map service is the one outside address the app may use. Blocked here, so this run
@@ -426,16 +490,211 @@ try {
   await submitArea("area", "90012");
   await waitCard();
   await settle();
-  const fits = await page.evaluate(() => {
-    const card = document.querySelector('.card[data-pos="0"]');
-    const rect = (sel) => card.querySelector(sel).getBoundingClientRect();
-    const body = rect(".card__body");
-    const name = rect(".card__name");
-    const where = rect(".card__where");
-    return { ok: name.bottom <= where.top + 1 && where.bottom <= body.bottom + 1, card: card.getBoundingClientRect().height };
-  });
+  // The name, the Known for line (when there is one) and the distance sit one under the other, uncut.
+  const fitsNow = () =>
+    page.evaluate(() => {
+      const card = document.querySelector('.card[data-pos="0"]');
+      const rect = (sel) => (card.querySelector(sel) ? card.querySelector(sel).getBoundingClientRect() : null);
+      const body = rect(".card__body");
+      const rows = [rect(".card__name"), rect(".card__known"), rect(".card__where")].filter(Boolean);
+      const stacked = rows.every((r, i) => i === 0 || rows[i - 1].bottom <= r.top + 1);
+      return { ok: stacked && rows[rows.length - 1].bottom <= body.bottom + 1, known: !!rect(".card__known"), card: card.getBoundingClientRect().height };
+    });
+  const fits = await fitsNow();
   check("card content fits on a short screen", fits.ok, `card ${Math.round(fits.card)}px`);
   await shot("10-short-screen");
+  if (MODE === "live") {
+    // Both kinds of card have to fit: with a Known for line and without one.
+    const seenFit = { known: fits.known ? fits : null, plain: fits.known ? null : fits };
+    for (let i = 0; i < 40 && !(seenFit.known && seenFit.plain); i++) {
+      await page.click("#btn-pass");
+      await sleep(140);
+      if (!(await topName())) break;
+      const f = await fitsNow();
+      seenFit[f.known ? "known" : "plain"] ||= f;
+    }
+    check("a card with a Known for line fits on a short screen too", !!seenFit.known && seenFit.known.ok && !!seenFit.plain && seenFit.plain.ok, JSON.stringify(seenFit));
+    await shot("10b-short-screen-known");
+  }
+
+  // 15. Hand-checked profiles: what a spot is known for, on its card and in its details
+  if (MODE === "live") {
+    await page.setViewport({ width: 390, height: 760, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    await settle();
+    const cardNow = () =>
+      page.evaluate(() => {
+        const card = document.querySelector('.card[data-pos="0"]');
+        const t = (sel) => (card.querySelector(sel) ? card.querySelector(sel).textContent.trim() : null);
+        const img = card.querySelector(".card__photo");
+        return {
+          tag: t(".card__known .known__tag"),
+          known: t(".card__known .known__text"),
+          src: img ? img.getAttribute("src") : null,
+          loaded: !!img && img.complete && img.naturalWidth > 0,
+          pos: img ? img.style.objectPosition : "",
+          credit: t(".card__credit--photo"),
+          addr: t(".card__addr"),
+          hours: t(".card__hours"),
+          label: card.getAttribute("aria-label"),
+        };
+      });
+    const detailsNow = () =>
+      page.evaluate(() => {
+        const root = document.querySelector(".sheet.is-open .details");
+        const t = (sel) => (root.querySelector(sel) ? root.querySelector(sel).textContent.trim() : null);
+        const list = (sel) => [...root.querySelectorAll(sel)].map((el) => el.textContent.trim());
+        const before = (a, b) => !!root.querySelector(a) && !!root.querySelector(b) && !!(root.querySelector(a).compareDocumentPosition(root.querySelector(b)) & Node.DOCUMENT_POSITION_FOLLOWING);
+        const hero = root.querySelector(".details__photo--hero img");
+        const facts = Object.fromEntries([...root.querySelectorAll(".fact")].map((el) => [el.querySelector("dt").textContent.trim(), el.querySelector("dd").textContent.trim()]));
+        return {
+          title: t("#sheet-title"),
+          known: t(".details__known .known__text"),
+          orderTitle: t(".order__title"),
+          order: list(".order__list li"),
+          good: list(".goodtoknow__list li"),
+          hero: !!hero && hero.complete && hero.naturalWidth > 0,
+          caption: t(".details__photo--hero figcaption"),
+          captionLink: root.querySelector(".details__photo--hero figcaption a") ? root.querySelector(".details__photo--hero figcaption a").href : null,
+          address: facts.Address || null,
+          hoursNote: t(".fact__note"),
+          checked: t(".details__checked"),
+          sources: [...root.querySelectorAll(".details__checked a")].map((a) => a.href),
+          knownFirst: before(".details__known", ".facts"),
+          factsBeforeMap: !root.querySelector(".details__map") || before(".facts", ".details__map"),
+        };
+      });
+    const openDetails = async () => {
+      await page.click("#btn-info");
+      await page.waitForSelector(".sheet.is-open .details", { timeout: 3000 });
+      await page
+        .waitForFunction(() => { const img = document.querySelector(".sheet.is-open .details__photo--hero img"); return !img || (img.complete && img.naturalWidth > 0); }, { timeout: 5000 })
+        .catch(() => {});
+      await settle();
+      return detailsNow();
+    };
+    const closeDetails = async () => {
+      await page.keyboard.press("Escape");
+      await settle();
+    };
+    const CHECKED = "Checked by HowLocal on Dec 29, 2026. Sources: fixture-news.example, fixture-guide.example.";
+    const want = new Set(["full", "known", "photo", "plain", "renamed"]);
+    for (let i = 0; i < 70 && want.size; i++) {
+      const name = await topName();
+      if (!name) break;
+      const exp = profiles.byName.get(name);
+      const shape = exp ? exp.shape : profiles.renamed.has(name) ? "renamed" : "plain";
+      if (want.has(shape)) {
+        want.delete(shape);
+        if (exp && exp.photo) {
+          await page
+            .waitForFunction(() => { const img = document.querySelector('.card[data-pos="0"] .card__photo'); return img && img.complete && img.naturalWidth > 0; }, { timeout: 5000 })
+            .catch(() => {});
+        }
+        const card = await cardNow();
+        if (shape === "full") {
+          check("a profiled card says what the spot is known for", card.tag === "Known for" && card.known === exp.known && card.label.includes(`known for ${exp.known}`), JSON.stringify(card));
+          check("a profiled card shows its checked photo, credited", card.loaded && card.src === PROFILE_PHOTO.src && card.pos === "50% 30%" && card.credit === "Photo: Fixture Photographer, CC BY 4.0", JSON.stringify(card));
+          check("a profiled card shows the checked name, address and hours", /Checked$/.test(name) && card.addr === exp.addr && card.hours === "Mon–Sun 7am–3pm", JSON.stringify(card));
+          await shot("11-profile-card");
+          const d = await openDetails();
+          check("profile details lead with the photo and what the spot is known for", d.title === name && d.hero && d.known === exp.known && d.knownFirst && d.factsBeforeMap, JSON.stringify(d));
+          check(
+            "profile details list what to order and what is good to know",
+            d.orderTitle === (exp.kind === "shop" ? "What to look for" : "What to order") && d.order.join("|") === exp.order.join("|") && d.good.join("|") === exp.facts.join("|"),
+            JSON.stringify(d),
+          );
+          check("profile details credit the photo and link to where it came from", d.caption === "Photo: Fixture Photographer, CC BY 4.0 (resized)" && d.captionLink === PROFILE_PHOTO.page, `${d.caption} ${d.captionLink}`);
+          check("checked address and hours are shown, and the hours say where they came from", d.address === exp.addr && d.hoursNote === "From fixture-news.example. Hours change, so call ahead.", JSON.stringify(d));
+          check("profile details say when the facts were checked and link the sources", d.checked === CHECKED && d.sources.join("|") === PROFILE_SOURCES.join("|"), d.checked);
+          await shot("12-profile-details");
+          await page.$eval(".sheet.is-open", (el) => el.scrollTo(0, el.scrollHeight));
+          await sleep(200);
+          await shot("12b-profile-details-end");
+          await closeDetails();
+        } else if (shape === "known") {
+          const d = await openDetails();
+          check(
+            "a profile with only a Known for line shows just that",
+            card.known === exp.known && card.src === null && d.known === exp.known && d.orderTitle === null && d.good.length === 0 && d.caption === null && d.hoursNote === null && d.checked === CHECKED,
+            JSON.stringify({ card, d }),
+          );
+          await closeDetails();
+        } else if (shape === "photo") {
+          const d = await openDetails();
+          check(
+            "a profile with only a photo shows it, with no Known for line",
+            card.known === null && card.loaded && card.addr === exp.addr && d.known === null && d.hero && d.captionLink === PROFILE_PHOTO.page && d.address === exp.addr && d.checked === CHECKED,
+            JSON.stringify({ card, d }),
+          );
+          await closeDetails();
+        } else {
+          const d = await openDetails();
+          check(
+            shape === "renamed" ? "a listing renamed since its profile was checked shows none of the old facts" : "a plain listing looks as it always did: no profile blocks",
+            card.known === null && card.src === null && d.title === name && d.known === null && d.orderTitle === null && d.good.length === 0 && d.caption === null && d.checked === null,
+            JSON.stringify({ card, d }),
+          );
+          await closeDetails();
+        }
+      }
+      await page.click("#btn-pass");
+      await sleep(140);
+    }
+    check("every kind of card was seen: full profile, Known for only, photo only, plain, renamed", want.size === 0, [...want].join(", "));
+
+    // Hours that differ by day ("Mo-Fr 11:00-21:00; Sa-Su 10:00-22:00" on every third made-up spot):
+    // the card has room for one line, and it is today's.
+    let todayLine = null;
+    for (let i = 0; i < 30 && todayLine === null; i++) {
+      const name = await topName();
+      if (!name) break;
+      if (Number((/^Fixture Spot (\d+)$/.exec(name) || [])[1]) % 3 === 1) {
+        todayLine = await page.$eval('.card[data-pos="0"] .card__hours', (el) => el.textContent.trim());
+      } else {
+        await page.click("#btn-pass");
+        await sleep(140);
+      }
+    }
+    const weekend = [0, 6].includes(new Date().getDay());
+    check("a card shows today's hours when they differ by day", todayLine === (weekend ? "Today 10am–10pm" : "Today 11am–9pm"), String(todayLine));
+
+    // The Saved list shows checked names too, even when it is on screen before the profiles arrive.
+    let checkedName = "";
+    for (let i = 0; i < 40 && !checkedName; i++) {
+      const name = await topName();
+      if (!name) break;
+      if (/Checked$/.test(name)) {
+        checkedName = name;
+        await page.click("#btn-save");
+      } else await page.click("#btn-pass");
+      await sleep(140);
+    }
+    profiles.delay = 700;
+    await page.evaluate(() => { location.hash = "#saved"; });
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForSelector(".saved-row__name", { timeout: 8000 });
+    const savedEarly = await page.$$eval(".saved-row__name", (els) => els.map((e) => e.textContent));
+    await sleep(1300);
+    const savedLate = await page.$$eval(".saved-row__name", (els) => els.map((e) => e.textContent));
+    check(
+      "the Saved list switches to checked names once the profiles arrive",
+      !!checkedName && !savedEarly.includes(checkedName) && savedLate.includes(checkedName),
+      `${checkedName} | early: ${savedEarly.join(", ")} | late: ${savedLate.join(", ")}`,
+    );
+    profiles.delay = 0;
+    await page.evaluate(() => { location.hash = "#discover"; });
+    await settle();
+
+    // Without the profiles file (offline before it was ever fetched) the deck still deals plain cards.
+    profiles.mode = "down";
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await waitCard();
+    await settle();
+    check("cards still deal as plain listings when the profiles cannot be loaded", !!(await topName()) && (await page.$$(".card__known")).length === 0 && profiles.served >= 2, `${profiles.served} reads`);
+    profiles.mode = "ok";
+  } else {
+    check("sample cards carry no profile blocks", (await page.$$(".card__known")).length === 0);
+  }
 } catch (err) {
   check(`run completed (${err.message.split("\n")[0]})`, false);
   await shot("99-failure").catch(() => {});

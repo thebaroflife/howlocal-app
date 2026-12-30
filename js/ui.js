@@ -4,6 +4,7 @@ import { GROUPS, iconSvg } from "./categories.js";
 import { formatMiles } from "./geo.js";
 import { mapsOn, mapPicture, liveMap, MAP_CREDIT } from "./maps.js";
 import { streetOn, streetPhotoFor } from "./street.js";
+import { profileFor, nameOf, heroPhoto, photoCredit, orderLabel, addressOf, hoursOf, hoursOnDay, hoursNote, sourceName, checkedDate } from "./profiles.js";
 import { CONFIG } from "./config.js";
 
 const $ = (id) => document.getElementById(id);
@@ -94,6 +95,16 @@ export function formatHours(raw) {
     );
 }
 
+// The one hours line a card has room for. When the hours differ by day it is today's
+// ("Today 2pm–12am", "Closed today"); otherwise the first line that says when the spot is open.
+export function hoursLine(raw, now = new Date()) {
+  const today = hoursOnDay(raw, (now.getDay() + 6) % 7);
+  if (today === "off") return "Closed today";
+  if (today) return `Today ${formatHours(`Mo ${today}`)[0].replace(/^Mon /, "")}`;
+  const lines = formatHours(raw);
+  return lines.find((line) => /\d/.test(line)) || lines[0] || "Hours not listed";
+}
+
 /* ---- links ---- */
 
 // Directions in Apple Maps and Google Maps, the phone's usual one first.
@@ -101,7 +112,7 @@ export function directionLinks(place, nav = navigator) {
   const dest = `${place.lat},${place.lon}`;
   const apple = {
     label: "Apple Maps",
-    href: `https://maps.apple.com/?daddr=${dest}&q=${encodeURIComponent(place.name)}&dirflg=d`,
+    href: `https://maps.apple.com/?daddr=${dest}&q=${encodeURIComponent(nameOf(place))}&dirflg=d`,
   };
   const google = {
     label: "Google Maps",
@@ -167,14 +178,16 @@ function fillMap(media, place) {
 }
 
 // The top of a card: a real photo of the place when there is one, otherwise the street map.
-function cardMedia(place) {
+function cardMedia(place, profile) {
   const media = h("div", { class: "card__media" });
   const art = h("div", { class: "card__art", "aria-hidden": "true" });
   art.innerHTML = iconSvg(place.group);
   media.append(art, kindRow(place));
-  if (place.photo && place.photo.url) {
-    const img = h("img", { class: "card__photo", src: place.photo.url, alt: `Photo of ${place.name}`, draggable: "false", referrerpolicy: "no-referrer" });
-    const credit = h("span", { class: "card__credit card__credit--photo", text: `Photo: ${place.photo.credit}, ${place.photo.license}` });
+  const photo = heroPhoto(place, profile);
+  if (photo) {
+    const img = h("img", { class: "card__photo", src: photo.url, alt: `Photo of ${nameOf(place, profile)}`, draggable: "false", referrerpolicy: "no-referrer" });
+    if (photo.pos) img.style.objectPosition = photo.pos;
+    const credit = h("span", { class: "card__credit card__credit--photo", text: photoCredit(photo) });
     img.addEventListener("error", () => {
       img.remove();
       credit.remove();
@@ -190,26 +203,40 @@ function cardMedia(place) {
   return media;
 }
 
+// "Known for" on a card and in details: the one line a hand-checked profile leads with.
+function knownLine(profile, extraClass) {
+  return h(
+    "p",
+    { class: `known ${extraClass}` },
+    h("span", { class: "known__tag", text: "Known for" }),
+    h("span", { class: "known__text", text: profile.known }),
+  );
+}
+
 export function renderCard(place) {
-  const hours = formatHours(place.hours);
+  const profile = profileFor(place);
+  const name = nameOf(place, profile);
+  const known = profile && profile.known ? profile.known : "";
+  const addr = addressOf(place, profile);
   const card = h(
     "article",
     {
-      class: "card",
-      "aria-label": [place.name, place.label, distanceText(place)].filter(Boolean).join(", "),
+      class: known ? "card card--known" : "card",
+      "aria-label": [name, place.label, distanceText(place), known && `known for ${known}`].filter(Boolean).join(", "),
     },
-    cardMedia(place),
+    cardMedia(place, profile),
     h("div", { class: "stamp stamp--save", "aria-hidden": "true", text: "SAVE" }),
     h("div", { class: "stamp stamp--pass", "aria-hidden": "true", text: "PASS" }),
     h(
       "div",
       { class: "card__body" },
-      h("h2", { class: `card__name card__name--${nameSize(place.name)}`, text: place.name }),
+      h("h2", { class: `card__name card__name--${nameSize(name)}`, text: name }),
+      known ? knownLine(profile, "card__known") : null,
       h(
         "div",
         { class: "card__where" },
         h("p", { class: "card__dist" }, icon("pin"), h("span", { text: distanceText(place) })),
-        place.addr ? h("p", { class: "card__addr", text: place.addr }) : null,
+        addr ? h("p", { class: "card__addr", text: addr }) : null,
       ),
       place.perks && place.perks.length
         ? h("ul", { class: "perks" }, place.perks.map((perk) => h("li", { text: perk })))
@@ -218,8 +245,8 @@ export function renderCard(place) {
     h(
       "div",
       { class: "card__base" },
-      // One line fits on a card: lead with hours it is open, not with the days it is closed.
-      h("span", { class: "card__hours" }, icon("clock"), h("span", { text: hours.find((line) => /\d/.test(line)) || hours[0] || "Hours not listed" })),
+      // One line fits on a card: today's hours when they differ by day, else when it is open.
+      h("span", { class: "card__hours" }, icon("clock"), h("span", { text: hoursLine(hoursOf(place, profile)) })),
       h("span", { class: "card__more" }, h("span", { text: "Details" }), icon("up")),
     ),
   );
@@ -239,7 +266,7 @@ export function ownerFormLink(place) {
   if (!f || !f.url) return "";
   const u = new URL(f.url);
   u.searchParams.set("usp", "pp_url");
-  if (f.name) u.searchParams.set(f.name, place.name);
+  if (f.name) u.searchParams.set(f.name, nameOf(place));
   if (f.id) u.searchParams.set(f.id, place.id);
   return u.href;
 }
@@ -249,7 +276,7 @@ function streetView(place) {
   const box = h("figure", { class: "details__street", hidden: true });
   streetPhotoFor(place).then((pick) => {
     if (!pick) return;
-    const img = h("img", { src: pick.url, alt: `Street view near ${place.name}`, referrerpolicy: "no-referrer" });
+    const img = h("img", { src: pick.url, alt: `Street view near ${nameOf(place)}`, referrerpolicy: "no-referrer" });
     img.addEventListener("load", () => (box.hidden = false));
     img.addEventListener("error", () => box.remove());
     box.append(
@@ -269,29 +296,83 @@ function streetView(place) {
 // mode "deck": Save and Pass buttons. mode "saved": Remove button.
 let stopLiveMap = () => {};
 
+// The photo at the top of the details sheet. A hand-picked photo links its credit to the page it came
+// from and says what was changed, as its license asks.
+function detailsPhoto(place, photo) {
+  if (!photo) return null;
+  const img = h("img", { src: photo.url, alt: `Photo of ${nameOf(place)}`, referrerpolicy: "no-referrer" });
+  if (photo.pos) img.style.objectPosition = photo.pos;
+  const caption = photo.page
+    ? h(
+        "figcaption",
+        {},
+        h("span", { text: "Photo: " }),
+        h("a", { href: photo.page, target: "_blank", rel: "noopener noreferrer", text: photo.credit || "source" }),
+        h("span", { text: `${photo.license ? `, ${photo.license}` : ""}${photo.changes ? ` (${photo.changes})` : ""}` }),
+      )
+    : h("figcaption", { text: photoCredit(photo, { full: true }) });
+  const box = h("figure", { class: photo.picked ? "details__photo details__photo--hero" : "details__photo" }, img, caption);
+  img.addEventListener("error", () => box.remove()); // no connection: no empty frame
+  return box;
+}
+
+// What a hand-checked profile adds to the sheet: known for, what to order, good to know.
+function profileBlocks(place, profile) {
+  if (!profile) return [];
+  const list = (items, cls) => h("ul", { class: cls }, items.map((item) => h("li", { text: item })));
+  return [
+    profile.known ? knownLine(profile, "details__known") : null,
+    profile.order && profile.order.length
+      ? h("section", { class: "order" }, h("h3", { class: "order__title", text: orderLabel(place) }), list(profile.order, "order__list"))
+      : null,
+    profile.facts && profile.facts.length
+      ? h("section", { class: "goodtoknow" }, h("h3", { class: "goodtoknow__title", text: "Good to know" }), list(profile.facts, "goodtoknow__list"))
+      : null,
+  ];
+}
+
+// "Checked by HowLocal on Dec 29, 2026. Sources: ..." so anyone can see where a profile's facts came from.
+function checkedLine(profile) {
+  if (!profile) return null;
+  const date = checkedDate(profile.checked);
+  const sources = (profile.sources || []).filter((url) => /^https?:\/\//.test(url) && sourceName(url));
+  if (!date && !sources.length) return null;
+  const line = h("p", { class: "details__checked" }, h("span", { text: date ? `Checked by HowLocal on ${date}.` : "Checked by HowLocal." }));
+  if (sources.length) {
+    line.append(h("span", { text: " Sources: " }));
+    sources.forEach((url, i) => {
+      if (i) line.append(h("span", { text: ", " }));
+      line.append(h("a", { href: url, target: "_blank", rel: "noopener noreferrer", text: sourceName(url) }));
+    });
+    line.append(h("span", { text: "." }));
+  }
+  return line;
+}
+
 export function renderDetails(place, { mode, onSave, onPass, onRemove }) {
-  const hours = formatHours(place.hours);
+  const profile = profileFor(place);
+  const addr = addressOf(place, profile);
+  const hours = formatHours(hoursOf(place, profile));
   // One movable map at a time: the previous sheet's map is removed first.
   stopLiveMap();
   stopLiveMap = () => {};
   let mapBox = null;
   if (mapsOn() && !place.sample && Number.isFinite(place.lat)) {
-    mapBox = h("div", { class: "details__map", role: "img", "aria-label": `Map around ${place.name}` });
+    mapBox = h("div", { class: "details__map", role: "img", "aria-label": `Map around ${nameOf(place, profile)}` });
     stopLiveMap = liveMap(mapBox, place);
   }
-  const photo =
-    place.photo && place.photo.url
-      ? h(
-          "figure",
-          { class: "details__photo" },
-          h("img", { src: place.photo.url, alt: `Photo of ${place.name}`, referrerpolicy: "no-referrer" }),
-          h("figcaption", { text: `Photo: ${place.photo.credit}, ${place.photo.license}` }),
-        )
-      : null;
+  const photo = detailsPhoto(place, heroPhoto(place, profile));
   const street = !place.sample && streetOn() ? streetView(place) : null;
   const facts = [];
-  if (place.addr) facts.push(fact("pin", "Address", h("span", { text: place.addr })));
-  if (hours.length) facts.push(fact("clock", "Hours", hours.map((line) => h("span", { class: "fact__line", text: line }))));
+  if (addr) facts.push(fact("pin", "Address", h("span", { text: addr })));
+  if (hours.length) {
+    facts.push(
+      fact("clock", "Hours", [
+        ...hours.map((line) => h("span", { class: "fact__line", text: line })),
+        profile && profile.hours ? h("span", { class: "fact__note", text: hoursNote(profile) }) : null,
+      ]),
+    );
+  }
   if (place.phone) {
     const href = telHref(place.phone);
     facts.push(fact("phone", "Phone", href ? h("a", { href, text: place.phone }) : h("span", { text: place.phone })));
@@ -351,6 +432,9 @@ export function renderDetails(place, { mode, onSave, onPass, onRemove }) {
         }),
       );
   const owner = !place.sample && ownerFormLink(place);
+  const factsBox = facts.length
+    ? h("dl", { class: "facts" }, facts)
+    : h("p", { class: "details__empty", text: "This listing has no address or hours yet." });
 
   const root = h(
     "div",
@@ -360,14 +444,11 @@ export function renderDetails(place, { mode, onSave, onPass, onRemove }) {
       "div",
       { class: "details__body" },
       kindRow(place),
-      h("h2", { class: "details__name", id: "sheet-title", text: place.name }),
+      h("h2", { class: "details__name", id: "sheet-title", text: nameOf(place, profile) }),
       distanceText(place) ? h("p", { class: "details__dist", text: distanceText(place) }) : null,
       photo,
-      mapBox,
-      street,
-      facts.length
-        ? h("dl", { class: "facts" }, facts)
-        : h("p", { class: "details__empty", text: "This listing has no address or hours yet." }),
+      // A profiled spot leads with what it's known for, then where and when; the maps follow.
+      ...(profile ? [...profileBlocks(place, profile), factsBox, mapBox, street] : [mapBox, street, factsBox]),
       place.perks && place.perks.length
         ? h("ul", { class: "perks" }, place.perks.map((perk) => h("li", { text: perk })))
         : null,
@@ -380,6 +461,7 @@ export function renderDetails(place, { mode, onSave, onPass, onRemove }) {
             h("a", { href: owner, target: "_blank", rel: "noopener noreferrer", text: "Add your logo and photos" }),
           )
         : null,
+      checkedLine(profile),
       source,
     ),
   );
@@ -397,7 +479,7 @@ export function renderSavedRow(place, onOpen) {
     h(
       "span",
       { class: "saved-row__text" },
-      h("span", { class: "saved-row__name", text: place.name }),
+      h("span", { class: "saved-row__name", text: nameOf(place) }),
       h("span", { class: "saved-row__label", text: place.label }),
     ),
     h("span", { class: "saved-row__dist", text: Number.isFinite(place.dist) ? formatMiles(place.dist) : "" }),

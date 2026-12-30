@@ -25,6 +25,8 @@ export const CONFIG = {
   mapLib: "vendor/maplibre",
   // Street view photos in the details sheet (Mapillary), built by the "Street photos" job. "" turns them off.
   streetPath: "data/street",
+  // Hand-checked profiles: known for, what to order, a photo, sources. "" shows plain listings only.
+  profilesPath: "data/profiles.json",
   // "Own this spot?" form (Google Forms, in the howlocal.la Gmail). The app fills in the business name
   // and listing ID. url "" hides the link.
   // Optional tip for users (a Stripe Payment Link or Ko-fi page made in the HowLocal account).
@@ -36,5 +38,5 @@ export const CONFIG = {
     id: "entry.1624766788",
   },
 
-  version: "1.7.1",
+  version: "1.8.0",
 };

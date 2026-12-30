@@ -15,6 +15,7 @@ export const CONFIG = {
   mapStyle: "", // pages inside Claude can't load outside map tiles
   mapLib: "",
   streetPath: "",
+  profilesPath: "", // the sample cards are made up, so they have no checked profiles
   ownerForm: { url: "" },
   version: "1.6.0 preview",
 };

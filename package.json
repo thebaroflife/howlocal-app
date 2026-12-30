@@ -12,7 +12,8 @@
     "build:zips": "node scripts/build-zips.mjs",
     "build:assets": "node scripts/setup-assets.mjs",
     "build:preview": "node scripts/build-preview.mjs",
-    "test:try": "node tests/try.smoke.mjs"
+    "test:try": "node tests/try.smoke.mjs",
+    "profiles": "node scripts/profiles.mjs"
   },
   "devDependencies": {
     "@fontsource/poppins": "^5.1.0",

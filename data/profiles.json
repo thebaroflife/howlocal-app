@@ -1,0 +1,5291 @@
+{
+ "v": 1,
+ "about": "Hand-checked details for some spots: what each is known for, what to order, a photo and where the facts came from. See README.md, \"Profiles\".",
+ "places": {
+  "n13248343743": {
+   "name": "{pages}",
+   "at": [
+    33.883069,
+    -118.409637
+   ],
+   "facts": [
+    "Started by three moms"
+   ],
+   "addr": "904 Manhattan Avenue, Manhattan Beach",
+   "sources": [
+    "https://ericbrightwell.com/2026/07/20/the-car-free-guide-to-the-2026-los-angeles-indie-bookstore-crawl/"
+   ],
+   "checked": "2026-12-01"
+  },
+  "w1320220508": {
+   "name": "1984 Vintage",
+   "at": [
+    34.282065,
+    -118.440369
+   ],
+   "known": "Horror movie nights",
+   "sources": [
+    "https://1984vintage.com/",
+    "https://therevible.com/la/store/1984-vintage-1984-horror"
+   ],
+   "checked": "2026-11-30"
+  },
+  "n11513370396": {
+   "name": "Al & Bea's Mexican Food",
+   "at": [
+    34.045203,
+    -118.214055
+   ],
+   "known": "Burritos, since 1966",
+   "since": 1966,
+   "sources": [
+    "https://lataco.com/al-beas-burger-review-boyle-heights"
+   ],
+   "checked": "2026-11-16"
+  },
+  "n9254148312": {
+   "name": "Amoeba Music",
+   "at": [
+    34.101454,
+    -118.325032
+   ],
+   "known": "New and used vinyl, CDs and movies",
+   "order": [
+    "New and used vinyl",
+    "CDs, DVDs and Blu-rays",
+    "Posters"
+   ],
+   "facts": [
+    "In Hollywood since 2001",
+    "Moved to Hollywood Boulevard in 2021"
+   ],
+   "since": 2001,
+   "photo": {
+    "src": "assets/places/amoeba-hollywood-sign.jpg",
+    "credit": "Busition",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Amoeba_Music_Hollywood_(September_2025).jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://www.amoeba.com/our-stores/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n13888252979": {
+   "name": "andSons Chocolatiers",
+   "at": [
+    34.068522,
+    -118.403791
+   ],
+   "known": "Chocolates, since 1983",
+   "since": 1983,
+   "sources": [
+    "https://and-sons.com/pages/about"
+   ],
+   "checked": "2026-11-29"
+  },
+  "n13410503194": {
+   "name": "Anime Jungle",
+   "at": [
+    34.049345,
+    -118.240694
+   ],
+   "known": "Figures, model kits and plush",
+   "sources": [
+    "https://animejungle.net/event/godzilla-popup-shop-2026/"
+   ],
+   "checked": "2026-11-23"
+  },
+  "n10982033349": {
+   "name": "Anime Station",
+   "at": [
+    34.04863,
+    -118.241019
+   ],
+   "facts": [
+    "The brand's first U.S. store, opened in 2019"
+   ],
+   "since": 2019,
+   "sources": [
+    "https://www.animestation.com/about-us"
+   ],
+   "checked": "2026-11-23"
+  },
+  "n8487325157": {
+   "name": "Arcana",
+   "at": [
+    34.030057,
+    -118.383572
+   ],
+   "known": "Art and photography books, since 1984",
+   "since": 1984,
+   "sources": [
+    "https://www.arcanabooks.com/"
+   ],
+   "checked": "2026-11-13"
+  },
+  "w401895843": {
+   "name": "Astro Family Restaurant",
+   "at": [
+    34.104467,
+    -118.258715
+   ],
+   "known": "Round-the-clock diner food in a Googie building",
+   "order": [
+    "Harry's Greek Tycoon burger",
+    "Chilaquiles breakfast",
+    "Country fried steak"
+   ],
+   "facts": [
+    "The Googie building dates to 1959",
+    "Open 24 hours"
+   ],
+   "hours": "24/7",
+   "hoursFrom": "astrofamilyrestaurant.com",
+   "photo": {
+    "src": "assets/places/astro-family-restaurant-sign.jpg",
+    "credit": "Chris English",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Los_Angeles,_CA,_View_SE,_Glendale_Blvd_and_Fletcher_Dr,_2010_-_panoramio.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.discoverlosangeles.com/eat-drink/astro-family-restaurant",
+    "https://www.astrofamilyrestaurant.com/burgers"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n10178928158": {
+   "name": "Atomic Records",
+   "at": [
+    34.167162,
+    -118.34854
+   ],
+   "known": "Records from 50 cents",
+   "sources": [
+    "https://www.timeout.com/los-angeles/shopping/atomic-records",
+    "https://atomicrecordsla.com/"
+   ],
+   "checked": "2026-11-27"
+  },
+  "n8425675312": {
+   "name": "Attari",
+   "at": [
+    34.055591,
+    -118.441506
+   ],
+   "known": "Persian sandwiches",
+   "sources": [
+    "https://www.timeout.com/los-angeles/restaurants/attari-sandwich-shop",
+    "https://www.attarisandwiches.com/"
+   ],
+   "checked": "2026-11-18"
+  },
+  "n4832809221": {
+   "name": "Autobooks Aerobooks",
+   "at": [
+    34.170302,
+    -118.338949
+   ],
+   "known": "Books on cars, motorcycles and aviation",
+   "order": [
+    "Car books",
+    "Motorcycle books",
+    "Aviation books"
+   ],
+   "facts": [
+    "Car books since 1951",
+    "Hosts book signings"
+   ],
+   "since": 1951,
+   "photo": {
+    "src": "assets/places/autobooks-aerobooks.jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Autobooks-Aerobooks.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.magnetomagazine.com/articles/californias-famous-autobooks-aerobooks-store-seeks-new-owner/",
+    "https://autos.yahoo.com/automotive-bookstore-offers-digital-age-151800348.html",
+    "https://www.laweekly.com/best-specialty-bookstore-auto-aviation/",
+    "https://classicmotorsports.com/news/autobooks-aerobooks-owner-to-retire-plans-to-sell-bookstore",
+    "https://motorpressguild.org/event-6811003"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n9901090245": {
+   "name": "Babcock & Cooke",
+   "at": [
+    33.764564,
+    -118.152163
+   ],
+   "known": "Funny greeting cards",
+   "sources": [
+    "https://www.visitlongbeach.com/blog/long-beach-stationery-shops/"
+   ],
+   "checked": "2026-12-05"
+  },
+  "n5953394925": {
+   "name": "Bavel",
+   "at": [
+    34.041442,
+    -118.232719
+   ],
+   "known": "Duck 'nduja hummus with buttery pita",
+   "order": [
+    "Duck 'nduja hummus"
+   ],
+   "photo": {
+    "src": "assets/places/bavel-hummus.jpg",
+    "credit": "Yallayallaletsgo",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bavel_hummus.jpg",
+    "pos": "45% 50%"
+   },
+   "sources": [
+    "https://www.theinfatuation.com/los-angeles/guides/where-to-eat-drink-in-the-arts-district"
+   ],
+   "checked": "2026-12-15"
+  },
+  "n2622898579": {
+   "name": "Bay Cities Italian Deli",
+   "at": [
+    34.01798,
+    -118.489187
+   ],
+   "known": "The Godmother sandwich",
+   "facts": [
+    "Founded in 1925",
+    "The Godmother is usually ordered with the works"
+   ],
+   "since": 1925,
+   "sources": [
+    "https://www.tastingtable.com/2113955/bay-cities-southern-california-italian-deli",
+    "https://www.baycitiesitaliandeli.com/"
+   ],
+   "checked": "2026-11-21"
+  },
+  "w429608575": {
+   "name": "Beeps Fast Food Drive-In",
+   "at": [
+    34.201459,
+    -118.483452
+   ],
+   "known": "Burgers, fries and 17 shake flavors",
+   "order": [
+    "Burgers and fries",
+    "Pastrami dip",
+    "Malts and milkshakes"
+   ],
+   "facts": [
+    "Burgers since 1956",
+    "Named for car horns"
+   ],
+   "since": 1956,
+   "photo": {
+    "src": "assets/places/beeps-sherman-way.jpg",
+    "credit": "Cbl62",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Beeps_Burgers,_San_Fernando_Valley.JPG",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://beepsdiner.com/menu",
+    "https://www.pbssocal.org/food-discovery/food/iconic-neighborhood-restaurants-van-nuys",
+    "https://marianainla.com/2026/06/29/the-best-old-fashioned-milkshakes-in-la/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n5703390347": {
+   "name": "Bert and Rocky's",
+   "at": [
+    34.096522,
+    -117.71775
+   ],
+   "known": "Homemade ice cream",
+   "addr": "242 Yale Avenue, Claremont",
+   "sources": [
+    "https://www.bertandrockys.com/"
+   ],
+   "checked": "2026-11-28"
+  },
+  "n4732855174": {
+   "name": "Best of Times Antiques",
+   "at": [
+    34.169002,
+    -118.344162
+   ],
+   "facts": [
+    "In Burbank since 1996"
+   ],
+   "since": 1996,
+   "sources": [
+    "https://patch.com/california/echopark/the-best-of-times-in-burbank-antique-store"
+   ],
+   "checked": "2026-11-19"
+  },
+  "n6478721824": {
+   "name": "Bestia",
+   "at": [
+    34.033706,
+    -118.229208
+   ],
+   "known": "Cavatelli with truffles and sausage",
+   "order": [
+    "Cavatelli with truffles and sausage"
+   ],
+   "facts": [
+    "The ricotta pasta is made in house"
+   ],
+   "photo": {
+    "src": "assets/places/bestia-cavatelli.jpg",
+    "credit": "Missvain",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bestia_-_February_2024_-_Sarah_Stierch_06.jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://www.theinfatuation.com/los-angeles/guides/where-to-eat-drink-in-the-arts-district"
+   ],
+   "checked": "2026-12-15"
+  },
+  "n8279689417": {
+   "name": "Bigg Chill",
+   "at": [
+    34.043731,
+    -118.431387
+   ],
+   "known": "Frozen yogurt with rotating flavors",
+   "order": [
+    "Frozen yogurt pie",
+    "Ghirardelli Chocolate frozen yogurt"
+   ],
+   "facts": [
+    "Frozen yogurt since 1986",
+    "Flavors rotate"
+   ],
+   "since": 1986,
+   "addr": "10850 West Olympic Boulevard, Los Angeles",
+   "photo": {
+    "src": "assets/places/bigg-chill-front.jpg",
+    "credit": "DocFreeman24",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Bigg_Chill_v2.jpg",
+    "changes": "cropped, resized",
+    "pos": "20% 50%"
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_Bigg_Chill",
+    "https://www.timeout.com/usa/news/the-frozen-yogurt-revival-is-officialand-the-fro-yo-is-better-than-you-remember-020426"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n5458174065": {
+   "name": "Blue Plate Taco",
+   "at": [
+    34.012587,
+    -118.49592
+   ],
+   "known": "Baja fish tacos and margaritas",
+   "order": [
+    "Baja fish tacos",
+    "Specialty margaritas",
+    "Lobster taco"
+   ],
+   "photo": {
+    "src": "assets/places/blue-plate-taco-ocean.jpg",
+    "credit": "Freedompics",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Blue_Plate_Taco_Restaurant_%26_Bar_on_Ocean_in_Santa_Monica.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.blueplatetaco.com/location/blue-plate-tacos/",
+    "https://www.opentable.com/blue-plate-taco?lang=es"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n11296259569": {
+   "name": "Book Alley",
+   "at": [
+    34.145782,
+    -118.124416
+   ],
+   "known": "New and used books, since 1992",
+   "since": 1992,
+   "sources": [
+    "https://bookalley.com/",
+    "https://visitpasadena.com/directory/book-alley"
+   ],
+   "checked": "2026-11-15"
+  },
+  "n5121788605": {
+   "name": "Book Soup Bookstore",
+   "at": [
+    34.090462,
+    -118.383683
+   ],
+   "facts": [
+    "Founded on Sunset in 1975"
+   ],
+   "since": 1975,
+   "sources": [
+    "https://laist.com/news/arts-and-entertainment/vromans-and-book-soup-announce-new-owners",
+    "https://www.booksoup.com/"
+   ],
+   "checked": "2026-11-13"
+  },
+  "n470881995": {
+   "name": "Bottega Louie",
+   "at": [
+    34.047039,
+    -118.256567
+   ],
+   "known": "Macarons, pastries and pizza",
+   "order": [
+    "Macarons",
+    "Margherita pizza"
+   ],
+   "facts": [
+    "Opened in 2009"
+   ],
+   "since": 2009,
+   "photo": {
+    "src": "assets/places/bottega-louie-desserts.jpg",
+    "credit": "Missvain",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bottega_Louie_-_February_2024_-_Sarah_Stierch_06.jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://www.timeout.com/los-angeles/restaurants/bottega-louie",
+    "https://bottegalouie.com/order/bottega-louie-dtla/item-macarons_ad82bff2-88bd-4c0c-b3ae-d7709bd58896",
+    "https://en.wikipedia.org/wiki/Bottega_Louie"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n8792675617": {
+   "name": "Bunkado",
+   "at": [
+    34.049534,
+    -118.239987
+   ],
+   "known": "Japanese gifts and vinyl",
+   "sources": [
+    "https://www.bunkadoonline.com/"
+   ],
+   "checked": "2026-11-17"
+  },
+  "w1041155012": {
+   "name": "Buono's Pizzeria",
+   "at": [
+    33.738902,
+    -118.283262
+   ],
+   "known": "Pizza, since 1973",
+   "since": 1973,
+   "sources": [
+    "https://sanpedrotoday.com/2024/01/25/not-just-good-buono/"
+   ],
+   "checked": "2026-11-23"
+  },
+  "n7399959593": {
+   "name": "Burgers Never Say Die",
+   "at": [
+    34.099887,
+    -118.258915
+   ],
+   "facts": [
+    "Started as a backyard pop-up"
+   ],
+   "sources": [
+    "https://www.timeout.com/los-angeles/news/former-backyard-pop-up-burgers-never-say-die-is-now-open-in-silver-lake-021319",
+    "https://www.theinfatuation.com/los-angeles/guides/best-smashburgers-los-angeles"
+   ],
+   "checked": "2026-11-25"
+  },
+  "n12163801801": {
+   "name": "Burrito Express",
+   "at": [
+    34.16923,
+    -118.117653
+   ],
+   "known": "Burritos from recipes the owners say have never changed",
+   "facts": [
+    "Open since May 1978"
+   ],
+   "since": 1978,
+   "photo": {
+    "src": "assets/places/burrito-express-sign.jpg",
+    "credit": "CurryTime7-24",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Burrito_express_sign_2020.jpg",
+    "changes": "resized",
+    "pos": "46% 40%"
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Burrito_Express",
+    "https://burritoexpresspasadena.com/"
+   ],
+   "checked": "2026-12-15"
+  },
+  "w429207449": {
+   "name": "Candelas Guitars",
+   "at": [
+    34.044642,
+    -118.203411
+   ],
+   "known": "Guitars, since 1928",
+   "since": 1928,
+   "sources": [
+    "https://www.candelas.com/",
+    "https://www.laconservancy.org/learn/historic-places/candelas-guitars"
+   ],
+   "checked": "2026-11-29"
+  },
+  "n4679278390": {
+   "name": "Canter's Bakery Deli and Bar",
+   "at": [
+    34.078926,
+    -118.361784
+   ],
+   "known": "Pastrami, matzo ball soup and baked goods",
+   "order": [
+    "Hot pastrami sandwich",
+    "Matzo ball soup",
+    "Rugelach"
+   ],
+   "facts": [
+    "Serving L.A. since 1931",
+    "In this Fairfax building since 1953",
+    "The Kibitz Room bar opened in 1961"
+   ],
+   "since": 1931,
+   "addr": "419 North Fairfax Avenue, Los Angeles",
+   "photo": {
+    "src": "assets/places/canters-fairfax-sign.jpg",
+    "credit": "ChildofMidnight at English Wikipedia",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Canter%27s_Deli_on_Fairfax.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://cantersdeli.com/page/faq",
+    "https://www.discoverlosangeles.com/eat-drink/canters-deli-the-story-of-an-la-icon",
+    "https://laist.com/news/food/canters-deli-marks-95-years-with-95-cent-pastrami-sandwiches"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n2001906745": {
+   "name": "Canterbury Records",
+   "at": [
+    34.14607,
+    -118.133701
+   ],
+   "known": "Records, sold here since 1956",
+   "since": 1956,
+   "sources": [
+    "https://www.visitpasadena.com/directory/canterbury-records"
+   ],
+   "checked": "2026-11-13"
+  },
+  "w386209219": {
+   "name": "Captain Kidd's Fish Market & Restaurant",
+   "at": [
+    33.843422,
+    -118.392353
+   ],
+   "known": "Seafood, served since 1976",
+   "since": 1976,
+   "sources": [
+    "https://www.captainkidds.com/"
+   ],
+   "checked": "2026-11-13"
+  },
+  "w429313765": {
+   "name": "Carney's Restaurant",
+   "at": [
+    34.095942,
+    -118.37189
+   ],
+   "known": "Chili dogs and burgers in a yellow train car",
+   "order": [
+    "Carney's Dog with chili",
+    "Chili Cheeseburger"
+   ],
+   "facts": [
+    "On the Sunset Strip since 1975"
+   ],
+   "since": 1975,
+   "photo": {
+    "src": "assets/places/carneys-train-car.jpg",
+    "credit": "bcgrote",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Carney%27s!_(2883384911).jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Carney%27s",
+    "https://www.timeout.com/los-angeles/restaurants/carneys-restaurant",
+    "https://carneytrain.com/menu/sunset"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n11769972170": {
+   "name": "Carousel Restaurant Glendale",
+   "at": [
+    34.150219,
+    -118.254812
+   ],
+   "known": "Armenian-Lebanese mezze and kebabs",
+   "order": [
+    "Khash-khash kebab",
+    "Muhammara"
+   ],
+   "hours": "Mo off; Tu-Th 11:30-21:00; Fr-Sa 11:30-21:30; Su 11:30-20:30",
+   "hoursFrom": "carouselrestaurant.com",
+   "photo": {
+    "src": "assets/places/carousel-glendale.jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Carousel_Restaurant_Glendale-(August_2024).JPG",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.theinfatuation.com/los-angeles/reviews/carousel-restaurant",
+    "https://www.carouselrestaurant.com/glendale-menu",
+    "https://foodgps.com/carousel-glendale/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n6417017423": {
+   "name": "Casa Bianca Pizza Pie",
+   "at": [
+    34.139203,
+    -118.202811
+   ],
+   "known": "Pizza, since 1955",
+   "since": 1955,
+   "addr": "1650 Colorado Boulevard, Los Angeles",
+   "sources": [
+    "https://www.timeout.com/los-angeles/restaurants/casa-bianca",
+    "https://www.theinfatuation.com/los-angeles/reviews/casa-bianca-pizza-pie",
+    "https://casabiancapizza.com/"
+   ],
+   "checked": "2026-11-26"
+  },
+  "w431690310": {
+   "name": "Casa Vega",
+   "at": [
+    34.146864,
+    -118.422786
+   ],
+   "known": "Classic Mexican dishes and margaritas",
+   "order": [
+    "Tableside Caesar salad",
+    "Molcajete",
+    "Casa Vega Classic margarita"
+   ],
+   "facts": [
+    "Opened by Ray Vega in 1956",
+    "A James Beard America's Classic",
+    "Seen in Once Upon a Time in Hollywood"
+   ],
+   "since": 1956,
+   "photo": {
+    "src": "assets/places/casa-vega-sign.jpg",
+    "credit": "Caterpillar84",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Casa_vega_sign.jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://timeout.com/los-angeles/restaurants/casa-vega",
+    "https://www.casavega.com/pages/lunch-dinner"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n7431749585": {
+   "name": "Cassell's Hamburger",
+   "at": [
+    34.063447,
+    -118.300525
+   ],
+   "known": "Burgers cooked on its original 1940s broiler",
+   "order": [
+    "Breakfast burger on a hash brown bun"
+   ],
+   "facts": [
+    "Opened in 1948",
+    "Breakfast is served all day"
+   ],
+   "since": 1948,
+   "photo": {
+    "src": "assets/places/cassells-breakfast-burger.jpg",
+    "credit": "Josh Lim (Sky Harbor)",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Breakfast_burger_at_Cassell%27s_Hamburgers.jpg",
+    "changes": "resized",
+    "pos": "66% 56%"
+   },
+   "sources": [
+    "https://www.cassellshamburgers.com/menu",
+    "https://abc7.com/post/cassells-hamburgers-still-sizzling-at-70/5745324/"
+   ],
+   "checked": "2026-12-17"
+  },
+  "n11395319140": {
+   "name": "Chance Vintage",
+   "at": [
+    34.167951,
+    -118.346149
+   ],
+   "known": "Vintage and reworked clothing",
+   "facts": [
+    "Open since 2015"
+   ],
+   "since": 2015,
+   "sources": [
+    "https://chancevintage.us/"
+   ],
+   "checked": "2026-11-14"
+  },
+  "n9278994736": {
+   "name": "Cherry Co",
+   "at": [
+    33.818403,
+    -118.387773
+   ],
+   "known": "Its “Tiny Museum” room",
+   "sources": [
+    "https://www.cherryco.art/"
+   ],
+   "checked": "2026-12-02"
+  },
+  "n1086097965": {
+   "name": "Chez Jay",
+   "at": [
+    34.010464,
+    -118.493251
+   ],
+   "known": "Butter steak and peanut shells on the floor",
+   "order": [
+    "Butter Steak",
+    "Sand Dabs Sauté Almondine"
+   ],
+   "facts": [
+    "Open since 1959",
+    "A Santa Monica city landmark since 2012"
+   ],
+   "since": 1959,
+   "photo": {
+    "src": "assets/places/chez-jay-sign.jpg",
+    "credit": "Joseph DiRosa",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chez_Jay%27s_sign_in_Santa_Monica,_California.jpg",
+    "changes": "cropped, resized",
+    "pos": "75% 50%"
+   },
+   "sources": [
+    "https://blog.resy.com/2025/09/dive-bar-chez-jay/",
+    "https://tastingtable.com/682309/chez-jay-restaurant-in-santa-monica-celebrates-its-anniversary",
+    "https://chezjay.com/chez-jay"
+   ],
+   "checked": "2026-12-29"
+  },
+  "w391064561": {
+   "name": "Children's Book World",
+   "at": [
+    34.043578,
+    -118.421357
+   ],
+   "facts": [
+    "Founded in 1986"
+   ],
+   "since": 1986,
+   "sources": [
+    "https://www.timeout.com/los-angeles/shopping/childrens-book-world-1"
+   ],
+   "checked": "2026-11-26"
+  },
+  "n1262174257": {
+   "name": "Chili Johns",
+   "title": "Chili John's",
+   "at": [
+    34.180014,
+    -118.333646
+   ],
+   "known": "Chili over spaghetti or beans",
+   "order": [
+    "Beef chili on rice and beans",
+    "Chili spaghetti"
+   ],
+   "facts": [
+    "Serving chili in Burbank since 1946"
+   ],
+   "since": 1946,
+   "photo": {
+    "src": "assets/places/chili-johns-corner.jpg",
+    "credit": "Junkyardsparkle",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chili_johns_burbank.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://chilijohnsofca.com/",
+    "https://www.yahoo.com/news/one-l-oldest-restaurants-risk-192734817.html",
+    "https://atomicredhead.com/2026/04/01/chili-johns-the-80-year-old-diner-beloved-by-food-critics-and-hollywood-alike/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n10746685278": {
+   "name": "China Cafe",
+   "at": [
+    34.050977,
+    -118.249235
+   ],
+   "known": "Wonton soup at a Grand Central Market counter",
+   "order": [
+    "Wonton soup",
+    "Chow mein",
+    "Egg foo young"
+   ],
+   "facts": [
+    "Open since 1959",
+    "Inside Grand Central Market"
+   ],
+   "since": 1959,
+   "photo": {
+    "src": "assets/places/china-cafe-sign.jpg",
+    "credit": "Missvain",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:China_Cafe_-_February_2024_-_Sarah_Stierch.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.theinfatuation.com/los-angeles/reviews/china-cafe",
+    "https://grandcentralmarket.com/vendor/china-cafe/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "w388760902": {
+   "name": "Chips Restaurant",
+   "at": [
+    33.92525,
+    -118.352187
+   ],
+   "known": "Its Googie coffee shop design by Harry Harrison",
+   "facts": [
+    "Open since 1957"
+   ],
+   "since": 1957,
+   "addr": "11908 Hawthorne Boulevard, Hawthorne",
+   "photo": {
+    "src": "assets/places/chips-googie-sign.jpg",
+    "credit": "Spynoodle",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chips_Diner,_April_2024.jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://www.laconservancy.org/locations/chips"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n13347066364": {
+   "name": "Chunky Things",
+   "at": [
+    34.065373,
+    -118.237698
+   ],
+   "known": "Red envelopes all year round",
+   "sources": [
+    "https://chunkythings.com/pages/visit-us"
+   ],
+   "checked": "2026-11-23"
+  },
+  "n3211936878": {
+   "name": "Cielito Lindo",
+   "at": [
+    34.057957,
+    -118.237396
+   ],
+   "known": "Taquitos, since 1934",
+   "since": 1934,
+   "sources": [
+    "https://timeout.com/los-angeles/restaurants/cielito-lindo",
+    "https://www.kcrw.com/culture/shows/good-food/cinco-de-mayo-special-how-the-taco-conquered-america/cielito-lindo-and-the-birth-of-the-taco",
+    "https://lamag.com/news/historic-los-angeles-taquito-stand-cielito-lindo-reopens-after-outpouring-of-community-support/"
+   ],
+   "checked": "2026-11-17"
+  },
+  "n6417017422": {
+   "name": "Cindy's Diner",
+   "at": [
+    34.13898,
+    -118.198477
+   ],
+   "known": "Comfort food in a vintage diner",
+   "order": [
+    "Fried chicken and eggs",
+    "Smoked chicken gumbo",
+    "Cindy's meatloaf"
+   ],
+   "facts": [
+    "A diner since 1948"
+   ],
+   "since": 1948,
+   "addr": "1500 Colorado Boulevard, Los Angeles",
+   "photo": {
+    "src": "assets/places/cindys-sign.jpg",
+    "credit": "Dreamyshade",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cindy%27s_Coffee_Shop,_Los_Angeles.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.discoverlosangeles.com/eat-drink/cindys-eagle-rock",
+    "https://www.cindyseaglerock.com/breakfast",
+    "https://laist.com/news/food/los-angeles-vintage-diners-then-and-now"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n14365804480": {
+   "name": "Colossus",
+   "at": [
+    33.761611,
+    -118.138395
+   ],
+   "facts": [
+    "In Belmont Shore since 2021"
+   ],
+   "since": 2021,
+   "sources": [
+    "https://lbpost.com/esd/eat-see-do-2/eat/colossus-bread-expanding-belmont-shore-shop-with-full-service-restaurant-new-seating",
+    "https://longbeachize.com/articles/praise-the-gluten-gods-colossus-bakery-to-expand-in-belmont-shore-seating-included/"
+   ],
+   "checked": "2026-11-13"
+  },
+  "n13420480272": {
+   "name": "Comic Cellar",
+   "at": [
+    34.094473,
+    -118.128709
+   ],
+   "known": "Comics and back issues",
+   "sources": [
+    "https://icv2.com/articles/news/view/62270/comic-store-week-vibe-check-the-comic-cellar"
+   ],
+   "checked": "2026-11-20"
+  },
+  "n9803867979": {
+   "name": "Commune Records",
+   "at": [
+    34.147519,
+    -118.150056
+   ],
+   "known": "New and used vinyl in Old Pasadena",
+   "sources": [
+    "https://www.visitpasadena.com/directory/commune-records"
+   ],
+   "checked": "2026-11-13"
+  },
+  "n12329372331": {
+   "name": "Cool Cat Collective",
+   "at": [
+    33.771834,
+    -118.159325
+   ],
+   "known": "Foster cats you can adopt",
+   "sources": [
+    "https://www.coolcatcollective.co/",
+    "https://longbeachize.com/articles/cool-cat-collective-is-the-ultimate-space-for-the-cat-lovers-and-rescuers-of-long-beach/"
+   ],
+   "checked": "2026-11-27"
+  },
+  "w471926291": {
+   "name": "Corner Cottage",
+   "at": [
+    34.170804,
+    -118.314907
+   ],
+   "known": "Breakfast burritos and morning lines",
+   "order": [
+    "Breakfast burrito",
+    "House hot salsa"
+   ],
+   "facts": [
+    "Breakfast burritos stop at 11 am"
+   ],
+   "addr": "310 South Victory Boulevard, Burbank",
+   "photo": {
+    "src": "assets/places/corner-cottage-sign.jpg",
+    "credit": "Cbl62",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cottage_Beef_Bowl,_Burbank.jpg",
+    "changes": "resized",
+    "pos": "62% 50%"
+   },
+   "sources": [
+    "https://www.lataco.com/legendary-breakfast-burritos-in-burbank",
+    "https://www.timeout.com/los-angeles/restaurants/corner-cottage",
+    "https://laist.com/news/food/best-breakfast-burritos"
+   ],
+   "checked": "2026-12-29"
+  },
+  "w427742268": {
+   "name": "Counterpoint Records & Books",
+   "at": [
+    34.105483,
+    -118.318488
+   ],
+   "known": "Secondhand records and books, since 1979",
+   "since": 1979,
+   "sources": [
+    "https://counterpointla.com/about",
+    "https://www.curationsla.com/businesses/counterpoint-records-books/markdown"
+   ],
+   "checked": "2026-11-16"
+  },
+  "n3194241888": {
+   "name": "Country Roads Antiques",
+   "at": [
+    33.787737,
+    -117.854591
+   ],
+   "facts": [
+    "Open since 1993"
+   ],
+   "since": 1993,
+   "sources": [
+    "https://www.countryroadsantiques.com/",
+    "https://orangereview.com/business/4/country-roads-antiques"
+   ],
+   "checked": "2026-11-18"
+  },
+  "n12276963213": {
+   "name": "Crème Caramel LA",
+   "at": [
+    34.172585,
+    -118.457141
+   ],
+   "known": "Filipino-style flan",
+   "sources": [
+    "https://www.cremecaramella.com/",
+    "https://www.pbssocal.org/food-discovery/food/creme-caramel-la-filipino-inspired-sweets-in-sherman-oaks",
+    "https://www.timeout.com/los-angeles/restaurants/creme-caramel-la"
+   ],
+   "checked": "2026-12-04"
+  },
+  "w450492918": {
+   "name": "Dales Donuts",
+   "title": "Dale's Donuts",
+   "at": [
+    33.888541,
+    -118.192615
+   ],
+   "known": "Its giant rooftop donut",
+   "addr": "15904 South Atlantic Avenue, Compton, 90221",
+   "photo": {
+    "src": "assets/places/dales-giant-donut-sky.jpg",
+    "credit": "Jengod",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dale%27s_Donuts_15904_S._Atlantic_Ave_Compton_CA_01.jpg",
+    "changes": "resized",
+    "pos": "46% 46%"
+   },
+   "sources": [
+    "https://losangelesexplorersguild.com/2022/01/21/giant-donuts-of-los-angeles/"
+   ],
+   "checked": "2026-12-15"
+  },
+  "n5740268621": {
+   "name": "Damon's Steak House",
+   "at": [
+    34.150624,
+    -118.255302
+   ],
+   "known": "Steaks, since 1937",
+   "since": 1937,
+   "sources": [
+    "https://blog.resy.com/2026/04/damons-steakhouse/",
+    "https://timeout.com/los-angeles/restaurants/damons-steakhouse",
+    "https://theinfatuation.com/los-angeles/reviews/damons-steakhouse"
+   ],
+   "checked": "2026-12-02"
+  },
+  "n12377108999": {
+   "name": "Dan Sung Sa",
+   "at": [
+    34.063741,
+    -118.294558
+   ],
+   "facts": [
+    "A Korean pub since 1997"
+   ],
+   "since": 1997,
+   "sources": [
+    "https://www.timeout.com/los-angeles/restaurants/dan-sung-sa",
+    "https://www.theinfatuation.com/los-angeles/reviews/dan-sung-sa"
+   ],
+   "checked": "2026-12-05"
+  },
+  "n12276963212": {
+   "name": "Dek Sen's",
+   "at": [
+    34.172283,
+    -118.456907
+   ],
+   "known": "Thai curries and noodle dishes",
+   "order": [
+    "Crab Curry Noodle Soup",
+    "Pla Ka Pow (crispy sole with spicy basil)",
+    "Pad C U"
+   ],
+   "addr": "14845 Burbank Boulevard, Sherman Oaks",
+   "photo": {
+    "src": "assets/places/dek-sens.jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dek_Sen%27s_(Thai_restaurant),_Los_Angeles_(Oct._2024).jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.deksens.com/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n3446396308": {
+   "name": "Diamond Bakery 鑽石餅家",
+   "at": [
+    34.062191,
+    -118.133198
+   ],
+   "known": "Cakes for all occasions",
+   "sources": [
+    "https://diamondcakes.com/"
+   ],
+   "checked": "2026-11-14"
+  },
+  "n4286847879": {
+   "name": "Dino's Pizza",
+   "at": [
+    34.174737,
+    -118.348922
+   ],
+   "known": "Specialty pizzas at picnic tables",
+   "order": [
+    "Lasagna pizza"
+   ],
+   "facts": [
+    "The lasagna pizza comes with sausage, meatballs and ricotta"
+   ],
+   "photo": {
+    "src": "assets/places/dinos-pizza-eat-tower.jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dino%27s_Pizza_Burbank.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://visitburbank.com/dining-and-nightlife/dinos-pizza/",
+    "https://www.theinfatuation.com/los-angeles/reviews/dinos-pizza"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n10059097831": {
+   "name": "Don Antonio's",
+   "at": [
+    34.031131,
+    -118.447072
+   ],
+   "known": "Made-to-order margaritas in a cave-like room",
+   "order": [
+    "Made-to-order margaritas",
+    "Fajitas",
+    "Enchilada and crispy taco combo"
+   ],
+   "addr": "11755 West Pico Boulevard, Los Angeles",
+   "photo": {
+    "src": "assets/places/don-antonios-pylon.jpg",
+    "credit": "Cbl62",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Talpa_and_Don_Antonio%27s,_Pico_Boulevard,_West_Los_Angeles,_Calif.JPG",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.theinfatuation.com/los-angeles/guides/the-margarita-power-rankings",
+    "https://www.donantonios.com/menu"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n10746685280": {
+   "name": "Donut Man",
+   "at": [
+    34.050508,
+    -118.248731
+   ],
+   "known": "Fresh strawberry donuts and tiger tails",
+   "order": [
+    "Fresh strawberry donut",
+    "Tiger tail"
+   ],
+   "facts": [
+    "Donuts since 1972 at the first shop, in Glendora",
+    "This Grand Central Market stall opened in 2020",
+    "Strawberry donuts are seasonal"
+   ],
+   "since": 1972,
+   "hours": "Mo-Su 08:00-21:00",
+   "hoursFrom": "thedonutmanca.com",
+   "photo": {
+    "src": "assets/places/donut-man-gcm-boards.jpg",
+    "credit": "Another Believer",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Los_Angeles,_California_(September_8,_2022)_-_286.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.theinfatuation.com/los-angeles/guides/best-los-angeles-doughnuts-donuts",
+    "https://www.nbclosangeles.com/the-scene/donut-man-strawberry-donuts-return/3611644/",
+    "https://www.timeout.com/los-angeles/restaurants/the-donut-man",
+    "https://www.thedonutmanca.com/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n859543763": {
+   "name": "Duck House",
+   "at": [
+    34.056172,
+    -118.135351
+   ],
+   "known": "Peking duck",
+   "order": [
+    "Whole Peking duck with 10 pancakes",
+    "Duck two ways, with stir-fried bean sprouts"
+   ],
+   "facts": [
+    "Open since 2003"
+   ],
+   "since": 2003,
+   "photo": {
+    "src": "assets/places/duck-house-peking-duck.jpg",
+    "credit": "T.Tseng",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Peking_Duck_Duck_House,_Monterey_Park_CA.jpg",
+    "changes": "resized",
+    "pos": "42% 48%"
+   },
+   "sources": [
+    "https://www.duckshouse.com/",
+    "https://theinfatuation.com/los-angeles/reviews/duck-house-monterey-park"
+   ],
+   "checked": "2026-12-21"
+  },
+  "n3591058883": {
+   "name": "Dulan’s on Crenshaw",
+   "at": [
+    33.99853,
+    -118.331188
+   ],
+   "known": "Soul food, since 1992",
+   "since": 1992,
+   "sources": [
+    "https://dulansoncrenshaw.squarespace.com/history"
+   ],
+   "checked": "2026-11-30"
+  },
+  "n3303415102": {
+   "name": "Echo Park Time Travel Mart",
+   "at": [
+    34.077295,
+    -118.259033
+   ],
+   "known": "Robot milk, mammoth chunks and time-travel goods",
+   "order": [
+    "Robot milk",
+    "Mammoth chunks",
+    "Viking odorant"
+   ],
+   "facts": [
+    "Sales support the writing nonprofit 826LA",
+    "Open since 2008"
+   ],
+   "since": 2008,
+   "photo": {
+    "src": "assets/places/echo-park-time-travel-mart-storefront.jpg",
+    "credit": "Mcrotty",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Echo_Park_Time_Travel_Mart.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/826LA",
+    "https://laist.com/news/entertainment/time-travel-mart",
+    "https://826la.org/ozy-4/",
+    "https://timetravelmart.com/pages/who-we-are-and-were-and-will-be-about-us"
+   ],
+   "checked": "2026-12-29"
+  },
+  "w1069848578": {
+   "name": "El Abuelo",
+   "at": [
+    34.287356,
+    -118.435313
+   ],
+   "known": "Family-owned Mexican dining",
+   "photo": {
+    "src": "assets/places/el-abuelo-front.jpg",
+    "credit": "AragonChristopherR17Z",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mexican_bakery_%26_Restaurant,_Maclay_Ave,_San_Fernando_20250611_172029.jpg",
+    "changes": "cropped, resized",
+    "pos": "0% 100%"
+   },
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Mexican_bakery_%26_Restaurant,_Maclay_Ave,_San_Fernando_20250611_172029.jpg"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n5844712915": {
+   "name": "El Cholo",
+   "at": [
+    34.050262,
+    -118.309349
+   ],
+   "known": "Mexican cooking from the same family since 1923",
+   "since": 1923,
+   "photo": {
+    "src": "assets/places/el-cholo-western-avenue.jpg",
+    "credit": "Missvain",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:El_Cholo_Spanish_Cafe_-_February_2024_-_Sarah_Stierch_01.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.chowhound.com/2116418/los-angeles-oldest-mexican-restaurant-el-cholo",
+    "https://www.elcholo.com/our-history.html"
+   ],
+   "checked": "2026-12-17"
+  },
+  "w423518436": {
+   "name": "El Coyote Cafe",
+   "at": [
+    34.075899,
+    -118.349239
+   ],
+   "known": "Margaritas and green corn tamales",
+   "order": [
+    "Green corn tamale",
+    "House margarita",
+    "El Coyote Pizza"
+   ],
+   "facts": [
+    "Open since 1931",
+    "Family-owned, third generation",
+    "Christmas lights stay up all year"
+   ],
+   "since": 1931,
+   "photo": {
+    "src": "assets/places/el-coyote-sign.jpg",
+    "credit": "PoetishBookwormus",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:El_Coyote_Cafe_Los_Angeles_Aug_2022.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.discoverlosangeles.com/eat-drink/el-coyote-caf%C3%A9",
+    "https://elcoyotecafe.com/los-angeles-el-coyote-food-menu",
+    "https://beverlypress.com/2026/09/el-coyote-still-howling-at-95/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n4946281522": {
+   "name": "El Paseo Inn",
+   "at": [
+    34.057491,
+    -118.23777
+   ],
+   "facts": [
+    "Open since 1930"
+   ],
+   "since": 1930,
+   "sources": [
+    "https://laist.com/news/food/two-la-restaurants-recognized-for-their-historical-significance-with-50-000-awards"
+   ],
+   "checked": "2026-11-17"
+  },
+  "n1997543767": {
+   "name": "El Tepeyac (Manuel's)",
+   "at": [
+    34.047785,
+    -118.1976
+   ],
+   "known": "A five-pound burrito",
+   "addr": "812 North Evergreen Avenue, Los Angeles",
+   "sources": [
+    "https://abc7.com/post/el-tepeyac-cafe-boyle-heights-is-staple-community-thriving-after-70-years-business/15137305/",
+    "https://en.wikipedia.org/wiki/El_Tepeyac_Caf%C3%A9"
+   ],
+   "checked": "2026-11-16"
+  },
+  "w1069848580": {
+   "name": "Ely's Bakery",
+   "at": [
+    34.287314,
+    -118.435393
+   ],
+   "known": "Mexican pastries",
+   "photo": {
+    "src": "assets/places/elys-bakery-front.jpg",
+    "credit": "AragonChristopherR17Z",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mexican_bakery,_Maclay_Ave,_San_Fernando_20250611_172031.jpg",
+    "changes": "cropped, resized",
+    "pos": "50% 30%"
+   },
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Mexican_bakery,_Maclay_Ave,_San_Fernando_20250611_172031.jpg"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n5044879722": {
+   "name": "Emporium Thai",
+   "at": [
+    34.057219,
+    -118.443151
+   ],
+   "known": "Southern Thai curries",
+   "order": [
+    "Southern Curry",
+    "Thai Crab Curry"
+   ],
+   "facts": [
+    "Family-run since 2000"
+   ],
+   "since": 2000,
+   "sources": [
+    "https://theinfatuation.com/los-angeles/reviews/emporium-thai",
+    "https://www.ethaicuisine.com/items/thai-crab-curry"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n14337797116": {
+   "name": "Esquina Bicycle Shop",
+   "at": [
+    34.035184,
+    -118.217997
+   ],
+   "known": "New and refurbished bikes, repairs and art events",
+   "order": [
+    "Refurbished used bikes",
+    "Repairs and tune-ups",
+    "Custom bike builds"
+   ],
+   "facts": [
+    "By the Sixth Street Bridge",
+    "Opened in 2020"
+   ],
+   "since": 2020,
+   "sources": [
+    "https://laist.com/news/arts-and-entertainment/11-places-to-shop-for-gifts-in-boyle-heights-and-east-la",
+    "https://www.esquina.la/articles/bicycle-sales-pg238.htm"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n9864089982": {
+   "name": "Farsi Cafe",
+   "at": [
+    34.047915,
+    -118.435031
+   ],
+   "known": "Persian kabobs, stews and rice dishes",
+   "order": [
+    "Chicken koobideh",
+    "Ghormeh sabzi"
+   ],
+   "facts": [
+    "Open since 2011. It began as a market counter."
+   ],
+   "since": 2011,
+   "addr": "1916 Westwood Boulevard, Los Angeles",
+   "photo": {
+    "src": "assets/places/farsi-cafe.jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Farsi_Caf%C3%A9_(West_Los_Angeles,_Los_Angeles).jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://farsicafe.com/menu"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n5764090853": {
+   "name": "Fig Tree",
+   "at": [
+    33.993359,
+    -118.479245
+   ],
+   "facts": [
+    "Family-owned since 1978"
+   ],
+   "since": 1978,
+   "sources": [
+    "https://www.figtreevenice.com/"
+   ],
+   "checked": "2026-11-28"
+  },
+  "n12158092411": {
+   "name": "Fight 2 Finish",
+   "at": [
+    34.056053,
+    -118.44245
+   ],
+   "known": "Boxing gloves and fight gear",
+   "order": [
+    "Boxing gloves",
+    "Winning headgear",
+    "Heavy bags and stands"
+   ],
+   "photo": {
+    "src": "assets/places/fight-2-finish-storefront.jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Fight_2_Finish_shop,_Westwood,_Los_Angeles.JPG",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://fight2finish.com/pages/location"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n13682380358": {
+   "name": "Fingerprints Music",
+   "at": [
+    33.827215,
+    -118.185278
+   ],
+   "known": "Records, in Long Beach since 1992",
+   "facts": [
+    "Moved to this Atlantic Avenue shop in 2025"
+   ],
+   "since": 1992,
+   "sources": [
+    "https://www.calonews.com/communities/long-beach/cardi-b-selects-beloved-long-beach-record-store-fingerprints-music-for-fan-meet-and-greet/article_691a8857-8739-4388-b9a3-ae92a5affc34.html",
+    "https://fingerprintsmusic.com/news/fingerprints-is-changing-locations"
+   ],
+   "checked": "2026-11-21"
+  },
+  "n2990889341": {
+   "name": "Fosselman's",
+   "at": [
+    34.091306,
+    -118.143875
+   ],
+   "known": "Ice cream in flavors like macapuno and taro",
+   "order": [
+    "Macapuno ice cream",
+    "Taro ice cream"
+   ],
+   "facts": [
+    "The family has made ice cream since 1919",
+    "This Alhambra shop opened in 1941",
+    "More than 50 flavors"
+   ],
+   "since": 1919,
+   "photo": {
+    "src": "assets/places/fosselmans-storefront.jpg",
+    "credit": "Sony 1992",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Gabriel_Valley_CA_20260212_(8).jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://laist.com/2019/07/19/28_uniquely_la_ice_cream_shops.php",
+    "https://southpasadenan.com/fosselmans-ice-cream-celebrates-centennial/",
+    "https://familydestinationsguide.com/sweet-treats-california/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n902322538": {
+   "name": "Fred 62",
+   "at": [
+    34.104625,
+    -118.291645
+   ],
+   "facts": [
+    "A diner for more than 25 years"
+   ],
+   "sources": [
+    "https://fred62.com/"
+   ],
+   "checked": "2026-11-27"
+  },
+  "n12918368209": {
+   "name": "Fritto Misto",
+   "at": [
+    33.863779,
+    -118.398047
+   ],
+   "known": "Build-your-own pasta",
+   "sources": [
+    "https://thefrittomisto.com/"
+   ],
+   "checked": "2026-11-23"
+  },
+  "w229938907": {
+   "name": "Galco's Soda Pop Stop",
+   "at": [
+    34.118576,
+    -118.193508
+   ],
+   "known": "Hundreds of sodas and a make-your-own station",
+   "order": [
+    "Make your own soda",
+    "Blockbuster sandwich"
+   ],
+   "facts": [
+    "Founded in 1897 as an Italian grocery",
+    "A soda shop since the 1990s",
+    "Family-owned"
+   ],
+   "since": 1897,
+   "hours": "Mo-Sa 09:00-18:00; Su 09:00-16:00",
+   "hoursFrom": "sodapopstop.com",
+   "photo": {
+    "src": "assets/places/galcos-soda-shelves.jpg",
+    "credit": "Daniel Zemans",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Galco%27s!!!!_(23241962612).jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://sodapopstop.com/in-store-products-features/",
+    "https://www.laconservancy.org/learn/historic-places/galcos-soda-pop-stop"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n8569870514": {
+   "name": "Giant Robot Store",
+   "at": [
+    34.040431,
+    -118.443401
+   ],
+   "facts": [
+    "On Sawtelle since 2001"
+   ],
+   "since": 2001,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Giant_Robot_(magazine)",
+    "https://www.giantrobot.com/pages/giant-robot-store-and-gr2-gallery"
+   ],
+   "checked": "2026-11-30"
+  },
+  "n8619173520": {
+   "name": "Gifted",
+   "at": [
+    34.044072,
+    -118.421299
+   ],
+   "known": "Gifts by local makers",
+   "sources": [
+    "https://giftedla.com/pages/gift-shop-in-los-angeles-california"
+   ],
+   "checked": "2026-11-26"
+  },
+  "n11391069611": {
+   "name": "Gilly",
+   "at": [
+    34.091972,
+    -118.280168
+   ],
+   "facts": [
+    "Began as a stand in 1997"
+   ],
+   "since": 1997,
+   "sources": [
+    "https://gillyflowers.com/pages/about"
+   ],
+   "checked": "2026-12-02"
+  },
+  "n4308663492": {
+   "name": "Gjusta",
+   "at": [
+    33.995274,
+    -118.474578
+   ],
+   "known": "Smoked brisket bánh mì",
+   "order": [
+    "Smoked brisket bánh mì, with pickled daikon, carrot and chili dressing"
+   ],
+   "addr": "320 Sunset Avenue, Venice, 90291",
+   "photo": {
+    "src": "assets/places/gjusta-brisket-banh-mi.jpg",
+    "credit": "T.Tseng",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Wild_mushroom_and_barley_soup_-_Smoked_brisket_bahn_mi-_baguette,_smoked_brisket,_pickled_daikon-carrot-cucumber,_cilantro,_chili_dressing,_garlic_aioli.jpg",
+    "changes": "resized",
+    "pos": "59% 67%"
+   },
+   "sources": [
+    "https://gjusta.com/menus"
+   ],
+   "checked": "2026-12-17"
+  },
+  "n3849945975": {
+   "name": "Golden Apple",
+   "at": [
+    34.083312,
+    -118.343496
+   ],
+   "known": "Comics, since 1979",
+   "since": 1979,
+   "addr": "7018 Melrose Avenue, Los Angeles",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Golden_Apple_Comics",
+    "https://goldenapplecomics.com/"
+   ],
+   "checked": "2026-11-28"
+  },
+  "n2874962994": {
+   "name": "Golden Deli",
+   "at": [
+    34.102778,
+    -118.111717
+   ],
+   "facts": [
+    "Open since 1981"
+   ],
+   "since": 1981,
+   "sources": [
+    "https://lataco.com/golden-deli",
+    "https://www.timeout.com/los-angeles/restaurants/golden-deli"
+   ],
+   "checked": "2026-11-19"
+  },
+  "n13406889141": {
+   "name": "Golden Dragon Restaurant",
+   "at": [
+    34.065514,
+    -118.236285
+   ],
+   "known": "Cantonese dim sum in Chinatown",
+   "order": [
+    "Xiao long bao (soup dumplings)",
+    "Cheung fun",
+    "Coconut purple rice cake"
+   ],
+   "photo": {
+    "src": "assets/places/golden-dragon-sign.jpg",
+    "credit": "Another Believer",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Los_Angeles,_California_(September_9,_2022)_-_133.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.theinfatuation.com/los-angeles/reviews/golden-dragon-restaurant"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n8713394966": {
+   "name": "Grand Casino",
+   "at": [
+    34.025057,
+    -118.394551
+   ],
+   "facts": [
+    "Baking here since 1987"
+   ],
+   "since": 1987,
+   "addr": "3826 Main Street, Culver City",
+   "sources": [
+    "https://www.grandcasinobakery.com/"
+   ],
+   "checked": "2026-12-03"
+  },
+  "n5038979121": {
+   "name": "Guelaguetza",
+   "at": [
+    34.052424,
+    -118.300733
+   ],
+   "known": "Oaxacan moles and tlayudas",
+   "order": [
+    "Mole negro",
+    "Mole rojo",
+    "Tlayudas"
+   ],
+   "facts": [
+    "Oaxacan cooking since 1994",
+    "James Beard award, 2015",
+    "On Olympic Boulevard since 2000"
+   ],
+   "since": 1994,
+   "photo": {
+    "src": "assets/places/guelaguetza-dish.jpg",
+    "credit": "Missvain",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Guelaguetza_Restaurante_-_February_2024_-_Sarah_Stierch_03.jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://www.theinfatuation.com/los-angeles/guides/best-tlayudas-los-angeles",
+    "https://www.ilovemole.com/collections/moles",
+    "https://en.wikipedia.org/wiki/Guelaguetza_(restaurant)",
+    "https://laist.com/news/los-angeles-activities/heres-where-to-watch-the-mexico-vs-england-world-cup-game-in-koreatown-pico-union-westlake"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n9902893859": {
+   "name": "Gusto Bread",
+   "at": [
+    33.771595,
+    -118.159857
+   ],
+   "facts": [
+    "A 2026 James Beard Award semifinalist"
+   ],
+   "sources": [
+    "https://longbeachize.com/articles/ammatoli-and-gusto-are-yet-again-semifinalists-for-prestigious-james-beard-awards/",
+    "https://www.gustobread.com/"
+   ],
+   "checked": "2026-11-13"
+  },
+  "n7590568085": {
+   "name": "Gwen Speciaty",
+   "title": "Gwen",
+   "at": [
+    34.097801,
+    -118.333393
+   ],
+   "known": "Dry-aged steaks: a butcher shop by day, a steakhouse by night",
+   "order": [
+    "Dry-aged porterhouse"
+   ],
+   "facts": [
+    "The steakhouse holds a Michelin star"
+   ],
+   "addr": "6600 West Sunset Boulevard, Los Angeles, 90028",
+   "photo": {
+    "src": "assets/places/gwen-corner.jpg",
+    "credit": "Clyde Charles Brown",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gwen_restaurant_in_Los_Angeles,_California,_US.jpg",
+    "changes": "faces softened, resized",
+    "pos": "27% 50%"
+   },
+   "sources": [
+    "https://guide.michelin.com/us/en/california/us-los-angeles/restaurant/gwen",
+    "https://www.timeout.com/los-angeles/restaurants/gwen-butcher-shop-restaurant",
+    "https://www.foodjournalmagazine.com/post/gwen-la-review"
+   ],
+   "checked": "2026-12-29"
+  },
+  "w471876989": {
+   "name": "Halloween Town",
+   "at": [
+    34.170584,
+    -118.339846
+   ],
+   "known": "Halloween all year round",
+   "sources": [
+    "https://www.laweekly.com/every-day-is-halloween-burbank-is-a-year-round-haven-for-the-dark-and-delightfully-offbeat/",
+    "https://www.timeout.com/los-angeles/shopping/costume-stores-las-best-halloween-shopping-spots"
+   ],
+   "checked": "2026-11-24"
+  },
+  "e4": {
+   "name": "Han Bat Sul Lung Tang",
+   "at": [
+    34.065408,
+    -118.309849
+   ],
+   "known": "Sul lung tang, a beef bone soup you season yourself",
+   "order": [
+    "Sul lung tang (beef bone soup)"
+   ],
+   "facts": [
+    "Season it at the table with salt, pepper and green onion"
+   ],
+   "photo": {
+    "src": "assets/places/han-bat-sul-lung-tang.jpg",
+    "credit": "T.Tseng",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sul_lung_tang_%2B_kimchi_(25690979030).jpg",
+    "changes": "resized",
+    "pos": "56% 60%"
+   },
+   "sources": [
+    "https://www.timeout.com/los-angeles/restaurants/han-bat-sul-lung-tang",
+    "https://en.koreadaily.com/?p=62782"
+   ],
+   "checked": "2026-12-17"
+  },
+  "n8356082449": {
+   "name": "Hashimoto Nursery",
+   "at": [
+    34.041256,
+    -118.444314
+   ],
+   "facts": [
+    "Family run for three generations"
+   ],
+   "sources": [
+    "https://www.hashimotonursery.com/history"
+   ],
+   "checked": "2026-11-14"
+  },
+  "n11685803703": {
+   "name": "Hennessey & Ingalls, Art and Architecture Bookstore",
+   "at": [
+    34.044251,
+    -118.232478
+   ],
+   "known": "Art books, since 1963",
+   "since": 1963,
+   "sources": [
+    "https://www.shelf-awareness.com/theshelf/2016-03-08/hennessey_ingalls_opens_in_downtown_los_angeles.html"
+   ],
+   "checked": "2026-11-16"
+  },
+  "w414601589": {
+   "name": "Hidden Treasures",
+   "at": [
+    34.089089,
+    -118.602976
+   ],
+   "known": "Vintage clothing, since the 1980s",
+   "sources": [
+    "https://www.islands.com/1708735/hidden-treasures-eccentric-roadside-vintage-shop-california-rare-finds-celebs-shop",
+    "https://www.curationsla.com/businesses/hidden-treasures/markdown"
+   ],
+   "checked": "2026-11-22"
+  },
+  "n6655857589": {
+   "name": "Holbox",
+   "at": [
+    34.017317,
+    -118.278365
+   ],
+   "facts": [
+    "One Michelin star"
+   ],
+   "sources": [
+    "https://guide.michelin.com/en/california/us-los-angeles/restaurant/holbox",
+    "https://lataco.com/michelin-star-mariscos-holbox",
+    "https://en.wikipedia.org/wiki/Holbox_(restaurant)"
+   ],
+   "checked": "2026-11-25"
+  },
+  "n5141868827": {
+   "name": "Idle Hour",
+   "at": [
+    34.158358,
+    -118.370049
+   ],
+   "known": "Americana cocktails in a barrel-shaped 1941 bar",
+   "order": [
+    "Old Fashioned"
+   ],
+   "facts": [
+    "Built in 1941 in the shape of a barrel",
+    "L.A. Historic-Cultural Monument No. 977",
+    "Today's bar opened in 2015"
+   ],
+   "since": 2015,
+   "photo": {
+    "src": "assets/places/idle-hour-barrel.jpg",
+    "credit": "Junkyardsparkle",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Idle_Hour_Cafe_North_Hollywood_2015-02-15.jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://www.1933group.com/idle-hour",
+    "https://www.lamag.com/liquidlablog/idle-hour-cocktails-north-hollywood/",
+    "https://laist.com/news/food/best-new-bars-in-la-2015"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n12847265180": {
+   "name": "Intuition",
+   "at": [
+    34.026977,
+    -118.455515
+   ],
+   "known": "Inline skates, since 2000",
+   "since": 2000,
+   "addr": "3303 Pico Boulevard, Santa Monica",
+   "sources": [
+    "https://www.intuitionskate.com/"
+   ],
+   "checked": "2026-11-17"
+  },
+  "n2378691824": {
+   "name": "It's a Wrap",
+   "at": [
+    34.16918,
+    -118.343638
+   ],
+   "known": "Clothes from film and TV sets",
+   "sources": [
+    "https://itsawraphollywood.com/"
+   ],
+   "checked": "2026-11-14"
+  },
+  "n10863409577": {
+   "name": "JDC Records",
+   "at": [
+    33.738655,
+    -118.28692
+   ],
+   "facts": [
+    "Began as a record label in 1979"
+   ],
+   "since": 1979,
+   "sources": [
+    "https://patrick446.wixsite.com/jdc-records/about-contact",
+    "https://www.discoverlosangeles.com/things-to-do/jdc-records"
+   ],
+   "checked": "2026-11-19"
+  },
+  "n14279636801": {
+   "name": "Jet Rag",
+   "at": [
+    34.085952,
+    -118.343045
+   ],
+   "known": "Its $1 Sunday sale",
+   "sources": [
+    "https://lamag.com/news/the-10-commandments-of-the-jet-rag-sale-the-craziest-clothing-deal-in-l-a/",
+    "https://www.traveltodayla.com/post/the-20-dollar-closet-best-thrift-stores-in-la"
+   ],
+   "checked": "2026-11-28"
+  },
+  "n6249021716": {
+   "name": "Jidaiya Ramen Dining",
+   "at": [
+    33.862467,
+    -118.309784
+   ],
+   "known": "Shoyu ramen in an old-Tokyo setting",
+   "order": [
+    "Tokyo Yatai shoyu ramen",
+    "Dip ramen (tsukemen)"
+   ],
+   "facts": [
+    "Old Tokyo decor"
+   ],
+   "hours": "Mo-Su 11:30-21:00",
+   "hoursFrom": "jidaiya.torihei-usa.com",
+   "photo": {
+    "src": "assets/places/jidaiya-storefront.jpg",
+    "credit": "Nandaro",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:20140613-0291_Jidaiya.JPG",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.theinfatuation.com/los-angeles/reviews/jidaiya-ramen",
+    "https://eattheworldla.substack.com/p/jidaiya-ramen-dining",
+    "https://jidaiya.torihei-usa.com/about.html"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n3247286444": {
+   "name": "Jim's Bakery",
+   "at": [
+    34.058071,
+    -118.133872
+   ],
+   "known": "Egg tarts",
+   "facts": [
+    "Family run since 1992"
+   ],
+   "since": 1992,
+   "sources": [
+    "https://www.jimsbakery.com/"
+   ],
+   "checked": "2026-11-14"
+  },
+  "w438411411": {
+   "name": "Jim's Western Wear",
+   "at": [
+    34.283727,
+    -118.44213
+   ],
+   "known": "Hats shaped in-house",
+   "sources": [
+    "https://jimsww.com/"
+   ],
+   "checked": "2026-11-30"
+  },
+  "n10689801105": {
+   "name": "Jitlada Restaurant",
+   "at": [
+    34.098604,
+    -118.304023
+   ],
+   "known": "Southern Thai cooking",
+   "sources": [
+    "https://jitladala.com/",
+    "https://www.foodjournalmagazine.com/post/jitlada-reservations",
+    "https://blog.resy.com/2026/07/jitlada/"
+   ],
+   "checked": "2026-11-22"
+  },
+  "n4946281521": {
+   "name": "Juanita's Cafe",
+   "at": [
+    34.057859,
+    -118.237509
+   ],
+   "facts": [
+    "On Olvera Street since 1944"
+   ],
+   "since": 1944,
+   "sources": [
+    "https://www.juanitascafela.com/"
+   ],
+   "checked": "2026-12-05"
+  },
+  "n12773158854": {
+   "name": "Kansha Creamery",
+   "at": [
+    33.862772,
+    -118.309374
+   ],
+   "known": "Kid-designed flavors",
+   "sources": [
+    "https://laist.com/brief/news/food/south-bay-ice-cream-torrance-gardena-kansha-creamery-kids-flavor-contest",
+    "https://www.kanshacreamery.com/"
+   ],
+   "checked": "2026-11-30"
+  },
+  "n8409454512": {
+   "name": "Kim Hung Bakery",
+   "at": [
+    34.065649,
+    -118.236835
+   ],
+   "facts": [
+    "A family-owned Chinese bakery"
+   ],
+   "sources": [
+    "https://www.timeout.com/los-angeles/restaurants/kim-hung-bakery"
+   ],
+   "checked": "2026-11-21"
+  },
+  "n4045204826": {
+   "name": "Kindle's Donuts",
+   "at": [
+    33.945273,
+    -118.300483
+   ],
+   "known": "Texas donuts under a giant rooftop donut",
+   "order": [
+    "Texas donut"
+   ],
+   "facts": [
+    "Built as a Big Donut Drive-In"
+   ],
+   "addr": "10003 South Normandie Avenue, Los Angeles, 90044",
+   "photo": {
+    "src": "assets/places/kindles-giant-donut.jpg",
+    "credit": "Jengod",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kindle%27s_Donuts_10003_S_Normandie_Ave._Los_Angeles,_CA_90044_02.jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://losangelesexplorersguild.com/2022/01/21/giant-donuts-of-los-angeles/",
+    "https://www.roadside-wonderland.com/post/kindles-donuts"
+   ],
+   "checked": "2026-12-15"
+  },
+  "e7": {
+   "name": "Kogi at Alibi Room (21+)",
+   "at": [
+    33.996981,
+    -118.42669
+   ],
+   "known": "Korean short rib tacos",
+   "order": [
+    "Short rib taco"
+   ],
+   "facts": [
+    "Roy Choi's Korean taco truck started in 2008",
+    "Serves nightly at the Alibi Room"
+   ],
+   "since": 2008,
+   "photo": {
+    "src": "assets/places/kogi-short-rib-tacos.jpg",
+    "credit": "T.Tseng",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Short_rib_tacos_and_calamari_taco_(31613067632).jpg",
+    "changes": "resized",
+    "pos": "56% 70%"
+   },
+   "sources": [
+    "https://www.theinfatuation.com/los-angeles/reviews/kogi-bbq",
+    "https://kogibbq.com/menu/",
+    "https://en.wikipedia.org/wiki/Kogi_Korean_BBQ"
+   ],
+   "checked": "2026-12-17"
+  },
+  "n12981847101": {
+   "name": "KOMAL",
+   "at": [
+    34.017347,
+    -118.278175
+   ],
+   "facts": [
+    "A Michelin Bib Gourmand"
+   ],
+   "sources": [
+    "https://guide.michelin.com/en/california/us-los-angeles/restaurant/komal",
+    "https://www.timeout.com/los-angeles/restaurants/komal",
+    "https://lataco.com/komal-molino-heirloom-masa"
+   ],
+   "checked": "2026-11-25"
+  },
+  "n10301708322": {
+   "name": "Kouraku",
+   "at": [
+    34.048932,
+    -118.241396
+   ],
+   "known": "Ramen in Little Tokyo since 1976",
+   "order": [
+    "Ramen",
+    "Gyoza",
+    "Tenshin chahan"
+   ],
+   "facts": [
+    "Moved to this address in 1986"
+   ],
+   "since": 1976,
+   "photo": {
+    "src": "assets/places/kouraku-storefront.jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kouraku_Japanese_Ramen_%26_Grill_(Little_Tokyo).jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://rafu.com/2025/02/city-recognizes-kourakus-rolein-popularizing-ramen/",
+    "https://www.timeout.com/los-angeles/restaurants/kouraku",
+    "https://www.laconservancy.org/learn/historic-places/kouraku/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n12981784001": {
+   "name": "Kuya Lord",
+   "at": [
+    34.083654,
+    -118.309465
+   ],
+   "known": "Lucenachon and pancit chami",
+   "order": [
+    "Lucenachon",
+    "Pancit chami",
+    "Kuya Tray"
+   ],
+   "facts": [
+    "Chef Lord Maynard Llera won a James Beard Award in 2024",
+    "Began as a garage pop-up. The Melrose restaurant opened in 2022."
+   ],
+   "since": 2022,
+   "photo": {
+    "src": "assets/places/kuya-lord-lucenachon.jpg",
+    "credit": "Josh Lim (Sky Harbor)",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kuya_Lord_lucenachon_plate.jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://www.tatlerasia.com/dining/the-industry/kuya-lord-filipino-food-los-angeles",
+    "https://kuyalord.com/wp-content/uploads/2024/08/Aug-2024-KL-Catering-Menu-for-Website.pdf",
+    "https://timeout.com/los-angeles/restaurants/kuya-lord",
+    "https://lifestyle.inquirer.net/?p=497990",
+    "https://ma.to/event/kuya-lord-anniversary-kamayan-20-jun-2026"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n6375108182": {
+   "name": "L'Opera Ristorante",
+   "at": [
+    33.768258,
+    -118.192622
+   ],
+   "known": "Italian dining on Pine Avenue, since 1990",
+   "since": 1990,
+   "sources": [
+    "https://www.visitlongbeach.com/directory/lopera-ristorante",
+    "https://lopera.com/"
+   ],
+   "checked": "2026-11-15"
+  },
+  "n14256899997": {
+   "name": "La Luz Del Dia",
+   "at": [
+    34.057047,
+    -118.238572
+   ],
+   "known": "Handmade tortillas",
+   "sources": [
+    "https://lataco.com/olvera-street-taco-restaurant",
+    "https://downtownla.com/go/la-luz-del-dia"
+   ],
+   "checked": "2026-12-05"
+  },
+  "n13676386300": {
+   "name": "La Traviata",
+   "at": [
+    33.770645,
+    -118.19524
+   ],
+   "facts": [
+    "Inside the historic Willmore building"
+   ],
+   "sources": [
+    "https://latraviata301.com/"
+   ],
+   "checked": "2026-11-15"
+  },
+  "n12207470747": {
+   "name": "Lalibela Ethiopian",
+   "at": [
+    34.057386,
+    -118.364372
+   ],
+   "facts": [
+    "A Michelin Bib Gourmand"
+   ],
+   "sources": [
+    "https://guide.michelin.com/us/en/california/us-los-angeles/restaurant/Lalibela",
+    "https://eattheworldla.substack.com/p/lalibela-little-ethiopia-los-angeles",
+    "https://www.timeout.com/los-angeles/restaurants/lalibela"
+   ],
+   "checked": "2026-11-24"
+  },
+  "n4259783966": {
+   "name": "Langer's",
+   "at": [
+    34.056259,
+    -118.276772
+   ],
+   "known": "Hot pastrami on double-baked rye",
+   "order": [
+    "#19: pastrami, Swiss, slaw, Russian dressing"
+   ],
+   "facts": [
+    "Open since 1947",
+    "Home of the #19",
+    "2026 L.A. Times Gold Award"
+   ],
+   "since": 1947,
+   "addr": "704 South Alvarado Street, Los Angeles",
+   "photo": {
+    "src": "assets/places/langers-storefront.jpg",
+    "credit": "Josh Lim (Sky Harbor)",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Langer%27s_Deli_from_Langer%27s_Square_(cropped).jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://www.timeout.com/los-angeles/restaurants/langers-deli",
+    "https://www.langersdeli.com/2026/06/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n664153974": {
+   "name": "Larry Edmunds Bookshop",
+   "at": [
+    34.101314,
+    -118.334432
+   ],
+   "known": "More than 500,000 movie photos",
+   "addr": "6644 Hollywood Boulevard, Los Angeles",
+   "sources": [
+    "https://www.larryedmunds.com/our-history"
+   ],
+   "checked": "2026-11-21"
+  },
+  "n4946245021": {
+   "name": "Las Anitas",
+   "at": [
+    34.058031,
+    -118.237574
+   ],
+   "facts": [
+    "Family-run since 1947"
+   ],
+   "since": 1947,
+   "sources": [
+    "https://www.lasanitas.com/"
+   ],
+   "checked": "2026-12-05"
+  },
+  "n2295333336": {
+   "name": "Little Dom's",
+   "at": [
+    34.110867,
+    -118.28727
+   ],
+   "known": "Old-school red sauce cooking",
+   "sources": [
+    "https://timeout.com/los-angeles/restaurants/little-doms",
+    "https://www.littledoms.com/restaurant"
+   ],
+   "checked": "2026-11-27"
+  },
+  "n13111339782": {
+   "name": "Lost Books,Plants & Vinyl",
+   "title": "Lost Books",
+   "at": [
+    34.205332,
+    -118.22622
+   ],
+   "known": "Books, vinyl and plants",
+   "sources": [
+    "https://www.lastbookstorela.com/montrose-ca",
+    "https://secretlosangeles.com/lost-book-store/"
+   ],
+   "checked": "2026-11-18"
+  },
+  "w1067766479": {
+   "name": "Lotus Bakery",
+   "at": [
+    34.284974,
+    -118.438657
+   ],
+   "known": "Custom cakes made to order",
+   "order": [
+    "Custom signature cakes",
+    "Edible-image printing on cakes"
+   ],
+   "addr": "200 North Maclay Avenue, San Fernando",
+   "photo": {
+    "src": "assets/places/lotus-bakery-front.jpg",
+    "credit": "AragonChristopherR17Z",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lotus_Bakery,_San_Fernando_20250611_174509.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.lotusbakeryonline.com/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n13478147795": {
+   "name": "Lucky Boy",
+   "at": [
+    34.134622,
+    -118.147064
+   ],
+   "known": "Giant breakfast burritos",
+   "sources": [
+    "https://www.visitpasadena.com/directory/lucky-boy-on-arroyo/"
+   ],
+   "checked": "2026-11-13"
+  },
+  "n940376450": {
+   "name": "Lucy's Drive In",
+   "at": [
+    34.048097,
+    -118.344857
+   ],
+   "known": "Burritos and burgers from a walk-up window",
+   "order": [
+    "Breakfast burrito",
+    "California burrito",
+    "Asada burrito"
+   ],
+   "facts": [
+    "Its sign reads “Open 24 Hrs.”"
+   ],
+   "addr": "1373 South La Brea Avenue, Los Angeles",
+   "photo": {
+    "src": "assets/places/lucys-drive-in.jpg",
+    "credit": "Benoît Prieur",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lucy%27s_Drive_In_1373_S_La_Brea_Ave,_Los_Angeles_(July_2023).jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Lucy%27s_Drive_In_1373_S_La_Brea_Ave,_Los_Angeles_(July_2023).jpg",
+    "https://www.lucysdrivein.com/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n4259746599": {
+   "name": "Luv2eat Thai Bistro",
+   "at": [
+    34.097724,
+    -118.335885
+   ],
+   "known": "Phuket-style crab curry",
+   "order": [
+    "Phuket-style crab curry"
+   ],
+   "facts": [
+    "A strip-mall spot with family recipes from Phuket"
+   ],
+   "photo": {
+    "src": "assets/places/luv2eat-crab-curry.jpg",
+    "credit": "T.Tseng",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Phuket_Style_Crab_Curry_Kanomjean_Vermicelli_rice_noodle_with_blue_crab,_crab_meat_curry,_served_with_hard_boiled_egg,_pickle_carrot_and_papaya_(25136801546).jpg",
+    "changes": "resized",
+    "pos": "50% 56%"
+   },
+   "sources": [
+    "https://www.theinfatuation.com/los-angeles/reviews/luv2eat-thai-bistro",
+    "https://www.timeout.com/los-angeles/restaurants/luv2eat-thai-bistro"
+   ],
+   "checked": "2026-12-16"
+  },
+  "w459101503": {
+   "name": "Malibu Seafood",
+   "at": [
+    34.033819,
+    -118.735111
+   ],
+   "facts": [
+    "Built by fishermen in 1972"
+   ],
+   "since": 1972,
+   "addr": "25653 Pacific Coast Highway, Malibu",
+   "sources": [
+    "https://malibuseafood.com/about",
+    "https://malibutimes.com/malibu-seafood-battles-back-after-the-palisades-fire"
+   ],
+   "checked": "2026-11-21"
+  },
+  "n3439710000": {
+   "name": "Mariasol",
+   "at": [
+    34.007681,
+    -118.499717
+   ],
+   "known": "Mexican food and margaritas at the end of the pier",
+   "order": [
+    "Margaritas",
+    "Fajitas",
+    "Tacos"
+   ],
+   "facts": [
+    "At the west end of the Santa Monica Pier",
+    "Closing time can change with the weather"
+   ],
+   "addr": "401 Santa Monica Pier, Santa Monica",
+   "photo": {
+    "src": "assets/places/mariasol-pier.jpg",
+    "credit": "daryl_mitchell",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mariasol_Restaurant,_Santa_Monica_Pier-7919251784.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://santamonica.gov/local-businesses/mariasol-restaurant",
+    "https://www.mariasol.com/bar-menu"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n13976493395": {
+   "name": "Mario's Italian Deli & Market",
+   "at": [
+    34.146169,
+    -118.24575
+   ],
+   "facts": [
+    "Serving Glendale for more than 60 years"
+   ],
+   "sources": [
+    "https://www.mariositaliandelimarket.com/"
+   ],
+   "checked": "2026-11-14"
+  },
+  "n5287806626": {
+   "name": "Mariscos Jalisco Food Truck",
+   "at": [
+    34.021107,
+    -118.212827
+   ],
+   "known": "Fried shrimp tacos and ceviche tostadas",
+   "order": [
+    "Tacos dorados de camarón (fried shrimp tacos)",
+    "Shrimp ceviche tostada"
+   ],
+   "facts": [
+    "On Olympic Boulevard since 2002",
+    "L.A. Times Gold Award, 2024"
+   ],
+   "since": 2002,
+   "photo": {
+    "src": "assets/places/mariscos-jalisco-shrimp-tostada.jpg",
+    "credit": "T.Tseng",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ceviche_tostada_de_camarones.jpg",
+    "changes": "resized",
+    "pos": "46% 47%"
+   },
+   "sources": [
+    "https://uk.style.yahoo.com/mariscos-jalisco-raul-ortega-times-131536801.html",
+    "https://www.theinfatuation.com/los-angeles/reviews/mariscos-jalisco"
+   ],
+   "checked": "2026-12-17"
+  },
+  "n11617754690": {
+   "name": "Marsatta Chocolate",
+   "at": [
+    33.835619,
+    -118.317326
+   ],
+   "known": "Bean-to-bar chocolate",
+   "sources": [
+    "https://www.timeout.com/los-angeles/shopping/marsatta-chocolate",
+    "https://discovertorrance.com/old-torrance-cpt/marsatta-chocolate/"
+   ],
+   "checked": "2026-11-25"
+  },
+  "n11395339078": {
+   "name": "Martino's Bakery",
+   "at": [
+    34.176901,
+    -118.318323
+   ],
+   "known": "Tea cakes",
+   "sources": [
+    "https://www.theknot.com/marketplace/martinos-bakery-burbank-ca-2073497"
+   ],
+   "checked": "2026-11-13"
+  },
+  "e2": {
+   "name": "Master Ha",
+   "at": [
+    34.049744,
+    -118.30935
+   ],
+   "known": "Ganjang gejang: raw crab marinated in soy sauce",
+   "order": [
+    "Ganjang gejang (soy-marinated raw crab)"
+   ],
+   "photo": {
+    "src": "assets/places/master-ha-marinated-crab.jpg",
+    "credit": "T.Tseng",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:T.Tseng_-_48428633622.jpg",
+    "changes": "resized",
+    "pos": "67% 69%"
+   },
+   "sources": [
+    "https://www.theinfatuation.com/los-angeles/reviews/master-ha",
+    "https://timeout.com/los-angeles/restaurants/master-ha"
+   ],
+   "checked": "2026-12-17"
+  },
+  "n9046292293": {
+   "name": "McCabe's",
+   "at": [
+    34.025952,
+    -118.457564
+   ],
+   "known": "Acoustic and folk instruments, plus concerts",
+   "order": [
+    "Acoustic and folk instruments",
+    "Walk-in instrument repairs",
+    "Music lessons"
+   ],
+   "facts": [
+    "Guitars since 1958",
+    "Closed on major holidays"
+   ],
+   "since": 1958,
+   "hours": "Mo-Su 11:00-19:00",
+   "hoursFrom": "mccabes.com",
+   "addr": "3101 Pico Boulevard, Santa Monica",
+   "photo": {
+    "src": "assets/places/mccabes-storefront.jpg",
+    "credit": "Cbl62",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:McCabe%27s_Guitar_Shop,_Santa_Monica.JPG",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/McCabe%27s_Guitar_Shop",
+    "https://www.mccabes.com/repairs/",
+    "https://www.songkick.com/venues/42967-mccabes-guitar-shop"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n13075391248": {
+   "name": "Merka Saltao",
+   "at": [
+    34.024738,
+    -118.39415
+   ],
+   "known": "Wok-fired lomo saltado",
+   "sources": [
+    "https://merkasaltao.com/"
+   ],
+   "checked": "2026-12-03"
+  },
+  "n12214995025": {
+   "name": "Mi Tierra",
+   "at": [
+    34.221496,
+    -118.433322
+   ],
+   "known": "Salvadoran and Mexican cooking",
+   "photo": {
+    "src": "assets/places/mi-tierra-roscoe.jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mi_Tierra_Restaurante_(Salvadoran_style)_by_night,_Roscoe_Bld,_Los_Angeles.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Mi_Tierra_Restaurante_(Salvadoran_style)_by_night,_Roscoe_Bld,_Los_Angeles.jpg"
+   ],
+   "checked": "2026-12-29"
+  },
+  "w423253944": {
+   "name": "Miceli's",
+   "at": [
+    34.10116,
+    -118.336013
+   ],
+   "known": "Singing waitstaff and Italian cooking",
+   "order": [
+    "Aunt Angie's lasagna",
+    "Pizza"
+   ],
+   "facts": [
+    "Family-owned since 1949",
+    "Its awning reads “Hollywood's oldest Italian restaurant”"
+   ],
+   "since": 1949,
+   "addr": "1646 North Las Palmas Avenue, Los Angeles",
+   "photo": {
+    "src": "assets/places/micelis-storefront.jpg",
+    "credit": "Gb321",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Miceli%27s_in_Hollywood.jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Miceli%27s",
+    "https://micelis.restaurant/menu",
+    "https://www.laweekly.com/micelis-celebrates-70-years-of-hollywood-history/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n13481166632": {
+   "name": "Mijares",
+   "at": [
+    34.137519,
+    -118.153938
+   ],
+   "known": "Tamales and family cooking since 1920",
+   "order": [
+    "Tamales",
+    "Tamarind margarita"
+   ],
+   "facts": [
+    "Family-run since 1920",
+    "Started out selling tortillas",
+    "Patio dining out back"
+   ],
+   "since": 1920,
+   "photo": {
+    "src": "assets/places/mijares-roadside-sign.jpg",
+    "credit": "Caterpillar84",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mijares_backlit.png",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.mijaresrestaurant.com/",
+    "https://theinfatuation.com/los-angeles/reviews/mijares-mexican-restaurant",
+    "https://en.wikipedia.org/wiki/Mijares_Mexican_Restaurant"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n14105999156": {
+   "name": "Mike's Guitar Parlor",
+   "at": [
+    33.862433,
+    -118.399217
+   ],
+   "known": "Vintage guitars",
+   "sources": [
+    "http://mikesguitarparlor.com/"
+   ],
+   "checked": "2026-12-04"
+  },
+  "n8583889131": {
+   "name": "Milla Chocolates",
+   "at": [
+    34.025122,
+    -118.395246
+   ],
+   "known": "Handmade chocolates",
+   "sources": [
+    "https://www.millachocolates.com/"
+   ],
+   "checked": "2026-12-03"
+  },
+  "n14152489625": {
+   "name": "Mini Kabob",
+   "at": [
+    34.140952,
+    -118.258585
+   ],
+   "facts": [
+    "On Vine Street since 1987"
+   ],
+   "since": 1987,
+   "sources": [
+    "https://mini-kabob.com/"
+   ],
+   "checked": "2026-11-24"
+  },
+  "w838949272": {
+   "name": "Mitla Cafe",
+   "at": [
+    34.110412,
+    -117.314224
+   ],
+   "known": "Tacos dorados on Route 66 since 1937",
+   "order": [
+    "Tacos dorados",
+    "Chiles rellenos",
+    "Albondigas soup"
+   ],
+   "facts": [
+    "Its tacos inspired Taco Bell's",
+    "Published hours differ, so call first"
+   ],
+   "since": 1937,
+   "photo": {
+    "src": "assets/places/mitla-cafe-east.jpg",
+    "credit": "RightCowLeftCoast",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mitla_Cafe_east_exterior.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://savingplaces.org/stories/the-mitla-cafe",
+    "https://www.cbsnews.com/news/recipe-mitla-cafe-chile-rellenos/",
+    "http://www.mitlacafesb.com/wp-content/uploads/2016/06/Menu-Sheets.pdf"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n5027595421": {
+   "name": "Molly Malone's",
+   "at": [
+    34.065278,
+    -118.361666
+   ],
+   "known": "Live music in an Irish pub",
+   "order": [
+    "Guinness on tap",
+    "Sasha's Irish Red"
+   ],
+   "facts": [
+    "Live music since 1969",
+    "Reopened after a June 2024 fire"
+   ],
+   "since": 1969,
+   "hours": "Th-Fr 11:00-02:00; Sa-We 18:00-02:00",
+   "hoursFrom": "mollymalonesla.com",
+   "addr": "575 South Fairfax Avenue, Los Angeles",
+   "photo": {
+    "src": "assets/places/molly-malones-facade.jpg",
+    "credit": "Downtowngal",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Molly_Malones_Los_Angeles.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://mollymalonesla.com/los-angeles-fairfax-district-molly-malone-s-irish-pub-live-music-booking"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n600501584": {
+   "name": "Musso & Frank",
+   "at": [
+    34.101756,
+    -118.335298
+   ],
+   "known": "Martinis and old-Hollywood dining since 1919",
+   "order": [
+    "Martini",
+    "Flannel cakes",
+    "Chicken pot pie (Thursdays)"
+   ],
+   "facts": [
+    "Its sign reads “Oldest in Hollywood”"
+   ],
+   "since": 1919,
+   "photo": {
+    "src": "assets/places/musso-frank-sign.jpg",
+    "credit": "Gary Minnaert",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Musso%26Franks_01a.jpg"
+   },
+   "sources": [
+    "https://www.theinfatuation.com/los-angeles/reviews/musso-frank-grill",
+    "https://mussoandfrank.com/about/history/",
+    "https://www.opentable.com/musso-and-frank-grill?ot_marketing=true"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n5121788604": {
+   "name": "Mystery Pier Books",
+   "at": [
+    34.090466,
+    -118.383826
+   ],
+   "known": "First editions, since 1998",
+   "since": 1998,
+   "sources": [
+    "https://thebreakoutroom.substack.com/p/la-but-make-it-intellectual-mystery",
+    "https://www.mysterypierbooks.com/"
+   ],
+   "checked": "2026-11-13"
+  },
+  "n5857669196": {
+   "name": "Mystic Museum",
+   "at": [
+    34.169327,
+    -118.342028
+   ],
+   "known": "Oddities, antiques and horror-themed exhibits",
+   "order": [
+    "Oddities and antiques",
+    "Goth fashion and home decor"
+   ],
+   "facts": [
+    "Rotating horror art shows",
+    "Began in 2013 as Bearded Lady Vintage & Oddities"
+   ],
+   "since": 2013,
+   "photo": {
+    "src": "assets/places/mystic-museum-coffin.jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Mystic_Museum,_Burbank,_California_(2).jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.themysticmuseum.com/pages/our-story",
+    "https://www.timeout.com/los-angeles/museums/bearded-ladys-mystic-museum"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n10744564554": {
+   "name": "Neighbors Skate Shop",
+   "at": [
+    34.004722,
+    -118.33128
+   ],
+   "known": "The skate ramp out front",
+   "sources": [
+    "https://www.neighborsskateshop.com/"
+   ],
+   "checked": "2026-11-25"
+  },
+  "w1159269574": {
+   "name": "Neptune's Net",
+   "at": [
+    34.053245,
+    -118.962507
+   ],
+   "known": "Seafood baskets on Pacific Coast Highway",
+   "order": [
+    "Seafood baskets",
+    "New England clam chowder"
+   ],
+   "facts": [
+    "Open 365 days a year",
+    "On the coast since 1956"
+   ],
+   "since": 1956,
+   "photo": {
+    "src": "assets/places/neptunes-net-sign.jpg",
+    "credit": "Donmike10",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Neptune%27s_Net.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://neptunesnet.com/menu/",
+    "https://www.traveltodayla.com/post/secrets-of-malibu"
+   ],
+   "checked": "2026-12-29"
+  },
+  "w407397935": {
+   "name": "Niko's Pizzeria",
+   "at": [
+    33.738504,
+    -118.28555
+   ],
+   "facts": [
+    "Opened by Niko Tsouloufas"
+   ],
+   "sources": [
+    "https://sanpedrotoday.com/2020/11/26/greeks-have-given-us-more-than-food-for-thought/"
+   ],
+   "checked": "2026-11-23"
+  },
+  "n12543009127": {
+   "name": "North Figueroa Bookshop",
+   "at": [
+    34.111576,
+    -118.18841
+   ],
+   "facts": [
+    "Run by two L.A. presses"
+   ],
+   "sources": [
+    "https://www.timeout.com/los-angeles/shopping/north-figueroa-bookshop",
+    "https://www.shelf-awareness.com/theshelf/2022-11-09/north_figueroa_bookshop_opens_in_los_angeles.html",
+    "https://northfigbookshop.com/"
+   ],
+   "checked": "2026-11-26"
+  },
+  "w429687971": {
+   "name": "North Hollywood Diner",
+   "at": [
+    34.16511,
+    -118.378267
+   ],
+   "facts": [
+    "Its sign says “Since 1959”"
+   ],
+   "photo": {
+    "src": "assets/places/noho-diner-sign.jpg",
+    "credit": "Sony 1992",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Los_Angeles_CA_20180414_(8).jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Los_Angeles_CA_20180414_(8).jpg"
+   ],
+   "checked": "2026-12-16"
+  },
+  "n14152286102": {
+   "name": "On Maritime Records",
+   "at": [
+    34.110493,
+    -118.196783
+   ],
+   "known": "DJ classes",
+   "sources": [
+    "https://www.timeout.com/los-angeles/shopping/on-maritime-records"
+   ],
+   "checked": "2026-11-26"
+  },
+  "n3732291566": {
+   "name": "Once Up On a Time",
+   "title": "Once Upon a Time",
+   "at": [
+    34.205231,
+    -118.225528
+   ],
+   "known": "Children's books, since 1966",
+   "since": 1966,
+   "sources": [
+    "https://shoponceuponatime.com/our-story"
+   ],
+   "checked": "2026-11-18"
+  },
+  "n529213054": {
+   "name": "Original Pantry Café",
+   "at": [
+    34.046372,
+    -118.262898
+   ],
+   "known": "A downtown diner since 1924",
+   "facts": [
+    "L.A. Historic-Cultural Monument No. 255",
+    "Reopened on Nov. 19, 2026",
+    "Open daily from 7 am"
+   ],
+   "since": 1924,
+   "photo": {
+    "src": "assets/places/original-pantry-corner.jpg",
+    "credit": "The Erica Chang",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Original_Pantry_Cafe,_Los_Angeles_USA_-_panoramio.jpg",
+    "changes": "resized",
+    "pos": "62% 24%"
+   },
+   "sources": [
+    "https://labusinessjournal.com/small-business/downtowns-classic-pantry-restaurant-reopens-its-doors/",
+    "https://www.originalpantryla.com/",
+    "https://en.wikipedia.org/wiki/Original_Pantry_Cafe"
+   ],
+   "checked": "2026-12-16"
+  },
+  "n6481705991": {
+   "name": "Orochon Ramen",
+   "at": [
+    34.049842,
+    -118.242339
+   ],
+   "known": "Spicy ramen and its Wall of Fame",
+   "sources": [
+    "https://www.orochonramenla.com/"
+   ],
+   "checked": "2026-11-15"
+  },
+  "w442256857": {
+   "name": "Otafuku",
+   "at": [
+    33.880431,
+    -118.309375
+   ],
+   "known": "Soba made by hand every day",
+   "sources": [
+    "https://www.timeout.com/los-angeles/restaurants/otafuku",
+    "https://eattheworldla.substack.com/p/otafuku-japanese-izakaya-gardena"
+   ],
+   "checked": "2026-11-20"
+  },
+  "n10746685295": {
+   "name": "Oyster Gourmet",
+   "at": [
+    34.051153,
+    -118.249303
+   ],
+   "known": "Oysters at a stall whose canvas panels open and close",
+   "order": [
+    "Oysters",
+    "Sea urchin",
+    "Clams"
+   ],
+   "facts": [
+    "Inside Grand Central Market"
+   ],
+   "photo": {
+    "src": "assets/places/oyster-gourmet-sign.jpg",
+    "credit": "Missvain",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Grand_Central_Market_-_February_2024_-_Sarah_Stierch_01.jpg",
+    "changes": "cropped, resized",
+    "pos": "0% 70%"
+   },
+   "sources": [
+    "https://lamag.com/dining/oyster-gourmet-opens-grand-central-market-oct-30/",
+    "https://www.theinfatuation.com/los-angeles/reviews/the-oyster-gourmet",
+    "https://grandcentralmarket.com/vendor/the-oyster-gourmet/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n12247353540": {
+   "name": "Palma Restaurant",
+   "at": [
+    34.18337,
+    -118.309813
+   ],
+   "known": "Italian fine dining with steak and seafood",
+   "order": [
+    "Grilled Spanish octopus"
+   ],
+   "facts": [
+    "Fine dining with a dress code"
+   ],
+   "photo": {
+    "src": "assets/places/palma-ristorante-wall.jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Palma_Ristorante,_Burbank,_California.jpg",
+    "changes": "resized",
+    "pos": "50% 0%"
+   },
+   "sources": [
+    "https://palmausa.com/",
+    "https://opentable.com/r/palma-burbank"
+   ],
+   "checked": "2026-12-29"
+  },
+  "w420324669": {
+   "name": "Pann's Coffee Shop",
+   "at": [
+    33.978149,
+    -118.370574
+   ],
+   "known": "Chicken and waffles in a Googie diner",
+   "order": [
+    "Chicken and waffles",
+    "Fried chicken with a biscuit"
+   ],
+   "facts": [
+    "Open since 1958",
+    "Classic Googie design",
+    "Breakfast and lunch only"
+   ],
+   "since": 1958,
+   "sources": [
+    "https://panns.com/food/chicken-and-waffles"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n12829458500": {
+   "name": "Paper Cola",
+   "at": [
+    34.102267,
+    -118.110761
+   ],
+   "known": "Goodies from Japan",
+   "sources": [
+    "https://papercola.com/"
+   ],
+   "checked": "2026-12-01"
+  },
+  "n13343054523": {
+   "name": "Paper Plant Co",
+   "at": [
+    34.0652,
+    -118.238133
+   ],
+   "known": "Japanese pens and notebooks",
+   "sources": [
+    "https://paperplant.co/pages/meet-the-paper-plant-co-team"
+   ],
+   "checked": "2026-11-23"
+  },
+  "w564756126": {
+   "name": "Pappy & Harriet's",
+   "at": [
+    34.156375,
+    -116.493046
+   ],
+   "known": "Open-fire Santa Maria barbecue and live music",
+   "order": [
+    "Santa Maria tri-tip",
+    "Chili nachos with tri-tip chili"
+   ],
+   "facts": [
+    "In Pioneertown, built in 1946 as a movie set",
+    "Pappy & Harriet's since 1982",
+    "Paul McCartney played here"
+   ],
+   "since": 1982,
+   "photo": {
+    "src": "assets/places/pappy-harriets-sign.jpg",
+    "credit": "PMDrive1061",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pioneertown_pappys.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.visitcalifornia.com/experience/pappy-harriets-pioneertown-palace/",
+    "https://sandiegomagazine.com/archive/road-trip-pappy-and-harriets/",
+    "https://en.wikipedia.org/wiki/Pappy_%26_Harriet%27s",
+    "https://pappyandharriets.com/info/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n9854569195": {
+   "name": "Park's BBQ",
+   "at": [
+    34.054002,
+    -118.292041
+   ],
+   "facts": [
+    "Opened in 2003"
+   ],
+   "since": 2003,
+   "sources": [
+    "https://discoverlosangeles.com/eat-drink/parks-bbq-0"
+   ],
+   "checked": "2026-11-19"
+  },
+  "w414598734": {
+   "name": "Pebbles",
+   "at": [
+    34.090247,
+    -118.604084
+   ],
+   "known": "Women's and kids' clothing",
+   "sources": [
+    "https://www.rambletopanga.com/guide/topanga-canyon",
+    "https://topanganewtimes.com/2025/12/12/window-shopping-in-topanga/"
+   ],
+   "checked": "2026-11-22"
+  },
+  "n470872073": {
+   "name": "Philippe The Original",
+   "at": [
+    34.059674,
+    -118.236941
+   ],
+   "known": "French dipped sandwiches and hot mustard",
+   "order": [
+    "Beef French dip",
+    "Lamb French dip",
+    "Pickled eggs"
+   ],
+   "facts": [
+    "Open since 1908",
+    "Says it invented the French dip",
+    "On Alameda Street since 1951"
+   ],
+   "since": 1908,
+   "photo": {
+    "src": "assets/places/philippe-counter.jpg",
+    "credit": "Bobak Ha'Eri",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:120207-LA-Philippes.jpg",
+    "changes": "resized",
+    "pos": "50% 20%"
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Philippe_the_Original",
+    "https://philippes.com/french-dipped-sandwiches/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n5322500507": {
+   "name": "Phoenix Bakery",
+   "at": [
+    34.065948,
+    -118.236662
+   ],
+   "known": "Strawberry whipped cream cake",
+   "order": [
+    "Strawberry whipped cream cake",
+    "Almond cookies"
+   ],
+   "facts": [
+    "Founded in 1938",
+    "On North Broadway since 1977"
+   ],
+   "since": 1938,
+   "photo": {
+    "src": "assets/places/phoenix-bakery-sign.jpg",
+    "credit": "Cory Doctorow",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Phoenix_Bakery_sign,_Chinatown,_Los_Angeles,_California,_USA.jpg",
+    "changes": "resized",
+    "pos": "50% 62%"
+   },
+   "sources": [
+    "https://www.nbclosangeles.com/local-2/phoenix-bakery-chinatown-los-angeles-oldest-family-owned-chinese-bakery/3421925/",
+    "https://huntington.org/verso/sweet-success-phoenix-bakery",
+    "https://www.laconservancy.org/learn/historic-places/phoenix-bakery"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n13433505974": {
+   "name": "Pie 'n Burger",
+   "at": [
+    34.136105,
+    -118.131422
+   ],
+   "known": "Burgers and pie, since 1963",
+   "since": 1963,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Pie_%27n_Burger"
+   ],
+   "checked": "2026-11-13"
+  },
+  "n11992716119": {
+   "name": "Pigeon's Roller Skate Shop",
+   "at": [
+    33.771616,
+    -118.165599
+   ],
+   "facts": [
+    "The shop opened in 2019"
+   ],
+   "since": 2019,
+   "addr": "2148 East 4th Street, Long Beach",
+   "sources": [
+    "https://pigeonskates.com/pages/visit-long-beach"
+   ],
+   "checked": "2026-11-27"
+  },
+  "n9877073527": {
+   "name": "Pine and Crane DTLA",
+   "at": [
+    34.040858,
+    -118.262356
+   ],
+   "known": "Taiwanese small plates, dumplings and noodles",
+   "order": [
+    "Dan dan noodles",
+    "Fan tuan",
+    "Beef roll"
+   ],
+   "facts": [
+    "Fan tuan is served 8 to 11 am only",
+    "This is the downtown branch. The first is in Silver Lake."
+   ],
+   "hours": "Mo-Su 08:00-22:00",
+   "hoursFrom": "pineandcrane.com",
+   "photo": {
+    "src": "assets/places/pine-crane-dtla.jpg",
+    "credit": "Benoît Prieur",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pine_and_Crane_DTLA,_July_2023.JPG",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.pineandcrane.com/dtla",
+    "https://www.theinfatuation.com/los-angeles/guides/best-restaurants-staples-center-la-live"
+   ],
+   "checked": "2026-12-29"
+  },
+  "w423889767": {
+   "name": "Pinks Hot Dogs",
+   "title": "Pink's Hot Dogs",
+   "at": [
+    34.083903,
+    -118.344282
+   ],
+   "known": "Chili dogs from a family hot dog stand",
+   "order": [
+    "Stretch chili dog",
+    "Bacon Burrito Dog",
+    "Polish dog with mustard, chili and onions"
+   ],
+   "facts": [
+    "Hot dogs since 1939"
+   ],
+   "since": 1939,
+   "addr": "709 North La Brea Avenue, Los Angeles",
+   "photo": {
+    "src": "assets/places/pinks-stand.jpg",
+    "credit": "Benoît Prieur",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pink%27s_Hot_Dogs_(Los_Angeles)_July_2023.jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Pink's_Hot_Dogs",
+    "https://www.pinkshollywood.com/menu/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n5038088922": {
+   "name": "Pizzeria Mozza",
+   "at": [
+    34.083093,
+    -118.338874
+   ],
+   "known": "Pizza from Nancy Silverton's pizzeria",
+   "order": [
+    "Meat Lover's pizza: bacon, pepperoni, guanciale and fennel sausage"
+   ],
+   "facts": [
+    "Turned 20 in November 2026"
+   ],
+   "since": 2006,
+   "addr": "641 North Highland Avenue, Los Angeles, 90036",
+   "photo": {
+    "src": "assets/places/mozza-meat-pizza.jpg",
+    "credit": "T.Tseng",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bacon,_Salame,_Fennel_Sausage,_Guanciale,_Tomato_%26_Mozzarella_(27443709751).jpg",
+    "changes": "resized",
+    "pos": "51% 52%"
+   },
+   "sources": [
+    "https://www.pizzeriamozza.com/los-angeles-menu/",
+    "https://www.foodjournalmagazine.com/post/pizzeria-mozza-is-serving-its-original-menu-at-original-prices-on-november-14"
+   ],
+   "checked": "2026-12-16"
+  },
+  "e5": {
+   "name": "Pizzeria Sei",
+   "at": [
+    34.023105,
+    -118.41053
+   ],
+   "known": "Tokyo-style Neapolitan pizza",
+   "order": [
+    "Sei Margherita, with buffalo mozzarella"
+   ],
+   "facts": [
+    "Run by husband and wife William Joo and Jennifer So"
+   ],
+   "photo": {
+    "src": "assets/places/pizzeria-sei-margherita.jpg",
+    "credit": "RightCowLeftCoast",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pizzeria_Sei_margherita_pizza.jpg",
+    "changes": "resized",
+    "pos": "47% 45%"
+   },
+   "sources": [
+    "https://www.timeout.com/los-angeles/restaurants/pizzeria-sei-palms"
+   ],
+   "checked": "2026-12-21"
+  },
+  "n14055273264": {
+   "name": "Plant Material",
+   "at": [
+    34.113718,
+    -118.236093
+   ],
+   "known": "California native plants",
+   "sources": [
+    "https://plant-material.com/"
+   ],
+   "checked": "2026-12-05"
+  },
+  "w471928858": {
+   "name": "Playclothes",
+   "at": [
+    34.169611,
+    -118.340982
+   ],
+   "known": "Vintage clothing from the 1920s to the 2000s",
+   "sources": [
+    "https://playclothesvintage.com/",
+    "https://www.timeout.com/los-angeles/shopping/playclothes",
+    "https://visitburbank.com/what-to-do/shopping/playclothes-vintage-fashions/"
+   ],
+   "checked": "2026-12-04"
+  },
+  "n10863416122": {
+   "name": "P M Sounds",
+   "title": "PM Sounds",
+   "at": [
+    33.73866,
+    -118.286206
+   ],
+   "known": "Jazz, its specialty",
+   "sources": [
+    "https://www.discoversanpedro.org/event-details/pm-sounds-first-thursday-beat-battery-san-pedro"
+   ],
+   "checked": "2026-11-19"
+  },
+  "n5859490686": {
+   "name": "Poo-Bah Record Shop",
+   "at": [
+    34.145945,
+    -118.095953
+   ],
+   "known": "Records, since 1971",
+   "since": 1971,
+   "sources": [
+    "https://www.timeout.com/los-angeles/shopping/poo-bah-record-shop",
+    "https://poobah.com/"
+   ],
+   "checked": "2026-12-03"
+  },
+  "n5996730826": {
+   "name": "Quality Seafood Inc.",
+   "at": [
+    33.8407,
+    -118.390697
+   ],
+   "known": "A seafood market since 1953",
+   "since": 1953,
+   "sources": [
+    "https://www.timeout.com/los-angeles/restaurants/quality-seafood",
+    "https://thesouthbayclub.com/lobsterfest-is-back-at-quality-seafood-in-redondo-beach/"
+   ],
+   "checked": "2026-11-13"
+  },
+  "w1540720844": {
+   "name": "Quiltillion",
+   "at": [
+    34.265111,
+    -118.516652
+   ],
+   "known": "Fabric for quilters",
+   "sources": [
+    "https://www.quiltillion.com/"
+   ],
+   "checked": "2026-12-03"
+  },
+  "n7050325491": {
+   "name": "Rae's Restaurant",
+   "at": [
+    34.025002,
+    -118.45961
+   ],
+   "known": "Biscuits and gravy at a classic diner",
+   "order": [
+    "Biscuits and gravy",
+    "Pancakes",
+    "Cinnamon rolls"
+   ],
+   "facts": [
+    "A diner since 1958",
+    "Bring cash: it is reported to be cash only"
+   ],
+   "since": 1958,
+   "photo": {
+    "src": "assets/places/raes-restaurant-sign.jpg",
+    "credit": "Cbl62",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rae%27s_Restaurant,_Pico_Boulevard.JPG",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.santamonica.com/restaurants/santa-monica-restaurants-with-unique-history/",
+    "https://airmail.news/issues/2026-7-4/raes",
+    "https://www.theinfatuation.com/los-angeles/reviews/raes-restaurant",
+    "https://laist.com/news/food/a-real-value-meal-classic-eats-at-r"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n13991343764": {
+   "name": "Rafu Bussan, Inc",
+   "at": [
+    34.046906,
+    -118.238892
+   ],
+   "facts": [
+    "Open since 1958"
+   ],
+   "since": 1958,
+   "sources": [
+    "https://rafu.com/2024/08/20-legacy-businesses-to-visit-in-little-tokyo/",
+    "https://rafubussaninc.com/"
+   ],
+   "checked": "2026-11-17"
+  },
+  "n11704581569": {
+   "name": "Rahel Ethiopian Vegan Cuisine",
+   "at": [
+    34.056827,
+    -118.364636
+   ],
+   "known": "100% vegan Ethiopian cooking",
+   "sources": [
+    "https://rahelethiopianvegancuisine.com/",
+    "https://timeout.com/los-angeles/restaurants/rahel-ethiopian-vegan-cuisine",
+    "https://www.happycow.net/reviews/rahels-vegan-cuisine-los-angeles-4917"
+   ],
+   "checked": "2026-11-24"
+  },
+  "n11395319148": {
+   "name": "Random Acts of Breadness",
+   "at": [
+    34.172654,
+    -118.332217
+   ],
+   "known": "Sourdough from a micro-bakery",
+   "facts": [
+    "Opened in 2021"
+   ],
+   "since": 2021,
+   "sources": [
+    "https://myburbank.com/?p=161442"
+   ],
+   "checked": "2026-11-13"
+  },
+  "n13508527815": {
+   "name": "Re:Bakesic",
+   "at": [
+    34.094462,
+    -118.123505
+   ],
+   "known": "Ethiopian espresso and fresh pastries",
+   "sources": [
+    "https://order.online/store/-40478178/"
+   ],
+   "checked": "2026-11-13"
+  },
+  "n10276554612": {
+   "name": "Record Surplus",
+   "at": [
+    34.038595,
+    -118.467324
+   ],
+   "known": "Records, since 1985",
+   "since": 1985,
+   "addr": "12436 Santa Monica Boulevard, Los Angeles",
+   "sources": [
+    "https://www.timeout.com/los-angeles/shopping/record-surplus"
+   ],
+   "checked": "2026-11-28"
+  },
+  "n5036951925": {
+   "name": "République",
+   "at": [
+    34.064158,
+    -118.343766
+   ],
+   "known": "Pastries from its bakery counter",
+   "order": [
+    "Pastries from the counter"
+   ],
+   "facts": [
+    "Charlie Chaplin built the building in the 1920s",
+    "Opened as République in 2013"
+   ],
+   "since": 2013,
+   "photo": {
+    "src": "assets/places/republique-dining-room.jpg",
+    "credit": "Eric Polk",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:R%C3%A9publique_Restaurant.jpg",
+    "changes": "resized",
+    "pos": "40% 50%"
+   },
+   "sources": [
+    "https://laist.com/news/food/republique-the-powerhouse-restaurant-that-almost-wasnt",
+    "https://www.timeout.com/los-angeles/restaurants/republique"
+   ],
+   "checked": "2026-12-17"
+  },
+  "n13958383109": {
+   "name": "Revenge Of",
+   "at": [
+    34.114708,
+    -118.235866
+   ],
+   "known": "The pinball room inside",
+   "sources": [
+    "https://revengeof.com/pages/about"
+   ],
+   "checked": "2026-12-05"
+  },
+  "n6611721961": {
+   "name": "Rip City Skates",
+   "at": [
+    34.034399,
+    -118.473261
+   ],
+   "known": "Skate decks, vintage ones included",
+   "order": [
+    "Skate decks, including Powell Peralta",
+    "Vintage decks",
+    "Longboards and cruisers"
+   ],
+   "facts": [
+    "Skateboards since 1978"
+   ],
+   "since": 1978,
+   "photo": {
+    "src": "assets/places/rip-city-skates-storefront.jpg",
+    "credit": "LittleT889",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rip_City_Skates.jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://www.laweekly.com/best-skateboard-shop/",
+    "https://www.ripcity.net/",
+    "https://en.wikipedia.org/wiki/Rip_City_Skates",
+    "https://thetrickbook.com/shops/rip-city-skates-santa-monica"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n1138377871": {
+   "name": "Russell's",
+   "at": [
+    34.146504,
+    -118.150332
+   ],
+   "facts": [
+    "A diner since 1930"
+   ],
+   "since": 1930,
+   "sources": [
+    "https://www.visitpasadena.com/directory/russells/"
+   ],
+   "checked": "2026-12-04"
+  },
+  "n14160188132": {
+   "name": "RWT Collective",
+   "at": [
+    34.038616,
+    -118.442038
+   ],
+   "known": "Card game tournaments",
+   "sources": [
+    "https://www.rwtcollective.com/"
+   ],
+   "checked": "2026-11-30"
+  },
+  "n2874962993": {
+   "name": "Saigon Eden",
+   "at": [
+    34.103183,
+    -118.086453
+   ],
+   "known": "Pho with a 12-hour broth",
+   "sources": [
+    "https://saigon-eden.com/",
+    "https://www.timeout.com/los-angeles/restaurants/saigon-eden"
+   ],
+   "checked": "2026-11-19"
+  },
+  "n11757296440": {
+   "name": "Sapp Coffee Shop",
+   "at": [
+    34.102075,
+    -118.303266
+   ],
+   "known": "Boat noodles",
+   "sources": [
+    "https://theinfatuation.com/los-angeles/reviews/sapp-coffee-shop",
+    "https://eattheworldla.substack.com/p/sapp-coffee-shop"
+   ],
+   "checked": "2026-11-22"
+  },
+  "n8971277113": {
+   "name": "Sarita's Pupuseria",
+   "at": [
+    34.050885,
+    -118.248857
+   ],
+   "known": "Handmade Salvadoran pupusas with many fillings",
+   "order": [
+    "Pupusas revueltas with curtido",
+    "Loroco con queso pupusa",
+    "Fried plantains"
+   ],
+   "facts": [
+    "Inside Grand Central Market since 1998",
+    "Seen in La La Land"
+   ],
+   "since": 1998,
+   "photo": {
+    "src": "assets/places/saritas-pupusa.jpg",
+    "credit": "Missvain",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sarita%27s_Pupuseria_-_February_2024_-_Sarah_Stierch_01.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://laist.com/news/food/best-pupusas-los-angeles",
+    "https://grandcentralmarket.com/grand-central-market-inducted-into-la-times-best-restaurants-hall-of-fame/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n13970859996": {
+   "name": "Scarantino's Italian Inn",
+   "at": [
+    34.142601,
+    -118.230532
+   ],
+   "facts": [
+    "Family owned since 1967"
+   ],
+   "since": 1967,
+   "sources": [
+    "https://scarantinos.com/"
+   ],
+   "checked": "2026-11-14"
+  },
+  "n4732855179": {
+   "name": "Scavenger's Paradise",
+   "at": [
+    34.168823,
+    -118.344681
+   ],
+   "known": "Salvaged gates and lighting",
+   "sources": [
+    "https://www.creativehandbook.com/pro/scavengers-paradise",
+    "https://www.theacme.com/directory/SCAVENGERS-PARADISE.html"
+   ],
+   "checked": "2026-11-19"
+  },
+  "n8300188893": {
+   "name": "Seafood Palace",
+   "at": [
+    34.062111,
+    -118.131786
+   ],
+   "known": "Chiu Chow-style house special crab",
+   "order": [
+    "House special crab, fried with chilies and garlic"
+   ],
+   "photo": {
+    "src": "assets/places/seafood-palace-garlic-crab.jpg",
+    "credit": "T.Tseng",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:House_special_garlic_crab_(25145444483).jpg",
+    "changes": "resized",
+    "pos": "55% 45%"
+   },
+   "sources": [
+    "https://all-things-andy-gavin.com/2022/06/28/seafood-palace-redux/",
+    "https://theminty.com/2017/09/12/sgv-crab-dinner-at-seafood-palace"
+   ],
+   "checked": "2026-12-21"
+  },
+  "n12377109000": {
+   "name": "Seongbukdong",
+   "at": [
+    34.064001,
+    -118.294378
+   ],
+   "known": "Braised short ribs",
+   "sources": [
+    "https://www.laweekly.com/braised-short-ribs-at-seongbukdong/",
+    "https://theinfatuation.com/los-angeles/reviews/seongbukdong"
+   ],
+   "checked": "2026-12-05"
+  },
+  "n9966745656": {
+   "name": "Shaherzad",
+   "at": [
+    34.05494,
+    -118.44122
+   ],
+   "known": "Persian kabobs and daily-changing stews",
+   "order": [
+    "Koobideh kabob",
+    "Soltani kabob",
+    "Fesenjan over saffron rice"
+   ],
+   "facts": [
+    "Kabobs since 1982",
+    "The stews change daily"
+   ],
+   "since": 1982,
+   "photo": {
+    "src": "assets/places/shaherzad-sign.jpg",
+    "credit": "Zereshk",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tehrangeles_Nima2.JPG",
+    "changes": "cropped, resized",
+    "pos": "50% 69%"
+   },
+   "sources": [
+    "https://www.timeout.com/los-angeles/restaurants/shaherzad",
+    "https://www.theinfatuation.com/los-angeles/reviews/shaherzad-restaurant",
+    "https://www.aol.com/news/l-persian-restaurants-offer-sanctuary-100000441.html"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n13462996080": {
+   "name": "Shakers",
+   "at": [
+    34.118692,
+    -118.150614
+   ],
+   "known": "Its 1965 Googie building",
+   "sources": [
+    "https://southpasadena.net/eat/shakers/",
+    "https://www.iamnotastalker.com/2016/03/28/shakers-family-restaurant-from-old-school"
+   ],
+   "checked": "2026-11-16"
+  },
+  "n2490559041": {
+   "name": "Shamshiri Grill",
+   "at": [
+    34.051529,
+    -118.438246
+   ],
+   "facts": [
+    "Open since 1981"
+   ],
+   "since": 1981,
+   "sources": [
+    "https://shamshiri.com/"
+   ],
+   "checked": "2026-11-18"
+  },
+  "w471957350": {
+   "name": "Shiraz",
+   "at": [
+    34.144203,
+    -118.248682
+   ],
+   "known": "Persian cooking, since 1986",
+   "since": 1986,
+   "sources": [
+    "https://www.shirazrestaurant.net/shiraz-glendale/"
+   ],
+   "checked": "2026-11-24"
+  },
+  "w412293745": {
+   "name": "Simply Wholesome",
+   "at": [
+    33.988637,
+    -118.35453
+   ],
+   "known": "Health food, since 1984",
+   "since": 1984,
+   "sources": [
+    "https://pbssocal.org/shows/broken-bread/simply-wholesome-makes-a-case-for-black-health-and-ownership",
+    "https://nhm.org/stories/simply-wholesome"
+   ],
+   "checked": "2026-11-30"
+  },
+  "n911489250": {
+   "name": "Skylight Books",
+   "at": [
+    34.104207,
+    -118.291618
+   ],
+   "facts": [
+    "Open since 1996"
+   ],
+   "since": 1996,
+   "sources": [
+    "https://losangelesliterature.com/2022/05/11/how-skylight-became-one-of-l-a-s-most-beloved-indie-bookstores/",
+    "https://laist.com/news/entertainment/skylight-20",
+    "https://overlookmaps.com/events/at-skylight-june-19-cory-doctorow-presents-the-reverse-centaurs-guide-to-life-after-ai-w-brian-merchant-5369796489869952"
+   ],
+   "checked": "2026-11-21"
+  },
+  "n2856383547": {
+   "name": "Sole Folks",
+   "at": [
+    34.005407,
+    -118.331694
+   ],
+   "known": "A nonprofit retail co-op",
+   "sources": [
+    "https://www.timeout.com/los-angeles/shopping/sole-folks",
+    "https://cfda.com/news/meet-sole-folks-the-south-central-la-non-profit-for-promising-design-talent/",
+    "https://lastandardnewspaper.com/index.php/lifestyle/920-sole-folks-in-leimert-park-village.html"
+   ],
+   "checked": "2026-11-25"
+  },
+  "n2698235556": {
+   "name": "Some Crust Bakery",
+   "at": [
+    34.095079,
+    -117.718059
+   ],
+   "facts": [
+    "A bakery since 1916"
+   ],
+   "since": 1916,
+   "sources": [
+    "https://claremont-courier.com/?p=37260"
+   ],
+   "checked": "2026-11-28"
+  },
+  "n2168231371": {
+   "name": "Soot Bull Jeep",
+   "at": [
+    34.057582,
+    -118.29591
+   ],
+   "known": "Real charcoal grills",
+   "sources": [
+    "https://www.timeout.com/los-angeles/restaurants/soot-bull-jeep"
+   ],
+   "checked": "2026-11-19"
+  },
+  "n14144851618": {
+   "name": "Spoon House | Bakery and Restaurant",
+   "title": "Spoon House",
+   "at": [
+    33.890086,
+    -118.304958
+   ],
+   "known": "Japanese-style spaghetti",
+   "sources": [
+    "https://www.gayot.com/restaurants/spoon-house-gardena-ca-90247_2la070204.html"
+   ],
+   "checked": "2026-11-20"
+  },
+  "n9773757139": {
+   "name": "Spyder",
+   "at": [
+    33.884587,
+    -118.410436
+   ],
+   "known": "Surfboards, since 1978",
+   "since": 1978,
+   "addr": "1116 Manhattan Avenue, Manhattan Beach",
+   "sources": [
+    "https://spydersurf.com/pages/about-us",
+    "https://easyreadernews.com/best-of-the-beach-2026-surf-shop-spyder-surf"
+   ],
+   "checked": "2026-12-01"
+  },
+  "w441993914": {
+   "name": "Stars Antique Market",
+   "at": [
+    33.864163,
+    -118.39629
+   ],
+   "known": "7,000 square feet of antiques",
+   "sources": [
+    "https://www.starsantiquemarket.com/"
+   ],
+   "checked": "2026-12-04"
+  },
+  "n5862929753": {
+   "name": "Stories Books & Cafe",
+   "at": [
+    34.07732,
+    -118.2591
+   ],
+   "known": "Books and a café, since 2008",
+   "since": 2008,
+   "sources": [
+    "https://www.timeout.com/los-angeles/restaurants/stories-books-and-cafe",
+    "https://ma.to/venue/storiesbooksandcafe"
+   ],
+   "checked": "2026-11-24"
+  },
+  "n12327516256": {
+   "name": "Street Faire Antiques",
+   "at": [
+    33.834549,
+    -118.315406
+   ],
+   "known": "Hosting a monthly faire",
+   "sources": [
+    "https://www.torranceca.gov/Our-Community/Events/Downtown-Torrance-Antique-Street-Faire",
+    "https://www.torrancechamber.com/out-about-torrance-antique-street-faire/",
+    "https://www.streetfaireantiques.com/"
+   ],
+   "checked": "2026-11-25"
+  },
+  "n2162278863": {
+   "name": "Summerhill Antiques",
+   "at": [
+    33.78719,
+    -117.853303
+   ],
+   "known": "Lighting, since 1995",
+   "since": 1995,
+   "addr": "110 South Glassell Street, Orange",
+   "sources": [
+    "http://www.summerhillantiques.com/",
+    "https://orangereview.com/business/5/summerhill-limited"
+   ],
+   "checked": "2026-11-18"
+  },
+  "n8441556945": {
+   "name": "Sunnin Lebanese Café",
+   "at": [
+    34.050537,
+    -118.437399
+   ],
+   "known": "Lebanese shawarma, kabob plates and mezze",
+   "order": [
+    "Shawarma",
+    "Falafel",
+    "Fried cauliflower"
+   ],
+   "facts": [
+    "Shawarma carved off the spit"
+   ],
+   "photo": {
+    "src": "assets/places/sunnin-westwood.jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sunnin_Lebanese_Cafe_(Westwood,_Los_Angeles).jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://sunnin.com/menu/",
+    "https://www.theinfatuation.com/los-angeles/reviews/sunnin-lebanese-cafe"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n6488887072": {
+   "name": "Sushi Gen",
+   "at": [
+    34.046779,
+    -118.238686
+   ],
+   "known": "The sashimi lunch special",
+   "order": [
+    "Sashimi lunch special",
+    "Sushi Deluxe"
+   ],
+   "facts": [
+    "In Little Tokyo since 1980",
+    "No reservations, so go early"
+   ],
+   "since": 1980,
+   "photo": {
+    "src": "assets/places/sushi-gen-deluxe.jpg",
+    "credit": "Beth Wu",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sushi_Deluxe_Special,_Sushi_Gen.jpg",
+    "changes": "resized",
+    "pos": "55% 50%"
+   },
+   "sources": [
+    "https://www.timeout.com/los-angeles/restaurants/sushi-gen"
+   ],
+   "checked": "2026-12-21"
+  },
+  "n4140126364": {
+   "name": "Tam O'Shanter",
+   "at": [
+    34.125454,
+    -118.264199
+   ],
+   "known": "Prime rib and Toad in the Hole",
+   "order": [
+    "Roasted prime rib with Yorkshire pudding",
+    "Toad in the Hole"
+   ],
+   "facts": [
+    "Open since 1922",
+    "A storybook-style building"
+   ],
+   "since": 1922,
+   "photo": {
+    "src": "assets/places/tam-oshanter-inn.jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Restaurant_Tam_O%27Shanter_Inn_(July_2024).JPG",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://www.lawrysonline.com/wp-content/uploads/2026/05/9805-TAM-Dine-in-Menu-Q2-14x8.5-031926.pdf",
+    "https://www.discoverlosangeles.com/eat-drink/the-tam-oshanter-the-story-of-an-la-icon"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n8285304713": {
+   "name": "Taste of Tehran",
+   "at": [
+    34.047727,
+    -118.435259
+   ],
+   "known": "Persian kebabs, especially koobideh",
+   "order": [
+    "Koobideh kebab",
+    "Cornish hen kabob",
+    "Mast-o-musir"
+   ],
+   "since": 2013,
+   "addr": "1915 Westwood Boulevard, Los Angeles",
+   "photo": {
+    "src": "assets/places/taste-of-tehran.jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Restaurant_Taste_of_Tehran,_Los_Angeles.JPG",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.timeout.com/los-angeles/restaurants/taste-of-tehran",
+    "https://www.theinfatuation.com/los-angeles/guides/best-persian-restaurants-la",
+    "https://dailybruin.com/2016/12/06/boulevard-bites-taste-of-tehran-provides-wide-range-of-persian-dishes",
+    "https://laist.com/news/food/how-persian-restaurants-in-southern-california-are-feeding-the-woman-life-freedom-movement"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n957109321": {
+   "name": "Teru Sushi",
+   "at": [
+    34.143103,
+    -118.392123
+   ],
+   "facts": [
+    "Open since 1979"
+   ],
+   "since": 1979,
+   "addr": "11940 Ventura Boulevard, Studio City",
+   "sources": [
+    "https://terusushi.com/",
+    "https://abc7.com/post/teru-sushi-holds-rich-history-studio-city-story-american-dream-come-true-abc7-community-eats/18706679/",
+    "https://www.discoverlosangeles.com/eat-drink/teru-sushi"
+   ],
+   "checked": "2026-11-22"
+  },
+  "w422302748": {
+   "name": "The Apple Pan",
+   "at": [
+    34.040709,
+    -118.427833
+   ],
+   "known": "Hickoryburgers and banana cream pie",
+   "order": [
+    "Hickoryburger",
+    "Steakburger",
+    "Banana cream pie"
+   ],
+   "facts": [
+    "Serving since 1947",
+    "One U-shaped counter",
+    "Some listings show it closed on Mondays, so check before you go"
+   ],
+   "since": 1947,
+   "photo": {
+    "src": "assets/places/apple-pan-storefront.jpg",
+    "credit": "Cbl62",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Apple_Pan,_Pico_Blvd.JPG",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://www.theinfatuation.com/los-angeles/reviews/the-apple-pan",
+    "https://www.timeout.com/los-angeles/restaurants/the-apple-pan"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n11546928361": {
+   "name": "The Bicycle Stand",
+   "at": [
+    33.764572,
+    -118.151768
+   ],
+   "known": "Vintage bike repair",
+   "sources": [
+    "https://www.thebicyclestand.org/",
+    "https://www.levyelectric.com/shop/long-beach/the-bicycle-stand"
+   ],
+   "checked": "2026-12-05"
+  },
+  "n2717554656": {
+   "name": "The Black Cat",
+   "at": [
+    34.09211,
+    -118.279796
+   ],
+   "known": "Tavern fare and cocktails at an LGBTQ landmark",
+   "order": [
+    "Burger with raclette",
+    "Chicken liver toast",
+    "Steak frites"
+   ],
+   "facts": [
+    "Site of a 1967 LGBTQ rights protest",
+    "L.A. Historic-Cultural Monument No. 939",
+    "A restaurant here since 2012"
+   ],
+   "since": 2012,
+   "photo": {
+    "src": "assets/places/the-black-cat-sign.jpg",
+    "credit": "joey zanotti",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Black_Cat_sign_(40217238521).jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Black_Cat_Tavern",
+    "https://www.theblackcatla.com/menus/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n4580231036": {
+   "name": "The Book Shop",
+   "at": [
+    34.087148,
+    -117.890005
+   ],
+   "facts": [
+    "Established in 1981"
+   ],
+   "since": 1981,
+   "addr": "134 North Citrus Avenue, Covina",
+   "sources": [
+    "https://www.abebooks.co.uk/The-Book-Shop,-LLC-ABAA,-ILAB/2769747/sf",
+    "https://www.johnsonrarebooks.com/about.php"
+   ],
+   "checked": "2026-11-22"
+  },
+  "n13246784703": {
+   "name": "The Bottle Inn Hermosa",
+   "at": [
+    33.86913,
+    -118.403814
+   ],
+   "known": "Italian dining, since 1974",
+   "since": 1974,
+   "sources": [
+    "https://thesouthbayclub.com/a-taste-of-italy-by-the-beach-inside-hermosas-beloved-bottle-inn/",
+    "https://thebottleinnhermosa.com/about-us",
+    "https://www.winespectator.com/restaurants/4215/the-bottle-inn-hermosa"
+   ],
+   "checked": "2026-11-23"
+  },
+  "n12135214800": {
+   "name": "The Cheese Store of Beverly Hills",
+   "at": [
+    34.068522,
+    -118.407689
+   ],
+   "known": "Hundreds of cheeses, plus caviar and truffles",
+   "order": [
+    "Cheese, hundreds of kinds",
+    "Charcuterie",
+    "Caviar and truffles"
+   ],
+   "facts": [
+    "A cheese shop since 1967",
+    "Moved to South Santa Monica Boulevard in 2023"
+   ],
+   "since": 1967,
+   "addr": "9705 South Santa Monica Boulevard, Beverly Hills",
+   "photo": {
+    "src": "assets/places/cheese-store-entrance.jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cheese_store_in_Beverly_Hills_in_2024.JPG",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_Cheese_Store_of_Beverly_Hills",
+    "https://happeningnext.com/event/summer-whites-andamp-rosé-with-seasonal-cheese-sunday-july-19th-at-1pm-eid1ef0kwsj3xna"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n624869938": {
+   "name": "The Dinosaur Farm",
+   "at": [
+    34.115991,
+    -118.151274
+   ],
+   "facts": [
+    "Family-run since 1994"
+   ],
+   "since": 1994,
+   "sources": [
+    "https://southpasadenan.com/the-dinosaur-farm-celebrates-30-years-in-south-pasadena/",
+    "https://www.timeout.com/los-angeles/shopping/dinosaur-farm"
+   ],
+   "checked": "2026-11-20"
+  },
+  "w471011173": {
+   "name": "The Donut Hole",
+   "at": [
+    34.037141,
+    -117.951708
+   ],
+   "known": "Driving through two giant donuts to order",
+   "order": [
+    "Bacon maple donut"
+   ],
+   "facts": [
+    "A donut shop since 1968",
+    "The last Donut Hole left"
+   ],
+   "since": 1968,
+   "photo": {
+    "src": "assets/places/donut-hole-sign.jpg",
+    "credit": "George Cummings",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Donut_Hole,_La_Puente_CA.jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://www.laconservancy.org/learn/historic-places/the-donut-hole/",
+    "https://laist.com/news/food/30-of-los-angeles-best-donut-shops",
+    "https://en.wikipedia.org/wiki/The_Donut_Hole"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n9946056574": {
+   "name": "The Formosa Cafe",
+   "at": [
+    34.090547,
+    -118.346083
+   ],
+   "known": "Chinese-American food and a vintage trolley car",
+   "order": [
+    "Shrimp & Pork Shu Mai",
+    "Szechuan Wings",
+    "Emperor Mai Tai"
+   ],
+   "facts": [
+    "A red trolley car is part of the dining room"
+   ],
+   "photo": {
+    "src": "assets/places/formosa-cafe-sign.jpg",
+    "credit": "Cbl62",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Formosa_Cafe.JPG",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://theformosacafe.com/location"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n6215084838": {
+   "name": "The Fret House",
+   "at": [
+    34.088797,
+    -117.89035
+   ],
+   "facts": [
+    "In business since 1969"
+   ],
+   "since": 1969,
+   "addr": "309 North Citrus Avenue, Covina",
+   "sources": [
+    "https://reverb.com/shop/the-fret-house/about",
+    "https://www.storytellersband.com/bluegrass-band-jamgrass-live-concert-dates/the-storytellers-at-the-fret-house/",
+    "https://dolosangeles.com//venues/the-fret-house"
+   ],
+   "checked": "2026-11-22"
+  },
+  "n12083845069": {
+   "name": "The Iliad Bookshop",
+   "at": [
+    34.168835,
+    -118.361397
+   ],
+   "known": "Used books, strong on literature and the arts",
+   "order": [
+    "Literature",
+    "Books on the arts"
+   ],
+   "facts": [
+    "Used books since 1987",
+    "Reopened after a November 2022 fire"
+   ],
+   "since": 1987,
+   "photo": {
+    "src": "assets/places/iliad-bookshop-corner.jpg",
+    "credit": "Alexis Doine",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Iliad_Bookshop.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://iliadbooks.com/about-us/",
+    "https://en.wikipedia.org/wiki/The_Iliad_Bookshop"
+   ],
+   "checked": "2026-12-29"
+  },
+  "w442661369": {
+   "name": "The Kettle",
+   "at": [
+    33.885371,
+    -118.409655
+   ],
+   "facts": [
+    "Open since 1973"
+   ],
+   "since": 1973,
+   "sources": [
+    "https://www.laconservancy.org/learn/historic-places/the-kettle/",
+    "https://www.thembnews.com/2024/01/16/478508/the-kettle-honored-for-50-years-in-manhattan-beach"
+   ],
+   "checked": "2026-11-17"
+  },
+  "n2323432632": {
+   "name": "The Last Bookstore",
+   "at": [
+    34.047668,
+    -118.249723
+   ],
+   "known": "New and used books, vinyl and a book tunnel",
+   "order": [
+    "Used books",
+    "New and used vinyl records",
+    "Rare books and collectibles"
+   ],
+   "facts": [
+    "Home of a tunnel made of books",
+    "Began online in 2005. On Spring Street since 2011."
+   ],
+   "since": 2005,
+   "photo": {
+    "src": "assets/places/last-bookstore-neon.jpg",
+    "credit": "Riley McCullough riley_mccullough",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Last_Book_Store_(Unsplash).jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://www.lastbookstorela.com/about",
+    "https://en.wikipedia.org/wiki/The_Last_Bookstore"
+   ],
+   "checked": "2026-12-29"
+  },
+  "w440858057": {
+   "name": "The Lobster",
+   "at": [
+    34.01105,
+    -118.495036
+   ],
+   "known": "Lobster and seafood by the Santa Monica Pier",
+   "order": [
+    "Lobster roll",
+    "New England style clam chowder",
+    "Seared crab cake"
+   ],
+   "facts": [
+    "A seafood shack first opened here in 1923. Today's restaurant opened in 1999."
+   ],
+   "since": 1923,
+   "photo": {
+    "src": "assets/places/the-lobster-pier-sign.jpg",
+    "credit": "Freedompics",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Front_of_The_Lobster_Restaurant_and_the_Santa_Monica_Pier.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://thelobster.com/",
+    "https://smdp.com/2024/09/27/the-lobsters-century-long-legacy-celebrated-for-national-seafood-month/",
+    "https://styleandsociety.com/2026/05/18/the-lobster-weekend-brunch/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "w413226263": {
+   "name": "The Proud Bird",
+   "at": [
+    33.935627,
+    -118.377687
+   ],
+   "known": "An aviation-themed food hall beside the LAX runways",
+   "order": [
+    "Bludso's BBQ",
+    "Pizza",
+    "Burgers"
+   ],
+   "facts": [
+    "Planes land overhead",
+    "Open since 1967"
+   ],
+   "since": 1967,
+   "addr": "11022 Aviation Boulevard, Los Angeles",
+   "photo": {
+    "src": "assets/places/proud-bird-x1-lawn.jpg",
+    "credit": "Eddie Maloney",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:PROUD_BIRD_RESTARAUNT_AND_MUSEUM_(2813603839).jpg",
+    "changes": "resized",
+    "pos": "100% 50%"
+   },
+   "sources": [
+    "https://laist.com/news/food/photos-the-proud-bird-reopens-as-a-food-hall-honoring-aviation-history",
+    "https://theinfatuation.com/los-angeles/reviews/the-proud-bird",
+    "https://www.theproudbird.com/history"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n4718972691": {
+   "name": "The Sidewalk Cafe",
+   "at": [
+    33.987935,
+    -118.474437
+   ],
+   "known": "Sandwiches named for authors on the Venice Boardwalk",
+   "order": [
+    "Bookshelf sandwiches"
+   ],
+   "facts": [
+    "On the Venice Boardwalk since 1976"
+   ],
+   "since": 1976,
+   "photo": {
+    "src": "assets/places/sidewalk-cafe-breakfast.jpg",
+    "credit": "Mike McBey",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Breakfast_at_the_Sidewalk_Cafe,_Venice_Beach_(50335163361).jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.timeout.com/los-angeles/restaurants/sidewalk-cafe",
+    "https://www.thesidewalkcafe.com/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "w1540720846": {
+   "name": "The Stkr Store",
+   "at": [
+    34.265111,
+    -118.516602
+   ],
+   "known": "Stickers and stationery",
+   "sources": [
+    "https://thestkrstore.com/"
+   ],
+   "checked": "2026-12-03"
+  },
+  "n8634288862": {
+   "name": "The Talpa",
+   "at": [
+    34.031179,
+    -118.446977
+   ],
+   "known": "Homemade Mexican food from original recipes",
+   "order": [
+    "Chile rellenos",
+    "Enchiladas",
+    "Fresh lime margaritas"
+   ],
+   "facts": [
+    "On Pico for more than 60 years"
+   ],
+   "since": 1962,
+   "hours": "Mo-Fr 11:00-21:00; Sa-Su 10:00-21:00",
+   "hoursFrom": "thetalpa.com",
+   "addr": "11751 West Pico Boulevard, Los Angeles",
+   "sources": [
+    "https://thetalpa.com/about/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n13352203298": {
+   "name": "Tian's Dim Sum & Fast Food",
+   "at": [
+    34.063074,
+    -118.239632
+   ],
+   "known": "Steamed BBQ pork buns and shrimp dumplings",
+   "order": [
+    "Steamed BBQ pork buns",
+    "Shrimp dumplings",
+    "Egg custard tarts"
+   ],
+   "photo": {
+    "src": "assets/places/tians-dim-sum-sign.jpg",
+    "credit": "Another Believer",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Los_Angeles,_California_(September_9,_2022)_-_197.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.theinfatuation.com/los-angeles/guides/chinatown-la-takeout-delivery-best"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n4002282004": {
+   "name": "Tibet Nepal House",
+   "at": [
+    34.147516,
+    -118.149705
+   ],
+   "known": "Himalayan cooking and momos",
+   "order": [
+    "Vegetable momos"
+   ],
+   "since": 2001,
+   "photo": {
+    "src": "assets/places/tibet-nepal-house-sign.jpg",
+    "credit": "Suiren2022",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tibet_Nepal_House_Pasadena_-_2.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://laist.com/news/food/best-himalayan-food-in-la",
+    "https://tibetnepalrestaurant.com/menu/appetizers/veg-momo-indian-restaurant-pasadena-ca",
+    "https://www.laweekly.com/theres-no-yak-but-plenty-of-himalayan-specialties-at-tibet-nepal-houses-lunch-buffet/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n4580768557": {
+   "name": "Tiki-Ti",
+   "at": [
+    34.09748,
+    -118.285763
+   ],
+   "known": "90-plus tiki drinks in a small bar",
+   "order": [
+    "Ray's Mistake",
+    "Mai Tai",
+    "Navy Grog"
+   ],
+   "facts": [
+    "A tiki bar since 1961",
+    "Once a violin repair shop",
+    "Takes breaks in spring and over the holidays"
+   ],
+   "since": 1961,
+   "photo": {
+    "src": "assets/places/tiki-ti.jpg",
+    "credit": "Minnaert",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:TikiTi_02.JPG",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tiki_Ti",
+    "https://laist.com/news/food/legendary-tiki-ti",
+    "https://timeout.com/los-angeles/bars/best-mai-tais-in-los-angeles",
+    "https://www.discoverlosangeles.com/things-to-do/tiki-ti-the-story-of-an-la-icon"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n1957439466": {
+   "name": "Tito's Tacos",
+   "at": [
+    34.008141,
+    -118.41447
+   ],
+   "known": "Hard-shell tacos with cold cheese",
+   "order": [
+    "Hard-shell beef taco",
+    "Bean and cheese burrito",
+    "Chips and salsa"
+   ],
+   "facts": [
+    "Open since 1959"
+   ],
+   "since": 1959,
+   "photo": {
+    "src": "assets/places/titos-tacos-wall.jpg",
+    "credit": "dabruins07",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tito%27s_Tacos_exterior.jpg",
+    "changes": "cropped, resized",
+    "pos": "0% 50%"
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tito's_Tacos",
+    "https://www.titostacos.com/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n5027582622": {
+   "name": "Tom Bergin's Public House",
+   "at": [
+    34.060039,
+    -118.362607
+   ],
+   "known": "Irish coffee and a horseshoe bar",
+   "order": [
+    "Irish coffee",
+    "Shepherd's pie"
+   ],
+   "facts": [
+    "An Irish pub since 1936",
+    "On Fairfax since 1949"
+   ],
+   "since": 1936,
+   "hours": "Mo 16:00-01:00; Tu-We off; Th-Sa 16:00-01:00; Su 13:00-01:00",
+   "hoursFrom": "tombergins.com",
+   "addr": "840 South Fairfax Avenue, Los Angeles",
+   "photo": {
+    "src": "assets/places/tom-bergins-sign.jpg",
+    "credit": "Cbl62",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tom_Bergin%27s,_Faifax,_Los_Angeles,_CA.JPG",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://laist.com/news/food/tom-bergins-history",
+    "https://tombergins.com/",
+    "https://beverlypress.com/2018/09/52476/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n12207977998": {
+   "name": "Tonga Hut",
+   "at": [
+    34.186492,
+    -118.412195
+   ],
+   "known": "The flaming Scorpion Bowl, in a tiki bar open since 1958",
+   "order": [
+    "Scorpion Bowl"
+   ],
+   "facts": [
+    "Calls itself L.A.'s oldest tiki bar",
+    "21 and over only"
+   ],
+   "since": 1958,
+   "photo": {
+    "src": "assets/places/tonga-hut-lounge.jpg",
+    "credit": "Caterpillar84",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tonga_Hut_interior_19-B.jpg",
+    "changes": "resized",
+    "pos": "43% 50%"
+   },
+   "sources": [
+    "https://www.tongahut.com/",
+    "https://www.timeout.com/los-angeles/bars/best-tiki-bars-in-los-angeles"
+   ],
+   "checked": "2026-12-16"
+  },
+  "n6481712723": {
+   "name": "Tony's Saloon",
+   "at": [
+    34.034717,
+    -118.231658
+   ],
+   "known": "Cocktails and ping-pong",
+   "facts": [
+    "Darts on the back patio"
+   ],
+   "photo": {
+    "src": "assets/places/tonys-saloon-bar.jpg",
+    "credit": "Missvain",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tony%27s_Saloon_-_February_2024_-_Sarah_Stierch_03.jpg",
+    "changes": "resized",
+    "pos": "45% 50%"
+   },
+   "sources": [
+    "https://downtownla.com/go/tony-s-saloon"
+   ],
+   "checked": "2026-12-15"
+  },
+  "n11967855387": {
+   "name": "Toxic Toast Records",
+   "at": [
+    33.776412,
+    -118.192558
+   ],
+   "known": "Punk, ska and metal records",
+   "sources": [
+    "https://www.visitlongbeach.com/blog/record-stores/",
+    "https://keepthemspinning.com/blogs/record-stores/best-record-stores-long-beach"
+   ],
+   "checked": "2026-11-21"
+  },
+  "n5821909194": {
+   "name": "Twohey's",
+   "at": [
+    34.120848,
+    -118.150002
+   ],
+   "known": "The Stinko burger and soda fountain sundaes",
+   "order": [
+    "Original Stinko burger",
+    "Buttermilk-battered onion rings",
+    "Bittersweet fudge sundae"
+   ],
+   "facts": [
+    "Founded in Pasadena in 1943. This South Pasadena location opened in 2020."
+   ],
+   "since": 1943,
+   "photo": {
+    "src": "assets/places/twoheys-storefront.jpg",
+    "credit": "TaurusEmerald",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Twoheys_Restaurant_South_Pasadena,_California.jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://twoheys.com/menu/dessert",
+    "https://lamag.com/food/twoheys-sundae-alhambra-closing/",
+    "https://southpasadenareview.outlooknewspapers.com/blog/2023/09/26/twoheys-celebrates-80-years-in-the-neighborhood/",
+    "https://southpasadenan.com/coffee-with-a-cop-youre-invited-south-pasadena-meet-your-police-over-coffee/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n4502724990": {
+   "name": "Uncle bill's pancakes",
+   "title": "Uncle Bill's Pancake House",
+   "at": [
+    33.886493,
+    -118.410639
+   ],
+   "known": "Its beach bungalow setting",
+   "addr": "1305 Highland Avenue, Manhattan Beach",
+   "sources": [
+    "https://www.oursouthbay.com/uncle-bills-pancake-house-anchors-generations-with-classic-meals-and-lasting-connections/",
+    "https://www.theinfatuation.com/los-angeles/reviews/uncle-bills-pancake-house"
+   ],
+   "checked": "2026-11-17"
+  },
+  "n13687091497": {
+   "name": "Uncle Fung Coffee Stall",
+   "at": [
+    34.094661,
+    -118.126677
+   ],
+   "known": "Indonesian coffee and kuehs",
+   "sources": [
+    "https://mycoffeeexplorer.com/guides/alhambra-ca"
+   ],
+   "checked": "2026-11-13"
+  },
+  "n13385703633": {
+   "name": "Union Street Toys",
+   "at": [
+    34.147093,
+    -118.138578
+   ],
+   "known": "Wooden and eco-friendly toys",
+   "sources": [
+    "https://momsla.com/best-independent-toy-shops-around-los-angeles/",
+    "https://playhousevillage.org/?p=375089"
+   ],
+   "checked": "2026-11-20"
+  },
+  "w431383561": {
+   "name": "Valley Inn Restaurant",
+   "at": [
+    34.153657,
+    -118.469455
+   ],
+   "known": "Steaks, seafood and a martini bar",
+   "facts": [
+    "A Sherman Oaks steakhouse since 1947",
+    "Its handcrafted bar dates to the 1800s"
+   ],
+   "since": 1947,
+   "addr": "4557 Sherman Oaks Avenue, Sherman Oaks, 91403",
+   "photo": {
+    "src": "assets/places/valley-inn-sign.jpg",
+    "credit": "Cbl62",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Valley_Inn,_Encino,_California.JPG",
+    "changes": "resized",
+    "pos": "45% 50%"
+   },
+   "sources": [
+    "https://valleyinnrestaurantandbar.com/"
+   ],
+   "checked": "2026-12-21"
+  },
+  "n6887692888": {
+   "name": "Velo Pasadena Shop & Repair",
+   "at": [
+    34.145906,
+    -118.097589
+   ],
+   "facts": [
+    "A bike shop since 1988"
+   ],
+   "since": 1988,
+   "sources": [
+    "https://www.velopasadena.com/about/about-us-pg181.htm"
+   ],
+   "checked": "2026-12-03"
+  },
+  "n10746685303": {
+   "name": "Villa Moreliana",
+   "at": [
+    34.050594,
+    -118.248621
+   ],
+   "known": "Michoacán-style slow-cooked carnitas",
+   "order": [
+    "Carnitas tacos"
+   ],
+   "facts": [
+    "Inside Grand Central Market since 2008"
+   ],
+   "since": 2008,
+   "photo": {
+    "src": "assets/places/villa-moreliana-taco.jpg",
+    "credit": "Missvain",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Villa_Moreliana_-_February_2024_-_Sarah_Stierch_01.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://grandcentralmarket.com/?p=549",
+    "https://blog.urbanadventures.com/best-street-food-in-los-angeles-villa-moreliana/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n9278994725": {
+   "name": "Village Runner",
+   "at": [
+    33.818312,
+    -118.38668
+   ],
+   "facts": [
+    "A running shop since 1984"
+   ],
+   "since": 1984,
+   "sources": [
+    "https://villagerunner.com/store-locations"
+   ],
+   "checked": "2026-12-02"
+  },
+  "n3180394148": {
+   "name": "Vroman's Bookstore",
+   "at": [
+    34.146084,
+    -118.136239
+   ],
+   "known": "Books, stationery and author events since 1894",
+   "order": [
+    "Pens and stationery",
+    "Author signings and events"
+   ],
+   "facts": [
+    "New owners were announced in September 2026"
+   ],
+   "since": 1894,
+   "photo": {
+    "src": "assets/places/vromans-storefront.jpg",
+    "credit": "Vanhoozen",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Vroman_2.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Vroman%27s_Bookstore",
+    "https://vromansbookstore.com/vgs/home",
+    "https://dnyuz.com/2026/09/25/iconic-socal-bookstores-vromans-and-book-soup-have-found-a-new-owner/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "w1308902622": {
+   "name": "WACKO Soap Plant",
+   "at": [
+    34.100432,
+    -118.289932
+   ],
+   "known": "Pop-culture toys, art books and novelties",
+   "order": [
+    "Books on kitschy art",
+    "Tiki mugs",
+    "Prayer candles"
+   ],
+   "facts": [
+    "Opened as Soap Plant in 1971",
+    "At this address since the 1990s"
+   ],
+   "since": 1971,
+   "photo": {
+    "src": "assets/places/wacko-interior.jpg",
+    "credit": "Jeremy Thompson",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Los_Angeles_California_February_2025_-_inside_Soap_Plant_Wacko_shop.jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://www.timeout.com/los-angeles/shopping/wacko-soap-plant",
+    "https://www.wackola.com/product-category/tiki/",
+    "https://pbssocal.org/shows/artbound/soap-plant-wacko-turns-50-a-look-back-at-its-underground-art-scene-and-legendary-parties",
+    "https://labusinessjournal.com/featured/snapshot-wacko-remains-a-local-staple/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n5253160938": {
+   "name": "Wonder Bakery",
+   "at": [
+    34.065237,
+    -118.237035
+   ],
+   "known": "Moon cakes and custom cakes in Chinatown",
+   "order": [
+    "Moon cakes",
+    "Egg tarts",
+    "BBQ pork buns"
+   ],
+   "facts": [
+    "In Chinatown since 1973"
+   ],
+   "since": 1973,
+   "photo": {
+    "src": "assets/places/wonder-bakery-storefront.jpg",
+    "credit": "Another Believer",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Los_Angeles,_California_(September_9,_2022)_-_165.jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://www.wonderbakery.com/",
+    "https://www.timeout.com/los-angeles/restaurants/wonder-bakery"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n2970140082": {
+   "name": "Y-Que",
+   "at": [
+    34.103294,
+    -118.291635
+   ],
+   "known": "T-shirts for L.A. neighborhoods",
+   "sources": [
+    "https://yque.com/"
+   ],
+   "checked": "2026-11-15"
+  },
+  "n8356082448": {
+   "name": "Yamaguchi Bonsai Nursery",
+   "at": [
+    34.04215,
+    -118.444933
+   ],
+   "known": "Bonsai and pottery, family-owned since 1949",
+   "order": [
+    "Bonsai trees",
+    "Bonsai pots, glazed and unglazed",
+    "Talavera pots from Mexico"
+   ],
+   "since": 1949,
+   "photo": {
+    "src": "assets/places/yamaguchi-bonsai-storefront.jpg",
+    "credit": "Jengod",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yamaguchi_Bonsai_Nursery_on_Sawtelle_Boulevard,_Los_Angeles_County,_California.jpg",
+    "changes": "resized",
+    "pos": "50% 70%"
+   },
+   "sources": [
+    "https://yamaguchinursery.com/",
+    "https://www.robinsongardens.org/our-garden-tour-star-marianne-yamaguchi/",
+    "https://plant.cdfa.ca.gov/nurserylicense/nlviewp.asp?i=451741&co=&ci=&rd=3%2F21%2F2026"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n13969678969": {
+   "name": "Yangji Gamjatang",
+   "at": [
+    34.063021,
+    -118.297517
+   ],
+   "known": "Gamjatang, a Korean pork-bone soup",
+   "order": [
+    "Gamjatang (pork-bone soup)"
+   ],
+   "since": 2014,
+   "photo": {
+    "src": "assets/places/yangji-gamjatang.jpg",
+    "credit": "T.Tseng",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gamjatang_(28381289350).jpg",
+    "changes": "resized"
+   },
+   "sources": [
+    "https://visitkoreatown.org/yangji-gamjatang/",
+    "https://joinpearl.co/restaurants/los-angeles/yangji-gamjatang"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n1792518214": {
+   "name": "Ye Olde King's Head",
+   "at": [
+    34.014617,
+    -118.497164
+   ],
+   "known": "Fish and chips in a British pub",
+   "order": [
+    "Fish and chips",
+    "Bangers and mash",
+    "Afternoon tea"
+   ],
+   "facts": [
+    "A pub since 1974"
+   ],
+   "since": 1974,
+   "addr": "116 Santa Monica Boulevard, Santa Monica",
+   "photo": {
+    "src": "assets/places/kings-head-storefront.jpg",
+    "credit": "Freedompics",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ye_Olde_King%27s_Head_Restaurant_%26_Bar.jpg",
+    "changes": "cropped, resized"
+   },
+   "sources": [
+    "https://www.santamonica.com/restaurants/ye-olde-kings-head/",
+    "https://www.yeoldekingshead.com/items/bangers-mash-2",
+    "https://hooligan-soccer.com/where-to-watch-the-2026-world-cup-in-los-angeles-5-best-soccer-bars/"
+   ],
+   "checked": "2026-12-29"
+  },
+  "n11391069608": {
+   "name": "Yolk",
+   "at": [
+    34.091797,
+    -118.280009
+   ],
+   "known": "Gifts and kids' fashion",
+   "sources": [
+    "https://shopyolk.com/",
+    "https://www.timeout.com/los-angeles/shopping/yolk"
+   ],
+   "checked": "2026-12-02"
+  }
+ }
+}

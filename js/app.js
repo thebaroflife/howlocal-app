@@ -4,6 +4,7 @@ import { Store } from "./store.js";
 import { PlaceFeed, TileSource, SampleSource, FeedError } from "./places.js";
 import { lookupZip, haversineMi } from "./geo.js";
 import { Deck } from "./deck.js";
+import { loadProfiles, nameOf } from "./profiles.js";
 import * as ui from "./ui.js";
 import * as install from "./install.js";
 
@@ -277,6 +278,10 @@ async function fill() {
   feed.error = null;
   renderDeckState();
   try {
+    // Cards show what a spot is known for, so the checked profiles come first. This never fails,
+    // and a slow connection can't hold the deck for long: cards dealt without them are plain listings.
+    await Promise.race([loadProfiles(), new Promise((done) => setTimeout(done, 2500))]);
+    if (feed !== state.feed) return;
     for (let round = 0; round < 8; round++) {
       const { places, done, stalled } = await feed.take(10);
       if (feed !== state.feed) return; // the search area changed while this was loading
@@ -369,7 +374,7 @@ function onSwipe(place, dir) {
   state.last = { type: dir, place };
   $("btn-undo").disabled = false;
   updateCounts();
-  ui.announce(dir === "save" ? `Saved ${place.name}` : `Passed on ${place.name}`);
+  ui.announce(dir === "save" ? `Saved ${nameOf(place)}` : `Passed on ${nameOf(place)}`);
   try {
     if (navigator.vibrate) navigator.vibrate(8);
   } catch {
@@ -389,7 +394,7 @@ function undo() {
   deck.unshift(action.place);
   updateCounts();
   renderDeckState();
-  ui.announce(`Brought back ${action.place.name}`);
+  ui.announce(`Brought back ${nameOf(action.place)}`);
 }
 
 /* ---- details and saved ---- */
@@ -409,7 +414,7 @@ function openDetails(place, mode) {
       onRemove: () => {
         store.unsave(place.id);
         ui.closeSheet();
-        ui.toast(`Removed ${place.name}`);
+        ui.toast(`Removed ${nameOf(place)}`);
         updateCounts();
         renderSaved();
       },
@@ -547,6 +552,11 @@ function init() {
       /* the app works the same without it, just not offline */
     });
   }
+
+  // Fetch the hand-checked profiles early, so the first cards can say what a spot is known for.
+  loadProfiles().then(() => {
+    if (app.dataset.view === "saved") renderSaved();
+  });
 
   // Say on the start screen what area the listings cover (this also warms up the listings index).
   if (!CONFIG.preview && typeof source.ready === "function") {

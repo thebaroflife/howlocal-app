@@ -52,6 +52,10 @@ swap("<title>HowLocal</title>", "<title>HowLocal Swipe Preview</title>");
 swap('<link rel="manifest" href="manifest.webmanifest">\n', "");
 swap('<link rel="icon" type="image/png" href="assets/favicon.png">\n', "");
 swap('<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">\n', "");
+// The logo is a picture file. The preview can't load files, so the logo rides inside the page.
+for (const file of ["assets/brand/howlocal-icon-132.png", "assets/brand/howlocal-icon.png"]) {
+  swap(`src="${file}"`, `src="data:image/png;base64,${readFileSync(join(root, file)).toString("base64")}"`);
+}
 swap('<link rel="stylesheet" href="css/app.css">', `<style>\n${css}</style>`);
 swap(
   '<script type="module" src="js/app.js"></script>',

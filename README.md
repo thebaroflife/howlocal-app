@@ -14,6 +14,12 @@ Built by OYO, on his own ([oyom.ai](https://oyom.ai/)).
 - A passed place never comes back, even after you change ZIP or distance or reopen the app.
 - One-step **Undo** for the last swipe.
 - **Saved** list with address, hours, phone, website and directions.
+- **Today's hours on the card:** when a spot keeps different hours on different days, the card's one hours line is
+  today's ("Today 2pm–12am", "Closed today"). The details sheet lists every day. Hours written in an unusual way,
+  that do not name today, or that give a day two separate sittings as two rules, are shown as before rather than
+  guessed at.
+- **Profiles for well-known spots:** a real photo, what the spot is **known for**, what to order, and a checked address
+  and hours, with the sources listed. 261 spots so far. See "Profiles".
 - **Best-known spots first.** The deck opens with well-known places nearby (marked "Local highlight"), then mixes them with every other small business until all of them have been shown. See "Which spots lead".
 - Independents only: chains are filtered out.
 - Installs to the home screen: "Get the app" walks through it on iPhone and Android, and the
@@ -41,6 +47,7 @@ outlying areas. The app credits "OpenStreetMap contributors" as the data license
 
 - **Street maps** on cards and in details: [OpenFreeMap](https://openfreemap.org) (free, no key), drawn with MapLibre (bundled in `vendor/maplibre/`).
 - **Photos on cards:** openly licensed Wikimedia Commons photos linked from the map data (CC0, public domain, CC BY, CC BY-SA), found by the monthly listings build and credited on the card.
+- **Profile photos:** hand-picked Wikimedia Commons photos under the same licenses, saved small in `assets/places/`. The card credits the photographer and license; the details sheet also links to the photo's page and says what was changed. See "Profiles".
 - **Street view in details:** a recent [Mapillary](https://www.mapillary.com) photo facing the spot (CC BY-SA 4.0, credited with the photographer and year). The "Street photos" job (`.github/workflows/street-photos.yml`, `scripts/street.mjs`) finds them and renews their links on the 1st and 15th, because Mapillary picture links expire after about 30 days. It uses the `MAPILLARY_TOKEN` repository secret. Results live in `data/street/`. Street view photos are not used on cards, since many are road shots rather than storefronts.
 
 ### How the listings are refreshed
@@ -69,6 +76,42 @@ Some well-known spots aren't on the map yet. `data/extra-places.json` adds them:
 was checked, and a source that shows it is open at that address. Leave out anything the source doesn't say (hours most of
 all), and never reuse an `id`. `social/best-known.json` and `social/posts.json` call the first one `extra/1`. Saving the file
 to `main` starts a listings refresh (about 30 minutes). If the map gets the spot later, the build keeps one listing.
+
+### Profiles
+
+`data/profiles.json` adds hand-checked details to a listing, by its id: what the spot is **known for**, what to order (in a
+shop: what to look for), a few lines that are good to know, a photo, and a checked name, address or hours when the map's
+are wrong or missing. The card shows the photo and the Known for line. The details sheet shows all of it, then the day it
+was checked and links to the sources. A listing without a profile looks the way it always did.
+
+Rules for a profile:
+
+- **Only what a source says.** Every profile lists its `sources` and the day it was `checked`. No ratings, rankings or
+  boasts ("best", "famous", "popular"): the app claims none, and the checker refuses them. A named award or designation
+  is a fact and is fine; so is quoting a shop's own sign, in quotation marks ("Its sign reads “Since 1959”").
+- **Hours only from the business's own website**, written the way the map writes them (`Mo-Fr 11:00-21:00; Sa off`), with
+  `hoursFrom` naming that site (`"hoursFrom": "thetalpa.com"`) and a page on it among the `sources`. The sheet says
+  "From thetalpa.com. Hours change, so call ahead."
+- **A profile belongs to one business.** It only shows while the listing still has the `name` the profile was checked
+  for. When a refresh renames a listing, the profile goes quiet until someone checks it is the same spot.
+- **Photos:** HowLocal's own, or a Wikimedia Commons photo that is CC0, public domain, CC BY or CC BY-SA. Never a photo
+  from Yelp, Google, Instagram or a business's website. A Commons photo names the photographer (`credit`: a person or
+  account, never just "Wikimedia Commons"), the `license`, its Commons `page` and what was changed (`changes`).
+  HowLocal's own photo is `{ "src": ..., "credit": "HowLocal", "own": true }`.
+- **Make the copy from the file as Commons serves it, and only crop and resize it.** Never from an edited copy: the
+  files in `social/media/` were re-cut for video posts, and some had sky or pavement added, which a credit line cannot
+  honestly call "cropped". Each photo's first download is in the repo's history
+  (`git show <the commit that added it>:social/media/<name>.jpg`). Then:
+  `convert original.jpg -auto-orient -crop <WxH+X+Y> +repage -resize '960x1280>' -strip -interlace Plane -sampling-factor 4:2:0 -quality 78 assets/places/<name>.jpg`.
+  Write exactly what was done in `changes` ("cropped, resized"). Crop out license plates and strangers' faces instead
+  of painting over them where the photo allows it; if a face must be softened, say so ("faces softened, resized").
+  `pos` (`"50% 30%"`) says which part of the photo stays in view when the card crops it.
+- `name` is the listing's name as the map has it. `title` is the checked spelling, only when the map's is wrong. `at` is
+  where the listing sits.
+
+After editing, run `npm run profiles`. It checks every entry and says when a monthly refresh renamed, moved or dropped a
+listing that has a profile (a profile without a listing is simply not shown). Then run the tests and bump the cache name
+in `sw.js`, so phones that keep the app offline pick up the change. `CONFIG.profilesPath = ""` turns profiles off.
 
 ### What counts as a chain
 
@@ -111,6 +154,7 @@ npm test             # logic: distance math, filters, never-show-again, undo, li
 npm run test:ui      # drives the app in a phone-size headless Chrome and saves screenshots
 npm run test:real    # the same browser, against the real listing files
 npm run test:try     # try mode, the install steps, the app inside another site, offline opening
+npm run profiles     # checks data/profiles.json and its photos against the listings
 ```
 
 `test:ui` serves a made-up neighborhood in place of the listing files, so its results never change
@@ -130,6 +174,8 @@ To run them against the live site: `SITE_URL=https://thebaroflife.github.io/howl
 | `js/geo.js` | Distance math, the search grid, ZIP lookup |
 | `js/store.js` | Saved list, passed list and settings (kept on the device) |
 | `js/ui.js` | Cards, details sheet, forms and messages |
+| `js/profiles.js`, `data/profiles.json`, `assets/places/` | Hand-checked profiles and their photos (see "Profiles") |
+| `scripts/profiles.mjs` | Checks the profiles file |
 | `js/config.js` | Settings: where the listings are, default distance |
 | `data/places/` | The listings: `index.json` and one file per map square |
 | `data/extra-places.json`, `data/closed-overrides.json` | Spots added by hand, and spots dropped because they closed |
@@ -155,6 +201,10 @@ cards, for places that can't load outside data.
 
 - California only, for now. Nationwide later needs a bigger free home for the listing files than GitHub Pages.
 - Few real photos yet: Commons photos for a small share of places, street view for about half. No ratings.
+- Profiles cover 261 spots, nearly all in the Los Angeles area (214 say what the spot is known for, 103 what to order,
+  110 have a photo, 10 have hours checked on the business's own website). Every other listing is a plain card until
+  someone checks it. On the very smallest phones (a screen about 570 px tall or less) the card leaves the Known for
+  line to the details sheet.
 - Listings are as fresh as the last monthly refresh, and as complete as the open map is for that area.
 - ZIP codes are placed at the middle of their area. For very large ZIPs that can be far from the
   shops; "Use my location" or a wider distance fixes it.

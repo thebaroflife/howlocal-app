@@ -241,6 +241,67 @@ Risk: the free map service has no uptime promise. If it's down, cards fall back 
 
 ---
 
+## 12. Richer profiles, tags, meetups, business donation (Jeremy's brief, 2026-12-29)
+
+Four steps, in order, each tested and pushed before the next. Rule: spend $0, and ask before anything that costs money.
+
+### 12.1 Richer business profiles (built 2026-12-29, version 1.8.0)
+
+- `data/profiles.json` holds hand-checked details for 261 spots, by listing id: a "Known for" line (214 spots), what to
+  order (103), "good to know" lines, a photo (110), and a checked name, address or hours where the map's were wrong or
+  empty. `js/profiles.js` reads it; `js/ui.js` shows it on the card and in the details sheet.
+- **Where the facts came from.** 89 spots were researched on Dec 29 with two separate web-search passes: one to find
+  each fact, a second, skeptical one to confirm or correct it against a source. Facts the second pass could not confirm
+  were left out. The other 172 reuse facts that were already checked for HowLocal's posts in November and December.
+  Every profile lists its sources and the day it was checked, and the details sheet shows both. The search tool returns
+  summaries, not whole pages, so a fact here is "a source says so", not "read on the page": anyone who can open the
+  pages should spot-check before a profile is quoted elsewhere.
+- **Two independent reviews before shipping.** The first found boasts and rankings a source could not carry ("the
+  oldest", a place on a magazine list, an award), three profiles with only thin sources, and photos that had been
+  edited for video posts. The second, after those fixes, found no blocker but more to tighten: two sets of hours that
+  could not be trusted as written (dropped), a photo of a papered-over window with a "temporarily moved" notice
+  (dropped), and a handful of lines resting on thin pages (shortened to what the source or the sign can carry). The
+  checker now refuses ratings, rankings and boasts, and both reviews' cases are in its tests.
+- **Photos.** All 110 are Wikimedia Commons photos: 23 CC0, 2 public domain, 29 CC BY, 56 CC BY-SA. Each is credited on
+  the card, and the details sheet links to its Commons page and says what was changed. None comes from Yelp, Google,
+  Instagram or a business's website. Every copy was made again from the photo as first downloaded from Commons (kept
+  in the repo's history), as a plain crop and resize: the copies in `social/media/` had been re-cut for video posts, 14
+  with sky or pavement added, which a credit line cannot honestly call "cropped". One copy keeps softened faces and
+  says so. Three photos were left out: one whose credit named no photographer, one that mostly showed the restaurant
+  next door, and one that showed the shop's windows papered over.
+- **Hours** are only set by hand (10 spots) when they came from the business's own website; each names that site
+  (`hoursFrom`) and the sheet says "From <site>. Hours change, so call ahead."
+- A profile only shows while the listing still has the name it was checked for, so a new tenant under the same map id
+  never inherits the old facts.
+- Nine names the map misspells ("Gwen Speciaty", "Pinks Hot Dogs") are shown with the checked spelling.
+- A listing without a profile looks as it did. If the profiles file can't be loaded, every card is a plain listing.
+- On the smallest phones (a deck 345 px tall or less, about a 320 x 568 screen) the card leaves the Known for line to
+  the details sheet, so the name, distance and hours keep their room.
+- **Today's hours on the card.** A card showed only the first line of a spot's hours ("Mon 5:30pm–12am" on a
+  Wednesday). When the hours differ by day it now shows today's ("Today 2pm–12am", "Closed today"), for every listing,
+  not only profiles (about 9,400 listings have hours that differ by day). Hours it cannot read with certainty, that do
+  not name today, or that split a day into two rules (lunch, then dinner) are shown as before.
+- Checks: `npm run profiles`, 8 new logic tests, 17 new checks in the phone-size browser run.
+
+### 12.2 Category tags (next)
+
+Trending, New Spots, Hidden Gems, Known For, HowLocal Are You: on cards and as filters. Each tag needs a reason that can
+be checked (a dated source for Trending, an opening date for New Spots), so a tag with nothing behind it stays hidden.
+Maydan Market and Heisei are not in the listings yet and go in through `data/extra-places.json`. The Apple Pan and
+Horseless Carriage (listed as "Galpin Horseless Carriage Restaurant") are already there.
+
+### 12.3 Meetups (plan first)
+
+Needs accounts and a place to keep data, which the app does not have. A short plan goes to Jeremy before any code: where
+sign-in and data would live, what it costs per month at 100 and 10,000 users, how minors and safety are handled, and what
+privacy page it needs. Not a dating app.
+
+### 12.4 $3 a month from listed businesses (plan only)
+
+Payment provider fees and what Jeremy must set up himself, with the amounts, before anything is built.
+
+---
+
 ## Sources
 
 - [Google Maps Platform pricing](https://developers.google.com/maps/billing-and-pricing/pricing)
