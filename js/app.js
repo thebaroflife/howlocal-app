@@ -2,9 +2,10 @@
 import { CONFIG } from "./config.js";
 import { Store } from "./store.js";
 import { PlaceFeed, TileSource, SampleSource, FeedError } from "./places.js";
-import { lookupZip, haversineMi } from "./geo.js";
+import { lookupZip, haversineMi, formatMiles } from "./geo.js";
 import { Deck } from "./deck.js";
 import { loadProfiles, nameOf } from "./profiles.js";
+import { TagFeed, tagInfo, tagsNear } from "./tags.js";
 import * as ui from "./ui.js";
 import * as install from "./install.js";
 
@@ -19,13 +20,15 @@ const source = CONFIG.dataSource === "sample" ? new SampleSource() : new TileSou
 
 const state = {
   area: null, // { zip, lat, lon, city, state, radius, kinds }
+  tag: "", // the list that is open (tags.js), "" for the main deck
   feed: null,
+  aside: null, // the main deck while a list is open: { feed, places }
   last: null, // the most recent swipe, for undo
 };
 
 const app = $("app");
 const deck = new Deck($("deck"), {
-  render: ui.renderCard,
+  render: (place) => ui.renderCard(place, { tag: state.tag }),
   onSwipe,
   onTap: (place) => openDetails(place, "deck"),
 });
@@ -45,17 +48,71 @@ function setArea(area, { persist = true } = {}) {
   $("area-chip-radius").textContent = `${area.radius} mi`;
   $("area-chip").setAttribute("aria-label", `Search area: ${areaName(area)}, within ${area.radius} miles. Change`);
   $("btn-undo").disabled = true;
-  state.feed = new PlaceFeed({
+  // A list stays open when the search changes, as long as it has a spot within reach of the new one.
+  if (state.tag && !listsInReach().some((tag) => tag.id === state.tag)) state.tag = "";
+  state.aside = null;
+  state.feed = newFeed();
+  deck.clear();
+  showLists();
+  route();
+  fill();
+}
+
+function newFeed() {
+  const { area, tag } = state;
+  const search = {
     source,
     store,
     center: { lat: area.lat, lon: area.lon, city: area.city || "" },
     radiusMi: area.radius,
     kinds: area.kinds,
-    cacheMs: REMEMBER_MS,
-  });
+  };
+  return tag ? new TagFeed({ ...search, tag, maxMi: CONFIG.maxRadiusMi }) : new PlaceFeed({ ...search, cacheMs: REMEMBER_MS });
+}
+
+/* ---- the lists above the deck: Trending, New Spots, Hidden Gems, Known For, HowLocal Are You? ---- */
+
+// The lists with a checked spot no farther away than the widest search goes. The others are left off
+// the row: they could only lead to an empty deck.
+function listsInReach() {
+  return state.area ? tagsNear(state.area, CONFIG.maxRadiusMi) : [];
+}
+
+function showLists() {
+  ui.tagRow($("tags"), listsInReach(), state.tag, openList);
+}
+
+// Opens a list, or the main deck again ("").
+function openList(tag) {
+  if (!state.area || tag === state.tag) return;
+  // The main deck is put aside, not thrown away: "All" brings back the very cards that were there.
+  if (!state.tag) state.aside = { feed: state.feed, places: [...deck.items] };
+  state.tag = tag;
+  state.last = null;
+  $("btn-undo").disabled = true;
   deck.clear();
-  route();
-  fill();
+  if (!tag && state.aside) {
+    const { feed, places } = state.aside;
+    state.aside = null;
+    state.feed = feed;
+    deal(feed, places);
+  } else {
+    state.feed = newFeed();
+  }
+  showLists();
+  ui.announce(tag ? `${tagInfo(tag).label}. ${tagInfo(tag).about}` : "All spots");
+  renderDeckState();
+  if (deck.length < 4) fill();
+}
+
+// Adds cards to the deck, except any that were swiped on a list after this feed picked them.
+function deal(feed, places) {
+  const fresh = [];
+  for (const place of places) {
+    if (store.isSeen(place)) feed.swiped(place);
+    else fresh.push(place);
+  }
+  if (fresh.length) deck.append(fresh);
 }
 
 // The listings only cover part of the map. Returns a message if nothing is listed near a point, else "".
@@ -282,12 +339,24 @@ async function fill() {
     // and a slow connection can't hold the deck for long: cards dealt without them are plain listings.
     await Promise.race([loadProfiles(), new Promise((done) => setTimeout(done, 2500))]);
     if (feed !== state.feed) return;
+    showLists();
     for (let round = 0; round < 8; round++) {
       const { places, done, stalled } = await feed.take(10);
-      if (feed !== state.feed) return; // the search area changed while this was loading
-      if (places.length) deck.append(places);
       feed.finished = done;
       feed.paused = stalled;
+      if (feed !== state.feed) {
+        // The search changed while this was loading. If only a list was opened, the main deck comes
+        // back later, and these cards with it.
+        if (state.aside && state.aside.feed === feed) state.aside.places.push(...places);
+        return;
+      }
+      deal(feed, places);
+      if (done && feed.findBeyond) {
+        // The end of a list says how far the next spot is. The cards can be swiped meanwhile.
+        if (deck.length) renderDeckState();
+        await feed.findBeyond();
+        if (feed !== state.feed) return;
+      }
       if (deck.length >= 4 || done || stalled) break;
     }
   } catch (err) {
@@ -336,6 +405,8 @@ function renderDeckState() {
       note: feed.errorDetail ? `Details: ${feed.errorDetail}` : "",
       actions: [["Try again", () => fill(), "yellow"]],
     };
+  } else if (feed.finished && state.tag) {
+    message = listEnd(feed, area, span);
   } else if (feed.finished) {
     const wider = Math.min(CONFIG.maxRadiusMi, Math.max(area.radius + 1, area.radius * 2));
     const canWiden = area.radius < CONFIG.maxRadiusMi;
@@ -364,6 +435,22 @@ function renderDeckState() {
   }
   box.replaceChildren(ui.deckMessage(message));
   box.hidden = false;
+}
+
+// What to say when a list has nothing (more) to show within the search radius.
+function listEnd(feed, area, span) {
+  const { plural } = tagInfo(state.tag);
+  const next = feed.beyond;
+  const wider = next ? Math.min(CONFIG.maxRadiusMi, Math.max(area.radius + 1, Math.ceil(next))) : 0;
+  const only = area.kinds.length === 1 ? ` Your search shows only ${area.kinds[0] === "shop" ? "shops" : "food & drink"} right now.` : "";
+  return {
+    title: feed.bare ? `No ${plural} within ${span}` : `That's all the ${plural} within ${span}`,
+    text: `${next ? `The next one is ${formatMiles(next)} away.` : "New ones are added as we check them."}${only}`,
+    actions: [
+      next ? [`Widen to ${wider} miles`, () => setArea({ ...area, radius: wider }), "yellow"] : null,
+      ["Show all spots", () => openList(""), next ? "ghost" : "yellow"],
+    ].filter(Boolean),
+  };
 }
 
 function onSwipe(place, dir) {
@@ -553,8 +640,10 @@ function init() {
     });
   }
 
-  // Fetch the hand-checked profiles early, so the first cards can say what a spot is known for.
+  // Fetch the hand-checked profiles early, so the first cards can say what a spot is known for and
+  // the lists above the deck are there from the start.
   loadProfiles().then(() => {
+    showLists();
     if (app.dataset.view === "saved") renderSaved();
   });
 

@@ -5,6 +5,7 @@ import { formatMiles } from "./geo.js";
 import { mapsOn, mapPicture, liveMap, MAP_CREDIT } from "./maps.js";
 import { streetOn, streetPhotoFor } from "./street.js";
 import { profileFor, nameOf, heroPhoto, photoCredit, orderLabel, addressOf, hoursOf, hoursOnDay, hoursNote, sourceName, checkedDate } from "./profiles.js";
+import { tagsFor, repeatsTag, knownBeside } from "./tags.js";
 import { CONFIG } from "./config.js";
 
 const $ = (id) => document.getElementById(id);
@@ -146,13 +147,14 @@ function nameSize(name) {
   return n <= 12 ? "s" : n <= 24 ? "m" : n <= 44 ? "l" : "xl";
 }
 
-function kindRow(place) {
+// `quiet` leaves out "Local highlight" when the marks next to it already say more.
+function kindRow(place, { quiet = false } = {}) {
   return h(
     "div",
     { class: "card__kind" },
     tile(place.group),
     h("span", { class: "card__label", text: place.label }),
-    place.highlight ? h("span", { class: "highlight-tag", text: "Local highlight" }) : null,
+    place.highlight && !quiet ? h("span", { class: "highlight-tag", text: "Local highlight" }) : null,
     place.sample ? h("span", { class: "sample-tag", text: "Sample" }) : null,
   );
 }
@@ -177,12 +179,21 @@ function fillMap(media, place) {
     });
 }
 
-// The top of a card: a real photo of the place when there is one, otherwise the street map.
-function cardMedia(place, profile) {
+// The top of a card: a real photo of the place when there is one, otherwise the street map. Over it
+// sit what kind of place it is and the lists it is on.
+function cardMedia(place, profile, marks) {
   const media = h("div", { class: "card__media" });
   const art = h("div", { class: "card__art", "aria-hidden": "true" });
   art.innerHTML = iconSvg(place.group);
-  media.append(art, kindRow(place));
+  media.append(
+    art,
+    h(
+      "div",
+      { class: "card__top" },
+      kindRow(place, { quiet: marks.length > 0 }),
+      marks.map((tag) => h("span", { class: "tag-mark", text: tag.one })),
+    ),
+  );
   const photo = heroPhoto(place, profile);
   if (photo) {
     const img = h("img", { class: "card__photo", src: photo.url, alt: `Photo of ${nameOf(place, profile)}`, draggable: "false", referrerpolicy: "no-referrer" });
@@ -203,35 +214,44 @@ function cardMedia(place, profile) {
   return media;
 }
 
-// "Known for" on a card and in details: the one line a hand-checked profile leads with.
-function knownLine(profile, extraClass) {
-  return h(
-    "p",
-    { class: `known ${extraClass}` },
-    h("span", { class: "known__tag", text: "Known for" }),
-    h("span", { class: "known__text", text: profile.known }),
-  );
+// A labelled line on a card and in details: "Known for  Hot pastrami", "Trending  Reopened on ...".
+function labelledLine(label, text, extraClass) {
+  return h("p", { class: `known ${extraClass}` }, h("span", { class: "known__tag", text: label }), h("span", { class: "known__text", text }));
 }
 
-export function renderCard(place) {
+// Why a card is in front of you: the reason it is on the list that is open or, in the main deck, the
+// news that put it on Trending or New Spots.
+function reasonFor(tags, open) {
+  if (open) return tags.find((tag) => tag.id === open) || null;
+  return tags.find((tag) => tag.id === "trending" || tag.id === "new") || null;
+}
+
+// `tag` is the list that is open, "" for the main deck.
+export function renderCard(place, { tag = "" } = {}) {
   const profile = profileFor(place);
   const name = nameOf(place, profile);
-  const known = profile && profile.known ? profile.known : "";
   const addr = addressOf(place, profile);
+  const tags = tagsFor(place);
+  const reason = reasonFor(tags, tag);
+  // On the Known For list that line is the reason itself, so it is not said twice.
+  const known = !profile || !profile.known || (reason && reason.id === "known") ? "" : reason ? knownBeside(profile.known, [reason]) : profile.known;
+  // The other lists it is on, two at most. Known For needs no mark: its line says it.
+  const marks = tags.filter((t) => t.id !== "known" && t !== reason).slice(0, 2);
   const card = h(
     "article",
     {
-      class: known ? "card card--known" : "card",
-      "aria-label": [name, place.label, distanceText(place), known && `known for ${known}`].filter(Boolean).join(", "),
+      class: ["card", (known || reason) && "card--known", reason && "card--why"].filter(Boolean).join(" "),
+      "aria-label": [name, place.label, distanceText(place), reason && `${reason.one}: ${reason.why}`, known && `known for ${known}`, ...marks.map((t) => t.one)].filter(Boolean).join(", "),
     },
-    cardMedia(place, profile),
+    cardMedia(place, profile, marks),
     h("div", { class: "stamp stamp--save", "aria-hidden": "true", text: "SAVE" }),
     h("div", { class: "stamp stamp--pass", "aria-hidden": "true", text: "PASS" }),
     h(
       "div",
       { class: "card__body" },
       h("h2", { class: `card__name card__name--${nameSize(name)}`, text: name }),
-      known ? knownLine(profile, "card__known") : null,
+      reason ? labelledLine(reason.one, reason.why, reason.id === "known" ? "card__why card__why--known" : "card__why") : null,
+      known ? labelledLine("Known for", known, "card__known") : null,
       h(
         "div",
         { class: "card__where" },
@@ -316,17 +336,28 @@ function detailsPhoto(place, photo) {
   return box;
 }
 
-// What a hand-checked profile adds to the sheet: known for, what to order, good to know.
+// What a hand-checked profile adds to the sheet: known for, the lists it is on and why, what to
+// order, good to know.
 function profileBlocks(place, profile) {
   if (!profile) return [];
   const list = (items, cls) => h("ul", { class: cls }, items.map((item) => h("li", { text: item })));
+  const tags = tagsFor(place);
+  const reasons = tags.filter((tag) => tag.id !== "known"); // that one is the line above
+  const facts = (profile.facts || []).filter((line) => !repeatsTag(line, tags));
   return [
-    profile.known ? knownLine(profile, "details__known") : null,
+    profile.known ? labelledLine("Known for", knownBeside(profile.known, tags), "details__known") : null,
+    reasons.length
+      ? h(
+          "ul",
+          { class: "reasons", "aria-label": "HowLocal lists this spot is on" },
+          reasons.map((tag) => h("li", { class: "reasons__row" }, h("span", { class: "tag-mark", text: tag.one }), h("span", { class: "reasons__why", text: tag.why }))),
+        )
+      : null,
     profile.order && profile.order.length
       ? h("section", { class: "order" }, h("h3", { class: "order__title", text: orderLabel(place) }), list(profile.order, "order__list"))
       : null,
-    profile.facts && profile.facts.length
-      ? h("section", { class: "goodtoknow" }, h("h3", { class: "goodtoknow__title", text: "Good to know" }), list(profile.facts, "goodtoknow__list"))
+    facts.length
+      ? h("section", { class: "goodtoknow" }, h("h3", { class: "goodtoknow__title", text: "Good to know" }), list(facts, "goodtoknow__list"))
       : null,
   ];
 }
@@ -467,6 +498,29 @@ export function renderDetails(place, { mode, onSave, onPass, onRemove }) {
   );
   root.style.setProperty("--hue", hue(place));
   return root;
+}
+
+/* ---- the lists above the deck ---- */
+
+// Fills the row of lists ("All", "Trending", ...) and marks the open one. The buttons stay the same
+// ones as long as the lists do, so keyboard focus is not lost when one is picked.
+export function tagRow(row, tags, open, onPick) {
+  row.hidden = !tags.length;
+  const key = tags.map((tag) => tag.id).join(" ");
+  if (row.dataset.lists !== key) {
+    row.dataset.lists = key;
+    const all = { id: "", label: "All", about: "Every spot in your search area." };
+    row.replaceChildren(
+      ...(tags.length ? [all, ...tags] : []).map((tag) =>
+        h("button", { class: "tagbar__btn", type: "button", "data-tag": tag.id, title: tag.about, onclick: () => onPick(tag.id), text: tag.label }),
+      ),
+    );
+  }
+  for (const btn of row.children) btn.setAttribute("aria-pressed", String(btn.dataset.tag === open));
+  const on = row.querySelector('[aria-pressed="true"]');
+  if (!on || row.hidden) return;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  row.scrollTo({ left: on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
 }
 
 /* ---- saved list ---- */

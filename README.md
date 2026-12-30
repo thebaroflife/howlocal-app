@@ -19,8 +19,11 @@ Built by OYO, on his own ([oyom.ai](https://oyom.ai/)).
   that do not name today, or that give a day two separate sittings as two rules, are shown as before rather than
   guessed at.
 - **Profiles for well-known spots:** a real photo, what the spot is **known for**, what to order, and a checked address
-  and hours, with the sources listed. 261 spots so far. See "Profiles".
-- **Best-known spots first.** The deck opens with well-known places nearby (marked "Local highlight"), then mixes them with every other small business until all of them have been shown. See "Which spots lead".
+  and hours, with the sources listed. 288 spots so far. See "Profiles".
+- **Lists above the deck:** Trending, New Spots, Hidden Gems, Known For and HowLocal Are You? Tap one to swipe only the
+  spots on it, nearest first; "All" brings back the main deck where it was. Every card says why it is on the list. See
+  "Lists".
+- **Best-known spots first.** The deck opens with well-known places nearby (marked "Local highlight", unless a list mark is there already), then mixes them with every other small business until all of them have been shown. See "Which spots lead".
 - Independents only: chains are filtered out.
 - Installs to the home screen: "Get the app" walks through it on iPhone and Android, and the
   installed app opens without a connection.
@@ -119,6 +122,28 @@ After editing, run `npm run profiles`. It checks every entry and says when a mon
 listing that has a profile (a profile without a listing is simply not shown). Then run the tests and bump the cache name
 in `sw.js`, so phones that keep the app offline pick up the change. `CONFIG.profilesPath = ""` turns profiles off.
 
+### Lists
+
+The row above the deck, and the marks on cards and in details, come from the same profiles (`js/tags.js`). A spot is on a
+list only for a reason somebody checked. The app counts no visits and has no ratings, so no list is a popularity score:
+
+| List | A spot is on it when its profile has | The card says |
+|---|---|---|
+| Trending | `news` from the last 90 days: something that happened there | "Reopened on Nov 19, 2026" |
+| New Spots | `opened` in the last 12 months | "Opened on Dec 11, 2026" |
+| Hidden Gems | `hidden`: where it sits or how you get in | "A diner at the Galpin Ford dealership" |
+| Known For | a `known` line | the line itself |
+| HowLocal Are You? | `since`, 25 years ago or more | "Since 1947" |
+
+- `news` is `{ "what": "Reopened", "on": "2026-11-19", "from": <one of the sources> }`. `what` is a short phrase with no
+  date and no full stop: the app adds the date. `on` and `opened` are a day, or a month (`"2026-11"`) when the day is not
+  known. Neither can be in the future.
+- **Trending and New Spots end by themselves** when their date gets old. `npm run profiles` lists the ones that have, so
+  the news can be replaced and `opened` turned into `since`.
+- Never put a spot on a list for being "popular", "loved" or "the best". An award it won is news, on the day it won.
+- The row only offers lists with a spot within 100 miles of the search. It is hidden when there are none, and when the
+  profiles could not be loaded.
+
 ### What counts as a chain
 
 - Anything tagged with a brand in the map data.
@@ -178,6 +203,7 @@ To run them against the live site: `SITE_URL=https://thebaroflife.github.io/howl
 | `js/places.js` | Reading, cleaning and ordering listings |
 | `js/categories.js` | Which map tags count as a spot, with labels, colors and icons |
 | `js/geo.js` | Distance math, the search grid, ZIP lookup |
+| `js/tags.js` | The lists above the deck: what puts a spot on one, and the deck a list deals |
 | `js/store.js` | Saved list, passed list and settings (kept on the device) |
 | `js/ui.js` | Cards, details sheet, forms and messages |
 | `js/profiles.js`, `data/profiles.json`, `assets/places/` | Hand-checked profiles and their photos (see "Profiles") |
@@ -207,7 +233,7 @@ cards, for places that can't load outside data.
 
 - California only, for now. Nationwide later needs a bigger free home for the listing files than GitHub Pages.
 - Few real photos yet: Commons photos for a small share of places, street view for about half. No ratings.
-- Profiles cover 261 spots, nearly all in the Los Angeles area (214 say what the spot is known for, 103 what to order,
+- Profiles cover 288 spots, nearly all in the Los Angeles area (238 say what the spot is known for, 111 what to order,
   110 have a photo, 10 have hours checked on the business's own website). Every other listing is a plain card until
   someone checks it. On the very smallest phones (a screen about 570 px tall or less) the card leaves the Known for
   line to the details sheet.

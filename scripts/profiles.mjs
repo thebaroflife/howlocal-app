@@ -1,12 +1,14 @@
 // Checks the hand-checked profiles (data/profiles.json). Run it after editing that file:
 //   npm run profiles
 // It looks at the shape of every entry, that each photo is one the README's rules allow and is
-// really in assets/places, and that each profile still has a listing to sit on.
+// really in assets/places, that a spot is only on a list for a stated reason with a date and a source,
+// and that each profile still has a listing to sit on.
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { haversineMi } from "../js/geo.js";
 import { decodePlace } from "../js/places.js";
+import { TAGS, NEWS_DAYS, NEW_DAYS, dayRange, isFresh, tagsOf } from "../js/tags.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -31,7 +33,8 @@ const STARS = [
 const RATING = [
   /[\u2605\u2606\u2B50]/, // star symbols
   /\b\d+(\.\d+)?\s*\/\s*10\b/, // 9.5/10
-  /\btop[- ]?\d+\b/i, // top 10
+  /\btop[- ]?(\d+|three|five|ten|twenty|fifty|hundred)\b/i, // top 10, top ten
+  /\b(named|voted|picked|listed) (as )?one of\b/i, // "named one of the hottest": a place on somebody's list
   /\b(no\.|number)\s*(1|one)\b/i, // No. 1 burger ("Monument No. 255" is fine)
   /\bvoted\b/i,
   /\baward[- ]winning\b/i, // which award? name it instead
@@ -45,7 +48,9 @@ const RATING = [
 ];
 // Boasts nobody can check. The same words are fine inside quotation marks, when a line says what a
 // shop's own sign reads.
-const BOAST = /\b(best|finest|greatest|tastiest|world[- ]famous|famous|legendary|iconic|beloved|loved|renowned|acclaimed|celebrated|popular|well[- ]known|favou?rites?|must[- ](try|have|visit|see)|hidden gems?|locals['\u2019]? choice)\b/i;
+const BOAST = /\b(best|finest|greatest|tastiest|world[- ]famous|famous|legendary|iconic|beloved|loved|renowned|acclaimed|celebrated|popular|well[- ]known|favou?rites?|must[- ](try|have|visit|see)|hidden gems?|locals['\u2019]? choice|(went|going|gone|goes) viral|viral|hottest|coolest|trendy|trendiest|buzzy|buzziest|hyped|it[- ]spot|talk of the town)\b/i;
+// A month in the news line would give the date twice: the app adds it. ("Moved to Mar Vista" is fine.)
+const MONTH = /\b(January|February|March|April|June|July|August|September|October|November|December)\b|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\.? \d|\b(in|this|last) May\b/;
 const unquoted = (line) => line.replace(/\u201C[^\u201D]*\u201D/g, " ");
 // A named award is a fact, and some award names have "Best" in them ("James Beard Award, Best Chef: California").
 const AWARD_NAME = /\bBest (New )?(Chef|Restaurant|Restaurateur|Bakery|Baker|Bar|Pastry Chef|Emerging Chef)(: [A-Z][A-Za-z ]+)?/g;
@@ -60,7 +65,8 @@ export function lineProblem(line) {
 }
 // Hours may only be copied from the business's own website, never from a directory or review site.
 const NOT_OWN_SITE = /(^|\.)(yelp|google|tripadvisor|mapquest|doordash|ubereats|grubhub|postmates|facebook|instagram|foursquare|opentable|resy|toasttab|wikipedia|wikimedia)\./i;
-const FIELDS = new Set(["name", "title", "at", "known", "order", "facts", "since", "hours", "hoursFrom", "addr", "photo", "sources", "checked"]);
+const FIELDS = new Set(["name", "title", "at", "known", "order", "facts", "since", "news", "opened", "hidden", "hours", "hoursFrom", "addr", "photo", "sources", "checked"]);
+const NEWS_FIELDS = new Set(["what", "on", "from"]);
 const PHOTO_FIELDS = new Set(["src", "credit", "license", "page", "changes", "pos", "own"]);
 
 const isText = (v, max) => typeof v === "string" && v.trim() === v && v.length >= 2 && v.length <= max;
@@ -94,6 +100,12 @@ const timesOk = (hours) => (hours.match(/\d{2}:\d{2}/g) || []).every((t) => {
 // hasPhoto(src) says whether a photo file is in the repo.
 export function checkProfiles(file, { hasPhoto = () => true, today = new Date().toISOString().slice(0, 10) } = {}) {
   const problems = [];
+  const todayAt = dayRange(today)[0];
+  // A day ("2026-12-11") or a month ("2026-11") that has come: the lists only take what happened.
+  const happened = (stamp) => {
+    const range = typeof stamp === "string" ? dayRange(stamp) : null;
+    return !!range && range[0] <= todayAt;
+  };
   if (!file || typeof file !== "object" || !file.places || typeof file.places !== "object") return ["the file has no \"places\" list"];
   for (const [id, p] of Object.entries(file.places)) {
     const bad = (what) => problems.push(`${(p && p.name) || id} (${id}): ${what}`);
@@ -113,12 +125,25 @@ export function checkProfiles(file, { hasPhoto = () => true, today = new Date().
       if (!Array.isArray(list) || !list.length || list.length > maxItems || !list.every((line) => isText(line, maxLen))) bad(`"${key}" must be 1 to ${maxItems} short lines`);
       else if (new Set(list).size !== list.length) bad(`"${key}" says the same thing twice`);
     }
-    for (const line of [p.title, p.known, ...(Array.isArray(p.order) ? p.order : []), ...(Array.isArray(p.facts) ? p.facts : [])]) {
+    for (const line of [p.title, p.known, p.hidden, p.news && p.news.what, ...(Array.isArray(p.order) ? p.order : []), ...(Array.isArray(p.facts) ? p.facts : [])]) {
       if (typeof line !== "string") continue;
       const wrong = lineProblem(line);
       if (wrong) bad(`"${line}" ${wrong}`);
     }
     if ("since" in p && !(Number.isInteger(p.since) && p.since >= 1800 && p.since <= Number(today.slice(0, 4)))) bad("\"since\" is not a year");
+    // What puts a spot on Trending, New Spots and Hidden Gems (js/tags.js).
+    if ("news" in p) {
+      const news = p.news && typeof p.news === "object" ? p.news : {};
+      for (const key of Object.keys(news)) if (!NEWS_FIELDS.has(key)) bad(`the news has a field the app does not know: ${key}`);
+      if (!isText(news.what, 44) || /[.!]$/.test(news.what) || /\b(19|20)\d\d\b/.test(news.what) || MONTH.test(news.what)) bad("the news must be a short phrase with no date and no full stop: the app adds the date (\"Reopened\")");
+      if (!happened(news.on)) bad("the news needs the day or month it happened (YYYY-MM-DD or YYYY-MM), not a future one");
+      if (!isUrl(news.from) || !(Array.isArray(p.sources) && p.sources.includes(news.from))) bad("the news needs \"from\": the page that reported it, which must be one of the sources");
+    }
+    if ("opened" in p) {
+      if (!happened(p.opened)) bad("\"opened\" must be the day or month it opened (YYYY-MM-DD or YYYY-MM), not a future one");
+      else if ("since" in p && String(p.since) !== p.opened.slice(0, 4)) bad("\"opened\" and \"since\" name different years");
+    }
+    if ("hidden" in p && (!isText(p.hidden, 64) || /[.!]$/.test(p.hidden))) bad("the Hidden Gems reason must be a short phrase with no full stop: where it sits or how you get in");
     if ("hours" in p) {
       if (!(typeof p.hours === "string" && HOURS.test(p.hours) && timesOk(p.hours))) bad("hours are not written the way the map writes them (Mo-Fr 11:00-21:00; Sa off)");
       // Hours go out of date fast, so each set names the site it was read from: the business's own.
@@ -150,7 +175,7 @@ export function checkProfiles(file, { hasPhoto = () => true, today = new Date().
     if (!Array.isArray(p.sources) || !p.sources.length || !p.sources.every(isUrl)) bad("needs at least one source link");
     else if (new Set(p.sources).size !== p.sources.length) bad("lists the same source twice");
     if (!isDay(p.checked) || p.checked > today) bad("needs the date it was checked (a real day, YYYY-MM-DD, not in the future)");
-    if (!["title", "known", "order", "facts", "hours", "addr", "photo"].some((key) => key in p)) bad("adds nothing to the listing");
+    if (!["title", "known", "order", "facts", "news", "opened", "hidden", "hours", "addr", "photo"].some((key) => key in p)) bad("adds nothing to the listing");
   }
   return problems;
 }
@@ -190,10 +215,19 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     if (!place) notes.push(`${p.name} (${id}) has no listing right now, so its profile is not shown`);
     else if (place.name !== p.name) notes.push(`${p.name} (${id}) is now listed as "${place.name}": check it is the same spot, then update "name"`);
     else if (haversineMi(place.lat, place.lon, p.at[0], p.at[1]) > 0.15) notes.push(`${p.name} (${id}) has moved on the map: check it, then update "at"`);
+    if (p.news && dayRange(p.news.on) && !isFresh(p.news.on, NEWS_DAYS)) notes.push(`${p.name} (${id}): its news from ${p.news.on} is over ${NEWS_DAYS} days old, so it is off Trending: replace it or take it out`);
+    if (p.opened && dayRange(p.opened) && !isFresh(p.opened, NEW_DAYS)) notes.push(`${p.name} (${id}) opened over a year ago, so it is off New Spots: turn "opened" into "since"`);
   }
   const all = Object.values(file.places);
   const count = (key) => all.filter((p) => key in p).length;
   console.log(`${all.length} profiles: ${count("known")} with a Known for line, ${count("order")} with what to order, ${count("photo")} with a photo, ${count("hours")} with checked hours.`);
+  // Only spots that are listed right now, under the name they were checked for, can be on a list.
+  const onList = new Map(TAGS.map((tag) => [tag.id, 0]));
+  for (const [id, p] of Object.entries(file.places)) {
+    if (!listings.has(id) || listings.get(id).name !== p.name) continue;
+    for (const tag of tagsOf(p)) onList.set(tag.id, onList.get(tag.id) + 1);
+  }
+  console.log(`On the lists today: ${TAGS.map((tag) => `${onList.get(tag.id)} ${tag.label}`).join(", ")}.`);
   for (const line of notes) console.log(`note: ${line}`);
   for (const line of problems) console.log(`PROBLEM: ${line}`);
   console.log(problems.length ? `${problems.length} problem(s) to fix.` : "No problems.");

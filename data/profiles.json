@@ -407,6 +407,23 @@
    ],
    "checked": "2026-12-29"
   },
+  "n13175765126": {
+   "name": "Bombay Station 734",
+   "at": [
+    34.419545,
+    -119.699028
+   ],
+   "known": "Breakfast and lunch with an Indian street-food spin",
+   "facts": [
+    "From the team behind Apna Indian Kitchen"
+   ],
+   "opened": "2026-07",
+   "sources": [
+    "https://www.santabarbara.com/dining/news/2026/12/29/2026-year-in-review/",
+    "https://www.edhat.com/news/new-restaurants-santa-barbara-guide/"
+   ],
+   "checked": "2026-12-30"
+  },
   "n11296259569": {
    "name": "Book Alley",
    "at": [
@@ -465,6 +482,21 @@
     "https://en.wikipedia.org/wiki/Bottega_Louie"
    ],
    "checked": "2026-12-29"
+  },
+  "n529777817": {
+   "name": "Bourbon and Branch",
+   "title": "Bourbon & Branch",
+   "at": [
+    37.785912,
+    -122.413163
+   ],
+   "known": "Cocktails in a Prohibition-style bar",
+   "hidden": "Behind an unmarked door: a booking comes with a password",
+   "sources": [
+    "https://www.theinfatuation.com/san-francisco/guides/best-speakeasies-sf",
+    "https://www.sanfranciscomagictheater.com/blog/best-speakeasy-bars-san-francisco"
+   ],
+   "checked": "2026-12-30"
   },
   "n8792675617": {
    "name": "Bunkado",
@@ -894,6 +926,21 @@
    ],
    "checked": "2026-12-29"
   },
+  "w408514067": {
+   "name": "Chowder Barge",
+   "at": [
+    33.777061,
+    -118.242619
+   ],
+   "known": "Clam chowder",
+   "hidden": "A restaurant floating on a barge in a marina",
+   "addr": "611 North Henry Ford Avenue, Wilmington",
+   "sources": [
+    "https://thesouthbayclub.com/the-chowder-barge-las-only-floating-restaurant/",
+    "https://curiousla.com/place/chowder-barge/"
+   ],
+   "checked": "2026-12-30"
+  },
   "n13347066364": {
    "name": "Chunky Things",
    "at": [
@@ -951,6 +998,31 @@
     "https://laist.com/news/food/los-angeles-vintage-diners-then-and-now"
    ],
    "checked": "2026-12-29"
+  },
+  "n470881976": {
+   "name": "Cole's French Dip",
+   "at": [
+    34.044834,
+    -118.249558
+   ],
+   "known": "French dip sandwiches",
+   "order": [
+    "French dip",
+    "Prime rib frites"
+   ],
+   "since": 1908,
+   "news": {
+    "what": "Reopened with new owners",
+    "on": "2026-11-18",
+    "from": "https://laist.com/news/food/coles-gets-its-glow-up-will-downtown-come-back-for-it"
+   },
+   "addr": "118 East 6th Street, Los Angeles",
+   "sources": [
+    "https://laist.com/news/food/coles-gets-its-glow-up-will-downtown-come-back-for-it",
+    "https://labusinessjournal.com/small-business/downtowns-classic-pantry-restaurant-reopens-its-doors/",
+    "https://en.wikipedia.org/wiki/Cole%27s_Pacific_Electric_Buffet"
+   ],
+   "checked": "2026-12-30"
   },
   "n14365804480": {
    "name": "Colossus",
@@ -1158,7 +1230,7 @@
    "checked": "2026-12-29"
   },
   "n3446396308": {
-   "name": "Diamond Bakery 鑽石餅家",
+   "name": "Diamond Bakery",
    "at": [
     34.062191,
     -118.133198
@@ -1237,7 +1309,6 @@
     "This Grand Central Market stall opened in 2020",
     "Strawberry donuts are seasonal"
    ],
-   "since": 1972,
    "hours": "Mo-Su 08:00-21:00",
    "hoursFrom": "thedonutmanca.com",
    "photo": {
@@ -1495,6 +1566,21 @@
    ],
    "checked": "2026-12-29"
   },
+  "n12089777959": {
+   "name": "False Idol",
+   "at": [
+    32.720721,
+    -117.168871
+   ],
+   "known": "Tiki drinks",
+   "hidden": "Through a steel door in the back of Craft & Commerce",
+   "addr": "675 West Beech Street, San Diego",
+   "sources": [
+    "https://sandiego.org/articles/dining-nightlife/best-hidden-bars-and-speakeasies.aspx",
+    "https://sdtoday.6amcity.com/speakeasy-bars-san-dego"
+   ],
+   "checked": "2026-12-30"
+  },
   "n9864089982": {
    "name": "Farsi Cafe",
    "at": [
@@ -1610,6 +1696,34 @@
    ],
    "checked": "2026-12-29"
   },
+  "w331297510": {
+   "name": "Frank Fat's",
+   "at": [
+    38.578418,
+    -121.496857
+   ],
+   "known": "Honey walnut prawns and banana cream pie",
+   "order": [
+    "Honey walnut prawns",
+    "Banana cream pie"
+   ],
+   "facts": [
+    "The banana cream pie has been on the menu since the 1940s"
+   ],
+   "since": 1939,
+   "news": {
+    "what": "Reopened its dining room after a fire",
+    "on": "2026-12-22",
+    "from": "https://www.kcra.com/article/downtown-sacramento-frank-fats-reopens-dining-room/74776217"
+   },
+   "sources": [
+    "https://www.kcra.com/article/downtown-sacramento-frank-fats-reopens-dining-room/74776217",
+    "https://cbsnews.com/sacramento/news/sacramento-frank-fats-reopens-after-fire",
+    "https://en.wikipedia.org/wiki/Frank_Fat%27s",
+    "https://www.opentable.com/frank-fats"
+   ],
+   "checked": "2026-12-30"
+  },
   "n902322538": {
    "name": "Fred 62",
    "at": [
@@ -1665,6 +1779,31 @@
    "sources": [
     "https://sodapopstop.com/in-store-products-features/",
     "https://www.laconservancy.org/learn/historic-places/galcos-soda-pop-stop"
+   ],
+   "checked": "2026-12-29"
+  },
+  "w317746327": {
+   "name": "Galpin Horseless Carriage Restaurant",
+   "at": [
+    34.221705,
+    -118.47028
+   ],
+   "known": "Buffalo chili and prime rib",
+   "order": [
+    "Galpin's buffalo chili",
+    "Prime rib, after 4 pm",
+    "Belgian waffle"
+   ],
+   "facts": [
+    "Open since 1966"
+   ],
+   "since": 1966,
+   "hidden": "A diner at the Galpin Ford dealership",
+   "addr": "15505 Roscoe Boulevard, North Hills",
+   "sources": [
+    "https://www.galpin.com/horseless-carriage-menu/",
+    "https://www.galpinlotus.com/horselesscarriage/",
+    "https://www.restaurantbusinessonline.com/operations/southern-california-car-dealership-you-can-get-patty-melt-your-porsche"
    ],
    "checked": "2026-12-29"
   },
@@ -1789,6 +1928,22 @@
     "https://www.theinfatuation.com/los-angeles/reviews/golden-dragon-restaurant"
    ],
    "checked": "2026-12-29"
+  },
+  "n6655857386": {
+   "name": "Good Times at Davey Wayne's",
+   "at": [
+    34.100236,
+    -118.324029
+   ],
+   "known": "A 1970s living room with a bar in it",
+   "hidden": "You walk in through an old refrigerator door",
+   "addr": "1611 North El Centro Avenue, Los Angeles",
+   "sources": [
+    "https://laist.com/news/photos-enter-hollywoods-newest-1970",
+    "https://www.timeout.com/los-angeles/bars/good-times-at-davey-waynes",
+    "https://hollywoodpartnership.com/go/good-times-at-davey-waynes-1"
+   ],
+   "checked": "2026-12-30"
   },
   "n8713394966": {
    "name": "Grand Casino",
@@ -1924,6 +2079,22 @@
    ],
    "checked": "2026-12-17"
   },
+  "n4631982687": {
+   "name": "Hang Ah Tea Room",
+   "at": [
+    37.793338,
+    -122.407381
+   ],
+   "known": "Dim sum since 1920",
+   "since": 1920,
+   "hidden": "Down an alley off Sacramento Street",
+   "sources": [
+    "https://www.hmdb.org/m.asp?m=175267",
+    "https://www.lonelyplanet.com/articles/guide-to-chinatown-san-francisco",
+    "https://atlasobscura.com/places/hang-ah-tea-room"
+   ],
+   "checked": "2026-12-30"
+  },
   "n8356082449": {
    "name": "Hashimoto Nursery",
    "at": [
@@ -1937,6 +2108,30 @@
     "https://www.hashimotonursery.com/history"
    ],
    "checked": "2026-11-14"
+  },
+  "n14513509301": {
+   "name": "Heisei",
+   "at": [
+    34.010562,
+    -118.41092
+   ],
+   "known": "Casual Japanese American cooking",
+   "order": [
+    "Obon chicken don",
+    "Kaisen don",
+    "Nasu dengaku, miso-glazed eggplant"
+   ],
+   "facts": [
+    "35 seats, from chef-owner Chris Ono, who grew up in Culver City"
+   ],
+   "opened": "2026-12-11",
+   "addr": "11028 Washington Boulevard, Culver City",
+   "sources": [
+    "https://heiseiculvercity.com/about/",
+    "https://order.toasttab.com/online/heisei-11028-washington-boulevard",
+    "https://www.diningandcooking.com/2920845/restaurant-opening-a-culver-city-newcomer-serves-nostalgic-1990s-japanese-fare-starting-friday/"
+   ],
+   "checked": "2026-12-29"
   },
   "n11685803703": {
    "name": "Hennessey & Ingalls, Art and Architecture Bookstore",
@@ -2010,6 +2205,19 @@
    ],
    "checked": "2026-12-29"
   },
+  "w414598038": {
+   "name": "Inn of the Seventh Ray",
+   "at": [
+    34.090305,
+    -118.604667
+   ],
+   "hidden": "Creekside tables up in Topanga Canyon",
+   "sources": [
+    "https://www.timeout.com/los-angeles/restaurants/inn-of-the-seventh-ray",
+    "https://en.wikipedia.org/wiki/Inn_of_the_Seventh_Ray"
+   ],
+   "checked": "2026-12-30"
+  },
   "n12847265180": {
    "name": "Intuition",
    "at": [
@@ -2045,7 +2253,6 @@
    "facts": [
     "Began as a record label in 1979"
    ],
-   "since": 1979,
    "sources": [
     "https://patrick446.wixsite.com/jdc-records/about-contact",
     "https://www.discoverlosangeles.com/things-to-do/jdc-records"
@@ -2221,6 +2428,7 @@
     "Serves nightly at the Alibi Room"
    ],
    "since": 2008,
+   "hidden": "Kogi's taco kitchen, inside a bar",
    "photo": {
     "src": "assets/places/kogi-short-rib-tacos.jpg",
     "credit": "T.Tseng",
@@ -2232,7 +2440,8 @@
    "sources": [
     "https://www.theinfatuation.com/los-angeles/reviews/kogi-bbq",
     "https://kogibbq.com/menu/",
-    "https://en.wikipedia.org/wiki/Kogi_Korean_BBQ"
+    "https://en.wikipedia.org/wiki/Kogi_Korean_BBQ",
+    "https://kogibbq.com/"
    ],
    "checked": "2026-12-17"
   },
@@ -2329,6 +2538,21 @@
    ],
    "checked": "2026-11-15"
   },
+  "n5596276321": {
+   "name": "la descarga",
+   "title": "La Descarga",
+   "at": [
+    34.092086,
+    -118.309411
+   ],
+   "known": "Rum, in rooms styled after old Havana",
+   "hidden": "Up a stairway and through a wardrobe",
+   "sources": [
+    "https://readmustdo.com/map-guides/la-speakeasies-hidden-bars",
+    "https://www.theculturetrip.com/north-america/usa/california/los-angeles/articles/17-super-secret-bars-in-los-angeles"
+   ],
+   "checked": "2026-12-30"
+  },
   "n14256899997": {
    "name": "La Luz Del Dia",
    "at": [
@@ -2341,6 +2565,29 @@
     "https://downtownla.com/go/la-luz-del-dia"
    ],
    "checked": "2026-12-05"
+  },
+  "e12": {
+   "name": "La Morocha",
+   "at": [
+    34.0407,
+    -118.232826
+   ],
+   "known": "Baja seafood, tacos and wood-fired cooking",
+   "order": [
+    "Baked Pismo clams with chorizo",
+    "Bluefin tiradito",
+    "Crab “picza”"
+   ],
+   "facts": [
+    "The second La Morocha, after the one in Ensenada, from chef David Castro Hussong"
+   ],
+   "opened": "2026-11-19",
+   "sources": [
+    "https://www.nrn.com/independent-restaurants/chef-david-castro-hussong-s-ensenada-restaurant-la-morocha-is-now-open-in-los-angeles",
+    "https://blog.resy.com/2026/12/la-morocha/",
+    "https://hauteliving.com/2026/11/la-morocha-los-angeles-david-castro-hussong-fauna-arts-district/802996/"
+   ],
+   "checked": "2026-12-30"
   },
   "n13676386300": {
    "name": "La Traviata",
@@ -2442,6 +2689,41 @@
     "https://www.littledoms.com/restaurant"
    ],
    "checked": "2026-11-27"
+  },
+  "n13198713201": {
+   "name": "Lock & Key",
+   "at": [
+    34.069371,
+    -118.2919
+   ],
+   "hidden": "Behind an unmarked red door, past a wall of doorknobs",
+   "sources": [
+    "https://lamag.com/news/nightlife-behind-the-unmarked-door-of-lock-key-a-koreatown-speakeasy/"
+   ],
+   "checked": "2026-12-30"
+  },
+  "e11": {
+   "name": "Lodge Bread",
+   "at": [
+    34.179289,
+    -118.160065
+   ],
+   "known": "Sourdough bread and an all-day cafe",
+   "order": [
+    "Cinnamon roll",
+    "Breakfast burrito",
+    "Schnitzel pita"
+   ],
+   "facts": [
+    "75 seats"
+   ],
+   "opened": "2026-11-12",
+   "sources": [
+    "https://www.pasadenaweekly.com/dining/just-dough-it-lodge-bread-co-opens-its-doors-on-lincoln-avenue/article_0026ff0b-047f-46a9-a37d-ee7e07b42c3d.html",
+    "https://lamag.com/food/chef-favorites-lodge-bread-co-or-amsalam-december-2026-l/",
+    "https://www.pasadenanow.com/weekendr/lodge-bread-opens-in-pasadena-bringing-a-cult-following-and-plenty-of-sourdough/"
+   ],
+   "checked": "2026-12-30"
   },
   "n13111339782": {
    "name": "Lost Books,Plants & Vinyl",
@@ -2688,6 +2970,36 @@
     "https://timeout.com/los-angeles/restaurants/master-ha"
    ],
    "checked": "2026-12-17"
+  },
+  "e8": {
+   "name": "Maydan Market",
+   "at": [
+    34.025692,
+    -118.343132
+   ],
+   "known": "Several kitchens around one live-fire hearth",
+   "order": [
+    "Tlayudas at Lugya'h",
+    "The tawle spread at Maydan"
+   ],
+   "facts": [
+    "A market of kitchens from Rose Previte, opened in October 2025"
+   ],
+   "since": 2025,
+   "news": {
+    "what": "Won Eater LA's “Best New Restaurant” award",
+    "on": "2026-11-10",
+    "from": "https://www.foodjournalmagazine.com/post/maydan-market-is-eater-s-best-new-la-restaurant-for-2026-and-marcus-jernmark-is-chef-of-the-year"
+   },
+   "sources": [
+    "https://www.foodjournalmagazine.com/post/maydan-market-is-eater-s-best-new-la-restaurant-for-2026-and-marcus-jernmark-is-chef-of-the-year",
+    "https://www.yahoo.com/lifestyle/articles/every-los-angeles-2026-eater-150000458.html",
+    "https://www.maydanmarket.com/",
+    "https://laist.com/news/los-angeles-activities/maydan-market-new-la-food-hall-in-west-adams",
+    "https://www.forbes.com/sites/kristinwolfe/2025/10/01/comin-in-hot-maydan-market-opens-in-los-angeles/",
+    "https://www.timeout.com/los-angeles/restaurants/maydan-la"
+   ],
+   "checked": "2026-12-29"
   },
   "n9046292293": {
    "name": "McCabe's",
@@ -2954,11 +3266,13 @@
    ],
    "known": "First editions, since 1998",
    "since": 1998,
+   "hidden": "Down a narrow passage off Sunset Boulevard",
    "sources": [
     "https://thebreakoutroom.substack.com/p/la-but-make-it-intellectual-mystery",
-    "https://www.mysterypierbooks.com/"
+    "https://www.mysterypierbooks.com/",
+    "https://rodeorealty.blog/2026/09/22/10-best-bookstores-in-los-angeles-for-a-cozy-fall-out-about/"
    ],
-   "checked": "2026-11-13"
+   "checked": "2026-12-30"
   },
   "n5857669196": {
    "name": "Mystic Museum",
@@ -3044,6 +3358,19 @@
    ],
    "checked": "2026-11-23"
   },
+  "n6994358888": {
+   "name": "No Vacancy",
+   "at": [
+    34.102229,
+    -118.332446
+   ],
+   "hidden": "A secret staircase in the old Hotel Juniper leads in",
+   "sources": [
+    "https://nightaround.com/los-angeles/speakeasy-bars/",
+    "https://www.theculturetrip.com/north-america/usa/california/los-angeles/articles/17-super-secret-bars-in-los-angeles"
+   ],
+   "checked": "2026-12-30"
+  },
   "n12543009127": {
    "name": "North Figueroa Bookshop",
    "at": [
@@ -3080,6 +3407,19 @@
     "https://commons.wikimedia.org/wiki/File:Los_Angeles_CA_20180414_(8).jpg"
    ],
    "checked": "2026-12-16"
+  },
+  "n13228398601": {
+   "name": "Old Man Bar",
+   "at": [
+    33.99698,
+    -118.431564
+   ],
+   "known": "Bourbon, at a carved wooden bar",
+   "hidden": "In the back of Hatchet Hall",
+   "sources": [
+    "https://blog.johnhartrealestate.com/2025/05/in-search-of-a-speakeasy-los-angeles-nightlifers-endorse-weve-got-21-of-them/"
+   ],
+   "checked": "2026-12-30"
   },
   "n14152286102": {
    "name": "On Maritime Records",
@@ -3120,6 +3460,11 @@
     "Open daily from 7 am"
    ],
    "since": 1924,
+   "news": {
+    "what": "Reopened",
+    "on": "2026-11-19",
+    "from": "https://labusinessjournal.com/small-business/downtowns-classic-pantry-restaurant-reopens-its-doors/"
+   },
    "photo": {
     "src": "assets/places/original-pantry-corner.jpg",
     "credit": "The Erica Chang",
@@ -3133,7 +3478,7 @@
     "https://www.originalpantryla.com/",
     "https://en.wikipedia.org/wiki/Original_Pantry_Cafe"
    ],
-   "checked": "2026-12-16"
+   "checked": "2026-12-29"
   },
   "n6481705991": {
    "name": "Orochon Ramen",
@@ -3159,6 +3504,23 @@
     "https://eattheworldla.substack.com/p/otafuku-japanese-izakaya-gardena"
    ],
    "checked": "2026-11-20"
+  },
+  "n14425787467": {
+   "name": "Outpost Books",
+   "at": [
+    34.114329,
+    -118.150183
+   ],
+   "known": "New and used books",
+   "facts": [
+    "Run by its owner, Nicole Novembrino"
+   ],
+   "opened": "2026-09",
+   "sources": [
+    "https://laist.com/news/los-angeles-activities/south-pasadena-outpost-books-bookstore",
+    "https://outpostbooksla.com/"
+   ],
+   "checked": "2026-12-30"
   },
   "n10746685295": {
    "name": "Oyster Gourmet",
@@ -3491,6 +3853,11 @@
     "Turned 20 in November 2026"
    ],
    "since": 2006,
+   "news": {
+    "what": "Turned 20",
+    "on": "2026-11",
+    "from": "https://www.foodjournalmagazine.com/post/pizzeria-mozza-is-serving-its-original-menu-at-original-prices-on-november-14"
+   },
    "addr": "641 North Highland Avenue, Los Angeles, 90036",
    "photo": {
     "src": "assets/places/mozza-meat-pizza.jpg",
@@ -3673,6 +4040,21 @@
    ],
    "checked": "2026-11-24"
   },
+  "n12838470251": {
+   "name": "Raised by Wolves",
+   "at": [
+    32.872082,
+    -117.212841
+   ],
+   "known": "The wall that turns to let you in",
+   "hidden": "Behind a liquor shop in the Westfield UTC mall",
+   "sources": [
+    "https://sandiegomagazine.com/food-drink/the-best-speakeasies-in-san-diego/",
+    "https://feastio.com/speakeasies-san-diego/",
+    "https://tastingtable.com/1256184/sleek-la-jolla-speakeasy-enter-via-magic-fireplace"
+   ],
+   "checked": "2026-12-30"
+  },
   "n11395319148": {
    "name": "Random Acts of Breadness",
    "at": [
@@ -3700,6 +4082,21 @@
     "https://order.online/store/-40478178/"
    ],
    "checked": "2026-11-13"
+  },
+  "n14197452448": {
+   "name": "Realm of the 52 Remedies",
+   "at": [
+    32.829421,
+    -117.152768
+   ],
+   "known": "Cocktails and Far East-inspired plates",
+   "hidden": "Inside Common Theory, behind a white door with no sign",
+   "sources": [
+    "https://sdtoday.6amcity.com/speakeasy-bars-san-dego",
+    "https://www.sandiego.org/article/convoy-district-speakeasy-fuses-far-east-cuisine-and-san-diego-flavor-at",
+    "https://www.axios.com/local/san-diego/2026/01/30/speakeasy-realm-52-remedies-convoy-cocktail-bar"
+   ],
+   "checked": "2026-12-30"
   },
   "n10276554612": {
    "name": "Record Surplus",
@@ -3750,11 +4147,13 @@
     34.114708,
     -118.235866
    ],
-   "known": "The pinball room inside",
+   "known": "Comics, graphic novels and books",
+   "hidden": "A pinball room in the back of a comic shop",
    "sources": [
-    "https://revengeof.com/pages/about"
+    "https://revengeof.com/pages/about",
+    "https://www.laparent.com/revenge-of-new-comic-and-pinball-shop/"
    ],
-   "checked": "2026-12-05"
+   "checked": "2026-12-30"
   },
   "n6611721961": {
    "name": "Rip City Skates",
@@ -4039,6 +4438,22 @@
    ],
    "checked": "2026-11-21"
   },
+  "n1295101185": {
+   "name": "Smuggler's Cove",
+   "at": [
+    37.7794,
+    -122.423343
+   ],
+   "known": "More than 500 rums",
+   "hidden": "An unmarked door, lit by one red bulb",
+   "addr": "650 Gough Street, San Francisco",
+   "sources": [
+    "https://www.travelweekly.com/North-America-Travel/Rum-escape-at-Smugglers-Cove-bar-in-San-Francisco",
+    "https://mapstr.com/place/9xfLicizXhg",
+    "https://www.tikilandtrading.com/pages/destination-smuggler-s-cove-dest-ab9j"
+   ],
+   "checked": "2026-12-30"
+  },
   "n2856383547": {
    "name": "Sole Folks",
    "at": [
@@ -4079,6 +4494,21 @@
     "https://www.timeout.com/los-angeles/restaurants/soot-bull-jeep"
    ],
    "checked": "2026-11-19"
+  },
+  "n366710420": {
+   "name": "Specs Bar",
+   "at": [
+    37.797643,
+    -122.40599
+   ],
+   "known": "Shelves of odd things to look at while you drink",
+   "since": 1968,
+   "hidden": "In an alley off Columbus Avenue",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Specs%27_Twelve_Adler_Museum_Cafe",
+    "https://www.timeout.com/san-francisco/bars/specs"
+   ],
+   "checked": "2026-12-30"
   },
   "n14144851618": {
    "name": "Spoon House | Bakery and Restaurant",
@@ -4219,6 +4649,29 @@
     "https://www.timeout.com/los-angeles/restaurants/sushi-gen"
    ],
    "checked": "2026-12-21"
+  },
+  "e10": {
+   "name": "Sutro Hall",
+   "at": [
+    37.78661,
+    -122.400002
+   ],
+   "known": "Mediterranean dishes, heavy on vegetables and seafood",
+   "order": [
+    "Dukkah-roasted winter squash",
+    "Citrus-glazed carrot salad",
+    "Whole grilled dorade"
+   ],
+   "facts": [
+    "In the old Mourad space"
+   ],
+   "opened": "2026-12-07",
+   "sources": [
+    "https://www.afar.com/magazine/review-of-the-new-san-francisco-restaurant-sutro-hall",
+    "https://www.opentable.com/blog/?p=153618",
+    "https://sfist.com/2026/11/18/sutro-hall-sets-opening-date-in-former-mourad-space-brings-on-tartines-elizabeth-prueitt/"
+   ],
+   "checked": "2026-12-30"
   },
   "n4140126364": {
    "name": "Tam O'Shanter",
@@ -4614,7 +5067,7 @@
    "facts": [
     "A seafood shack first opened here in 1923. Today's restaurant opened in 1999."
    ],
-   "since": 1923,
+   "since": 1999,
    "photo": {
     "src": "assets/places/the-lobster-pier-sign.jpg",
     "credit": "Freedompics",
@@ -4628,6 +5081,27 @@
     "https://styleandsociety.com/2026/05/18/the-lobster-weekend-brunch/"
    ],
    "checked": "2026-12-29"
+  },
+  "w460550819": {
+   "name": "The Old Place",
+   "at": [
+    34.114576,
+    -118.778252
+   ],
+   "known": "Steaks and seafood over an open oak fire",
+   "facts": [
+    "The building went up around 1915, as Cornell's store and post office"
+   ],
+   "since": 1970,
+   "hidden": "An old general store up in the Santa Monica Mountains",
+   "addr": "29983 Mulholland Highway, Cornell",
+   "sources": [
+    "https://atlasobscura.com/places/the-old-place-restaurant",
+    "https://www.timeout.com/los-angeles/restaurants/the-old-place",
+    "https://www.laweekly.com/a-visit-to-the-fascinating-malibu-hills-steakhouse-that-time-forgot/",
+    "https://www.cbsnews.com/losangeles/news/where-to-eat-in-agoura-hills"
+   ],
+   "checked": "2026-12-30"
   },
   "w413226263": {
    "name": "The Proud Bird",
@@ -4922,6 +5396,20 @@
    ],
    "checked": "2026-12-15"
   },
+  "n6994355886": {
+   "name": "Townhouse & Del Monte Speakeasy",
+   "at": [
+    33.987248,
+    -118.472653
+   ],
+   "known": "Live music and shows in the basement bar",
+   "hidden": "Its second bar, the Del Monte, is down in the basement",
+   "sources": [
+    "https://www.townhousevenice.com/",
+    "https://www.timeout.com/los-angeles/bars/the-del-monte-speakeasy"
+   ],
+   "checked": "2026-12-30"
+  },
   "n11967855387": {
    "name": "Toxic Toast Records",
    "at": [
@@ -5149,6 +5637,22 @@
     "https://labusinessjournal.com/featured/snapshot-wacko-remains-a-local-staple/"
    ],
    "checked": "2026-12-29"
+  },
+  "n14502439963": {
+   "name": "Wella's Soul Food & Barbeque",
+   "at": [
+    34.425021,
+    -119.683273
+   ],
+   "known": "Soul food and barbecue",
+   "facts": [
+    "Family-owned"
+   ],
+   "opened": "2026-08-16",
+   "sources": [
+    "https://www.edhat.com/news/new-restaurants-santa-barbara-guide/"
+   ],
+   "checked": "2026-12-30"
   },
   "n5253160938": {
    "name": "Wonder Bakery",

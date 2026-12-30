@@ -283,12 +283,26 @@ Four steps, in order, each tested and pushed before the next. Rule: spend $0, an
   not name today, or that split a day into two rules (lunch, then dinner) are shown as before.
 - Checks: `npm run profiles`, 8 new logic tests, 17 new checks in the phone-size browser run.
 
-### 12.2 Category tags (next)
+### 12.2 Category tags (shipped December 30)
 
-Trending, New Spots, Hidden Gems, Known For, HowLocal Are You: on cards and as filters. Each tag needs a reason that can
-be checked (a dated source for Trending, an opening date for New Spots), so a tag with nothing behind it stays hidden.
-Maydan Market and Heisei are not in the listings yet and go in through `data/extra-places.json`. The Apple Pan and
-Horseless Carriage (listed as "Galpin Horseless Carriage Restaurant") are already there.
+Trending, New Spots, Hidden Gems, Known For and HowLocal Are You? are marks on cards and in details, and a row of filters
+above the deck. The rules for each list are in the README ("Lists").
+
+- **A reason or nothing.** Every spot on a list shows why: "Reopened on Nov 19, 2026", "Behind a liquor shop in the
+  Westfield UTC mall", "Since 1947". Trending means in the news in the last 90 days, never "popular": the app has no
+  visits or ratings to say that with. Trending and New Spots drop a spot by themselves when its date gets old.
+- **On the lists on day one:** 5 Trending, 7 New Spots, 20 Hidden Gems, 238 Known For, 126 HowLocal Are You? The research
+  was done from search results, by one helper and then checked by another; what could not be confirmed was left out (a
+  new bakery with no opening date, a bar that turned out to be a chain, one report of an opening that nobody else had).
+- **The four places Jeremy named:** The Apple Pan and Horseless Carriage (listed as "Galpin Horseless Carriage
+  Restaurant") were already in the listings. Maydan Market was added by hand. Heisei was added too, but the map got it
+  the same week, so the map's own listing is the one shown.
+- **Listings fixed along the way:** Sutro Hall, Lodge Bread in Pasadena and La Morocha added; Cole's French Dip back
+  after it reopened; Mourad and Cold Spring Tavern taken out because they closed.
+- A list deals like the main deck: a save or a pass counts everywhere, and nothing comes back. At its end it says how far
+  the next spot is and offers to widen the search to it. "All" returns to the same main-deck cards.
+- On shorter phones the bars and buttons give up the height of the new row, so the cards keep their size.
+- Checks: 14 new logic tests, 18 new checks in the phone-size browser run.
 
 ### 12.3 Meetups (plan first)
 

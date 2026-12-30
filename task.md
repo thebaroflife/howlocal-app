@@ -51,7 +51,7 @@ Plan: section 11 of `implementation_plan.md`.
 Plan: section 12 of `implementation_plan.md`. One step at a time, each tested and pushed before the next.
 
 - [x] 28. Richer business profiles: hero photo, a "Known for" line, what to order, checked address and hours, sources shown (`data/profiles.json`, 261 spots, 110 with a photo); the card's hours line shows today's hours
-- [ ] 29. Category tags on cards and as filters (Trending, New Spots, Hidden Gems, Known For, HowLocal Are You); add Maydan Market and Heisei, which are not listed yet
+- [x] 29. Category tags on cards and as filters (Trending, New Spots, Hidden Gems, Known For, HowLocal Are You?), each with a reason that was checked (`js/tags.js`); Maydan Market and Heisei added
 - [ ] 30. Meetups: plan first, then Jeremy's yes. Nothing is built before that
 - [ ] 31. $3 a month donation from listed businesses: plan only
 

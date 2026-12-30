@@ -1,5 +1,6 @@
 // Hand-checked profiles for some spots (data/profiles.json): what each one is known for, what to
-// order, a photo and where the facts came from. Everything else still comes from the listing.
+// order, a photo, why it is on a list (see tags.js) and where the facts came from. Everything else
+// still comes from the listing.
 // A spot without a profile simply shows its plain listing: nothing is ever made up to fill a gap.
 import { loadData } from "./geo.js";
 import { CONFIG } from "./config.js";
@@ -24,6 +25,11 @@ export function loadProfiles(load = loadData) {
       return byId.size;
     });
   return pending;
+}
+
+// Every checked profile with its listing id, for the lists in tags.js.
+export function profileEntries() {
+  return byId;
 }
 
 // A profile belongs to one business. The monthly refresh can hand a map id to a new tenant, so a

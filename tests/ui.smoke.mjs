@@ -66,6 +66,9 @@ function buildTown() {
   town.push({ type: "node", id: 9005, lat, lon, tags: { name: "Fixture Twin Deli", shop: "deli" } });
   town.push({ type: "way", id: 9006, center: { lat: lat + 0.0001, lon }, tags: { name: "Fixture Twin Deli", shop: "deli", "addr:street": "Twin Ave" } });
   town.push({ type: "node", id: 9007, lat, lon, tags: { name: "A Very Long Fixture Name For A Family Restaurant And Bakery Café", amenity: "restaurant" } });
+  // One spot a long way off, for the end of a list: "The next one is 12 mi away."
+  const [farLat, farLon] = destination(TOWN_CENTER.lat, TOWN_CENTER.lon, 45, 12);
+  town.push({ type: "node", id: 9008, lat: farLat, lon: farLon, tags: { name: "Fixture Far Spot", amenity: "cafe" } });
   return town;
 }
 // Run the town through the same steps as the real data build: the app's rules, then tiles.
@@ -107,8 +110,27 @@ const PROFILE_PHOTO = {
 };
 const PROFILE_SOURCES = ["https://www.fixture-news.example/story", "https://fixture-guide.example/list"];
 const profiles = { mode: "ok", served: 0, file: { v: 1, places: {} }, byName: new Map(), renamed: new Set() };
+// What puts some of them on the lists above the deck, dated from today so the run never ages:
+// two in the news, one whose news is too old by now, one new, one tucked away.
+const daysAgo = (n) => {
+  const d = new Date();
+  d.setDate(d.getDate() - n);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+const dateText = (stamp) => {
+  const [y, m, d] = stamp.split("-").map(Number);
+  return `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1]} ${d}, ${y}`;
+};
+const LISTED = {
+  11: { news: { what: "Reopened", on: daysAgo(10), from: PROFILE_SOURCES[0] } },
+  14: { news: { what: "Turned 20", on: daysAgo(40), from: PROFILE_SOURCES[0] } },
+  20: { news: { what: "Reopened", on: daysAgo(200), from: PROFILE_SOURCES[0] } },
+  23: { opened: daysAgo(30) },
+  26: { hidden: "Behind the fixture shop" },
+};
 for (const rows of listing.files.values()) {
   for (const p of rows.map(decodePlace)) {
+    if (p.name === "Fixture Far Spot") profiles.file.places[p.id] = { name: p.name, at: [p.lat, p.lon], hidden: "Up the fixture canyon", sources: PROFILE_SOURCES, checked: "2026-12-29" };
     const n = Number((/^Fixture Spot (\d+)$/.exec(p.name) || [])[1]);
     if (n && n % 3 === 0) {
       profiles.file.places[p.id] = {
@@ -129,7 +151,7 @@ for (const rows of listing.files.values()) {
     }
     if (!n || n % 3 !== 2) continue;
     const shape = ["full", "known", "photo"][((n - 2) / 3) % 3];
-    const base = { name: p.name, at: [p.lat, p.lon], sources: PROFILE_SOURCES, checked: "2026-12-29" };
+    const base = { name: p.name, at: [p.lat, p.lon], ...LISTED[n], sources: PROFILE_SOURCES, checked: "2026-12-29" };
     const profile =
       shape === "full"
         ? {
@@ -496,9 +518,9 @@ try {
       const card = document.querySelector('.card[data-pos="0"]');
       const rect = (sel) => (card.querySelector(sel) ? card.querySelector(sel).getBoundingClientRect() : null);
       const body = rect(".card__body");
-      const rows = [rect(".card__name"), rect(".card__known"), rect(".card__where")].filter(Boolean);
+      const rows = [rect(".card__name"), rect(".card__why"), rect(".card__known"), rect(".card__where")].filter((r) => r && r.height > 0);
       const stacked = rows.every((r, i) => i === 0 || rows[i - 1].bottom <= r.top + 1);
-      return { ok: stacked && rows[rows.length - 1].bottom <= body.bottom + 1, known: !!rect(".card__known"), card: card.getBoundingClientRect().height };
+      return { ok: stacked && rows[rows.length - 1].bottom <= body.bottom + 1, known: !!rect(".card__known"), why: !!rect(".card__why"), card: card.getBoundingClientRect().height };
     });
   const fits = await fitsNow();
   check("card content fits on a short screen", fits.ok, `card ${Math.round(fits.card)}px`);
@@ -549,6 +571,7 @@ try {
         return {
           title: t("#sheet-title"),
           known: t(".details__known .known__text"),
+          reasons: list(".reasons__row").map((line) => line.replace(/\s+/g, " ")),
           orderTitle: t(".order__title"),
           order: list(".order__list li"),
           good: list(".goodtoknow__list li"),
@@ -600,7 +623,12 @@ try {
           check("profile details lead with the photo and what the spot is known for", d.title === name && d.hero && d.known === exp.known && d.knownFirst && d.factsBeforeMap, JSON.stringify(d));
           check(
             "profile details list what to order and what is good to know",
-            d.orderTitle === (exp.kind === "shop" ? "What to look for" : "What to order") && d.order.join("|") === exp.order.join("|") && d.good.join("|") === exp.facts.join("|"),
+            d.orderTitle === (exp.kind === "shop" ? "What to look for" : "What to order") && d.order.join("|") === exp.order.join("|") && d.good.join("|") === "Cash only",
+            JSON.stringify(d),
+          );
+          check(
+            "profile details say which lists a spot is on and why, once",
+            d.reasons.includes("HowLocal Are You?Since 1950") && d.reasons.length === 1 + (exp.news && exp.news.on >= daysAgo(90) ? 1 : 0) && !d.good.includes("Open since 1950"),
             JSON.stringify(d),
           );
           check("profile details credit the photo and link to where it came from", d.caption === "Photo: Fixture Photographer, CC BY 4.0 (resized)" && d.captionLink === PROFILE_PHOTO.page, `${d.caption} ${d.captionLink}`);
@@ -691,9 +719,119 @@ try {
     await waitCard();
     await settle();
     check("cards still deal as plain listings when the profiles cannot be loaded", !!(await topName()) && (await page.$$(".card__known")).length === 0 && profiles.served >= 2, `${profiles.served} reads`);
+    check("without the profiles there are no lists to pick from", !(await visible("#tags")));
     profiles.mode = "ok";
   } else {
     check("sample cards carry no profile blocks", (await page.$$(".card__known")).length === 0);
+    check("the preview has no lists above the deck", !(await visible("#tags")));
+  }
+
+  // 16. The lists above the deck, on a phone that has swiped nothing yet
+  if (MODE === "live") {
+    await page.evaluate(() => localStorage.clear());
+    await page.reload({ waitUntil: "networkidle0" });
+    await submitArea("start", "90012");
+    await waitCard();
+    await settle();
+    const row = () => page.$$eval("#tags button", (els) => els.map((el) => `${el.textContent}${el.getAttribute("aria-pressed") === "true" ? "*" : ""}`).join(" | "));
+    check("the row above the deck offers every list, with All open", (await row()) === "All* | Trending | New Spots | Hidden Gems | Known For | HowLocal Are You?", await row());
+    check("no sideways scroll with the row of lists", await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+    const listCard = () =>
+      page.evaluate(() => {
+        const card = document.querySelector('.card[data-pos="0"]');
+        if (!card) return null;
+        const t = (sel) => (card.querySelector(sel) ? card.querySelector(sel).textContent.trim() : null);
+        return { name: t(".card__name"), why: t(".card__why .known__text"), whyTag: t(".card__why .known__tag"), marks: [...card.querySelectorAll(".tag-mark")].map((el) => el.textContent), label: card.getAttribute("aria-label") };
+      });
+    const open = async (id) => {
+      await page.$eval(`#tags [data-tag="${id}"]`, (el) => el.click());
+      await settle();
+    };
+    const drain = async (key = "#btn-pass") => {
+      const cards = [];
+      for (let i = 0; i < 40; i++) {
+        const card = await listCard();
+        if (!card) break;
+        cards.push(card);
+        await page.click(key);
+        await sleep(160);
+      }
+      await settle();
+      return cards;
+    };
+    const message = async () => ({ title: await text(".deck-msg__title"), text: await text(".deck-msg__text"), buttons: await page.$$eval(".deck-msg button", (els) => els.map((el) => el.textContent.trim())) });
+
+    const mainBefore = await page.$$eval(".card .card__name", (els) => els.map((el) => el.textContent));
+    await open("trending");
+    check("opening a list marks it in the row", (await row()).includes("Trending*"), await row());
+    await shot("13-list");
+    const saveFirst = await listCard();
+    await page.click("#btn-save");
+    await settle();
+    const trending = [saveFirst, ...(await drain())];
+    const reasons = trending.map((c) => c && c.why).sort().join(" | ");
+    check(
+      "Trending deals only what was in the news lately, and each card says why",
+      reasons === [`Reopened on ${dateText(daysAgo(10))}`, `Turned 20 on ${dateText(daysAgo(40))}`].sort().join(" | ") && trending.every((c) => c.whyTag === "Trending" && c.label.includes(`Trending: ${c.why}`)),
+      JSON.stringify(trending),
+    );
+    const ended = await message();
+    check("a list that has run out says so and leads back to every spot", ended.title === "That's all the Trending spots within 5 miles" && ended.buttons.join("|") === "Show all spots", JSON.stringify(ended));
+    await page.click(".deck-msg .btn--yellow");
+    await settle();
+    const mainAfter = await page.$$eval(".card .card__name", (els) => els.map((el) => el.textContent));
+    check("All brings the main deck back as it was", mainAfter[0] === mainBefore.filter((n) => !trending.some((c) => c.name === n))[0] && (await row()).startsWith("All*"), `${mainBefore.join(", ")} -> ${mainAfter.join(", ")}`);
+    check("a spot saved on a list is saved", (await text("#saved-count")) === "1");
+
+    await open("new");
+    const fresh = await listCard();
+    check("New Spots says when a spot opened", !!fresh && fresh.why === `Opened on ${dateText(daysAgo(30))}` && fresh.whyTag === "New Spot", JSON.stringify(fresh));
+    await open("hidden");
+    const gem = await listCard();
+    check("Hidden Gems says how a spot is tucked away", !!gem && gem.why === "Behind the fixture shop" && gem.whyTag === "Hidden Gem", JSON.stringify(gem));
+    const gemDetails = await (async () => {
+      await page.click("#btn-info");
+      await page.waitForSelector(".sheet.is-open .details", { timeout: 3000 });
+      await settle();
+      const rows = await page.$$eval(".sheet.is-open .reasons__row", (els) => els.map((el) => el.textContent));
+      await page.keyboard.press("Escape");
+      await settle();
+      return rows;
+    })();
+    check("its details give the same reason", gemDetails.includes("Hidden GemBehind the fixture shop"), gemDetails.join(" | "));
+    await drain();
+    const more = await message();
+    check("the end of a list says how far the next spot is", more.title === "That's all the Hidden Gems within 5 miles" && /^The next one is 12 mi away\.$/.test(more.text) && more.buttons.join("|") === "Widen to 12 miles|Show all spots", JSON.stringify(more));
+    await shot("14-list-end");
+    await page.click(".deck-msg .btn--yellow");
+    await waitCard();
+    await settle();
+    const farther = await listCard();
+    check("widening from a list keeps the list open and reaches that spot", farther.name === "Fixture Far Spot" && (await text("#area-chip-radius")) === "12 mi" && (await row()).includes("Hidden Gems*"), JSON.stringify(farther));
+
+    await open("local");
+    const classic = await listCard();
+    check("HowLocal Are You? says since when", !!classic && classic.why === "Since 1950" && classic.whyTag === "HowLocal Are You?", JSON.stringify(classic));
+    await open("known");
+    const known = await listCard();
+    const saidAgain = await page.$$eval('.card[data-pos="0"] .card__known', (lines) => lines.length);
+    check("Known For cards say what they are known for, once", !!known && known.whyTag === "Known For" && /^Fixture/.test(known.why) && saidAgain === 0 && !known.marks.includes("Known For"), JSON.stringify(known));
+
+    await open("");
+    const all = [];
+    for (let i = 0; i < 120; i++) {
+      const name = await topName();
+      if (!name) break;
+      all.push(name);
+      await page.click("#btn-pass");
+      await sleep(60);
+    }
+    const swiped = trending.map((c) => c.name).concat(gem.name);
+    check("what was swiped on a list never comes back in the main deck", all.length > 20 && !swiped.some((n) => all.includes(n)), swiped.filter((n) => all.includes(n)).join(", "));
+
+    await page.reload({ waitUntil: "networkidle0" });
+    await settle();
+    check("the app opens on the main deck, not on a list", (await row()).startsWith("All*"), await row());
   }
 } catch (err) {
   check(`run completed (${err.message.split("\n")[0]})`, false);
