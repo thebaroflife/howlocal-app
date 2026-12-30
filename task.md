@@ -52,8 +52,10 @@ Plan: section 12 of `implementation_plan.md`. One step at a time, each tested an
 
 - [x] 28. Richer business profiles: hero photo, a "Known for" line, what to order, checked address and hours, sources shown (`data/profiles.json`, 261 spots, 110 with a photo); the card's hours line shows today's hours
 - [x] 29. Category tags on cards and as filters (Trending, New Spots, Hidden Gems, Known For, HowLocal Are You?), each with a reason that was checked (`js/tags.js`); Maydan Market and Heisei added
-- [ ] 30. Meetups: plan first, then Jeremy's yes. Nothing is built before that
-- [ ] 31. $3 a month donation from listed businesses: plan only
+- [x] 30. A brand new look from the logo's road rug: town, van, day and night, My town, Been here, "How local are you?", sharing a spot (Jeremy, 2026-12-30)
+- [x] 31. Several pictures per spot that show the experience: 72 more real photos for 36 businesses (5 of them had none), drawn storefronts and moments everywhere else, marked as drawings
+- [ ] 32. Reviews, Feed and Meetups: one plan first, then Jeremy's yes. Nothing is built before that
+- [ ] 33. Businesses: the $5 profile upgrade email and the $3 a month, plan and email shown first. Nothing is sent or built before Jeremy's yes
 
 Small changes from the plan, made during the build:
 - Added `preview/config.js` and `scripts/build-preview.mjs`: the Claude preview is built as one self-contained file.

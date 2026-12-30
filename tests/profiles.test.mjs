@@ -18,7 +18,7 @@ import {
   sourceName,
   checkedDate,
 } from "../js/profiles.js";
-import { checkProfiles, lineProblem, usedPhotos, LICENSE_OK } from "../scripts/profiles.mjs";
+import { checkProfiles, lineProblem, usedPhotos, LICENSE_MORE, LICENSE_OK } from "../scripts/profiles.mjs";
 
 const at = (path) => new URL(`../${path}`, import.meta.url);
 const shipped = JSON.parse(readFileSync(at("data/profiles.json"), "utf8"));
@@ -62,6 +62,7 @@ test("a profile's checked details win over the listing's, and a plain listing is
     page: "https://commons.wikimedia.org/wiki/File:Paper_Moon.jpg",
     changes: "cropped, resized",
     pos: "50% 30%",
+    shows: "",
     picked: true,
   });
 
@@ -189,11 +190,14 @@ test("every photo in assets/places is used, credited and openly licensed", () =>
   const files = readdirSync(at("assets/places")).map((name) => `assets/places/${name}`);
   assert.deepEqual(files.filter((file) => !used.has(file)), [], "no photo ships without a profile and a credit");
   for (const p of Object.values(shipped.places)) {
-    if (!p.photo || p.photo.own) continue;
-    assert.match(p.photo.license, LICENSE_OK, `${p.name}: ${p.photo.license}`);
-    assert.match(p.photo.page, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, `${p.name} links to where the photo came from`);
-    assert.ok(p.photo.credit, `${p.name} names the photographer`);
-    assert.doesNotMatch(p.photo.credit, /^(wikimedia|commons|unknown)/i, `${p.name}: a credit names a person`);
+    for (const [i, photo] of [p.photo, ...(p.photos || [])].entries()) {
+      if (!photo || photo.own) continue;
+      assert.match(photo.license, i ? LICENSE_MORE : LICENSE_OK, `${p.name}: ${photo.license}`);
+      assert.match(photo.page, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, `${p.name} links to where the photo came from`);
+      assert.ok(photo.credit, `${p.name} names the photographer`);
+      assert.doesNotMatch(photo.credit, /^(wikimedia|commons|unknown)/i, `${p.name}: a credit names a person`);
+      if (i) assert.ok(photo.shows, `${p.name}: an extra photo says what it shows`);
+    }
   }
 });
 
@@ -243,4 +247,18 @@ test("the checker catches a profile that breaks the rules", () => {
   assert.match(broken({ rating: 4.8 })[0], /field the app does not know: rating/);
   assert.match(checkProfiles({ places: { n7: noodles } }, { hasPhoto: () => false })[0], /photo file is missing/);
   assert.deepEqual(checkProfiles({ places: { n9: { name: "Empty", at: [34, -118], sources: ["https://x.example/"], checked: "2026-12-01" } } }, { today: "2026-12-30" }), ["Empty (n9): adds nothing to the listing"]);
+});
+
+test("extra photos keep to the strictest licenses, and each says what it shows", () => {
+  const one = { src: "assets/places/one.jpg", credit: "A. Photographer", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:One.jpg", changes: "resized" };
+  const more = (n, change = {}) => ({ src: `assets/places/more-${n}.jpg`, credit: "A. Photographer", license: "CC BY 2.0", page: `https://commons.wikimedia.org/wiki/File:More_${n}.jpg`, changes: "cropped, resized", shows: "A seat at the bar", ...change });
+  const check = (profile) => checkProfiles({ v: 1, places: { n7: { name: "Paper Moon", at: [34, -118], sources: ["https://news.example/"], checked: "2026-12-01", ...profile } } }, { today: "2026-12-29" }).join(" | ");
+  assert.equal(check({ photo: one, photos: [more(1), more(2), more(3)] }), "");
+  assert.match(check({ photo: one, photos: [more(1, { license: "CC BY-SA 4.0" })] }), /license is not one the README allows/, "share-alike is for the first photo only");
+  assert.match(check({ photo: one, photos: [more(1, { shows: undefined })] }), /says what it shows|few plain words/);
+  assert.match(check({ photo: one, photos: [more(1, { shows: "The best burger in town" })] }), /few plain words/, "no boasts under a photo either");
+  assert.match(check({ photo: one, photos: [1, 2, 3, 4].map((n) => more(n)) }), /1 to 3 more pictures/);
+  assert.match(check({ photo: one, photos: [] }), /1 to 3 more pictures/);
+  assert.match(check({ photos: [more(1)] }), /no first one/);
+  assert.match(check({ photo: one, photos: [more(1), more(1)] }), /same photo twice/);
 });

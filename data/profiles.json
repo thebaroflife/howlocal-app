@@ -346,6 +346,32 @@
     "page": "https://commons.wikimedia.org/wiki/File:Bestia_-_February_2024_-_Sarah_Stierch_06.jpg",
     "changes": "resized"
    },
+   "photos": [
+    {
+     "src": "assets/places/bestia-2.jpg",
+     "credit": "Missvain",
+     "license": "CC BY 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Bestia_-_February_2024_-_Sarah_Stierch_03.jpg",
+     "changes": "faces softened, cropped, resized",
+     "shows": "Evening in the courtyard"
+    },
+    {
+     "src": "assets/places/bestia-1.jpg",
+     "credit": "Missvain",
+     "license": "CC BY 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Bestia_-_February_2024_-_Sarah_Stierch_04.jpg",
+     "changes": "resized",
+     "shows": "The bar"
+    },
+    {
+     "src": "assets/places/bestia-3.jpg",
+     "credit": "Missvain",
+     "license": "CC BY 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Bestia_-_February_2024_-_Sarah_Stierch_02.jpg",
+     "changes": "cropped, resized",
+     "shows": "Outside at night"
+    }
+   ],
    "sources": [
     "https://www.theinfatuation.com/los-angeles/guides/where-to-eat-drink-in-the-arts-district"
    ],
@@ -448,6 +474,14 @@
     "Founded on Sunset in 1975"
    ],
    "since": 1975,
+   "photo": {
+    "src": "assets/places/book-soup-bookstore-1.jpg",
+    "credit": "Gary Minnaert",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:BookSoup02.jpg",
+    "changes": "cropped, resized",
+    "shows": "The neon out front"
+   },
    "sources": [
     "https://laist.com/news/arts-and-entertainment/vromans-and-book-soup-announce-new-owners",
     "https://www.booksoup.com/"
@@ -476,6 +510,32 @@
     "page": "https://commons.wikimedia.org/wiki/File:Bottega_Louie_-_February_2024_-_Sarah_Stierch_06.jpg",
     "changes": "resized"
    },
+   "photos": [
+    {
+     "src": "assets/places/bottega-louie-1.jpg",
+     "credit": "Missvain",
+     "license": "CC BY 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Bottega_Louie_-_February_2024_-_Sarah_Stierch_05.jpg",
+     "changes": "resized",
+     "shows": "The open kitchen"
+    },
+    {
+     "src": "assets/places/bottega-louie-2.jpg",
+     "credit": "Missvain",
+     "license": "CC BY 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Bottega_Louie_-_February_2024_-_Sarah_Stierch_03.jpg",
+     "changes": "resized",
+     "shows": "Pasta with prawns and broccolini"
+    },
+    {
+     "src": "assets/places/bottega-louie-3.jpg",
+     "credit": "Missvain",
+     "license": "CC BY 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Bottega_Louie_-_February_2024_-_Sarah_Stierch_01.jpg",
+     "changes": "resized",
+     "shows": "A passion fruit cocktail"
+    }
+   ],
    "sources": [
     "https://www.timeout.com/los-angeles/restaurants/bottega-louie",
     "https://bottegalouie.com/order/bottega-louie-dtla/item-macarons_ad82bff2-88bd-4c0c-b3ae-d7709bd58896",
@@ -557,6 +617,7 @@
     "changes": "resized",
     "pos": "46% 40%"
    },
+   "scene": "tacos",
    "sources": [
     "https://en.wikipedia.org/wiki/Burrito_Express",
     "https://burritoexpresspasadena.com/"
@@ -685,6 +746,32 @@
     "page": "https://commons.wikimedia.org/wiki/File:Carousel_Restaurant_Glendale-(August_2024).JPG",
     "changes": "cropped, resized"
    },
+   "photos": [
+    {
+     "src": "assets/places/carousel-restaurant-glendale-1.jpg",
+     "credit": "Alexis Doine",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:Carousel_Restaurant_Glendale_(interior)_August_2024.jpg",
+     "changes": "cropped, resized",
+     "shows": "The dining room"
+    },
+    {
+     "src": "assets/places/carousel-restaurant-glendale-2.jpg",
+     "credit": "Alexis Doine",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:Armenian_Sarmas,_Carousel_Restaurant_Glendale.JPG",
+     "changes": "cropped, resized",
+     "shows": "Armenian sarmas"
+    },
+    {
+     "src": "assets/places/carousel-restaurant-glendale-3.jpg",
+     "credit": "Alexis Doine",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:%D5%88%D5%BD%D5%BA%D5%B8%D5%BE_%D5%A1%D5%BA%D5%B8%D6%82%D6%80_(Armenian_lentil_soup)_Carousel_Restaurant_Glendale.JPG",
+     "changes": "resized",
+     "shows": "Armenian lentil soup"
+    }
+   ],
    "sources": [
     "https://www.theinfatuation.com/los-angeles/reviews/carousel-restaurant",
     "https://www.carouselrestaurant.com/glendale-menu",
@@ -1017,6 +1104,24 @@
     "from": "https://laist.com/news/food/coles-gets-its-glow-up-will-downtown-come-back-for-it"
    },
    "addr": "118 East 6th Street, Los Angeles",
+   "photo": {
+    "src": "assets/places/coles-french-dip-1.jpg",
+    "credit": "Andrew Kippen",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Delicious_french_dip.jpg",
+    "changes": "compressed",
+    "shows": "French dip"
+   },
+   "photos": [
+    {
+     "src": "assets/places/coles-french-dip-2.jpg",
+     "credit": "Ken Lubas, Los Angeles Times",
+     "license": "CC BY 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Cole%27s_Pacific_Electric_Buffet.jpg",
+     "changes": "resized",
+     "shows": "Cole's in 1988"
+    }
+   ],
    "sources": [
     "https://laist.com/news/food/coles-gets-its-glow-up-will-downtown-come-back-for-it",
     "https://labusinessjournal.com/small-business/downtowns-classic-pantry-restaurant-reopens-its-doors/",
@@ -1168,6 +1273,7 @@
     "changes": "resized",
     "pos": "46% 46%"
    },
+   "scene": "donuts",
    "sources": [
     "https://losangelesexplorersguild.com/2022/01/21/giant-donuts-of-los-angeles/"
    ],
@@ -1261,6 +1367,16 @@
     "page": "https://commons.wikimedia.org/wiki/File:Dino%27s_Pizza_Burbank.jpg",
     "changes": "cropped, resized"
    },
+   "photos": [
+    {
+     "src": "assets/places/dinos-pizza-1.jpg",
+     "credit": "Alexis Doine",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:Dino%27s_Pizza_Burbank_Sign.jpg",
+     "changes": "cropped, resized",
+     "shows": "The sign on the street"
+    }
+   ],
    "sources": [
     "https://visitburbank.com/dining-and-nightlife/dinos-pizza/",
     "https://www.theinfatuation.com/los-angeles/reviews/dinos-pizza"
@@ -1363,6 +1479,7 @@
    ],
    "known": "Soul food, since 1992",
    "since": 1992,
+   "scene": "chicken",
    "sources": [
     "https://dulansoncrenshaw.squarespace.com/history"
    ],
@@ -1435,6 +1552,32 @@
     "page": "https://commons.wikimedia.org/wiki/File:El_Cholo_Spanish_Cafe_-_February_2024_-_Sarah_Stierch_01.jpg",
     "changes": "cropped, resized"
    },
+   "photos": [
+    {
+     "src": "assets/places/el-cholo-1.jpg",
+     "credit": "Missvain",
+     "license": "CC BY 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:El_Cholo_Spanish_Cafe_-_February_2024_-_Sarah_Stierch_10.jpg",
+     "changes": "resized",
+     "shows": "The dining room"
+    },
+    {
+     "src": "assets/places/el-cholo-3.jpg",
+     "credit": "Missvain",
+     "license": "CC BY 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:El_Cholo_Spanish_Cafe_-_February_2024_-_Sarah_Stierch_07.jpg",
+     "changes": "resized",
+     "shows": "The bar"
+    },
+    {
+     "src": "assets/places/el-cholo-2.jpg",
+     "credit": "Missvain",
+     "license": "CC BY 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:El_Cholo_Spanish_Cafe_-_February_2024_-_Sarah_Stierch_04.jpg",
+     "changes": "resized",
+     "shows": "The front door"
+    }
+   ],
    "sources": [
     "https://www.chowhound.com/2116418/los-angeles-oldest-mexican-restaurant-el-cholo",
     "https://www.elcholo.com/our-history.html"
@@ -1776,6 +1919,7 @@
     "page": "https://commons.wikimedia.org/wiki/File:Galco%27s!!!!_(23241962612).jpg",
     "changes": "resized"
    },
+   "scene": "finds",
    "sources": [
     "https://sodapopstop.com/in-store-products-features/",
     "https://www.laconservancy.org/learn/historic-places/galcos-soda-pop-stop"
@@ -1800,6 +1944,7 @@
    "since": 1966,
    "hidden": "A diner at the Galpin Ford dealership",
    "addr": "15505 Roscoe Boulevard, North Hills",
+   "scene": "steak",
    "sources": [
     "https://www.galpin.com/horseless-carriage-menu/",
     "https://www.galpinlotus.com/horselesscarriage/",
@@ -1869,6 +2014,32 @@
     "changes": "resized",
     "pos": "59% 67%"
    },
+   "photos": [
+    {
+     "src": "assets/places/gjusta-1.jpg",
+     "credit": "T.Tseng",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Smoked_fish_sampler_Smoked_trout,_herbed_gravlax,_kippered_salmon,_oil_cured_sardine,_salt_cured_anchovies_(27239714040).jpg",
+     "changes": "resized",
+     "shows": "Smoked fish sampler"
+    },
+    {
+     "src": "assets/places/gjusta-3.jpg",
+     "credit": "T.Tseng",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Wild_mushroom_and_barley,_barley,_crimini_mushrooms,_tomato,_garlic.jpg",
+     "changes": "resized",
+     "shows": "Mushroom and barley soup"
+    },
+    {
+     "src": "assets/places/gjusta-2.jpg",
+     "credit": "T.Tseng",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Matcha_(26907997603).jpg",
+     "changes": "resized",
+     "shows": "Matcha"
+    }
+   ],
    "sources": [
     "https://gjusta.com/menus"
    ],
@@ -1956,6 +2127,7 @@
    ],
    "since": 1987,
    "addr": "3826 Main Street, Culver City",
+   "scene": "shared",
    "sources": [
     "https://www.grandcasinobakery.com/"
    ],
@@ -2032,6 +2204,7 @@
     "changes": "faces softened, resized",
     "pos": "27% 50%"
    },
+   "scene": "steak",
    "sources": [
     "https://guide.michelin.com/us/en/california/us-los-angeles/restaurant/gwen",
     "https://www.timeout.com/los-angeles/restaurants/gwen-butcher-shop-restaurant",
@@ -2046,6 +2219,7 @@
     -118.339846
    ],
    "known": "Halloween all year round",
+   "scene": "style",
    "sources": [
     "https://www.laweekly.com/every-day-is-halloween-burbank-is-a-year-round-haven-for-the-dark-and-delightfully-offbeat/",
     "https://www.timeout.com/los-angeles/shopping/costume-stores-las-best-halloween-shopping-spots"
@@ -2073,6 +2247,24 @@
     "changes": "resized",
     "pos": "56% 60%"
    },
+   "photos": [
+    {
+     "src": "assets/places/han-bat-sul-lung-tang-1.jpg",
+     "credit": "T.Tseng",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Kimchi_(25691001490).jpg",
+     "changes": "resized",
+     "shows": "Kimchi"
+    },
+    {
+     "src": "assets/places/han-bat-sul-lung-tang-2.jpg",
+     "credit": "T.Tseng",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Sul_lung_tang_(undressed)_(25690996720).jpg",
+     "changes": "resized",
+     "shows": "The broth, before the toppings"
+    }
+   ],
    "sources": [
     "https://www.timeout.com/los-angeles/restaurants/han-bat-sul-lung-tang",
     "https://en.koreadaily.com/?p=62782"
@@ -2227,6 +2419,7 @@
    "known": "Inline skates, since 2000",
    "since": 2000,
    "addr": "3303 Pico Boulevard, Santa Monica",
+   "scene": "roller",
    "sources": [
     "https://www.intuitionskate.com/"
    ],
@@ -2407,6 +2600,7 @@
     "page": "https://commons.wikimedia.org/wiki/File:Kindle%27s_Donuts_10003_S_Normandie_Ave._Los_Angeles,_CA_90044_02.jpg",
     "changes": "resized"
    },
+   "scene": "donuts",
    "sources": [
     "https://losangelesexplorersguild.com/2022/01/21/giant-donuts-of-los-angeles/",
     "https://www.roadside-wonderland.com/post/kindles-donuts"
@@ -2643,6 +2837,32 @@
     "page": "https://commons.wikimedia.org/wiki/File:Langer%27s_Deli_from_Langer%27s_Square_(cropped).jpg",
     "changes": "resized"
    },
+   "photos": [
+    {
+     "src": "assets/places/langers-1.jpg",
+     "credit": "T.Tseng",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:No._19_Pastrami,_swiss_cheese,_cole_slaw,_russian_style_dressing,_rye_(25745557906).jpg",
+     "changes": "resized",
+     "shows": "The #19: pastrami, Swiss and slaw"
+    },
+    {
+     "src": "assets/places/langers-2.jpg",
+     "credit": "T.Tseng",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Corned_beef,_swiss_cheese,_sauerkraut,_toasted_rye_(25141179064).jpg",
+     "changes": "resized",
+     "shows": "Corned beef on toasted rye"
+    },
+    {
+     "src": "assets/places/langers-3.jpg",
+     "credit": "T.Tseng",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Chili_cheese_fries_(25145052653).jpg",
+     "changes": "resized",
+     "shows": "Chili cheese fries"
+    }
+   ],
    "sources": [
     "https://www.timeout.com/los-angeles/restaurants/langers-deli",
     "https://www.langersdeli.com/2026/06/"
@@ -2684,6 +2904,7 @@
     -118.28727
    ],
    "known": "Old-school red sauce cooking",
+   "scene": "pasta",
    "sources": [
     "https://timeout.com/los-angeles/restaurants/little-doms",
     "https://www.littledoms.com/restaurant"
@@ -2825,6 +3046,24 @@
     "changes": "resized",
     "pos": "50% 56%"
    },
+   "photos": [
+    {
+     "src": "assets/places/luv2eat-thai-bistro-1.jpg",
+     "credit": "T.Tseng",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Phuket_Style_Crab_Curry_Kanomjean_Vermicelli_rice_noodle_with_blue_crab,_crab_meat_curry,_served_with_hard_boiled_egg,_pickle_carrot_and_papaya_(25163157475).jpg",
+     "changes": "resized",
+     "shows": "Vermicelli and sides for the curry"
+    },
+    {
+     "src": "assets/places/luv2eat-thai-bistro-3.jpg",
+     "credit": "T.Tseng",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Thai_iced_coffee_(24532485804).jpg",
+     "changes": "resized",
+     "shows": "Thai iced coffee"
+    }
+   ],
    "sources": [
     "https://www.theinfatuation.com/los-angeles/reviews/luv2eat-thai-bistro",
     "https://www.timeout.com/los-angeles/restaurants/luv2eat-thai-bistro"
@@ -2872,6 +3111,24 @@
     "page": "https://commons.wikimedia.org/wiki/File:Mariasol_Restaurant,_Santa_Monica_Pier-7919251784.jpg",
     "changes": "cropped, resized"
    },
+   "photos": [
+    {
+     "src": "assets/places/mariasol-1.jpg",
+     "credit": "Benoît Prieur",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:Mariasol_Restaurant,_Santa_Monica_Pier_(juillet_2022).JPG",
+     "changes": "resized",
+     "shows": "The tables outside"
+    },
+    {
+     "src": "assets/places/mariasol-3.jpg",
+     "credit": "Marika Bortolami",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Mariasol_Restaurant,_Santa_Monica_Pier-15229084575.jpg",
+     "changes": "resized",
+     "shows": "From the beach"
+    }
+   ],
    "sources": [
     "https://santamonica.gov/local-businesses/mariasol-restaurant",
     "https://www.mariasol.com/bar-menu"
@@ -2965,6 +3222,16 @@
     "changes": "resized",
     "pos": "67% 69%"
    },
+   "photos": [
+    {
+     "src": "assets/places/master-ha-1.jpg",
+     "credit": "T.Tseng",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:T.Tseng_-_48428630627.jpg",
+     "changes": "resized",
+     "shows": "Soup with rice and banchan"
+    }
+   ],
    "sources": [
     "https://www.theinfatuation.com/los-angeles/reviews/master-ha",
     "https://timeout.com/los-angeles/restaurants/master-ha"
@@ -3251,6 +3518,24 @@
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:Musso%26Franks_01a.jpg"
    },
+   "photos": [
+    {
+     "src": "assets/places/musso-frank-1.jpg",
+     "credit": "Gary Minnaert",
+     "license": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Musso%26Franks_03.jpg",
+     "changes": "resized",
+     "shows": "On Hollywood Boulevard"
+    },
+    {
+     "src": "assets/places/musso-frank-2.jpg",
+     "credit": "Gary Minnaert",
+     "license": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Musso%26Franks_01.jpg",
+     "changes": "cropped, resized",
+     "shows": "The plaque by the door"
+    }
+   ],
    "sources": [
     "https://www.theinfatuation.com/los-angeles/reviews/musso-frank-grill",
     "https://mussoandfrank.com/about/history/",
@@ -3297,6 +3582,17 @@
     "page": "https://commons.wikimedia.org/wiki/File:The_Mystic_Museum,_Burbank,_California_(2).jpg",
     "changes": "cropped, resized"
    },
+   "photos": [
+    {
+     "src": "assets/places/mystic-museum-1.jpg",
+     "credit": "Alexis Doine",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Mystic_Museum,_Burbank,_California.jpg",
+     "changes": "cropped, resized",
+     "shows": "The corner it sits on"
+    }
+   ],
+   "scene": "finds",
    "sources": [
     "https://www.themysticmuseum.com/pages/our-story",
     "https://www.timeout.com/los-angeles/museums/bearded-ladys-mystic-museum"
@@ -3338,6 +3634,16 @@
     "page": "https://commons.wikimedia.org/wiki/File:Neptune%27s_Net.jpg",
     "changes": "cropped, resized"
    },
+   "photos": [
+    {
+     "src": "assets/places/neptunes-net-p.jpg",
+     "credit": "bahniuk",
+     "license": "CC BY 3.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Neptune%27s_Net_-_panoramio.jpg",
+     "changes": "cropped, resized",
+     "shows": "Bikes out front, on the coast road"
+    }
+   ],
    "sources": [
     "https://neptunesnet.com/menu/",
     "https://www.traveltodayla.com/post/secrets-of-malibu"
@@ -3473,6 +3779,7 @@
     "changes": "resized",
     "pos": "62% 24%"
    },
+   "scene": "breakfast",
    "sources": [
     "https://labusinessjournal.com/small-business/downtowns-classic-pantry-restaurant-reopens-its-doors/",
     "https://www.originalpantryla.com/",
@@ -3487,6 +3794,7 @@
     -118.242339
    ],
    "known": "Spicy ramen and its Wall of Fame",
+   "scene": "noodles",
    "sources": [
     "https://www.orochonramenla.com/"
    ],
@@ -3573,6 +3881,7 @@
     "changes": "resized",
     "pos": "50% 0%"
    },
+   "scene": "pasta",
    "sources": [
     "https://palmausa.com/",
     "https://opentable.com/r/palma-burbank"
@@ -3596,6 +3905,7 @@
     "Breakfast and lunch only"
    ],
    "since": 1958,
+   "scene": "chicken",
    "sources": [
     "https://panns.com/food/chicken-and-waffles"
    ],
@@ -3711,6 +4021,32 @@
     "changes": "resized",
     "pos": "50% 20%"
    },
+   "photos": [
+    {
+     "src": "assets/places/philippe-the-original-1.jpg",
+     "credit": "L.A. Foodie",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Philippe%27s_French_dipped_-beef_with_-swiss_and_-cheddar._Arguably_one_of_the_the_best_-sandwiches_in_the_universe._-DTLA_-Chinatown_-foodporn_-sandwichporn.jpg",
+     "changes": "compressed",
+     "shows": "French dip with cheese"
+    },
+    {
+     "src": "assets/places/philippe-the-original-2.jpg",
+     "credit": "Temaciejewski",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:Breakfast_at_Philippe%27s.jpg",
+     "changes": "resized",
+     "shows": "Breakfast"
+    },
+    {
+     "src": "assets/places/philippe-the-original-3.jpg",
+     "credit": "Sgerbic",
+     "license": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Philippe_Sign.JPG",
+     "changes": "cropped, resized",
+     "shows": "The sign"
+    }
+   ],
    "sources": [
     "https://en.wikipedia.org/wiki/Philippe_the_Original",
     "https://philippes.com/french-dipped-sandwiches/"
@@ -3756,6 +4092,14 @@
    ],
    "known": "Burgers and pie, since 1963",
    "since": 1963,
+   "photo": {
+    "src": "assets/places/pie-n-burger-1.jpg",
+    "credit": "Anne Varak",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pie_n_Burger_interior_in_2008.jpg",
+    "changes": "face softened, resized",
+    "shows": "The counter, in 2008"
+   },
    "sources": [
     "https://en.wikipedia.org/wiki/Pie_%27n_Burger"
    ],
@@ -3802,6 +4146,32 @@
     "page": "https://commons.wikimedia.org/wiki/File:Pine_and_Crane_DTLA,_July_2023.JPG",
     "changes": "cropped, resized"
    },
+   "photos": [
+    {
+     "src": "assets/places/pine-and-crane-dtla-3.jpg",
+     "credit": "Benoît Prieur",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pine_and_Crane_DTLA_(interior)_July_2022.JPG",
+     "changes": "cropped, faces softened, resized",
+     "shows": "The dining room"
+    },
+    {
+     "src": "assets/places/pine-and-crane-dtla-1.jpg",
+     "credit": "Benoît Prieur",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pine_and_Crane_DTLA_-_beef_noddle_soup.jpg",
+     "changes": "resized",
+     "shows": "Beef noodle soup"
+    },
+    {
+     "src": "assets/places/pine-and-crane-dtla-2.jpg",
+     "credit": "Benoît Prieur",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pine_and_Crane_DTLA_-_taiwanese_(jidori)_popcorn_chicken.jpg",
+     "changes": "resized",
+     "shows": "Taiwanese popcorn chicken"
+    }
+   ],
    "sources": [
     "https://www.pineandcrane.com/dtla",
     "https://www.theinfatuation.com/los-angeles/guides/best-restaurants-staples-center-la-live"
@@ -3833,6 +4203,24 @@
     "page": "https://commons.wikimedia.org/wiki/File:Pink%27s_Hot_Dogs_(Los_Angeles)_July_2023.jpg",
     "changes": "resized"
    },
+   "photos": [
+    {
+     "src": "assets/places/pinks-hot-dogs-07.jpg",
+     "credit": "mark6mauno",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Pink%27s_hot_dogs_2007.jpg",
+     "changes": "faces softened, cropped, resized",
+     "shows": "In line at the counter"
+    },
+    {
+     "src": "assets/places/pinks-hot-dogs-1.jpg",
+     "credit": "Joits",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Food_(2949278158).jpg",
+     "changes": "compressed",
+     "shows": "Hot dogs, fries and onion rings"
+    }
+   ],
    "sources": [
     "https://en.wikipedia.org/wiki/Pink's_Hot_Dogs",
     "https://www.pinkshollywood.com/menu/"
@@ -3845,7 +4233,7 @@
     34.083093,
     -118.338874
    ],
-   "known": "Pizza from Nancy Silverton's pizzeria",
+   "known": "Nancy Silverton's pizza",
    "order": [
     "Meat Lover's pizza: bacon, pepperoni, guanciale and fennel sausage"
    ],
@@ -3867,6 +4255,32 @@
     "changes": "resized",
     "pos": "51% 52%"
    },
+   "photos": [
+    {
+     "src": "assets/places/pizzeria-mozza-1.jpg",
+     "credit": "T.Tseng",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Egg,_Bacon,_Yukon_Gold_Potato_%26_Bermuda_Onions_(27417145842).jpg",
+     "changes": "resized",
+     "shows": "Egg, bacon and potato pizza"
+    },
+    {
+     "src": "assets/places/pizzeria-mozza-2.jpg",
+     "credit": "T.Tseng",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Bone_marrow_al_forno_(26340050375).jpg",
+     "changes": "resized",
+     "shows": "Bone marrow al forno"
+    },
+    {
+     "src": "assets/places/pizzeria-mozza-3.jpg",
+     "credit": "T.Tseng",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Insalata_Tricolore_with_anchovy_dressing_(26273808281).jpg",
+     "changes": "resized",
+     "shows": "Insalata tricolore"
+    }
+   ],
    "sources": [
     "https://www.pizzeriamozza.com/los-angeles-menu/",
     "https://www.foodjournalmagazine.com/post/pizzeria-mozza-is-serving-its-original-menu-at-original-prices-on-november-14"
@@ -4002,6 +4416,7 @@
     "page": "https://commons.wikimedia.org/wiki/File:Rae%27s_Restaurant,_Pico_Boulevard.JPG",
     "changes": "cropped, resized"
    },
+   "scene": "breakfast",
    "sources": [
     "https://www.santamonica.com/restaurants/santa-monica-restaurants-with-unique-history/",
     "https://airmail.news/issues/2026-7-4/raes",
@@ -4135,6 +4550,7 @@
     "changes": "resized",
     "pos": "40% 50%"
    },
+   "scene": "bakery",
    "sources": [
     "https://laist.com/news/food/republique-the-powerhouse-restaurant-that-almost-wasnt",
     "https://www.timeout.com/los-angeles/restaurants/republique"
@@ -4233,6 +4649,7 @@
     -118.303266
    ],
    "known": "Boat noodles",
+   "scene": "noodles",
    "sources": [
     "https://theinfatuation.com/los-angeles/reviews/sapp-coffee-shop",
     "https://eattheworldla.substack.com/p/sapp-coffee-shop"
@@ -4263,6 +4680,24 @@
     "page": "https://commons.wikimedia.org/wiki/File:Sarita%27s_Pupuseria_-_February_2024_-_Sarah_Stierch_01.jpg",
     "changes": "cropped, resized"
    },
+   "photos": [
+    {
+     "src": "assets/places/saritas-pupuseria-1.jpg",
+     "credit": "Missvain",
+     "license": "CC BY 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Sarita%27s_Pupuseria_-_February_2024_-_Sarah_Stierch_05.jpg",
+     "changes": "cropped, resized",
+     "shows": "Pupusas on the griddle"
+    },
+    {
+     "src": "assets/places/saritas-pupuseria-2.jpg",
+     "credit": "Missvain",
+     "license": "CC BY 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Sarita%27s_Pupuseria_-_February_2024_-_Sarah_Stierch_04.jpg",
+     "changes": "cropped, resized",
+     "shows": "Soups and stews"
+    }
+   ],
    "sources": [
     "https://laist.com/news/food/best-pupusas-los-angeles",
     "https://grandcentralmarket.com/grand-central-market-inducted-into-la-times-best-restaurants-hall-of-fame/"
@@ -4415,6 +4850,7 @@
    ],
    "known": "Health food, since 1984",
    "since": 1984,
+   "scene": "bowls",
    "sources": [
     "https://pbssocal.org/shows/broken-bread/simply-wholesome-makes-a-case-for-black-health-and-ownership",
     "https://nhm.org/stories/simply-wholesome"
@@ -4445,8 +4881,26 @@
     -122.423343
    ],
    "known": "More than 500 rums",
-   "hidden": "An unmarked door, lit by one red bulb",
+   "hidden": "A plain black door, its name only on a small plate",
    "addr": "650 Gough Street, San Francisco",
+   "photo": {
+    "src": "assets/places/smugglers-cove-1.jpg",
+    "credit": "BanjoZebra",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Smuggler%27s_Cove_bar.jpg",
+    "changes": "faces softened, resized",
+    "shows": "A seat at the bar"
+   },
+   "photos": [
+    {
+     "src": "assets/places/smugglers-cove-2.jpg",
+     "credit": "BanjoZebra",
+     "license": "CC BY 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Smuggler%27s_Cove_Mai_Tai.jpg",
+     "changes": "cropped, resized",
+     "shows": "Mai Tai"
+    }
+   ],
    "sources": [
     "https://www.travelweekly.com/North-America-Travel/Rum-escape-at-Smugglers-Cove-bar-in-San-Francisco",
     "https://mapstr.com/place/9xfLicizXhg",
@@ -4504,6 +4958,14 @@
    "known": "Shelves of odd things to look at while you drink",
    "since": 1968,
    "hidden": "In an alley off Columbus Avenue",
+   "photo": {
+    "src": "assets/places/specs-bar-1.jpg",
+    "credit": "Missvain",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Specs_Twelve_Adler_Museum_Cafe_-_March_2023_-_Sarah_Stierch_01.jpg",
+    "changes": "resized",
+    "shows": "Out front"
+   },
    "sources": [
     "https://en.wikipedia.org/wiki/Specs%27_Twelve_Adler_Museum_Cafe",
     "https://www.timeout.com/san-francisco/bars/specs"
@@ -4532,6 +4994,7 @@
    "known": "Surfboards, since 1978",
    "since": 1978,
    "addr": "1116 Manhattan Avenue, Manhattan Beach",
+   "scene": "surf",
    "sources": [
     "https://spydersurf.com/pages/about-us",
     "https://easyreadernews.com/best-of-the-beach-2026-surf-shop-spyder-surf"
@@ -4696,6 +5159,24 @@
     "page": "https://commons.wikimedia.org/wiki/File:Restaurant_Tam_O%27Shanter_Inn_(July_2024).JPG",
     "changes": "resized"
    },
+   "photos": [
+    {
+     "src": "assets/places/tam-oshanter-1.jpg",
+     "credit": "Steven Miller",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Prime_Rib_(23260912464).jpg",
+     "changes": "resized",
+     "shows": "Prime rib"
+    },
+    {
+     "src": "assets/places/tam-oshanter-3.jpg",
+     "credit": "Alexis Doine",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:Tam_O%27Shanter_Inn,_plaque_table_Walt_Disney.JPG",
+     "changes": "resized",
+     "shows": "A plaque on a table inside"
+    }
+   ],
    "sources": [
     "https://www.lawrysonline.com/wp-content/uploads/2026/05/9805-TAM-Dine-in-Menu-Q2-14x8.5-031926.pdf",
     "https://www.discoverlosangeles.com/eat-drink/the-tam-oshanter-the-story-of-an-la-icon"
@@ -4774,6 +5255,32 @@
     "page": "https://commons.wikimedia.org/wiki/File:The_Apple_Pan,_Pico_Blvd.JPG",
     "changes": "resized"
    },
+   "photos": [
+    {
+     "src": "assets/places/the-apple-pan-1.jpg",
+     "credit": "Sgerbic",
+     "license": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Apple_Pan_Burger.jpg",
+     "changes": "resized",
+     "shows": "Hickory burger"
+    },
+    {
+     "src": "assets/places/the-apple-pan-2.jpg",
+     "credit": "Alexis Doine",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:Apple_pie,_The_Apple_Pan_(Sept._2024).JPG",
+     "changes": "cropped, resized",
+     "shows": "Apple pie"
+    },
+    {
+     "src": "assets/places/the-apple-pan-3.jpg",
+     "credit": "Alexis Doine",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Apple_Pan,_Quality_Forever.jpg",
+     "changes": "cropped, resized",
+     "shows": "The sign"
+    }
+   ],
    "sources": [
     "https://www.theinfatuation.com/los-angeles/reviews/the-apple-pan",
     "https://www.timeout.com/los-angeles/restaurants/the-apple-pan"
@@ -4881,6 +5388,32 @@
     "page": "https://commons.wikimedia.org/wiki/File:Cheese_store_in_Beverly_Hills_in_2024.JPG",
     "changes": "cropped, resized"
    },
+   "photos": [
+    {
+     "src": "assets/places/the-cheese-store-of-beverly-hills-1.jpg",
+     "credit": "CaliEditor76",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Cheese_Store_of_Beverly_Hills_Interior_%E2%80%93_Cheese_Counter_%E2%80%93_2023.jpg",
+     "changes": "resized",
+     "shows": "The cheese counter"
+    },
+    {
+     "src": "assets/places/the-cheese-store-of-beverly-hills-2.jpg",
+     "credit": "Alexis Doine",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:An_interior_view_of_The_Cheese_Store_of_Beverly_Hills.JPG",
+     "changes": "resized",
+     "shows": "In the case"
+    },
+    {
+     "src": "assets/places/the-cheese-store-of-beverly-hills-3.jpg",
+     "credit": "CaliEditor76",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Cheese_Store_of_Beverly_Hills_Interior_%E2%80%93_Wine,_Cheese_and_Gourmet_Goods_(2023).jpg",
+     "changes": "resized",
+     "shows": "Wine and pantry shelves"
+    }
+   ],
    "sources": [
     "https://en.wikipedia.org/wiki/The_Cheese_Store_of_Beverly_Hills",
     "https://happeningnext.com/event/summer-whites-andamp-rosé-with-seasonal-cheese-sunday-july-19th-at-1pm-eid1ef0kwsj3xna"
@@ -4925,6 +5458,17 @@
     "page": "https://commons.wikimedia.org/wiki/File:Donut_Hole,_La_Puente_CA.jpg",
     "changes": "resized"
    },
+   "photos": [
+    {
+     "src": "assets/places/the-donut-hole-1.jpg",
+     "credit": "Carol M. Highsmith",
+     "license": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Donut_Hole_drive-through_stand_in_La_Puente_in_Los_Angeles_County,_California_15467u.jpg",
+     "changes": "license plate softened, resized",
+     "shows": "Driving through, years ago"
+    }
+   ],
+   "scene": "donuts",
    "sources": [
     "https://www.laconservancy.org/learn/historic-places/the-donut-hole/",
     "https://laist.com/news/food/30-of-los-angeles-best-donut-shops",
@@ -4954,6 +5498,24 @@
     "page": "https://commons.wikimedia.org/wiki/File:Formosa_Cafe.JPG",
     "changes": "resized"
    },
+   "photos": [
+    {
+     "src": "assets/places/the-formosa-cafe-2.jpg",
+     "credit": "Sony 1992",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:Los_Angeles_CA_20220329_(5).jpg",
+     "changes": "resized",
+     "shows": "Lanterns over the patio"
+    },
+    {
+     "src": "assets/places/the-formosa-cafe-1.jpg",
+     "credit": "Benoît Prieur",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:Formosa_Cafe,_West_Hollywood_from_Formosa_Ave._(train)_July_2023.jpg",
+     "changes": "cropped, resized",
+     "shows": "The side with the trolley car"
+    }
+   ],
    "sources": [
     "https://theformosacafe.com/location"
    ],
@@ -5000,6 +5562,32 @@
     "page": "https://commons.wikimedia.org/wiki/File:The_Iliad_Bookshop.jpg",
     "changes": "cropped, resized"
    },
+   "photos": [
+    {
+     "src": "assets/places/the-iliad-bookshop-1.jpg",
+     "credit": "Alexis Doine",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:Interior_of_The_Iliad_Bookshop,_Los_Angeles_(2).jpg",
+     "changes": "cropped, resized",
+     "shows": "The reading corner"
+    },
+    {
+     "src": "assets/places/the-iliad-bookshop-2.jpg",
+     "credit": "Alexis Doine",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:Interior_of_The_Iliad_Bookshop,_Los_Angeles_(1).jpg",
+     "changes": "cropped, resized",
+     "shows": "The aisles"
+    },
+    {
+     "src": "assets/places/the-iliad-bookshop-3.jpg",
+     "credit": "Alexis Doine",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Iliad_Bookshop_-_Cahuenga_Blvd_(cropped).jpg",
+     "changes": "cropped, resized",
+     "shows": "Giant books on the outside wall"
+    }
+   ],
    "sources": [
     "https://iliadbooks.com/about-us/",
     "https://en.wikipedia.org/wiki/The_Iliad_Bookshop"
@@ -5046,6 +5634,24 @@
     "page": "https://commons.wikimedia.org/wiki/File:The_Last_Book_Store_(Unsplash).jpg",
     "changes": "resized"
    },
+   "photos": [
+    {
+     "src": "assets/places/the-last-bookstore-1.jpg",
+     "credit": "vagueonthehow",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Last_Bookstore_(19270292680).jpg",
+     "changes": "resized",
+     "shows": "A wave made of books"
+    },
+    {
+     "src": "assets/places/the-last-bookstore-3.jpg",
+     "credit": "Benoît Prieur",
+     "license": "CC0",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Last_Bookstore_(Los_Angeles)_Exterior_(July_2022)_-_2.JPG",
+     "changes": "cropped, resized",
+     "shows": "The window on the street"
+    }
+   ],
    "sources": [
     "https://www.lastbookstorela.com/about",
     "https://en.wikipedia.org/wiki/The_Last_Bookstore"
@@ -5095,6 +5701,7 @@
    "since": 1970,
    "hidden": "An old general store up in the Santa Monica Mountains",
    "addr": "29983 Mulholland Highway, Cornell",
+   "scene": "steak",
    "sources": [
     "https://atlasobscura.com/places/the-old-place-restaurant",
     "https://www.timeout.com/los-angeles/restaurants/the-old-place",
@@ -5157,6 +5764,7 @@
     "page": "https://commons.wikimedia.org/wiki/File:Breakfast_at_the_Sidewalk_Cafe,_Venice_Beach_(50335163361).jpg",
     "changes": "cropped, resized"
    },
+   "scene": "sandwich",
    "sources": [
     "https://www.timeout.com/los-angeles/restaurants/sidewalk-cafe",
     "https://www.thesidewalkcafe.com/"
@@ -5241,6 +5849,7 @@
     "page": "https://commons.wikimedia.org/wiki/File:Tibet_Nepal_House_Pasadena_-_2.jpg",
     "changes": "cropped, resized"
    },
+   "scene": "dumplings",
    "sources": [
     "https://laist.com/news/food/best-himalayan-food-in-la",
     "https://tibetnepalrestaurant.com/menu/appetizers/veg-momo-indian-restaurant-pasadena-ca",
@@ -5305,6 +5914,16 @@
     "changes": "cropped, resized",
     "pos": "0% 50%"
    },
+   "photos": [
+    {
+     "src": "assets/places/titos-tacos-1.jpg",
+     "credit": "tbiley",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Tito%27s_Tacos%27_cheese,_lettuce_and_beef_tacos.jpg",
+     "changes": "resized",
+     "shows": "A box of hard-shell tacos"
+    }
+   ],
    "sources": [
     "https://en.wikipedia.org/wiki/Tito's_Tacos",
     "https://www.titostacos.com/"
@@ -5391,6 +6010,16 @@
     "changes": "resized",
     "pos": "45% 50%"
    },
+   "photos": [
+    {
+     "src": "assets/places/tonys-saloon-1.jpg",
+     "credit": "Missvain",
+     "license": "CC BY 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Tony%27s_Saloon_-_February_2024_-_Sarah_Stierch_01.jpg",
+     "changes": "resized",
+     "shows": "Outside at night"
+    }
+   ],
    "sources": [
     "https://downtownla.com/go/tony-s-saloon"
    ],
@@ -5463,6 +6092,7 @@
    ],
    "known": "Its beach bungalow setting",
    "addr": "1305 Highland Avenue, Manhattan Beach",
+   "scene": "breakfast",
    "sources": [
     "https://www.oursouthbay.com/uncle-bills-pancake-house-anchors-generations-with-classic-meals-and-lasting-connections/",
     "https://www.theinfatuation.com/los-angeles/reviews/uncle-bills-pancake-house"
@@ -5515,6 +6145,7 @@
     "changes": "resized",
     "pos": "45% 50%"
    },
+   "scene": "steak",
    "sources": [
     "https://valleyinnrestaurantandbar.com/"
    ],
@@ -5556,6 +6187,16 @@
     "page": "https://commons.wikimedia.org/wiki/File:Villa_Moreliana_-_February_2024_-_Sarah_Stierch_01.jpg",
     "changes": "cropped, resized"
    },
+   "photos": [
+    {
+     "src": "assets/places/villa-moreliana-1.jpg",
+     "credit": "Missvain",
+     "license": "CC BY 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Villa_Moreliana_-_February_2024_-_Sarah_Stierch_02.jpg",
+     "changes": "cropped, resized",
+     "shows": "Carnitas"
+    }
+   ],
    "sources": [
     "https://grandcentralmarket.com/?p=549",
     "https://blog.urbanadventures.com/best-street-food-in-los-angeles-villa-moreliana/"
@@ -5599,6 +6240,16 @@
     "page": "https://commons.wikimedia.org/wiki/File:Vroman_2.jpg",
     "changes": "cropped, resized"
    },
+   "photos": [
+    {
+     "src": "assets/places/vromans-bookstore-1.jpg",
+     "credit": "Thad Zajdowicz",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Wheel_of_colors_(26446753776).jpg",
+     "changes": "cropped, resized",
+     "shows": "Tile on a wall outside"
+    }
+   ],
    "sources": [
     "https://en.wikipedia.org/wiki/Vroman%27s_Bookstore",
     "https://vromansbookstore.com/vgs/home",
@@ -5677,6 +6328,7 @@
     "page": "https://commons.wikimedia.org/wiki/File:Los_Angeles,_California_(September_9,_2022)_-_165.jpg",
     "changes": "resized"
    },
+   "scene": "bakery",
    "sources": [
     "https://www.wonderbakery.com/",
     "https://www.timeout.com/los-angeles/restaurants/wonder-bakery"
@@ -5741,6 +6393,24 @@
     "page": "https://commons.wikimedia.org/wiki/File:Gamjatang_(28381289350).jpg",
     "changes": "resized"
    },
+   "photos": [
+    {
+     "src": "assets/places/yangji-gamjatang-1.jpg",
+     "credit": "T.Tseng",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Budae_jjigae_(28049377433).jpg",
+     "changes": "resized",
+     "shows": "Budae jjigae"
+    },
+    {
+     "src": "assets/places/yangji-gamjatang-2.jpg",
+     "credit": "T.Tseng",
+     "license": "CC BY 2.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Banchan_(26928014215).jpg",
+     "changes": "resized",
+     "shows": "Banchan"
+    }
+   ],
    "sources": [
     "https://visitkoreatown.org/yangji-gamjatang/",
     "https://joinpearl.co/restaurants/los-angeles/yangji-gamjatang"

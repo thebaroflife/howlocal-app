@@ -13,7 +13,13 @@ Built by OYO, on his own ([oyom.ai](https://oyom.ai/)).
 - One business card at a time. **Swipe right** to save it, **swipe left** to pass.
 - A passed place never comes back, even after you change ZIP or distance or reopen the app.
 - One-step **Undo** for the last swipe.
-- **Saved** list with address, hours, phone, website and directions.
+- **Several pictures per spot:** tap the right side of a card's picture for the next one. They show what it is like to be
+  there, not only the building. See "Pictures".
+- **Been here:** the flag marks a spot you have visited. It leaves the deck and counts toward **How local are you?**
+  (New in town, Getting around, Regular, Local, True local, Local legend).
+- **My town:** every saved or visited spot is a storefront on your own street, or a plain list. Address, hours, phone,
+  website and directions are one tap away.
+- **Share a spot:** a link that opens that spot in the app (`?spot=<listing id>&at=<lat>,<lon>`).
 - **Today's hours on the card:** when a spot keeps different hours on different days, the card's one hours line is
   today's ("Today 2pm–12am", "Closed today"). The details sheet lists every day. Hours written in an unusual way,
   that do not name today, or that give a day two separate sittings as two rules, are shown as before rather than
@@ -25,6 +31,9 @@ Built by OYO, on his own ([oyom.ai](https://oyom.ai/)).
   "Lists".
 - **Best-known spots first.** The deck opens with well-known places nearby (marked "Local highlight", unless a list mark is there already), then mixes them with every other small business until all of them have been shown. See "Which spots lead".
 - Independents only: chains are filtered out.
+- **The look** comes from the logo's road rug: a town with roads under the cards, a van that drives a block with every
+  swipe, day or night by the phone's own clock (`?sky=day` or `?sky=night` shows either). With "reduce motion" on,
+  nothing moves.
 - Installs to the home screen: "Get the app" walks through it on iPhone and Android, and the
   installed app opens without a connection.
 - **Try mode** for other websites: `?try=1` gives 10 free swipes, then asks people to get the app.
@@ -52,6 +61,27 @@ outlying areas. The app credits "OpenStreetMap contributors" as the data license
 - **Photos on cards:** openly licensed Wikimedia Commons photos linked from the map data (CC0, public domain, CC BY, CC BY-SA), found by the monthly listings build and credited on the card.
 - **Profile photos:** hand-picked Wikimedia Commons photos under the same licenses, saved small in `assets/places/`. The card credits the photographer and license; the details sheet also links to the photo's page and says what was changed. See "Profiles".
 - **Street view in details:** a recent [Mapillary](https://www.mapillary.com) photo facing the spot (CC BY-SA 4.0, credited with the photographer and year). The "Street photos" job (`.github/workflows/street-photos.yml`, `scripts/street.mjs`) finds them and renews their links on the 1st and 15th, because Mapillary picture links expire after about 30 days. It uses the `MAPILLARY_TOKEN` repository secret. Results live in `data/street/`. Street view photos are not used on cards, since many are road shots rather than storefronts.
+
+### Pictures
+
+A card's pictures, in order (`js/pictures.js`):
+
+1. **Real photos,** up to four: the profile's `photo` (the one linked from the map data when it has none), then its
+   `photos`.
+2. **A drawn storefront** when there is no real photo, with the spot's name on the sign (`js/storefront.js`).
+3. **A drawn moment:** people enjoying that kind of place: friends around a plate of tacos, a child with a cone, somebody
+   digging through the crates (`js/moments.js`, people in `js/people.js`). It is left out when a spot has three or more
+   real photos.
+4. **What to order,** when the profile says.
+5. **The map.** (Street view is in the details only.)
+
+Nobody may be shown the wrong food. When the map says no more than "Restaurant", the name on the sign picks the plate
+("Los Portales Taco Shop"), and a kitchen the drawings have no plate for gets a table of dishes to share. The table stands
+outside when the map says the spot has outdoor seating. A profile's `scene` overrules all of it.
+
+The drawings are made on the phone from shapes in the code: no picture files, no outside service, no cost, and they work
+offline. The same spot always gets the same drawing. Each one is **marked "Drawing"** and shows the kind of place it is,
+never a claim about that one. A real photo always goes in front of a drawing.
 
 ### How the listings are refreshed
 
@@ -107,14 +137,21 @@ Rules for a profile:
   from Yelp, Google, Instagram or a business's website. A Commons photo names the photographer (`credit`: a person or
   account, never just "Wikimedia Commons"), the `license`, its Commons `page` and what was changed (`changes`).
   HowLocal's own photo is `{ "src": ..., "credit": "HowLocal", "own": true }`.
+- **More pictures:** `photos` holds one to three more, shown after `photo`. Pick the ones that show what it is like to be
+  there first (guests at the bar, the dining room, the line at the counter), then the food, then the building. Each one
+  has `shows`: a few plain words for what is in it ("A seat at the bar"), with no full stop and no boast. These are CC0,
+  public domain or CC BY only. `shows` may be set on `photo` too.
 - **Make the copy from the file as Commons serves it, and only crop and resize it.** Never from an edited copy: the
   files in `social/media/` were re-cut for video posts, and some had sky or pavement added, which a credit line cannot
   honestly call "cropped". Each photo's first download is in the repo's history
   (`git show <the commit that added it>:social/media/<name>.jpg`). Then:
-  `convert original.jpg -auto-orient -crop <WxH+X+Y> +repage -resize '960x1280>' -strip -interlace Plane -sampling-factor 4:2:0 -quality 78 assets/places/<name>.jpg`.
+  `convert original.jpg -auto-orient -crop <WxH+X+Y> +repage -resize '1200x1200>' -strip -interlace Plane -sampling-factor 4:2:0 -quality 80 assets/places/<name>.jpg`.
   Write exactly what was done in `changes` ("cropped, resized"). Crop out license plates and strangers' faces instead
   of painting over them where the photo allows it; if a face must be softened, say so ("faces softened, resized").
   `pos` (`"50% 30%"`) says which part of the photo stays in view when the card crops it.
+- **`scene`** picks the drawing when the listing's own kind would show the wrong thing: the map calls a place known for its
+  noodles a coffee shop. It is one of the names in `SCENE_NAMES` (`js/moments.js`); `npm run profiles` lists them when one
+  is misspelled.
 - `name` is the listing's name as the map has it. `title` is the checked spelling, only when the map's is wrong. `at` is
   where the listing sits.
 
@@ -185,6 +222,7 @@ npm test             # logic: distance math, filters, never-show-again, undo, li
 npm run test:ui      # drives the app in a phone-size headless Chrome and saves screenshots
 npm run test:real    # the same browser, against the real listing files
 npm run test:try     # try mode, the install steps, the app inside another site, offline opening
+npm run build:preview && npm run test:ui -- preview    # the same browser run on the one-file preview
 npm run profiles     # checks data/profiles.json and its photos against the listings
 ```
 
@@ -204,7 +242,12 @@ To run them against the live site: `SITE_URL=https://thebaroflife.github.io/howl
 | `js/categories.js` | Which map tags count as a spot, with labels, colors and icons |
 | `js/geo.js` | Distance math, the search grid, ZIP lookup |
 | `js/tags.js` | The lists above the deck: what puts a spot on one, and the deck a list deals |
-| `js/store.js` | Saved list, passed list and settings (kept on the device) |
+| `js/store.js` | Saved, visited and passed spots, and settings (kept on the device) |
+| `js/pictures.js` | Which pictures a spot shows, and in what order (see "Pictures") |
+| `js/storefront.js`, `js/moments.js`, `js/people.js`, `js/draw.js` | The drawings: storefronts, what it is like there, the people, the shared shapes |
+| `js/scene.js`, `assets/town-day.svg`, `assets/town-night.svg` | The town behind the app, day or night, and the van |
+| `assets/share.jpg`, `scripts/share-picture.mjs` | The picture people see when somebody shares a HowLocal link, drawn from the app's own town, logo and scenes |
+| `js/town.js` | The levels of "How local are you?" |
 | `js/ui.js` | Cards, details sheet, forms and messages |
 | `js/profiles.js`, `data/profiles.json`, `assets/places/` | Hand-checked profiles and their photos (see "Profiles") |
 | `scripts/profiles.mjs` | Checks the profiles file |
@@ -232,16 +275,18 @@ cards, for places that can't load outside data.
 ## Known limits
 
 - California only, for now. Nationwide later needs a bigger free home for the listing files than GitHub Pages.
-- Few real photos yet: Commons photos for a small share of places, street view for about half. No ratings.
+- Few real photos yet: Commons photos for a small share of places, street view for about half. No ratings. Free photos
+  of small shops are rare, so photos from visitors and owners are the way to fill this in.
 - Profiles cover 288 spots, nearly all in the Los Angeles area (238 say what the spot is known for, 111 what to order,
-  110 have a photo, 10 have hours checked on the business's own website). Every other listing is a plain card until
-  someone checks it. On the very smallest phones (a screen about 570 px tall or less) the card leaves the Known for
-  line to the details sheet.
+  115 have a photo and 33 of those have more than one, 10 have hours checked on the business's own website).
+  Every other listing shows drawings, the map and what the map knows until someone checks it. On a very short screen
+  (about 510 px tall or less, a small phone with the browser bars showing) the card leaves the Known for line to the
+  details sheet.
 - Listings are as fresh as the last monthly refresh, and as complete as the open map is for that area.
 - ZIP codes are placed at the middle of their area. For very large ZIPs that can be far from the
   shops; "Use my location" or a wider distance fixes it.
 - GitHub's free hosting is meant for prototypes, not for running a business. Launch on a regular host.
-- Saved and passed lists live in the browser on one device. Clearing browser data clears them.
+- Saved, visited and passed spots live in the browser on one device. Clearing browser data clears them.
 
 ## Next steps
 
@@ -256,5 +301,6 @@ cards, for places that can't load outside data.
 
 - Map data © OpenStreetMap contributors, available under the Open Database License.
   Regional extract by Geofabrik.
-- Poppins typeface, SIL Open Font License (`assets/fonts/Poppins-LICENSE.txt`).
+- Poppins and Lilita One typefaces, SIL Open Font License (`assets/fonts/Poppins-LICENSE.txt`,
+  `assets/fonts/LilitaOne-LICENSE.txt`).
 - ZIP code table generated from the `zipcodes` npm package.

@@ -283,7 +283,7 @@ try {
   // 1. First run: the start screen
   check("start screen shows on first run", await visible("#view-start"));
   check("no sideways scroll on start", await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
-  check("brand font loaded", await page.evaluate(() => document.fonts.check('800 20px "Poppins"')));
+  check("brand fonts loaded", await page.evaluate(() => document.fonts.check('400 20px "Lilita One"') && document.fonts.check('600 16px "Poppins"')));
   if (MODE === "live") {
     check("start screen says what area is covered", /^Covers Fixture Town for now\./.test((await text("#start-credit")) || ""), await text("#start-credit"));
   }
@@ -350,14 +350,43 @@ try {
   await settle();
   check("swipe left passes without saving", (await topName()) !== third && (await text("#saved-count")) === "1");
 
-  // 7. Tap for details, save from the sheet
+  // 7. The pictures: a tap on the right half brings the next one, on the left half the one before
   const fourth = await topName();
-  const box = await (await page.$('.card[data-pos="0"]')).boundingBox();
+  const picNow = () =>
+    page.evaluate(() => {
+      const card = document.querySelector('.card[data-pos="0"]');
+      const pic = card.querySelector(".pic");
+      return { kind: pic.className.replace(/^pic pic--/, "").split(" ")[0], at: [...card.querySelectorAll(".ticks i")].findIndex((i) => i.classList.contains("is-on")), of: card.querySelectorAll(".ticks i").length, text: pic.textContent.trim(), art: !!pic.querySelector("svg.storefront, svg.moment") };
+    });
+  const tapPic = async (part) => {
+    const m = await (await page.$('.card[data-pos="0"] .card__media')).boundingBox();
+    await page.touchscreen.tap(m.x + m.width * part, m.y + m.height * 0.6);
+    await sleep(380);
+  };
+  const pic0 = await picNow();
+  await tapPic(0.8);
+  const pic1 = await picNow();
+  await shot("03b-moment");
+  await tapPic(0.2);
+  const pic2 = await picNow();
+  // Some of the made-up spots have a photo; the rest start with their drawing.
+  const hasPhoto = pic0.kind === "photo";
+  check("a card starts with the real photo, or else the drawn storefront, marked as a drawing", pic0.at === 0 && pic0.of >= 2 && (hasPhoto ? pic0.text.startsWith("Photo: ") && !pic0.art : pic0.kind === "drawing" && pic0.art && pic0.text.endsWith("Drawing")), JSON.stringify(pic0));
+  check("a tap on the picture shows what it is like there, marked as a drawing", pic1.kind === "moment" && pic1.art && pic1.text.endsWith("Drawing") && pic1.text.length > 10 && pic1.at === 1, JSON.stringify(pic1));
+  check("a tap on the left half goes back a picture", pic2.kind === pic0.kind && pic2.at === 0, JSON.stringify(pic2));
+  check("flipping pictures is not a swipe", (await topName()) === fourth && !(await visible("#sheet")));
+
+  const streetBefore = street.served;
+  // Tap the name for details, save from the sheet
+  const box = await (await page.$('.card[data-pos="0"] .card__name')).boundingBox();
   await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
   await page.waitForSelector(".sheet.is-open", { timeout: 3000 });
   await settle();
-  check("tapping a card opens its details", (await text("#sheet-title")) === fourth);
+  check("tapping a card's name opens its details", (await text("#sheet-title")) === fourth);
+  const drawnShots = await page.$$eval(".sheet.is-open .shot figcaption", (els) => els.map((el) => el.textContent.trim()));
+  check("details show the same pictures, and say which are drawings", (hasPhoto ? drawnShots[0].startsWith("Photo: ") : drawnShots[0] === "A drawing, until there is a photo of this spot we may show.") && drawnShots[1].endsWith(" A drawing of the kind of place this is."), JSON.stringify(drawnShots));
   if (MODE === "live") {
+    check("cards look up no street photos: those are in the details", streetBefore === 0, String(streetBefore));
     await page.waitForSelector(".details__street:not([hidden]) img", { timeout: 5000 }).catch(() => {});
     const cap = (await text(".details__street figcaption")) || "";
     const ownerHref = await page.$eval(".details__owner a", (a) => a.href).catch(() => "");
@@ -366,12 +395,19 @@ try {
     check("details show the street view, credited", /Street view from 2025\. Photo: fixture_driver on Mapillary, CC BY-SA 4\.0/.test(cap) && street.served > 0, cap);
   }
   await shot("04-details");
-  await page.click(".details .btn--yellow");
+  await page.click(".details .choice__save");
   await settle();
   check("saving from details works", (await text("#saved-count")) === "2" && (await topName()) !== fourth);
 
-  // 8. Saved list
+  // 8. My town: a street of the saved spots, or a list
   await page.click("#tab-saved");
+  await settle();
+  const lots = await page.$$eval("#saved-list .lot:not(.lot--free)", (els) => els.map((el) => `${el.getAttribute("aria-label")}|${!!el.querySelector("svg.storefront")}`));
+  check("My town is a street of the saved spots, newest first", lots.length === 2 && lots[0].startsWith(fourth) && lots[1].startsWith(first) && lots.every((l) => l.includes("still to try") && l.endsWith("|true")), lots.join(" / "));
+  check("the score starts at the first level", ((await text("#town-score")) || "").includes("New in town"), await text("#town-score"));
+  check("no sideways scroll in My town", await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  await shot("05-town");
+  await page.click('#town-view [data-town="list"]');
   await settle();
   const savedNames = await page.$$eval(".saved-row__name", (els) => els.map((e) => e.textContent));
   check("saved list has both places, newest first", savedNames.length === 2 && savedNames[0] === fourth && savedNames[1] === first, savedNames.join(" | "));
@@ -389,9 +425,21 @@ try {
     check("sample listings have no directions link", (await page.$(".details__maps")) === null);
     check("sample listings say they are samples", /made-up sample listing/.test((await text(".details__source")) || ""));
   }
-  await page.click(".details button.btn--line");
+  await page.click(".details .choice__remove");
   await settle();
   check("removing from saved works", (await page.$$(".saved-row")).length === 1 && (await text("#saved-count")) === "1");
+  // Been there after all, and then: no, not yet.
+  const markFirst = async () => {
+    await page.click(".saved-row");
+    await page.waitForSelector(".sheet.is-open .choice__been");
+    await settle();
+    await page.click(".details .choice__been");
+    await settle();
+  };
+  await markFirst();
+  check("a saved spot can be marked as visited", (await page.$$(".saved-row__been")).length === 1 && (await text("#saved-count")) === "1" && ((await text("#town-score")) || "").includes("Been to 1 spot"), await text("#town-score"));
+  await markFirst();
+  check("and taken back", (await page.$$(".saved-row__been")).length === 0 && (await text("#saved-count")) === "1");
 
   // 9. Search area sheet: narrow to 1 mile
   await page.click("#tab-discover");
@@ -832,6 +880,153 @@ try {
     await page.reload({ waitUntil: "networkidle0" });
     await settle();
     check("the app opens on the main deck, not on a list", (await row()).startsWith("All*"), await row());
+  }
+
+  // 17. Been here, the levels, and a link a friend shared, on a phone that has swiped nothing yet
+  await page.evaluate(() => localStorage.clear());
+  await page.goto(URL_BASE, { waitUntil: "networkidle0" });
+  await page.reload({ waitUntil: "networkidle0" });
+  await submitArea("start", "90012");
+  await waitCard();
+  await settle();
+  const visited = [];
+  for (let i = 0; i < 2; i++) {
+    visited.push(await topName());
+    await page.click("#btn-been");
+    await settle();
+  }
+  check("the flag marks a spot as visited and brings the next card", (await text("#saved-count")) === "2" && !visited.includes(await topName()));
+  await page.click("#btn-undo");
+  await settle();
+  check("undo takes a visit back", (await text("#saved-count")) === "1" && (await topName()) === visited[1]);
+  await page.click("#btn-been");
+  await settle();
+  await page.click("#btn-been");
+  await sleep(120);
+  check("three visited spots reach the next level, and the app says so", ((await text("#toast")) || "").includes("How local are you? Getting around"), await text("#toast"));
+  await settle();
+  await page.click("#tab-saved");
+  await settle();
+  const score = (await text("#town-score")) || "";
+  check("My town counts the visited spots", score.includes("Getting around") && score.includes("Been to 3 spots") && score.includes("Regular in 5 more") && (await page.$$("#saved-list .lot--been")).length === 3, score);
+  await shot("15-town-been");
+
+  // 18. A visit taken back in My town: the keyboard stays on that spot, and Undo no longer brings back the old swipe
+  await page.click("#saved-list .lot--been");
+  await page.waitForSelector(".sheet.is-open .details", { timeout: 3000 });
+  await settle();
+  const changed = await text("#sheet-title");
+  await page.click(".choice__been");
+  await settle();
+  const focused = await page.evaluate(() => (document.activeElement.dataset.spot && document.activeElement.getAttribute("aria-label")) || document.activeElement.tagName);
+  check("after a change in My town the keyboard is still on that spot", focused.startsWith(changed) && focused.includes("still to try"), focused);
+  const lists = await page.evaluate(() => ["hl.saved", "hl.been"].map((key) => JSON.parse(localStorage.getItem(key) || "[]").map((p) => p.id)));
+  check("a spot is on one of the two lists, never on both", lists[0].length === 1 && lists[1].length === 2 && !lists[1].includes(lists[0][0]), JSON.stringify(lists));
+  await page.click("#tab-discover");
+  await waitCard();
+  await settle();
+  check("Undo is off once that spot was changed elsewhere", await page.$eval("#btn-undo", (el) => el.disabled));
+
+  // 19. A mouse: while it is pressed the card holds on to it, so its click names the card and not the picture
+  {
+    const at = () => page.$$eval('.card[data-pos="0"] .ticks i', (els) => els.findIndex((el) => el.classList.contains("is-on")));
+    const hinted = await page.$$eval(".card--hint", (els) => els.length);
+    const box = await (await page.$('.card[data-pos="0"] .card__media')).boundingBox();
+    const from = await at();
+    await page.mouse.click(box.x + box.width * 0.8, box.y + box.height * 0.5);
+    await sleep(300);
+    check("a mouse click on the picture brings the next one", from === 0 && (await at()) === 1 && !(await visible("#sheet")), `${from} -> ${await at()}`);
+    check("the hint about it is said once, not on every card", hinted > 0 && (await page.$$(".card--hint")).length === 0, String(hinted));
+    await page.mouse.click(box.x + box.width * 0.1, box.y + box.height * 0.5);
+    await sleep(300);
+    check("and on its left side, the one before", (await at()) === 0);
+    const name = await (await page.$('.card[data-pos="0"] .card__name')).boundingBox();
+    await page.mouse.click(name.x + 20, name.y + name.height / 2);
+    await page.waitForSelector(".sheet.is-open .details", { timeout: 3000 }).catch(() => {});
+    check("a mouse click on the words opens the details", await visible("#sheet"));
+    await settle();
+  }
+
+  // 20. Share, where the browser lets the app share, copy, or neither
+  if (MODE === "live") {
+    const share = async (setup) => {
+      await page.evaluate(setup);
+      await page.$$eval(".quick__btn", (els) => els.find((el) => el.textContent.trim() === "Share").click());
+      await sleep(250);
+    };
+    await share(() => {
+      Object.defineProperty(navigator, "share", { configurable: true, value: async (what) => { window.sharedWith = what; } });
+    });
+    const shared = await page.evaluate(() => window.sharedWith);
+    check("Share hands the phone the name and a link to that spot", shared && shared.title === (await text("#sheet-title")) && /[?&]spot=[nwr]\d+&at=/.test(shared.url) && shared.text.endsWith("Found on HowLocal."), JSON.stringify(shared));
+    await share(() => {
+      Object.defineProperty(navigator, "share", { configurable: true, value: undefined });
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async () => { throw new Error("not allowed"); } } });
+      document.execCommand = () => { window.copied = document.activeElement.value; return true; };
+    });
+    check("where it may not share, it copies the link", /[?&]spot=[nwr]\d+&at=/.test(await page.evaluate(() => window.copied)) && (await text("#toast")) === "Link copied", await text("#toast"));
+    await share(() => {
+      document.execCommand = () => false;
+    });
+    const field = await page.evaluate(() => {
+      const input = document.querySelector(".linkfield input");
+      return input && { value: input.value, picked: input.selectionEnd - input.selectionStart, on: document.activeElement === input };
+    });
+    check("where it may do neither, the link is there to copy by hand", field && /[?&]spot=[nwr]\d+&at=/.test(field.value) && field.picked === field.value.length && field.on, JSON.stringify(field));
+    await shot("16-share-by-hand");
+  }
+  await page.keyboard.press("Escape");
+  await settle();
+
+  // 21. A picture that fails to load leaves the one somebody is looking at alone
+  if (MODE === "live") {
+    const kept = await page.evaluate(async () => {
+      const at = (path) => new URL(path, document.baseURI).href;
+      const ui = await import(at("js/ui.js"));
+      const { setProfiles } = await import(at("js/profiles.js"));
+      const photo = (n) => ({ src: `assets/share.jpg?${n}`, credit: "A. Photographer", license: "CC0", page: "https://commons.wikimedia.org/wiki/File:P.jpg", shows: `Picture ${n}` });
+      const place = { id: "n1", name: "Three Pictures", nk: "three pictures", kind: "food", group: "eat", label: "Taco spot", lat: 34.05, lon: -118.25 };
+      setProfiles({ v: 1, places: { n1: { name: place.name, at: [34.05, -118.25], photo: photo(1), photos: [photo(2), photo(3)], sources: ["https://news.example/"], checked: "2026-12-01" } } });
+      const card = ui.renderCard(place);
+      const src = () => (card.querySelector(".pic img") || { src: "none" }).src.split("?")[1];
+      card.flip(1);
+      const second = card.querySelector(".pic img");
+      card.flip(1);
+      const before = src();
+      second.dispatchEvent(new Event("error"));
+      return { before, after: src(), on: [...card.querySelectorAll(".ticks i")].findIndex((i) => i.classList.contains("is-on")), left: card.pictureCount() };
+    });
+    check("a picture that fails leaves the one in view where it is", kept.before === "3" && kept.after === "3" && kept.on === 1, JSON.stringify(kept));
+  }
+  if (MODE === "live") {
+    // Spot 01 has no profile and no photo.
+    const [friend] = [...listing.files.values()].flat().map(decodePlace).filter((p) => p.name === "Fixture Spot 01");
+    const link = new URL(URL_BASE);
+    const at = `${friend.lat.toFixed(5)},${friend.lon.toFixed(5)}`;
+    link.search = new URLSearchParams({ spot: friend.id, at }).toString();
+    await page.goto(link.href, { waitUntil: "networkidle0" });
+    await page.waitForSelector(".sheet.is-open .details", { timeout: 5000 });
+    await settle();
+    check("a shared link opens that spot", (await text("#sheet-title")) === friend.name && !new URL(page.url()).search, page.url());
+    check("and offers to save it or say you've been", (await visible(".choice__save")) && (await visible(".choice__been")) && !(await page.$(".choice__pass")));
+    const art = await page.$$eval(".sheet.is-open .shot", (els) => els.map((el) => (el.querySelector("svg.storefront") ? "storefront" : el.querySelector("svg.moment") ? "moment" : el.querySelector("img") ? "photo" : "other")));
+    check("a spot without a photo shows its storefront, then what it is like there", art[0] === "storefront" && art[1] === "moment", art.join(" "));
+    const before = Number(await text("#saved-count"));
+    await page.click(".choice__save");
+    await settle();
+    check("a shared spot can be saved", Number(await text("#saved-count")) === before + 1, await text("#saved-count"));
+    link.search = new URLSearchParams({ spot: "n404", at }).toString();
+    await page.goto(link.href, { waitUntil: "networkidle0" });
+    await page.waitForFunction(() => (document.querySelector("#toast")?.textContent || "").includes("isn't listed any more"), { timeout: 5000 }).catch(() => {});
+    // Numbers no map has: the app just opens.
+    link.search = "?spot=n1&at=1e300,0";
+    await page.goto(link.href, { waitUntil: "domcontentloaded" });
+    const alive = await Promise.race([page.evaluate(() => "alive"), sleep(4000).then(() => "stuck")]);
+    check("a link with impossible numbers does not freeze the app", alive === "alive" && !(await visible("#sheet")), alive);
+    link.search = new URLSearchParams({ spot: "n404", at }).toString();
+    await page.goto(link.href, { waitUntil: "networkidle0" });
+    await page.waitForFunction(() => (document.querySelector("#toast")?.textContent || "").includes("isn't listed any more"), { timeout: 5000 }).catch(() => {});
+    check("a shared spot that is gone says so", ((await text("#toast")) || "").includes("isn't listed any more") && !(await visible("#sheet")), await text("#toast"));
   }
 } catch (err) {
   check(`run completed (${err.message.split("\n")[0]})`, false);

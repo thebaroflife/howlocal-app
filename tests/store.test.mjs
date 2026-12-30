@@ -109,3 +109,54 @@ test("a full or blocked browser storage never breaks the app", () => {
   s.save(place("n2", "Siam Sunset"));
   assert.equal(s.savedCount, 1, "still works for the visit");
 });
+
+test("a visited spot moves from still-to-try to been there, and back", () => {
+  const disk = fakeStorage();
+  let clock = 1000;
+  const s = new Store(safeStorage(disk), { now: () => (clock += 1) });
+  const p = place("n1", "Siam Sunset");
+  const q = place("n2", "Paper Moon");
+  s.save(p);
+  s.save(q);
+  s.markBeen({ ...p, dist: 2.5 });
+  assert.equal(s.savedCount, 1);
+  assert.equal(s.beenCount, 1);
+  assert.equal(s.townCount, 2);
+  assert.equal("dist" in s.been.get("n1"), false, "the distance belongs to a search, not to the spot");
+  assert.deepEqual(s.townList().map((x) => [x.id, x.isBeen]), [["n1", true], ["n2", false]], "the latest first");
+  assert.ok(s.isSeen(p), "it never comes back into the deck");
+
+  const again = new Store(safeStorage(disk));
+  assert.equal(again.beenCount, 1, "kept after a reload");
+  assert.equal(again.savedCount, 1);
+
+  s.unmarkBeen("n1");
+  assert.equal(s.beenCount, 0);
+  assert.equal(s.savedCount, 2);
+  assert.equal(s.unmarkBeen("n404"), null);
+});
+
+test("a spot is never on both lists", () => {
+  const disk = fakeStorage();
+  const s = new Store(safeStorage(disk));
+  const p = place("n1", "Siam Sunset");
+  s.markBeen(p);
+  s.save({ ...p, isBeen: true });
+  assert.deepEqual([s.savedCount, s.beenCount, s.townCount], [1, 0, 1]);
+  assert.equal("isBeen" in s.saved.get("n1"), false);
+  const again = new Store(safeStorage(disk));
+  assert.deepEqual([again.savedCount, again.beenCount], [1, 0], "and not after a reload either");
+});
+
+test("undo takes one visit back, and removing a visited spot hides it", () => {
+  const s = new Store(safeStorage(fakeStorage()));
+  const p = place("n1", "Siam Sunset");
+  s.markBeen(p);
+  s.undo({ type: "been", place: p });
+  assert.equal(s.beenCount, 0);
+  assert.ok(!s.isSeen(p));
+  s.markBeen(p);
+  s.unsave("n1");
+  assert.equal(s.townCount, 0);
+  assert.ok(s.isSeen(p), "it does not come back into the deck");
+});

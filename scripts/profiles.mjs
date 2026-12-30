@@ -9,11 +9,14 @@ import { fileURLToPath } from "node:url";
 import { haversineMi } from "../js/geo.js";
 import { decodePlace } from "../js/places.js";
 import { TAGS, NEWS_DAYS, NEW_DAYS, dayRange, isFresh, tagsOf } from "../js/tags.js";
+import { SCENE_NAMES } from "../js/moments.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 // The same licenses scripts/photos.mjs keeps: free to reuse with a credit line.
 export const LICENSE_OK = /^(CC0|Public domain|CC BY(-SA)? ([1-4]\.0|2\.5))$/i;
+// The extra pictures of a spot (`photos`) keep to the strictest of these.
+export const LICENSE_MORE = /^(CC0|Public domain|CC BY ([1-4]\.0|2\.5))$/i;
 // Photos are only ever taken from places that state the license next to the photo: the link must
 // be to one named file on Wikimedia Commons.
 const PHOTO_PAGE = /^https:\/\/commons\.wikimedia\.org\/wiki\/File:[^\s?#]+\.(jpe?g|png|webp|gif|tiff?)$/i;
@@ -65,9 +68,10 @@ export function lineProblem(line) {
 }
 // Hours may only be copied from the business's own website, never from a directory or review site.
 const NOT_OWN_SITE = /(^|\.)(yelp|google|tripadvisor|mapquest|doordash|ubereats|grubhub|postmates|facebook|instagram|foursquare|opentable|resy|toasttab|wikipedia|wikimedia)\./i;
-const FIELDS = new Set(["name", "title", "at", "known", "order", "facts", "since", "news", "opened", "hidden", "hours", "hoursFrom", "addr", "photo", "sources", "checked"]);
+const FIELDS = new Set(["name", "title", "at", "known", "order", "facts", "since", "news", "opened", "hidden", "hours", "hoursFrom", "addr", "photo", "photos", "scene", "sources", "checked"]);
 const NEWS_FIELDS = new Set(["what", "on", "from"]);
-const PHOTO_FIELDS = new Set(["src", "credit", "license", "page", "changes", "pos", "own"]);
+const PHOTO_FIELDS = new Set(["src", "credit", "license", "page", "changes", "pos", "own", "shows"]);
+const MORE_PHOTOS = 3; // next to the first one
 
 const isText = (v, max) => typeof v === "string" && v.trim() === v && v.length >= 2 && v.length <= max;
 const isUrl = (v) => {
@@ -153,8 +157,9 @@ export function checkProfiles(file, { hasPhoto = () => true, today = new Date().
       else if (!(Array.isArray(p.sources) && p.sources.some((u) => hostOf(u) === from || hostOf(u).endsWith(`.${from}`)))) bad(`the sources do not include the page on ${from} the hours were read from`);
     } else if ("hoursFrom" in p) bad("\"hoursFrom\" is only for a profile with hours");
     if ("addr" in p && !isText(p.addr, 120)) bad("the address is empty");
-    if ("photo" in p) {
-      const ph = p.photo || {};
+    // Which drawing fits, when the listing's own kind would show the wrong thing (js/moments.js).
+    if ("scene" in p && !SCENE_NAMES.includes(p.scene)) bad(`the scene is not one the app can draw: ${p.scene} (one of ${SCENE_NAMES.join(", ")})`);
+    const photo = (ph, licenses = LICENSE_OK) => {
       for (const key of Object.keys(ph)) if (!PHOTO_FIELDS.has(key)) bad(`the photo has a field the app does not know: ${key}`);
       if (!/^assets\/places\/[a-z0-9-]+\.jpg$/.test(ph.src || "")) bad("the photo is not a .jpg in assets/places");
       else if (!hasPhoto(ph.src)) bad(`the photo file is missing: ${ph.src}`);
@@ -166,11 +171,25 @@ export function checkProfiles(file, { hasPhoto = () => true, today = new Date().
       } else {
         if ("own" in ph) bad("\"own\" can only be true");
         if (typeof ph.credit === "string" && NO_CREDIT.test(ph.credit)) bad(`the photo credit names nobody: ${ph.credit}`);
-        if (!LICENSE_OK.test(ph.license || "")) bad(`the photo's license is not one the README allows: ${ph.license}`);
+        if (!licenses.test(ph.license || "")) bad(`the photo's license is not one the README allows: ${ph.license}`);
         if (!PHOTO_PAGE.test(ph.page || "")) bad("the photo does not link to its Wikimedia Commons page");
       }
       if ("changes" in ph && !isText(ph.changes, 80)) bad("the photo's list of changes is empty");
       if ("pos" in ph && !/^\d{1,3}% \d{1,3}%$/.test(ph.pos)) bad("the photo's position must look like \"50% 30%\"");
+      // What the picture shows is read by everyone, so the same rules hold for it as for any other line.
+      if ("shows" in ph && (!isText(ph.shows, 44) || /[.!]$/.test(ph.shows) || lineProblem(ph.shows))) bad(`what a photo shows must be a few plain words with no full stop: ${ph.shows}`);
+    };
+    if ("photo" in p) photo(p.photo || {});
+    if ("photos" in p) {
+      const more = Array.isArray(p.photos) ? p.photos : [];
+      if (!more.length || more.length > MORE_PHOTOS) bad(`"photos" must be 1 to ${MORE_PHOTOS} more pictures`);
+      if (!("photo" in p)) bad("has more photos but no first one (\"photo\")");
+      for (const ph of more) {
+        photo(ph || {}, LICENSE_MORE);
+        if (!ph || !("shows" in ph)) bad("each of the \"photos\" says what it shows (\"The bar\")");
+      }
+      const files = [p.photo, ...more].map((ph) => ph && ph.src).filter(Boolean);
+      if (new Set(files).size !== files.length) bad("has the same photo twice");
     }
     if (!Array.isArray(p.sources) || !p.sources.length || !p.sources.every(isUrl)) bad("needs at least one source link");
     else if (new Set(p.sources).size !== p.sources.length) bad("lists the same source twice");
@@ -182,7 +201,7 @@ export function checkProfiles(file, { hasPhoto = () => true, today = new Date().
 
 // Every photo file a profile uses.
 export function usedPhotos(file) {
-  return new Set(Object.values((file && file.places) || {}).map((p) => p && p.photo && p.photo.src).filter(Boolean));
+  return new Set(Object.values((file && file.places) || {}).flatMap((p) => (p ? [p.photo, ...(Array.isArray(p.photos) ? p.photos : [])] : [])).map((ph) => ph && ph.src).filter(Boolean));
 }
 
 // id -> { name, lat, lon } for every listing in data/places.

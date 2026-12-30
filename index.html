@@ -5,8 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HowLocal</title>
 <meta name="description" content="Swipe through independent shops and restaurants near you. Right to save, left to pass.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HowLocal">
+<meta property="og:title" content="HowLocal: the independent shops and restaurants near you">
+<meta property="og:description" content="Swipe right to save a spot, left to pass. Free, and there's nothing to sign up for.">
+<meta property="og:image" content="https://thebaroflife.github.io/howlocal-app/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cards with a pizza place, a record store and a coffee shop over a little town, next to the HowLocal logo">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#001849">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,6 +27,8 @@
 </head>
 <body>
 <div class="app" id="app" data-view="start">
+
+  <div class="town" aria-hidden="true"></div>
 
   <header class="topbar">
     <a class="brand" href="#discover" aria-label="HowLocal, go to Discover">
@@ -31,17 +42,20 @@
     </button>
   </header>
 
+  <div class="eave" aria-hidden="true"></div>
+
   <p class="preview-note" id="preview-note" hidden>Preview with made-up sample listings</p>
 
   <main class="stage">
 
     <section class="view view--start" id="view-start">
-      <div class="awning awning--start" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <div class="start">
         <img class="start__logo" src="assets/brand/howlocal-icon.png" width="620" height="617" alt="">
-        <h1 class="wordmark" aria-label="HowLocal L.A."><span>HOW</span><span class="wordmark__local">LOCAL</span><span class="wordmark__la">.LA</span></h1>
-        <p class="start__pitch">Swipe through the independent shops and restaurants near you.</p>
-        <div id="start-form"></div>
+        <h1 class="wordmark" aria-label="HowLocal L.A."><span>How</span><span class="wordmark__local">Local</span><span class="wordmark__la">.la</span></h1>
+        <div class="start__card">
+          <p class="start__pitch">Swipe through the independent shops and restaurants near you.</p>
+          <div id="start-form"></div>
+        </div>
         <div class="start__foot">
           <p class="start__credit" id="start-credit">Listings come from OpenStreetMap contributors.</p>
           <p class="start__credit">Built by <a href="https://oyom.ai/" target="_blank" rel="noopener">OYO</a>, on his own.</p>
@@ -55,26 +69,38 @@
         <div class="deck" id="deck"></div>
         <div class="deck-state" id="deck-state" hidden></div>
       </div>
-      <div class="actions">
-        <button class="act act--small" id="btn-undo" type="button" aria-label="Undo last swipe" disabled>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h10a6 6 0 0 1 0 12H9M4 9l4-4M4 9l4 4"/></svg>
-        </button>
-        <button class="act act--pass" id="btn-pass" type="button" aria-label="Pass on this place" disabled>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-        <button class="act act--save" id="btn-save" type="button" aria-label="Save this place" disabled>
-          <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-4.7-8-10.6A4.6 4.6 0 0 1 12 7.3a4.6 4.6 0 0 1 8 3.1C20 16.3 12 21 12 21z"/></svg>
-        </button>
-        <button class="act act--small" id="btn-info" type="button" aria-label="Show details" disabled>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5h.01"/></svg>
-        </button>
+      <div class="road">
+        <div class="road__lines" aria-hidden="true"></div>
+        <div class="road__car" id="car" aria-hidden="true"></div>
+        <div class="actions">
+          <button class="act act--small" id="btn-undo" type="button" aria-label="Undo last swipe" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h10a6 6 0 0 1 0 12H9M4 9l4-4M4 9l4 4"/></svg>
+          </button>
+          <button class="act act--pass" id="btn-pass" type="button" aria-label="Pass on this place" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+          <button class="act act--been" id="btn-been" type="button" aria-label="I've been to this place" disabled>
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4M6 4h12l-3 4 3 4H6"/></svg>
+          </button>
+          <button class="act act--save" id="btn-save" type="button" aria-label="Save this place" disabled>
+            <svg viewBox="0 0 40 52" aria-hidden="true"><path d="M20 50s17-17 17-29.5A17 17 0 0 0 3 20.5C3 33 20 50 20 50z" fill="#001849"/><path d="M20 9.5l3.4 6.8 7.5 1.1-5.4 5.3 1.3 7.5-6.8-3.6-6.8 3.6 1.3-7.5-5.4-5.3 7.5-1.1z" fill="#FEC300"/></svg>
+          </button>
+          <button class="act act--small" id="btn-info" type="button" aria-label="Show details" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v7M12 6.5h.01"/></svg>
+          </button>
+        </div>
       </div>
     </section>
 
-    <section class="view view--saved" id="view-saved" hidden aria-label="Saved places">
+    <section class="view view--saved" id="view-saved" hidden aria-label="My town">
       <div class="saved-head">
-        <h1>Saved</h1>
+        <h1 id="saved-title" tabindex="-1">My town</h1>
         <p id="saved-summary"></p>
+      </div>
+      <div id="town-score"></div>
+      <div class="town-view" id="town-view" role="group" aria-label="How to show your town" hidden>
+        <button type="button" data-town="street" aria-pressed="true">Street</button>
+        <button type="button" data-town="list" aria-pressed="false">List</button>
       </div>
       <div id="saved-list"></div>
     </section>
@@ -87,8 +113,8 @@
       <span>Discover</span>
     </a>
     <a class="tab" id="tab-saved" href="#saved">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-4.7-8-10.6A4.6 4.6 0 0 1 12 7.3a4.6 4.6 0 0 1 8 3.1C20 16.3 12 21 12 21z"/></svg>
-      <span>Saved</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5L5 4h14l1.5 5.5M3.5 9.5a2.8 2.8 0 0 0 5.6 0 2.8 2.8 0 0 0 5.7 0 2.8 2.8 0 0 0 5.7 0M5 12v8h14v-8M9.5 20v-4.5h5V20"/></svg>
+      <span>My town</span>
       <span class="tab__count" id="saved-count" hidden></span>
     </a>
   </nav>

@@ -4,8 +4,10 @@ import { Store } from "./store.js";
 import { PlaceFeed, TileSource, SampleSource, FeedError } from "./places.js";
 import { lookupZip, haversineMi, formatMiles } from "./geo.js";
 import { Deck } from "./deck.js";
-import { loadProfiles, nameOf } from "./profiles.js";
+import { loadProfiles, nameOf, profileFor } from "./profiles.js";
 import { TagFeed, tagInfo, tagsNear } from "./tags.js";
+import { reached } from "./town.js";
+import * as scene from "./scene.js";
 import * as ui from "./ui.js";
 import * as install from "./install.js";
 
@@ -24,14 +26,34 @@ const state = {
   feed: null,
   aside: null, // the main deck while a list is open: { feed, places }
   last: null, // the most recent swipe, for undo
+  town: store.storage.get("hl.townView") === "list" ? "list" : "street", // how the Saved screen shows it
 };
 
 const app = $("app");
 const deck = new Deck($("deck"), {
-  render: (place) => ui.renderCard(place, { tag: state.tag }),
+  render: (place) => ui.renderCard(place, { tag: state.tag, hint: store.storage.get("hl.flipped") !== 1 }),
   onSwipe,
-  onTap: (place) => openDetails(place, "deck"),
+  onTap: tapCard,
+  onLift: (place) => openDetails(place, "deck"),
+  onChange: () => deck.warm(),
 });
+
+// A tap on the picture shows the next one (on its left side, the one before). A tap anywhere else on the
+// card opens the details.
+function tapCard(place, { event, node }) {
+  // A mouse stays tied to the card while it is pressed, so its click names the card: look up what is under it.
+  const point = document.elementFromPoint(event.clientX, event.clientY);
+  const media = (point && node.contains(point) ? point : event.target).closest(".card__media");
+  if (media && node.contains(media) && node.flip) {
+    const box = media.getBoundingClientRect();
+    if (node.flip(event.clientX - box.left < box.width * 0.38 ? -1 : 1)) {
+      if (store.storage.get("hl.flipped") !== 1) store.storage.set("hl.flipped", 1);
+      for (const card of deck.root.querySelectorAll(".card--hint")) card.classList.remove("card--hint"); // said once
+      return;
+    }
+  }
+  openDetails(place, "deck");
+}
 
 /* ---- search area ---- */
 
@@ -256,7 +278,7 @@ function openSettings() {
         class: "panel__text",
         text:
           hiddenCount === 0
-            ? "You haven't passed on any places yet. Places you pass on never come back."
+            ? "You haven't passed on any places yet. The ones you do stay hidden until you bring them back here."
             : `You've passed on ${hiddenCount} ${hiddenCount === 1 ? "place" : "places"}. They stay hidden unless you bring them back.`,
       }),
       hiddenCount
@@ -374,7 +396,7 @@ function renderDeckState() {
   showTryCount();
   if (tryLimit && tryLimit.reached && feed) {
     if (deck.length) deck.clear();
-    for (const id of ["btn-pass", "btn-save", "btn-info", "btn-undo"]) $(id).disabled = true;
+    for (const id of ["btn-pass", "btn-been", "btn-save", "btn-info", "btn-undo"]) $(id).disabled = true;
     box.replaceChildren(
       ui.deckMessage({
         title: "Keep swiping in the app",
@@ -387,7 +409,7 @@ function renderDeckState() {
     return;
   }
   const hasCards = deck.length > 0;
-  for (const id of ["btn-pass", "btn-save", "btn-info"]) $(id).disabled = !hasCards;
+  for (const id of ["btn-pass", "btn-been", "btn-save", "btn-info"]) $(id).disabled = !hasCards;
   if (hasCards || !feed) {
     box.hidden = true;
     box.replaceChildren();
@@ -453,22 +475,38 @@ function listEnd(feed, area, span) {
   };
 }
 
+const SAID = { save: "Saved", been: "Been to", pass: "Passed on" };
+
 function onSwipe(place, dir) {
+  const before = store.beenCount;
   if (dir === "save") store.save(place);
+  else if (dir === "been") store.markBeen(place);
   else store.hide(place);
   if (state.feed) state.feed.swiped(place);
   if (tryLimit) tryLimit.count();
   state.last = { type: dir, place };
   $("btn-undo").disabled = false;
   updateCounts();
-  ui.announce(dir === "save" ? `Saved ${nameOf(place)}` : `Passed on ${nameOf(place)}`);
+  ui.announce(`${SAID[dir]} ${nameOf(place)}`);
+  scene.drive();
+  if (dir !== "pass") scene.fly(dir);
+  if (dir === "been") cheer(before);
   try {
-    if (navigator.vibrate) navigator.vibrate(8);
+    if (navigator.vibrate) navigator.vibrate(dir === "pass" ? 8 : 14);
   } catch {
     /* no haptics here */
   }
   renderDeckState();
   if (deck.length < 4) fill();
+}
+
+// A new level on "How local are you?".
+function cheer(before) {
+  const level = reached(before, store.beenCount);
+  if (!level) return;
+  scene.confetti();
+  ui.toast(`How local are you? ${level}`);
+  ui.announce(`New level: ${level}`);
 }
 
 function undo() {
@@ -484,58 +522,163 @@ function undo() {
   ui.announce(`Brought back ${nameOf(action.place)}`);
 }
 
+// A spot that was changed somewhere else (its details, My town) has moved on: Undo may not bring back the
+// swipe from before that.
+function forgetUndo(id) {
+  if (!state.last || state.last.place.id !== id) return;
+  state.last = null;
+  $("btn-undo").disabled = true;
+}
+
 /* ---- details and saved ---- */
 
 function openDetails(place, mode) {
+  const isTop = () => deck.top() && deck.top().id === place.id;
   ui.openSheet(
     ui.renderDetails(place, {
       mode,
+      isBeen: store.been.has(place.id),
+      onShare: () => share(place),
       onSave: () => {
         ui.closeSheet();
-        if (deck.top() && deck.top().id === place.id) deck.swipe("save");
+        if (isTop()) deck.swipe("save");
+        else keep(place, "save");
       },
       onPass: () => {
         ui.closeSheet();
-        if (deck.top() && deck.top().id === place.id) deck.swipe("pass");
+        if (isTop()) deck.swipe("pass");
+      },
+      onBeen: () => {
+        ui.closeSheet();
+        if (mode === "deck" && isTop()) deck.swipe("been");
+        else if (store.been.has(place.id)) {
+          store.unmarkBeen(place.id);
+          forgetUndo(place.id);
+          ui.toast(`${nameOf(place)} is back on your list to try`);
+          updateCounts();
+          renderSaved();
+          focusSpot(place.id);
+        } else keep(place, "been");
       },
       onRemove: () => {
         store.unsave(place.id);
+        forgetUndo(place.id);
         ui.closeSheet();
         ui.toast(`Removed ${nameOf(place)}`);
         updateCounts();
         renderSaved();
+        focusSpot(place.id);
       },
     }),
     { tone: "paper" },
   );
 }
 
+// Saves a spot, or marks it as visited, from somewhere other than the top of the deck.
+function keep(place, how) {
+  const before = store.beenCount;
+  if (how === "been") store.markBeen(place);
+  else store.save(place);
+  forgetUndo(place.id);
+  if (state.feed) state.feed.swiped(place);
+  deck.drop(place.id);
+  updateCounts();
+  if (how === "been") cheer(before);
+  else ui.toast(`${nameOf(place)} is in your town`);
+  if (app.dataset.view === "saved") {
+    renderSaved();
+    focusSpot(place.id);
+  }
+  if (state.feed) {
+    renderDeckState();
+    if (deck.length < 4) fill();
+  }
+}
+
+// Sends a friend a link that opens this spot in the app.
+async function share(place) {
+  const profile = profileFor(place);
+  const name = nameOf(place, profile);
+  const url = appLink(new URLSearchParams({ spot: place.id, at: `${place.lat.toFixed(5)},${place.lon.toFixed(5)}` }).toString());
+  // The line is quoted as it stands: "nancy Silverton's pizza" would be wrong.
+  const text = `${name}. ${profile && profile.known ? `Known for: ${profile.known}. ` : ""}Found on HowLocal.`;
+  // Shown inside another site's page the app may not share or copy. Then the link itself is there to take.
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: name, text, url });
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return; // they changed their mind
+    }
+  }
+  if (await ui.copyText(`${text} ${url}`)) ui.toast("Link copied");
+  else ui.showLink(url);
+}
+
+// ?spot=<listing id>&at=<lat,lon> opens one spot: a friend shared it.
+async function openShared() {
+  const id = params.get("spot");
+  const [lat, lon] = (params.get("at") || "").split(",").map(Number);
+  if (!id || !(Math.abs(lat) <= 90 && Math.abs(lon) <= 180)) return; // not a place on this planet
+  history.replaceState(null, "", appLink() + location.hash);
+  try {
+    const [near] = await Promise.all([source.fetchCell(lat, lon, 300), loadProfiles()]);
+    const place = near.find((p) => p.id === id);
+    if (!place) {
+      ui.toast("That spot isn't listed any more");
+      return;
+    }
+    if (state.area) place.dist = haversineMi(state.area.lat, state.area.lon, place.lat, place.lon);
+    openDetails(place, store.saved.has(id) || store.been.has(id) ? "saved" : "shared");
+  } catch {
+    ui.toast("That spot didn't load. Check your connection.");
+  }
+}
+
 function renderSaved() {
   const list = $("saved-list");
   const area = state.area;
-  const places = store.savedList().map((p) => ({
+  const places = store.townList().map((p) => ({
     ...p,
     dist: area ? haversineMi(area.lat, area.lon, p.lat, p.lon) : NaN,
   }));
-  $("saved-summary").textContent =
-    places.length === 0 ? "" : `${places.length} ${places.length === 1 ? "place" : "places"} to try`;
+  const street = state.town === "street";
+  $("saved-summary").textContent = places.length === 0 ? "" : `${places.length} ${places.length === 1 ? "spot" : "spots"}`;
+  $("town-score").replaceChildren(ui.renderScore(store.beenCount, store.savedCount));
+  $("town-view").hidden = !places.length;
+  for (const btn of $("town-view").children) btn.setAttribute("aria-pressed", String(btn.dataset.town === state.town));
+  list.className = street && places.length ? "streets" : "";
   if (!places.length) {
     list.replaceChildren(
       ui.h(
         "div",
         { class: "saved-empty" },
-        ui.h("p", { class: "saved-empty__title", text: "Nothing saved yet" }),
-        ui.h("p", { class: "saved-empty__text", text: "Swipe right on a place you want to try and it lands here." }),
+        ui.renderFreeLot(),
+        ui.h("p", { class: "saved-empty__title", text: "Your town is empty" }),
+        ui.h("p", { class: "saved-empty__text", text: "Swipe right on a spot you want to try and it opens its doors here. Been there already? Tap the flag." }),
         ui.h("a", { class: "btn btn--yellow", href: "#discover", text: "Start swiping" }),
       ),
     );
     return;
   }
-  list.replaceChildren(...places.map((p) => ui.renderSavedRow(p, (place) => openDetails(place, "saved"))));
+  const open = (place) => openDetails(place, "saved");
+  list.replaceChildren(...(street ? [...places.map((p) => ui.renderLot(p, open)), ui.renderFreeLot()] : places.map((p) => ui.renderSavedRow(p, open))));
+}
+
+// My town was drawn again: puts the keyboard back on the spot it was on, or on the heading when that one is gone.
+function focusSpot(id) {
+  const spot = [...$("saved-list").querySelectorAll("[data-spot]")].find((el) => el.dataset.spot === id);
+  (spot || $("saved-title")).focus({ preventScroll: true });
+}
+
+function showTown(how) {
+  state.town = how;
+  store.storage.set("hl.townView", how);
+  renderSaved();
 }
 
 function updateCounts() {
-  const n = store.savedCount;
+  const n = store.townCount;
   const badge = $("saved-count");
   badge.textContent = n ? String(n) : "";
   badge.hidden = !n;
@@ -600,6 +743,7 @@ function init() {
     $("preview-note").hidden = false;
     $("start-credit").textContent = "This preview uses made-up sample listings. The live app shows real places.";
   }
+  scene.start(params.get("sky"));
   ui.bindSheetKeys();
   mountStartForm();
   updateCounts();
@@ -608,6 +752,8 @@ function init() {
   $("area-chip").addEventListener("click", openSettings);
   $("btn-save").addEventListener("click", () => deck.swipe("save"));
   $("btn-pass").addEventListener("click", () => deck.swipe("pass"));
+  $("btn-been").addEventListener("click", () => deck.swipe("been"));
+  for (const btn of $("town-view").children) btn.addEventListener("click", () => showTown(btn.dataset.town));
   $("btn-undo").addEventListener("click", undo);
   $("btn-info").addEventListener("click", () => deck.top() && openDetails(deck.top(), "deck"));
   window.addEventListener("hashchange", route);
@@ -616,6 +762,7 @@ function init() {
     if (e.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     if (e.key === "ArrowRight") deck.swipe("save");
     else if (e.key === "ArrowLeft") deck.swipe("pass");
+    else if (e.key === "ArrowUp" && deck.top()) openDetails(deck.top(), "deck");
   });
 
   const saved = store.settings;
@@ -624,6 +771,8 @@ function init() {
   } else {
     route();
   }
+
+  if (params.has("spot") && !CONFIG.preview) openShared();
 
   if (!store.persistent) ui.toast("This browser won't keep your lists after you close the tab");
 

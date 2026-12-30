@@ -304,15 +304,43 @@ above the deck. The rules for each list are in the README ("Lists").
 - On shorter phones the bars and buttons give up the height of the new row, so the cards keep their size.
 - Checks: 14 new logic tests, 18 new checks in the phone-size browser run.
 
-### 12.3 Meetups (plan first)
+### 12.3 A brand new look, and pictures that show the experience (shipped December 30)
 
-Needs accounts and a place to keep data, which the app does not have. A short plan goes to Jeremy before any code: where
-sign-in and data would live, what it costs per month at 100 and 10,000 users, how minors and safety are handled, and what
-privacy page it needs. Not a dating app.
+Jeremy, December 30: "Just give it a brand new look and make it something people can get addicted to by swiping", "3-4
+images to recap the business", and "in the photos show the experience you get from trying these places".
 
-### 12.4 $3 a month from listed businesses (plan only)
+- **The look** is the logo's road rug brought to life: a town under the cards, roads, a van that drives a block with every
+  swipe, day and night. The logo and its three colors are unchanged. Lilita One for names and titles, Poppins for the rest.
+- **Several pictures per spot.** 72 more real photos for 36 businesses, the ones with people in them first
+  (guests at the bar at Smuggler's Cove, an evening in Bestia's courtyard, the line at Pink's). Strangers' faces are
+  softened and the credit says so. Everywhere else the app draws the storefront and what it is like there, always marked
+  "Drawing". The kind of place decides what is drawn, then the name on the sign, then the profile, so nobody sees the
+  wrong food. A review found a tray of burgers in front of 936 places the map only calls "fast food"; that is gone.
+- **Reasons to come back that are true:** a flag for spots you have been to, "How local are you?" with six levels, and My
+  town, a street that grows with every spot. No streaks to lose, no fake counts, nothing that nags.
+- **Share a spot** with a link that opens it in the app.
+- Everything is still free, offline and without accounts. Room is left for the next two tabs.
+- Two fresh reviewers looked at the code and at every picture before it shipped: 23 findings, all fixed. A third pass made
+  short and sideways phones right: the words that matter always fit, and a phone held sideways gets its picture on the left
+  and its buttons on the right. Left as it is: on a 320 px wide phone, 9 of the 55 longest order boards show two of their three
+  dishes, and the three longest photo credits end in dots (the details sheet shows both in full).
+- Checks: 39 new logic tests, 67 new checks in the phone-size browser run.
 
-Payment provider fees and what Jeremy must set up himself, with the amounts, before anything is built.
+### 12.4 Reviews, Feed and Meetups (plan first)
+
+Jeremy, December 30: reviews with people's own photos and videos, a button on the card to read them, a feed for reviews and
+talk under them, and a separate Meetups tab for one-to-one or group plans at a place in the app. Not a dating app. Later,
+people's own photos and videos take the place of the free pictures and the drawings.
+
+All three need accounts and a place to keep data, which the app does not have. One plan for all of it goes to Jeremy before
+any code: where sign-in and data would live, what it costs per month at 100 and 10,000 users, how minors and safety are
+handled, and what privacy page it needs.
+
+### 12.5 Businesses: the $5 profile upgrade and the $3 a month (plan only)
+
+Jeremy, December 30: an email to each business with its own drawn storefront, a $5 button, and a form for the details,
+photos and videos it wants shown. Payment fees, what Jeremy must set up himself and the email itself are shown to him first.
+Nothing is built for payments and nothing is sent before his yes.
 
 ---
 

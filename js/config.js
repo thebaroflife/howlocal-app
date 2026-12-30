@@ -39,5 +39,5 @@ export const CONFIG = {
     id: "entry.1624766788",
   },
 
-  version: "1.9.0",
+  version: "2.0.0",
 };

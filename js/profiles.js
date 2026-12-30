@@ -55,7 +55,8 @@ export function heroPhoto(place, profile = profileFor(place)) {
       page: /^https:\/\//.test(own.page || "") ? own.page : "", // only ever a link to a web page
       changes: own.changes || "",
       pos: own.pos || "",
-      picked: true, // hand-picked for the profile: it gets the bigger frame in the details
+      shows: own.shows || "",
+      picked: true, // hand-picked for the profile
     };
   }
   const listed = place && place.photo;

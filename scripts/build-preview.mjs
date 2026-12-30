@@ -27,11 +27,13 @@ const bundle = await build({
 });
 const js = bundle.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
 
-// 2. Inline the fonts into the stylesheet.
-const css = read("css/app.css").replace(/url\("\.\.\/assets\/fonts\/([^"]+)"\)/g, (_, file) => {
-  const b64 = readFileSync(join(root, "assets", "fonts", file)).toString("base64");
-  return `url("data:font/woff2;base64,${b64}")`;
-});
+// 2. Inline the fonts and the town behind everything into the stylesheet.
+const css = read("css/app.css")
+  .replace(/url\("\.\.\/assets\/fonts\/([^"]+)"\)/g, (_, file) => {
+    const b64 = readFileSync(join(root, "assets", "fonts", file)).toString("base64");
+    return `url("data:font/woff2;base64,${b64}")`;
+  })
+  .replace(/url\("\.\.\/assets\/([a-z-]+\.svg)"\)/g, (_, file) => `url("data:image/svg+xml;base64,${Buffer.from(read(join("assets", file))).toString("base64")}")`);
 
 // 3. Inline the data the preview needs: sample cards and the West Coast ZIP table.
 const data = {

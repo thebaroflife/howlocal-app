@@ -1,16 +1,19 @@
-// The card stack. Draws the top three cards and turns drags, flicks, taps and button presses into swipes.
+// The card stack. Draws the top three cards and turns drags, flicks, taps and button presses into swipes:
+// right to save, left to pass, up for the details. The "been there" button sends a card off upward.
 
 const SWIPE_FRACTION = 0.3; // drag past 30% of the card's width to commit
 const FLICK_SPEED = 0.55; // pixels per millisecond
 const TAP_SLOP = 8; // movement under this many pixels is a tap
+const LIFT = 70; // drag up past this many pixels to open the details
 const MAX_TILT_DEG = 14;
 
 export class Deck {
-  constructor(root, { render, onSwipe, onTap, onChange }) {
+  constructor(root, { render, onSwipe, onTap, onLift, onChange }) {
     this.root = root;
     this.render = render;
     this.onSwipe = onSwipe;
     this.onTap = onTap;
+    this.onLift = onLift || (() => {});
     this.onChange = onChange || (() => {});
     this.items = []; // places, top card first
     this.nodes = new Map(); // place id -> card element
@@ -31,7 +34,7 @@ export class Deck {
       return;
     }
     const node = this.#topNode();
-    if (node && node.contains(e.target) && this.items[0]) this.onTap(this.items[0]);
+    if (node && node.contains(e.target) && this.items[0]) this.onTap(this.items[0], { event: e, node });
   }
 
   get length() {
@@ -40,6 +43,19 @@ export class Deck {
 
   top() {
     return this.items[0] || null;
+  }
+
+  // Gets the pictures of the card on top ready (see gallery in ui.js).
+  warm() {
+    const node = this.#topNode();
+    if (node && node.warm) node.warm();
+  }
+
+  // Takes a card out without a swipe: it was saved from somewhere else.
+  drop(id) {
+    if (!this.items.some((p) => p.id === id)) return;
+    this.items = this.items.filter((p) => p.id !== id);
+    this.#sync();
   }
 
   clear() {
@@ -138,7 +154,13 @@ export class Deck {
       d.lastX = e.clientX;
       d.lastT = e.timeStamp;
     }
-    this.#pose(d.node, d.dx, d.dy * 0.3);
+    // Mostly upward: the card lifts instead of tilting away.
+    d.lift = d.dy < 0 && -d.dy > Math.abs(d.dx) * 1.2;
+    if (d.lift) {
+      d.node.style.transform = `translate(${d.dx * 0.3}px, ${Math.max(-90, d.dy * 0.55)}px)`;
+      d.node.style.setProperty("--save", "0");
+      d.node.style.setProperty("--pass", "0");
+    } else this.#pose(d.node, d.dx, d.dy * 0.3);
   }
 
   #pose(node, dx, dy) {
@@ -164,6 +186,11 @@ export class Deck {
     setTimeout(() => {
       this.suppressClick = false;
     }, 350);
+    if (d.lift) {
+      this.#settle(d.node);
+      if (-d.dy > LIFT && this.items[0]) this.onLift(this.items[0]);
+      return;
+    }
     const width = d.node.offsetWidth || 320;
     const far = Math.abs(d.dx) > width * SWIPE_FRACTION;
     const flick = Math.abs(d.vx) > FLICK_SPEED && Math.sign(d.vx) === Math.sign(d.dx) && Math.abs(d.dx) > 24;
@@ -192,17 +219,20 @@ export class Deck {
     const node = this.nodes.get(place.id);
     this.nodes.delete(place.id);
     if (node) {
+      const up = dir === "been";
       const sign = dir === "save" ? 1 : -1;
       const travel = (this.root.offsetWidth || 360) * 1.5;
       node.classList.remove("is-dragging", "is-returning");
       node.classList.add("is-leaving");
       node.dataset.pos = "out";
       node.style.zIndex = "20";
-      node.style.setProperty(dir === "save" ? "--save" : "--pass", "1");
+      node.style.setProperty(`--${dir}`, "1");
       node.setAttribute("inert", "");
       // Wait a frame so a button press animates from rest instead of jumping.
       requestAnimationFrame(() => {
-        node.style.transform = `translate(${sign * travel}px, ${dy}px) rotate(${sign * 22}deg)`;
+        node.style.transform = up
+          ? `translate(0, ${-(this.root.offsetHeight || 480) * 1.15}px) scale(0.72)`
+          : `translate(${sign * travel}px, ${dy}px) rotate(${sign * 22}deg)`;
         node.style.opacity = "0";
       });
       setTimeout(() => node.remove(), 450);

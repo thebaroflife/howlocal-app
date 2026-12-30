@@ -1,6 +1,6 @@
 {
   "name": "howlocal-app",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "private": true,
   "description": "HowLocal: swipe through independent shops and restaurants near a ZIP code.",
   "type": "module",
@@ -16,6 +16,7 @@
     "profiles": "node scripts/profiles.mjs"
   },
   "devDependencies": {
+    "@fontsource/lilita-one": "^6.0.0",
     "@fontsource/poppins": "^5.1.0",
     "esbuild": "^0.24.0",
     "maplibre-gl": "^6.18.0",
