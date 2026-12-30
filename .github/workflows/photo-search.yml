@@ -1,0 +1,30 @@
+# Finds openly licensed Commons photos for the profiled spots, on the photo-search branch only.
+name: Photo search
+on:
+  push:
+    branches: [photo-search]
+    paths: ["photo-search/find.mjs", "photo-search/wanted.json"]
+permissions:
+  contents: write
+concurrency:
+  group: photo-search
+  cancel-in-progress: true
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock sharp@0.35
+      - run: node photo-search/find.mjs
+      - name: Save the sheets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add photo-search
+          git commit -m "Photo search results"
+          git pull --rebase origin photo-search
+          git push
