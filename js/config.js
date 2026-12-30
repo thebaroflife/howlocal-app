@@ -39,5 +39,9 @@ export const CONFIG = {
     id: "entry.1624766788",
   },
 
-  version: "2.0.0",
+  // Meetups: the address and the public key of HowLocal's backend (a Supabase project, see docs/community.md).
+  // The key is made to be public: what anybody may do is decided in the database. "" hides the tab.
+  community: { url: "", key: "" },
+
+  version: "2.1.0",
 };

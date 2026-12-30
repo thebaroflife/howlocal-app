@@ -1,0 +1,46 @@
+# Asks the Meetups backend for its list twice a day. A free Supabase project goes to sleep after about a week in
+# which nobody asked it anything, and this also runs the daily clean-up on days when nobody opens the tab. When the
+# backend doesn't answer, this job fails and GitHub sends an email about it. While js/config.js has no address and
+# key it does nothing.
+name: Meetups awake
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 5,17 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /js/config.js
+            /package.json
+          sparse-checkout-cone-mode: false
+      - name: Ask for the meetups
+        run: |
+          cat > ask.mjs <<'JS'
+          import { CONFIG } from "./js/config.js";
+          const { url, key } = CONFIG.community || {};
+          if (!url || !key) {
+            console.log("Meetups aren't connected yet.");
+            process.exit(0);
+          }
+          for (let i = 1; ; i++) {
+            const res = await fetch(`${url}/rest/v1/rpc/meetups`, { method: "POST", headers: { apikey: key, "Content-Type": "application/json" }, body: "{}" }).catch((err) => ({ ok: false, status: err.message }));
+            if (res.ok) {
+              const { open, meetups } = await res.json();
+              console.log(open ? `Awake: ${meetups.length} coming up.` : "Awake, and closed at the moment.");
+              break;
+            }
+            if (i === 3) throw new Error(`No answer: ${res.status}`);
+            await new Promise((r) => setTimeout(r, 20000));
+          }
+          JS
+          node ask.mjs

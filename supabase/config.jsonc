@@ -1,0 +1,42 @@
+// The test copy of the HowLocal backend, for a computer with Docker: `npm run cloud:start`.
+// The live one is a free Supabase project; the steps to set it up are in docs/community.md.
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "howlocal-app",
+  "api": { "enabled": true, "port": 15421, "schemas": ["public"], "extra_search_path": ["public"], "max_rows": 200 },
+  "db": {
+    "port": 15422,
+    "shadow_port": 15420,
+    "major_version": 17,
+    "migrations": { "enabled": true },
+    "seed": { "enabled": false }
+  },
+  "realtime": { "enabled": false },
+  "studio": { "enabled": false, "port": 15423 },
+  "local_smtp": { "enabled": true, "port": 15424 },
+  "storage": { "enabled": true, "file_size_limit": "30MiB" },
+  "auth": {
+    "enabled": true,
+    "site_url": "http://127.0.0.1:8123",
+    "jwt_expiry": 3600,
+    "enable_refresh_token_rotation": true,
+    "refresh_token_reuse_interval": 10,
+    "enable_signup": true,
+    "enable_anonymous_sign_ins": false,
+    "rate_limit": { "email_sent": 10000, "token_refresh": 10000, "sign_in_sign_ups": 10000, "token_verifications": 10000 },
+    "email": {
+      "enabled": true,
+      // A code can only be used by somebody who reads that mailbox, so nobody signs in with an address that isn't theirs.
+      "enable_confirmations": true,
+      "max_frequency": "1s",
+      "otp_length": 6,
+      "otp_expiry": 3600,
+      "template": {
+        "magic_link": { "subject": "{{ .Token }} is your HowLocal code", "content_path": "./supabase/templates/code.html" },
+        "confirmation": { "subject": "{{ .Token }} is your HowLocal code", "content_path": "./supabase/templates/code.html" }
+      }
+    }
+  },
+  "edge_runtime": { "enabled": false },
+  "analytics": { "enabled": false }
+}

@@ -3058,6 +3058,7 @@ input[type="range"]::-moz-range-thumb {
   top: calc(env(safe-area-inset-top) + 8px);
   left: 50%;
   z-index: 60;
+  width: max-content; /* or half the screen is all it gets */
   max-width: min(92vw, 420px);
   padding: 10px 20px;
   border-radius: 999px;
@@ -3167,7 +3168,9 @@ input[type="range"]::-moz-range-thumb {
   .tab {
     flex-direction: row;
     gap: 7px;
+    padding-inline: 4px;
     font-size: 13.5px;
+    white-space: nowrap;
   }
 
   .tab svg {
@@ -3178,6 +3181,26 @@ input[type="range"]::-moz-range-thumb {
   .tab__count {
     position: static;
     border: 0;
+  }
+}
+
+/* Three tabs side by side on the smallest phones. */
+@media (max-height: 740px) and (max-width: 370px) {
+  .tabbar:has(#tab-meetups:not([hidden])) .tab {
+    gap: 5px;
+    padding-inline: 0;
+    font-size: 12.5px;
+  }
+
+  .tabbar:has(#tab-meetups:not([hidden])) .tab svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .tabbar:has(#tab-meetups:not([hidden])) .tab__count {
+    min-width: 17px;
+    padding: 0 4px;
+    font-size: 10.5px;
   }
 }
 

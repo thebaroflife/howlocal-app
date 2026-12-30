@@ -1,13 +1,19 @@
 // Lets HowLocal open without a connection once it's on the home screen.
 // It always asks the network first, so updates show up right away. The saved copy is used only
 // when the network fails. Listing files are saved as they are viewed.
-const CACHE = "howlocal-v5";
+const CACHE = "howlocal-v6";
 
 const SHELL = [
   "./",
   "index.html",
   "manifest.webmanifest",
   "css/app.css",
+  "css/meetups.css",
+  "css/pages.css",
+  "privacy.html",
+  "rules.html",
+  "terms.html",
+  "write.html",
   "js/app.js",
   "js/config.js",
   "js/categories.js",
@@ -28,6 +34,23 @@ const SHELL = [
   "js/tags.js",
   "js/town.js",
   "js/ui.js",
+  "js/community/cloud.js",
+  "js/community/desk.js",
+  "js/community/errors.js",
+  "js/community/faces.js",
+  "js/community/index.js",
+  "js/community/join.js",
+  "js/community/me.js",
+  "js/community/one.js",
+  "js/community/open.js",
+  "js/community/parts.js",
+  "js/community/person.js",
+  "js/community/photos.js",
+  "js/community/plan.js",
+  "js/community/tab.js",
+  "js/community/when.js",
+  "js/community/words.js",
+  "js/community/write.js",
   "data/places/index.json",
   "data/highlights.json",
   "data/profiles.json",
@@ -55,17 +78,27 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
-      .then(() => self.clients.claim()),
+    (async () => {
+      const now = await caches.open(CACHE);
+      for (const name of await caches.keys()) {
+        if (name === CACHE || !name.startsWith("howlocal-")) continue;
+        // The listings somebody has looked at come along: without them there are no spots offline after an update.
+        const old = await caches.open(name);
+        for (const request of await old.keys()) {
+          if (/\/data\/places\/\d/.test(request.url) && !(await now.match(request))) await now.put(request, await old.match(request));
+        }
+        await caches.delete(name);
+      }
+      await self.clients.claim();
+    })(),
   );
 });
 
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
-  const page = request.mode === "navigate";
+  // The app itself answers at two addresses, "./" and "index.html". The other pages are saved under their own.
+  const page = request.mode === "navigate" && /(\/|\/index\.html)$/.test(new URL(request.url).pathname);
   event.respondWith(
     fetch(request)
       .then((response) => {
@@ -76,7 +109,7 @@ self.addEventListener("fetch", (event) => {
         return response;
       })
       .catch(async () => {
-        const saved = await caches.match(page ? "index.html" : request);
+        const saved = await caches.match(page ? "index.html" : request, { ignoreSearch: request.mode === "navigate" });
         return saved || Response.error();
       }),
   );

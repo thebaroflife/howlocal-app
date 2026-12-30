@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Write to us | HowLocal</title>
+<meta name="description" content="Write to HowLocal, with or without an account: take down a private photo, report a danger to a child, or ask a question.">
+<meta name="theme-color" content="#001849">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="page">
+  <div class="town" aria-hidden="true"></div>
+
+  <header class="page__bar">
+    <div class="page__sign">
+      <a class="brand" href="index.html" aria-label="HowLocal, open the app">
+        <img class="brand__mark" src="assets/brand/howlocal-icon-132.png" width="44" height="44" alt="">
+        <span class="brand__word"><span>HOW</span><span class="brand__local">LOCAL</span></span>
+      </a>
+      <a class="page__back" href="index.html#meetups">Back to HowLocal</a>
+    </div>
+  </header>
+  <div class="eave" aria-hidden="true"></div>
+
+  <main class="page__main">
+    <article class="paper">
+      <h1>Write to us</h1>
+      <div class="short">
+        <h2>In short</h2>
+        <ul>
+          <li>Anybody can write here. You don't need an account.</li>
+          <li>A person reads every letter.</li>
+          <li>Private photos are taken down within 48 hours, with exact copies.</li>
+          <li>If somebody is in danger right now, call 911 first.</li>
+        </ul>
+      </div>
+
+      <p class="letter-off" id="letter-off">The letter box needs JavaScript. Please turn it on in your browser and open this page again.</p>
+
+      <form class="letter" id="letter" novalidate hidden>
+        <fieldset class="letter__kinds">
+          <legend>What is it about?</legend>
+          <label><input type="radio" name="kind" value="private"> <span>Take down a private photo of me</span></label>
+          <label><input type="radio" name="kind" value="child"> <span>A child is in danger</span></label>
+          <label><input type="radio" name="kind" value="copyright"> <span>Something was copied from me</span></label>
+          <label><input type="radio" name="kind" value="appeal"> <span>Another look at a decision</span></label>
+          <label><input type="radio" name="kind" value="question"> <span>A question</span></label>
+        </fieldset>
+
+        <div id="letter-fields" hidden>
+          <div class="letter__note" id="letter-note"></div>
+
+          <div class="line" id="line-where">
+            <label for="where"></label>
+            <p class="line__hint" id="where-hint"></p>
+            <input id="where" name="where" type="text" maxlength="200" autocomplete="off" aria-describedby="where-hint">
+          </div>
+          <div class="line" id="line-words">
+            <label for="words"></label>
+            <p class="line__hint" id="words-hint"></p>
+            <textarea id="words" name="words" rows="5" maxlength="1500" aria-describedby="words-hint"></textarea>
+          </div>
+
+          <fieldset class="letter__ticks" id="ticks">
+            <legend>Please tick both</legend>
+            <label><input type="checkbox" name="mine"> <span>This shows me, or somebody I speak for</span></label>
+            <label><input type="checkbox" name="no_yes"> <span>I did not agree to it being shared</span></label>
+          </fieldset>
+
+          <div class="line" id="line-name">
+            <label for="name"></label>
+            <p class="line__hint" id="name-hint"></p>
+            <input id="name" name="name" type="text" maxlength="80" autocomplete="name" aria-describedby="name-hint">
+          </div>
+          <div class="line" id="line-reach">
+            <label for="reach"></label>
+            <p class="line__hint" id="reach-hint"></p>
+            <input id="reach" name="reach" type="text" maxlength="120" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="reach-hint">
+          </div>
+
+          <p class="letter__error" id="letter-error" role="alert"></p>
+          <button class="btn btn--yellow btn--big" id="letter-send" type="submit">Send it</button>
+          <p class="line__hint">What you write goes to the people who look after HowLocal. The <a href="privacy.html">privacy page</a> says how long we keep it.</p>
+        </div>
+      </form>
+
+      <div class="letter-done" id="letter-done" tabindex="-1" hidden></div>
+    </article>
+
+    <section class="paper" aria-labelledby="now">
+      <h2 id="now">When it can't wait</h2>
+      <ul>
+        <li><strong>Somebody is in danger now:</strong> call 911.</li>
+        <li><strong>A child is being harmed or pressured online:</strong> you can also report it to the CyberTipline, <a href="https://report.cybertip.org/" target="_blank" rel="noopener noreferrer">report.cybertip.org</a>.</li>
+      </ul>
+    </section>
+
+    <nav class="paper more" aria-label="More from HowLocal">
+      <ul>
+        <li><a href="rules.html">House rules</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="write.html" aria-current="page">Write to us</a></li>
+      </ul>
+      <a class="btn btn--yellow" href="index.html#meetups">Back to HowLocal</a>
+    </nav>
+    <p class="page__date">In effect since <time datetime="2026-12-30">December 30, 2026</time></p>
+  </main>
+<script type="module" src="js/community/write.js"></script>
+</body>
+</html>

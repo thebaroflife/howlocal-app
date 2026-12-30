@@ -4,7 +4,8 @@ Swipe through the independent shops and restaurants near you. Right to save a sp
 
 **Live site:** https://thebaroflife.github.io/howlocal-app/
 
-A simple web app for phones. No accounts, no backend, no API keys, nothing to pay for.
+A simple web app for phones. Swiping needs no account and nothing outside this repo. Meetups, where people plan to meet
+at a spot, has a small free backend: `docs/community.md` says how it works and how to switch it on.
 Built by OYO, on his own ([oyom.ai](https://oyom.ai/)).
 
 ## What it does
@@ -19,6 +20,9 @@ Built by OYO, on his own ([oyom.ai](https://oyom.ai/)).
   (New in town, Getting around, Regular, Local, True local, Local legend).
 - **My town:** every saved or visited spot is a storefront on your own street, or a plain list. Address, hours, phone,
   website and directions are one tap away.
+- **Meetups** (hidden until its backend is connected): make a small profile with up to three photos of yourself, plan a
+  meetup at a spot in the app, 1 on 1 or as a group, or join one. Adults only, public places only, not a dating app.
+  See `docs/community.md`.
 - **Share a spot:** a link that opens that spot in the app (`?spot=<listing id>&at=<lat>,<lon>`).
 - **Today's hours on the card:** when a spot keeps different hours on different days, the card's one hours line is
   today's ("Today 2pm–12am", "Closed today"). The details sheet lists every day. Hours written in an unusual way,
@@ -223,8 +227,12 @@ npm run test:ui      # drives the app in a phone-size headless Chrome and saves 
 npm run test:real    # the same browser, against the real listing files
 npm run test:try     # try mode, the install steps, the app inside another site, offline opening
 npm run build:preview && npm run test:ui -- preview    # the same browser run on the one-file preview
+npm run build:preview && npm run test:meet             # Meetups, every screen, with made-up people
+npm run test:trouble                                    # Meetups with a bad connection, a no, a block, a form left halfway
 npm run profiles     # checks data/profiles.json and its photos against the listings
 ```
+
+The backend of Meetups has its own tests: see `docs/community.md`.
 
 `test:ui` serves a made-up neighborhood in place of the listing files, so its results never change
 with the data. Both browser tests need Chrome; set `CHROME_PATH` if it isn't at `/usr/bin/google-chrome`.
@@ -251,7 +259,9 @@ To run them against the live site: `SITE_URL=https://thebaroflife.github.io/howl
 | `js/ui.js` | Cards, details sheet, forms and messages |
 | `js/profiles.js`, `data/profiles.json`, `assets/places/` | Hand-checked profiles and their photos (see "Profiles") |
 | `scripts/profiles.mjs` | Checks the profiles file |
-| `js/config.js` | Settings: where the listings are, default distance |
+| `js/config.js` | Settings: where the listings are, default distance, the address of the Meetups backend |
+| `js/community/`, `css/meetups.css`, `supabase/` | Meetups: the screens and the backend (see `docs/community.md`) |
+| `privacy.html`, `rules.html`, `terms.html`, `write.html`, `css/pages.css` | Privacy, house rules, terms, and the form to write to us |
 | `data/places/` | The listings: `index.json` and one file per map square |
 | `data/extra-places.json`, `data/closed-overrides.json` | Spots added by hand, and spots dropped because they closed |
 | `data/zips/` | US ZIP code table, split by first digit |
@@ -293,7 +303,8 @@ cards, for places that can't load outside data.
 - A second open data source to fill in thin areas.
 - Photos and ratings from a places service.
 - Featured spots and a way for owners to add photos and offers.
-- Accounts so lists follow you across devices.
+- Reviews with photos at every spot, and a feed of them.
+- Lists that follow you across devices, for people with an account.
 - App Store and Play Store builds by wrapping this web app (Apple $99 a year, Google Play $25 once).
   Fill in `CONFIG.stores` and the "Get the app" screen shows store buttons.
 

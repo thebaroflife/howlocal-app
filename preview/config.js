@@ -17,5 +17,6 @@ export const CONFIG = {
   streetPath: "",
   profilesPath: "", // the sample cards are made up, so they have no checked profiles
   ownerForm: { url: "" },
-  version: "1.6.0 preview",
+  community: { practice: true }, // made-up people, nothing leaves the page
+  version: "2.1.0 preview",
 };

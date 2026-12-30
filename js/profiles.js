@@ -114,21 +114,49 @@ export function hoursOnDay(raw, day) {
   for (const part of parts) {
     const m = DAY_RULE.exec(part);
     if (!m) return "";
-    let named = false;
-    for (const item of m[1].split(",")) {
-      const [from, to = from] = item.trim().split("-").map((name) => WEEK.indexOf(name));
-      // "Sa-We" runs over the end of the week: Saturday through Wednesday.
-      for (let d = from, steps = 0; steps < 7; d = (d + 1) % 7, steps += 1) {
-        if (d === day) named = true;
-        if (d === to) break;
-      }
-    }
-    if (!named) continue;
+    if (!namesDay(m[1], day)) continue;
     const times = m[2] === "closed" ? "off" : m[2];
     if (found && found !== "off" && times !== "off" && !spansOverlap(found, times)) return "";
     found = times;
   }
   return found;
+}
+
+// Is a day in "Mo-Th, Sa"?
+function namesDay(list, day) {
+  return list.split(",").some((item) => {
+    const [from, to = from] = item.trim().split("-").map((name) => WEEK.indexOf(name));
+    // "Sa-We" runs over the end of the week: Saturday through Wednesday.
+    for (let d = from, steps = 0; steps < 7; d = (d + 1) % 7, steps += 1) {
+      if (d === day) return true;
+      if (d === to) return false;
+    }
+    return false;
+  });
+}
+
+/**
+ * When a spot is open on one day (Monday = 0), as [start, end] pairs in minutes after midnight: [] when it is
+ * closed that day, null when the hours are missing or written in a way this cannot be sure of. A pair can run
+ * past midnight. Used to offer times for a meetup, so rules about holidays are left out.
+ */
+export function openOnDay(raw, day) {
+  const text = String(raw || "").trim();
+  if (text === "24/7") return [[0, 1440]];
+  const rules = text
+    .split(";")
+    .map((part) => part.trim())
+    .filter((part) => part && !/^PH\b/.test(part))
+    .map((part) => DAY_RULE.exec(/^\d/.test(part) ? `Mo-Su ${part}` : part));
+  if (!rules.length || rules.some((rule) => !rule)) return null;
+  let open = [];
+  for (const [, days, times] of rules) {
+    if (!namesDay(days, day)) continue;
+    const more = times === "off" || times === "closed" ? [] : spans(times);
+    // A later rule corrects an earlier one. When the two don't touch they are lunch and dinner: both count.
+    open = more.length && open.length && !open.some(([a, b]) => more.some(([c, d]) => a < d && c < b)) ? [...open, ...more] : more;
+  }
+  return open;
 }
 
 // "11:00-15:00, 17:00-21:00" as [start, end] pairs in minutes; a span that ends at or before its

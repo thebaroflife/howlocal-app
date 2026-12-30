@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HowLocal">
 <meta property="og:title" content="HowLocal: the independent shops and restaurants near you">
-<meta property="og:description" content="Swipe right to save a spot, left to pass. Free, and there's nothing to sign up for.">
+<meta property="og:description" content="Swipe right to save a spot, left to pass. It's free, and you don't sign up to swipe.">
 <meta property="og:image" content="https://thebaroflife.github.io/howlocal-app/assets/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,6 +24,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/meetups.css">
 </head>
 <body>
 <div class="app" id="app" data-view="start">
@@ -105,12 +106,19 @@
       <div id="saved-list"></div>
     </section>
 
+    <section class="view view--meetups" id="view-meetups" hidden aria-label="Meetups"></section>
+
   </main>
 
   <nav class="tabbar" aria-label="Sections">
     <a class="tab" id="tab-discover" href="#discover">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h9a2 2 0 0 1 2 2v10M5 9a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/></svg>
       <span>Discover</span>
+    </a>
+    <a class="tab" id="tab-meetups" href="#meetups" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>
+      <span>Meetups</span>
+      <span class="tab__count" id="meetups-count" hidden></span>
     </a>
     <a class="tab" id="tab-saved" href="#saved">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5L5 4h14l1.5 5.5M3.5 9.5a2.8 2.8 0 0 0 5.6 0 2.8 2.8 0 0 0 5.7 0 2.8 2.8 0 0 0 5.7 0M5 12v8h14v-8M9.5 20v-4.5h5V20"/></svg>

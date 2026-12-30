@@ -1,0 +1,386 @@
+/* The pages next to the app: privacy, house rules, terms and the letter box.
+   They load app.css first for the colors, fonts, sign, awning and buttons. Here is only what is different:
+   these pages scroll, and they are for reading. */
+
+html:has(body.page) {
+  height: auto;
+  scroll-padding-top: 20px;
+}
+
+body.page {
+  height: auto;
+  min-height: 100vh;
+  overflow: visible;
+  overscroll-behavior: auto;
+  background: var(--rug);
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+
+/* The town stays put while the paper scrolls over it. */
+.page .town {
+  position: fixed;
+}
+
+.page .town::before {
+  right: 0;
+  transform: none;
+}
+
+/* ---------- The sign ---------- */
+
+.page__bar {
+  position: relative;
+  z-index: 3;
+  padding: calc(5px + env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right)) 5px max(var(--gutter), env(safe-area-inset-left));
+  background: var(--navy-deep);
+  color: var(--white);
+}
+
+.page__sign {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 720px;
+  min-height: 48px;
+  margin: 0 auto;
+}
+
+.page__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 15px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+}
+
+.page__bar :focus-visible {
+  outline-color: var(--white);
+}
+
+/* ---------- The paper ---------- */
+
+.page__main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 44px max(12px, env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+
+.paper {
+  margin-bottom: 16px;
+  padding: 24px 20px 26px;
+  border: var(--edge) solid var(--navy-deep);
+  border-radius: 24px;
+  background: var(--paper);
+  overflow-wrap: break-word;
+}
+
+.paper h1,
+.paper h2,
+.paper h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.paper h1 {
+  font-size: 38px;
+}
+
+.paper h2 {
+  margin-top: 32px;
+  font-size: 24px;
+}
+
+.paper h3 {
+  margin-top: 22px;
+  font-size: 19px;
+}
+
+.paper > h2:first-child {
+  margin-top: 0;
+}
+
+.paper p,
+.paper ul,
+.paper ol {
+  margin-top: 10px;
+}
+
+.paper ul,
+.paper ol {
+  margin-bottom: 0;
+  padding-left: 22px;
+}
+
+.paper li + li {
+  margin-top: 7px;
+}
+
+.paper li::marker {
+  color: var(--ink-soft);
+}
+
+.paper a:not(.btn) {
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--yellow-deep);
+  text-underline-offset: 3px;
+}
+
+.short {
+  margin-top: 16px;
+  padding: 16px 18px 18px;
+  border-radius: var(--radius-ctl);
+  background: #FFF3C9;
+}
+
+.short h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.warn {
+  margin-top: 14px;
+  padding: 13px 16px;
+  border: var(--edge) solid var(--pass);
+  border-radius: var(--radius-ctl);
+}
+
+.warn p {
+  margin-top: 0;
+}
+
+/* What is deleted, and when: two columns when there is room. */
+.when {
+  margin-top: 12px;
+}
+
+.when div {
+  padding: 10px 0;
+  border-top: 1.5px solid var(--line);
+}
+
+.when div:last-child {
+  border-bottom: 1.5px solid var(--line);
+}
+
+.when dd {
+  font-weight: 600;
+}
+
+/* ---------- The way on ---------- */
+
+.more ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 14px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.more li + li {
+  margin-top: 0;
+}
+
+.more li a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.more a[aria-current] {
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.more .btn {
+  width: 100%;
+}
+
+.page__date {
+  width: fit-content;
+  margin: 0 auto;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 15.5px;
+}
+
+/* ---------- The letter box ---------- */
+
+.letter,
+.letter-off,
+.letter-done {
+  margin-top: 26px;
+}
+
+.letter-off {
+  padding: 16px 18px;
+  border-radius: var(--radius-ctl);
+  background: var(--cloud);
+}
+
+.letter legend,
+.line label {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.letter__kinds label,
+.letter__ticks label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  margin-top: 9px;
+  padding: 9px 14px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-ctl);
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+  cursor: pointer;
+}
+
+.letter__kinds label:has(:checked),
+.letter__ticks label:has(:checked) {
+  border-color: var(--navy-deep);
+  background: #FFF3C9;
+}
+
+.letter input[type="radio"],
+.letter input[type="checkbox"] {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--navy-deep);
+}
+
+.letter__note {
+  margin-top: 20px;
+  padding: 4px 16px 14px;
+  border-radius: var(--radius-ctl);
+  background: var(--cloud);
+}
+
+.letter__note.is-urgent {
+  border: var(--edge) solid var(--pass);
+  background: var(--paper);
+}
+
+.line,
+.letter__ticks {
+  margin-top: 22px;
+}
+
+.paper .line__hint {
+  margin-top: 3px;
+  color: var(--ink-soft);
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+.line__hint:empty {
+  display: none;
+}
+
+.line input,
+.line textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border: var(--edge) solid var(--navy-deep);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--ink);
+  font: 500 16.5px/1.45 var(--font-body);
+}
+
+.line textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.line input:focus,
+.line textarea:focus {
+  outline: 4px solid var(--yellow);
+  outline-offset: 0;
+}
+
+.line [aria-invalid],
+.letter__ticks.is-wrong label:not(:has(:checked)) {
+  border-color: var(--pass);
+}
+
+.paper .letter__error {
+  margin-top: 20px;
+  color: #C22F1C;
+  font-weight: 600;
+}
+
+.letter__error:empty {
+  display: none;
+}
+
+#letter-send {
+  width: 100%;
+  margin: 18px 0 12px;
+}
+
+.letter-done {
+  padding: 20px 18px;
+  border: var(--edge) solid var(--navy-deep);
+  border-radius: var(--radius-ctl);
+  background: #E9F7DF;
+}
+
+.letter-done h2 {
+  margin-top: 0;
+}
+
+.letter-done:focus {
+  outline: none;
+}
+
+.letter-done__case {
+  font: 400 30px/1.2 var(--font-display);
+}
+
+@media (min-width: 700px) {
+  .paper {
+    padding: 36px 44px 40px;
+  }
+
+  .paper h1 {
+    font-size: 48px;
+  }
+
+  .when div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .more {
+    padding: 22px 44px 26px;
+  }
+
+  .more ul {
+    display: flex;
+    justify-content: space-between;
+  }
+}

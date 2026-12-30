@@ -6,10 +6,11 @@ import { lookupZip, haversineMi, formatMiles } from "./geo.js";
 import { Deck } from "./deck.js";
 import { loadProfiles, nameOf, profileFor } from "./profiles.js";
 import { TagFeed, tagInfo, tagsNear } from "./tags.js";
-import { reached } from "./town.js";
 import * as scene from "./scene.js";
 import * as ui from "./ui.js";
 import * as install from "./install.js";
+import { levelOf, reached } from "./town.js";
+import { openCommunity } from "./community/open.js";
 
 const $ = (id) => document.getElementById(id);
 const REMEMBER_MS = 24 * 3600 * 1000; // turns on the feed's memory of areas already swiped through
@@ -194,7 +195,7 @@ function locateArea(values, form, { close = false } = {}) {
   form.setBusy(true);
   navigator.geolocation.getCurrentPosition(
     async (pos) => {
-      // Rounded to about a city block. It never leaves the device.
+      // Rounded to about a city block, and kept on this phone. Meetups get it rounded to about a mile, to sort by distance.
       const lat = Math.round(pos.coords.latitude * 1000) / 1000;
       const lon = Math.round(pos.coords.longitude * 1000) / 1000;
       const outside = await outsideCoverage(lat, lon, values.radius, "");
@@ -534,11 +535,14 @@ function forgetUndo(id) {
 
 function openDetails(place, mode) {
   const isTop = () => deck.top() && deck.top().id === place.id;
+  const canMeet = community.current && (place.sample || /^[nwre]\d+$/.test(place.id));
   ui.openSheet(
     ui.renderDetails(place, {
       mode,
       isBeen: store.been.has(place.id),
       onShare: () => share(place),
+      onMeet: canMeet ? () => community.current.planAt(place) : null,
+      meetups: canMeet ? community.current.atSpot(place.id) : null,
       onSave: () => {
         ui.closeSheet();
         if (isTop()) deck.swipe("save");
@@ -621,18 +625,7 @@ async function openShared() {
   const [lat, lon] = (params.get("at") || "").split(",").map(Number);
   if (!id || !(Math.abs(lat) <= 90 && Math.abs(lon) <= 180)) return; // not a place on this planet
   history.replaceState(null, "", appLink() + location.hash);
-  try {
-    const [near] = await Promise.all([source.fetchCell(lat, lon, 300), loadProfiles()]);
-    const place = near.find((p) => p.id === id);
-    if (!place) {
-      ui.toast("That spot isn't listed any more");
-      return;
-    }
-    if (state.area) place.dist = haversineMi(state.area.lat, state.area.lon, place.lat, place.lon);
-    openDetails(place, store.saved.has(id) || store.been.has(id) ? "saved" : "shared");
-  } catch {
-    ui.toast("That spot didn't load. Check your connection.");
-  }
+  await openSpot({ id, lat, lon });
 }
 
 function renderSaved() {
@@ -725,17 +718,68 @@ function showTryCount() {
 /* ---- screens ---- */
 
 function route() {
-  const wantsSaved = location.hash === "#saved";
-  const view = !state.area ? "start" : wantsSaved ? "saved" : "discover";
+  const wants = { "#saved": "saved", "#meetups": community.on ? "meetups" : "discover" }[location.hash] || "discover";
+  const view = state.area ? wants : "start";
   app.dataset.view = view;
   $("view-start").hidden = view !== "start";
   $("view-swipe").hidden = view !== "discover";
   $("view-saved").hidden = view !== "saved";
-  for (const [id, name] of [["tab-discover", "discover"], ["tab-saved", "saved"]]) {
+  // An older page can still be in the phone's memory right after an update: it has no such parts yet.
+  if ($("view-meetups")) $("view-meetups").hidden = view !== "meetups";
+  for (const [id, name] of [["tab-discover", "discover"], ["tab-meetups", "meetups"], ["tab-saved", "saved"]]) {
+    if (!$(id)) continue;
     if (view === name) $(id).setAttribute("aria-current", "page");
     else $(id).removeAttribute("aria-current");
   }
   if (view === "saved") renderSaved();
+  if (view === "meetups") community.show();
+  else community.hide();
+}
+
+/* ---- meetups ---- */
+
+// Everything about people lives in js/community. It is loaded the first time it is needed, so swiping starts as
+// fast as before, and an app without a backend never loads it.
+const community = openCommunity({
+  config: tryLimit ? null : CONFIG.community,
+  storage: store.storage,
+  root: $("view-meetups"),
+  tab: $("tab-meetups"),
+  badge: $("meetups-count"),
+  host: {
+    storage: store.storage,
+    area: () => state.area,
+    city: () => (state.area && state.area.city) || "",
+    step: () => levelOf(store.beenCount).step,
+    town: () => store.townList(),
+    link: (query) => appLink(new URLSearchParams(query).toString()),
+    cheer: () => scene.confetti(),
+    start: () => {
+      location.hash = "#discover";
+    },
+    findSpot,
+    openSpot,
+  },
+});
+
+// The listing of a spot that is known only by its id and where it is.
+async function findSpot({ id, lat, lon }) {
+  const near = await source.fetchCell(lat, lon, 300, ["food", "shop"], state.area || { lat, lon });
+  return near.find((p) => p.id === id) || null;
+}
+
+async function openSpot({ id, lat, lon }) {
+  try {
+    const [place] = await Promise.all([findSpot({ id, lat, lon }), loadProfiles()]);
+    if (!place) {
+      ui.toast("That spot isn't listed any more");
+      return;
+    }
+    if (state.area) place.dist = haversineMi(state.area.lat, state.area.lon, place.lat, place.lon);
+    openDetails(place, store.saved.has(id) || store.been.has(id) ? "saved" : "shared");
+  } catch {
+    ui.toast("That spot didn't load. Check your connection.");
+  }
 }
 
 function init() {
@@ -773,6 +817,19 @@ function init() {
   }
 
   if (params.has("spot") && !CONFIG.preview) openShared();
+
+  // ?meetup=<id>: somebody was invited to one.
+  if (params.has("meetup") && community.on) {
+    const id = params.get("meetup");
+    const opened = () => history.replaceState(null, "", appLink() + location.hash);
+    if (!/^[0-9a-f-]{36}$/.test(id)) opened();
+    else {
+      community.load().then((c) => {
+        opened();
+        if (c) c.openMeetup(id);
+      }).catch(() => ui.toast("This invite needs a connection. Check yours and open it again.")); // its address stays
+    }
+  }
 
   if (!store.persistent) ui.toast("This browser won't keep your lists after you close the tab");
 

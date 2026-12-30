@@ -326,15 +326,24 @@ images to recap the business", and "in the photos show the experience you get fr
   dishes, and the three longest photo credits end in dots (the details sheet shows both in full).
 - Checks: 39 new logic tests, 67 new checks in the phone-size browser run.
 
-### 12.4 Reviews, Feed and Meetups (plan first)
+### 12.4 Reviews, Feed and Meetups
 
 Jeremy, December 30: reviews with people's own photos and videos, a button on the card to read them, a feed for reviews and
 talk under them, and a separate Meetups tab for one-to-one or group plans at a place in the app. Not a dating app. Later,
 people's own photos and videos take the place of the free pictures and the drawings.
 
-All three need accounts and a place to keep data, which the app does not have. One plan for all of it goes to Jeremy before
+All three need accounts and a place to keep data, which the app does not have. One plan for all of it went to Jeremy before
 any code: where sign-in and data would live, what it costs per month at 100 and 10,000 users, how minors and safety are
-handled, and what privacy page it needs.
+handled, and what privacy page it needs. He said yes on December 30, with three photos of yourself at most.
+
+What was decided:
+
+- One free Supabase project for sign-in, data and photos, $0 a month at the start. The app stays a static site on GitHub
+  Pages, and swiping and saving still need no account and no connection.
+- Meetups first, then Reviews and the Feed. Each one is a tab of its own, hidden until the backend is connected.
+- 18 and over, only at spots in the app, no list of people and no messages outside a meetup. Every photo of a person is
+  looked at before anybody else can see it. Nothing is sent to a phone; news waits in the tab.
+- How it works, how it is switched on and what the desk does: `docs/community.md`.
 
 ### 12.5 Businesses: the $5 profile upgrade and the $3 a month (plan only)
 

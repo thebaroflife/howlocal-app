@@ -1,6 +1,6 @@
 {
   "name": "howlocal-app",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "HowLocal: swipe through independent shops and restaurants near a ZIP code.",
   "type": "module",
@@ -13,6 +13,10 @@
     "build:assets": "node scripts/setup-assets.mjs",
     "build:preview": "node scripts/build-preview.mjs",
     "test:try": "node tests/try.smoke.mjs",
+    "test:meet": "node tests/meetups.smoke.mjs",
+    "test:trouble": "node tests/meetups.trouble.smoke.mjs",
+    "test:cloud": "node --test tests/cloud/*.cloud.mjs",
+    "test:cloud:ui": "node tests/cloud/screens.smoke.mjs",
     "profiles": "node scripts/profiles.mjs"
   },
   "devDependencies": {

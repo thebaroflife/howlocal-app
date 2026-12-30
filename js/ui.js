@@ -52,6 +52,14 @@ const ICONS = {
   local: "M4 21V10l8-6 8 6v11M4 21h16M9.5 21v-6h5v6",
   flag: "M6 21V4M6 4h11l-2.5 4L17 12H6",
   list: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",
+  // meetups
+  calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4",
+  shield: "M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6zM9 12l2 2 4-4",
+  camera: "M4 8h3l2-3h6l2 3h3v11H4zM15.5 13a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z",
+  send: "M4 12L20 4l-5 16-3.5-6.5zM11.5 13.5L20 4",
+  check: "M5 12.5l4.5 4.5L19 7.5",
+  minus: "M5 12h14",
+  left: "M15 5l-7 7 7 7",
 };
 
 export function icon(name, { filled = false } = {}) {
@@ -519,7 +527,7 @@ function quickActions(place, onShare) {
  * The details sheet. mode "deck": Pass, Been here and Save. mode "saved": Been here and Remove.
  * `isBeen` says whether this person marked it as visited.
  */
-export function renderDetails(place, { mode, isBeen = false, onSave, onPass, onBeen, onRemove, onShare }) {
+export function renderDetails(place, { mode, isBeen = false, onSave, onPass, onBeen, onRemove, onShare, onMeet = null, meetups = null }) {
   const profile = profileFor(place);
   const addr = addressOf(place, profile);
   const hours = formatHours(hoursOf(place, profile));
@@ -625,6 +633,9 @@ export function renderDetails(place, { mode, isBeen = false, onSave, onPass, onB
       h("h2", { class: "details__name", id: "sheet-title", text: nameOf(place, profile) }),
       distanceText(place) ? h("p", { class: "details__dist" }, icon("pin"), h("span", { text: distanceText(place) })) : null,
       quickActions(place, onShare),
+      // Meetups happen at spots in the app, so this is where one starts.
+      onMeet ? h("button", { class: "btn btn--line details__meet", type: "button", onclick: onMeet }, icon("calendar"), h("span", { text: "Plan a meetup here" })) : null,
+      meetups,
       // A profiled spot leads with what it's known for, then where and when; the map follows.
       ...(profile ? [...profileBlocks(place, profile), factsBox, mapBox] : [factsBox, mapBox]),
       place.perks && place.perks.length
@@ -902,16 +913,45 @@ export function showLink(url) {
 let sheetToken = 0;
 let lastFocus = null;
 let pendingConfirm = null;
+let onGone = null; // what the open sheet has to stop when it goes away
+
+function leaveSheet() {
+  const stop = onGone;
+  onGone = null;
+  if (stop) stop();
+}
 
 export function sheetIsOpen() {
   const sheet = $("sheet");
   return !!sheet && !sheet.hidden;
 }
 
-export function openSheet(content, { tone = "navy" } = {}) {
+// The Back button of an Android phone closes the sheet, or goes one screen back inside it (`onBack`). Without this
+// it would leave the app, with everything somebody typed. Browsers that don't have such a button don't have this.
+let backWatch = null;
+function watchBack(onBack) {
+  if (backWatch) backWatch.destroy();
+  backWatch = null;
+  if (!onBack || typeof CloseWatcher !== "function") return;
+  try {
+    backWatch = new CloseWatcher();
+    backWatch.onclose = () => {
+      backWatch = null;
+      onBack();
+    };
+  } catch {
+    /* then Back does what it always did */
+  }
+}
+
+// `onClose` is called when this sheet is closed or another one takes its place.
+export function openSheet(content, { onBack = closeSheet, tone = "navy", onClose = null } = {}) {
   const sheet = $("sheet");
   const scrim = $("scrim");
   sheetToken += 1;
+  leaveSheet();
+  onGone = onClose;
+  watchBack(() => onBack());
   if (sheet.hidden) lastFocus = document.activeElement;
   const close = h("button", { class: "sheet__close", type: "button", "aria-label": "Close", onclick: () => closeSheet() }, icon("close"));
   sheet.className = `sheet sheet--${tone}`;
@@ -931,6 +971,8 @@ export function closeSheet() {
   const scrim = $("scrim");
   if (sheet.hidden) return;
   const token = (sheetToken += 1);
+  leaveSheet();
+  watchBack(null);
   sheet.classList.remove("is-open");
   scrim.classList.remove("is-on");
   if (pendingConfirm) {
@@ -944,7 +986,13 @@ export function closeSheet() {
     scrim.hidden = true;
     sheet.replaceChildren();
   }, 260);
-  if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus({ preventScroll: true });
+  // Back to the button that opened it. It may have been drawn again since: then to the new one, or else to the
+  // name of the screen.
+  let to = lastFocus;
+  if (to && to.dataset && !to.isConnected) {
+    to = (to.dataset.keep && document.querySelector(`[data-keep="${CSS.escape(to.dataset.keep)}"]`)) || document.querySelector("main section:not([hidden]) h1[tabindex]");
+  }
+  if (to && typeof to.focus === "function") to.focus({ preventScroll: true });
 }
 
 // An in-page confirmation (the browser's own confirm box isn't available everywhere the app runs).
@@ -984,7 +1032,7 @@ export function bindSheetKeys() {
     }
     if (e.key !== "Tab") return;
     const sheet = $("sheet");
-    const items = [...sheet.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex="0"]')];
+    const items = [...sheet.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]')];
     if (!items.length) return;
     const first = items[0];
     const last = items[items.length - 1];
@@ -1007,7 +1055,7 @@ export function toast(text) {
   el.textContent = text;
   el.classList.add("is-on");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("is-on"), 2200);
+  toastTimer = setTimeout(() => el.classList.remove("is-on"), Math.max(2200, 900 + text.length * 45)); // long enough to read
 }
 
 export function announce(text) {
